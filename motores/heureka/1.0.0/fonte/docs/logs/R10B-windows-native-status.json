@@ -1,0 +1,1 @@
+{"manifest": {"kind": "private-runtime", "protocol": 1, "versions": {"pysr": "2.7.3", "pysindy": "2.1.0", "dowhy": "0.14"}, "python_version": "3.12.10", "julia": "Runtime Julia preparado sob demanda; a primeira execu��o do PySR pode requerer internet."}, "probe": {"versions": {"pysr": "2.7.3", "pysindy": "2.1.0", "dowhy": "0.14"}, "python_version": "3.12.10"}}

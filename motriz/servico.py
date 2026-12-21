@@ -102,7 +102,17 @@ class Fabrica:
                 "treinos": [dict(r, curva=json.loads(r["curva"] or "[]"), resultado=json.loads(r["resultado"] or "{}")) for r in self.b.q("SELECT * FROM treinos WHERE slug=? ORDER BY id DESC LIMIT 5", (sl,))],
                 "diario": self.b.q("SELECT quando,texto FROM diario WHERE slug=? ORDER BY id DESC LIMIT 15", (sl,)),
                 "consumidores": self.b.q("SELECT programa,versao FROM consumo WHERE slug=?", (sl,)),
-                "executavel": bool(codigo), "pode_adaptar": c.get("origem") == "extraido" and not codigo and c.get("linguagem") == "Python"}
+                "executavel": bool(codigo), "pode_adaptar": c.get("origem") in ("extraido", "codigo_importado") and not codigo and c.get("linguagem") == "Python" and bool(c.get("funcao_principal")),
+                "codigo_importado": self._importados(sl)}
+    def _importados(self, sl):
+        out = []
+        for r in self.b.q("SELECT versao,estado,pasta,contrato,criado FROM versoes WHERE slug=? ORDER BY criado DESC", (sl,)):
+            c = json.loads(r["contrato"] or "{}")
+            if c.get("origem") == "codigo_importado":
+                out.append({"versao": r["versao"], "estado": r["estado"], "fonte": c.get("fonte"), "arquivos": c.get("arquivos_fonte"), "linhas": c.get("linhas_fonte"),
+                            "modulos": c.get("modulos", [])[:8], "suite": c.get("suite_do_autor"), "funcao_principal": c.get("funcao_principal"),
+                            "arquivo_original": c.get("arquivo_original"), "observacao": c.get("observacao_importacao", "")})
+        return out
     # ------------------------------------------------------------- versões
     def _bump(self, sl, base, tipo="patch"):
         vs = [r["versao"] for r in self.b.q("SELECT versao FROM versoes WHERE slug=?", (sl,))]
@@ -305,10 +315,69 @@ def executar(entrada, parametros=None):
         res = {"total": v["total"], "segundos": v["segundos"], "linhas": sum(m["linhas"] for m in v["modulos"]),
                "candidatos": [{k: m[k] for k in ("arquivo", "lingua", "linhas", "nota", "ui", "doc")} | {"funcoes": [f["nome"] for f in m["funcoes"]][:12], "classes": [c["nome"] for c in m["classes"]][:8]} for m in cand]}
         self.b.x("INSERT OR REPLACE INTO programas VALUES(?,?,?,?)", (programa, raiz, json.dumps(res, ensure_ascii=False), time.time())); self.b.no("programa", programa, {"modulos": v["total"]}); return res
-    def adaptar(self, sl):
-        versao, pasta = self.versao_pasta(sl); ok, msg = X.gerar_adaptador(pasta)
+    def adaptar(self, sl, versao=None):
+        versao, pasta = self.versao_pasta(sl, versao); ok, msg = X.gerar_adaptador(pasta)
         if ok: self.b.log(sl, msg)
         return {"ok": ok, "mensagem": msg}
+    # ------------------------------------------------------------- código real de motor registrado
+    COPIAR = {"py", "js", "mjs", "json", "md", "html", "css", "txt", "toml", "cfg", "ini", "yml", "yaml", "svg", "csv", "iss", "ps1", "bat"}
+    def importar_codigo(self, sl, raiz_fonte, fonte, versao=None, nome=None, categoria=None, descricao=None, rodar_suite=True, observacao=""):
+        """Traz o código REAL de um motor (pasta exportada de um repositório/branch) como nova versão CANDIDATA.
+        Se o motor ainda não existe, cria. Nada é ativado sem passar nas provas da fábrica."""
+        if not os.path.isdir(raiz_fonte): raise FileNotFoundError(raiz_fonte)
+        sl = C.slug(sl); ex = self.b.q("SELECT * FROM motores WHERE slug=?", (sl,))
+        base = json.loads(self.b.q("SELECT contrato FROM versoes WHERE slug=? ORDER BY criado LIMIT 1", (sl,))[0]["contrato"]) if ex else {}
+        versao = versao or self._bump(sl, (ex[0]["versao_ativa"] if ex and ex[0]["versao_ativa"] else "0.1.0"), "minor")
+        r0 = self.b.q("SELECT contrato FROM versoes WHERE slug=? AND versao=?", (sl, versao))
+        if r0 and json.loads(r0[0]["contrato"] or "{}").get("origem") == "codigo_importado" and json.loads(r0[0]["contrato"]).get("fonte") == fonte:
+            return {"slug": sl, "versao": versao, "ja_existia": True}
+        if r0: versao = versao + "-codigo"
+        pasta = os.path.join(self.dir_motores, sl, versao); dest = os.path.join(pasta, "fonte"); n_arq = 0; linhas = 0
+        for r, ds, fs in os.walk(raiz_fonte):
+            ds[:] = [d for d in ds if d not in ("__pycache__", ".git", "node_modules", "venv", ".venv", "dist", "build", ".pytest_cache") and not d.startswith("bak")]
+            for f in fs:
+                ext = f.rsplit(".", 1)[-1].lower() if "." in f else ""
+                o = os.path.join(r, f)
+                if ext not in self.COPIAR or os.path.getsize(o) > 1_500_000: continue
+                d = os.path.join(dest, os.path.relpath(o, raiz_fonte)); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy2(o, d); n_arq += 1
+                if ext in ("py", "js", "mjs"): linhas += open(o, encoding="utf-8", errors="ignore").read().count("\n") + 1
+        v = X.varrer_programa(dest, limite_s=60); mods = [m for m in v["modulos"] if not re.search(r"(^|/)(tests?|testes)/|(^|/)test_", m["arquivo"].replace("\\", "/"))]
+        py = [m for m in mods if m["lingua"] == "Python" and m["funcoes"] and not m["ui"]]; alvo = py[0] if py else None; fp = X._funcao_principal(alvo) if alvo else None
+        suite = self._rodar_suite(raiz_fonte) if rodar_suite else None
+        cat = categoria or base.get("categoria") or "geral"
+        c = {"nome": nome or (ex[0]["nome"] if ex else sl.upper()), "versao": versao, "categoria": cat, "origem": "codigo_importado", "fonte": fonte,
+             "descricao": (descricao or (ex[0]["descricao"] if ex else "") or f"Código real importado de {fonte}.")[:400],
+             "linguagem": "Python" if py else (mods[0]["lingua"] if mods else "?"), "arquivos_fonte": n_arq, "linhas_fonte": linhas,
+             "modulos": [{"arquivo": m["arquivo"], "nota": m["nota"], "linhas": m["linhas"], "funcoes": [f["nome"] for f in m["funcoes"]][:10], "classes": [k["nome"] for k in m["classes"]][:6]} for m in mods[:15]],
+             "arquivo_original": alvo["arquivo"] if alvo else None, "funcao_principal": fp["nome"] if fp else None,
+             "entradas": [{"nome": a, "tipo": "qualquer", "obrigatorio": a not in fp.get("opcionais", [])} for a in (fp["args"] if fp else [])], "saidas": [{"nome": "resultado", "tipo": "qualquer"}],
+             "parametros": [], "capacidades": sorted({f["nome"] for m in mods[:8] for f in m["funcoes"][:6]})[:30],
+             "dependencias": sorted({i for m in mods for i in m["imports"]})[:30], "consumidores": base.get("consumidores", []),
+             "limites": {"ms_por_chamada": 5000, "memoria_mb": 1024, "rede": False}, "suite_do_autor": suite,
+             "observacao_importacao": observacao, "nota_versao": f"código real importado de {fonte}", "licenca": "própria do autor", "exemplos": []}
+        C.gravar(pasta, c)
+        svg = ex[0]["icone_svg"] if ex else None
+        self.registrar(sl, c, versao, pasta, estado="candidata", svg=svg)
+        mm = self.b.no("motor", c["nome"], {"slug": sl}); fn = self.b.no("fonte", fonte, None, 0.3); self.b.liga(mm, fn, "tem_codigo_em")
+        self.b.liga(mm, self.b.no("conceito", cat, None, 0.2), "é_do_conceito")
+        for k in c["capacidades"][:15]: self.b.liga(mm, self.b.no("capacidade", k, None, 0.05), "oferece", 0.2)
+        if suite: self.b.liga(mm, self.b.no("evento", f"suíte do autor {suite.get('resumo', '')}"[:80], None, 0.1), "testado_por")
+        self.b.log(sl, f"código real importado ({n_arq} arquivos, {linhas} linhas) de {fonte} como candidata {versao}" + (f"; suíte do autor: {suite.get('resumo')}" if suite else ""))
+        return {"slug": sl, "versao": versao, "arquivos": n_arq, "linhas": linhas, "suite": suite, "funcao_principal": c["funcao_principal"], "arquivo_original": c["arquivo_original"]}
+    def _rodar_suite(self, raiz):
+        """Roda a suíte de testes do próprio autor (pytest), numa pasta temporária, e guarda o placar. Nunca roda na pasta do motor."""
+        import subprocess, sys, tempfile
+        if not any(os.path.isdir(os.path.join(r, d)) for r, ds, fs in os.walk(raiz) for d in ds if d in ("tests", "testes", "test")): return {"resumo": "sem suíte de testes", "aprovados": 0, "falhas": 0}
+        with tempfile.TemporaryDirectory() as tmp:
+            cp = os.path.join(tmp, "m"); shutil.copytree(raiz, cp, ignore=shutil.ignore_patterns("__pycache__", ".git", "node_modules"))
+            try:
+                r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=cp, capture_output=True, text=True, timeout=240)
+                fim = [l for l in (r.stdout + r.stderr).strip().splitlines() if l.strip()][-1:] or [""]
+            except FileNotFoundError: return {"resumo": "pytest ausente"}
+            except subprocess.TimeoutExpired: return {"resumo": "tempo esgotado (240 s)"}
+        txt = fim[0]; num = lambda k: int((re.search(r"(\d+) " + k, txt) or [0, 0])[1])
+        if "No module named pytest" in txt: return {"resumo": "pytest não instalado"}
+        return {"resumo": txt.strip("= ")[:160], "aprovados": num("passed"), "falhas": num("failed") + num("error"), "pulados": num("skipped"), "quando": time.strftime("%Y-%m-%d %H:%M")}
     # ------------------------------------------------------------- grafo e conexões
     def grafo(self, limite=160):
         nos = self.b.q("SELECT id,tipo,nome,peso FROM nos ORDER BY peso DESC LIMIT ?", (limite,)); ids = {n["id"] for n in nos}

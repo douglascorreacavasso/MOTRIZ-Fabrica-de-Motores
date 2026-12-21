@@ -36,3 +36,24 @@ class T(unittest.TestCase):
     def test_8_grafo_cresce(self):
         n0 = self.f.grafo()["total_arestas"]; self.f.construir("classificar sentimento de comentários de clientes", None, "CRESCE"); self.assertGreater(self.f.grafo()["total_arestas"], n0)
 if __name__ == "__main__": unittest.main()
+class TImportarCodigo(unittest.TestCase):
+    """Código real de um motor registrado entra como versão CANDIDATA, com a suíte do autor rodada numa cópia; a versão ativa não muda."""
+    def test_importar_codigo_real(self):
+        tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados"))
+        shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados")); f = Fabrica(tmp, tmp)
+        src = os.path.join(tmp, "fonte_iris"); os.makedirs(os.path.join(src, "iris")); os.makedirs(os.path.join(src, "tests"))
+        open(os.path.join(src, "iris", "__init__.py"), "w").write("")
+        open(os.path.join(src, "iris", "core.py"), "w").write('"""Núcleo de análise."""\nfrom . import util\ndef install(destino):\n    raise RuntimeError("não deveria ser chamado")\ndef analisar_brilho(valores, fator=1):\n    return util.media(valores) * fator\n' + "\n" * 40)
+        open(os.path.join(src, "iris", "util.py"), "w").write("def media(v):\n    return sum(v) / len(v)\n")
+        open(os.path.join(src, "tests", "test_core.py"), "w").write("from iris.core import analisar_brilho\ndef test_ok():\n    assert analisar_brilho([1, 3]) == 2\n")
+        antes = f.b.q("SELECT versao_ativa FROM motores WHERE slug='iris'")[0]["versao_ativa"]
+        r = f.importar_codigo("iris", src, "teste@local", "0.6.0", observacao="teste")
+        self.assertEqual(r["versao"], "0.6.0"); self.assertEqual(r["funcao_principal"], "analisar_brilho")
+        self.assertEqual(f.b.q("SELECT versao_ativa FROM motores WHERE slug='iris'")[0]["versao_ativa"], antes)
+        if r["suite"].get("aprovados") is not None and "pytest" not in r["suite"]["resumo"]: self.assertEqual(r["suite"]["aprovados"], 1)
+        self.assertTrue(f.adaptar("iris", "0.6.0")["ok"])
+        _, pasta = f.versao_pasta("iris", "0.6.0")
+        out = C.rodar(pasta, [{"entrada": {"valores": [2, 4]}, "parametros": {}}])
+        self.assertEqual(out["resultados"][0]["saida"]["resultado"], 3.0)
+        self.assertEqual(f.importar_codigo("iris", src, "teste@local", "0.6.0").get("ja_existia"), True)
+        self.assertEqual(len(f.detalhe("iris")["codigo_importado"]), 1)

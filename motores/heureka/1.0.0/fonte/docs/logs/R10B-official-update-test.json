@@ -1,0 +1,27 @@
+{
+  "simulated_current": "0.9.0",
+  "actual_release": {
+    "state": "disponivel",
+    "current": "0.9.0",
+    "latest": "1.0.0",
+    "url": "https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/releases/download/v1.0.0/Instalar_Windows.exe",
+    "sha256": "957a8d87386dc3d188744c5412ccb97502b8713054c6383c457ad4e08e1fbbdb",
+    "bytes": 184198718
+  },
+  "result": {
+    "verified": true,
+    "installer": "/tmp/tmp5dxvr1u0/staged/Instalar_Windows.exe",
+    "sha256": "957a8d87386dc3d188744c5412ccb97502b8713054c6383c457ad4e08e1fbbdb",
+    "snapshot": {
+      "path": "/tmp/tmp5dxvr1u0/staged/antes-da-atualizacao.sqlite",
+      "sha256": "1903fc3e925aab95ddc679464f9430bb30e58ee4e536e75a6e6598082aeacac1",
+      "bytes": 12288
+    },
+    "status": "aguardando autorização e execução manual",
+    "limitation": "Verificação de integridade, não assinatura digital. Compare com hash publicado no canal oficial.",
+    "version": "1.0.0"
+  },
+  "installer_sha256": "957a8d87386dc3d188744c5412ccb97502b8713054c6383c457ad4e08e1fbbdb",
+  "snapshot_preserved": true,
+  "execution": "Not executed; actual installed binary validated separately in Windows CI."
+}

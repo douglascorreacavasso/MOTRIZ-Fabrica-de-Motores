@@ -1,0 +1,25 @@
+{
+  "source": "NOAA/GML Mauna Loa monthly average CO2, Xin Lan; Ralph Keeling/Scripps",
+  "url": "https://www.gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "source_sha256": "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6",
+  "period": "1974-01 to 2021-12",
+  "units": "ppm",
+  "samples": 576,
+  "benchmark": {
+    "train_n": 432,
+    "validation_start": 324,
+    "test_n": 144,
+    "lag": 11,
+    "penalty": 0.01,
+    "validation_rmse": 0.36131328705295035,
+    "rmse": {
+      "AR_ridge": 0.405468357531981,
+      "persistencia": 1.348414707062416,
+      "media_treino": 46.77358213206926,
+      "seasonal_persistence_12": 2.4683130766668246
+    },
+    "beats_persistence": true,
+    "limitation": "Previs\u00e3o hist\u00f3rica de um passo, valores passados observados; sem previs\u00e3o multi-passo ou causalidade."
+  },
+  "scope": "One-step historical forecast, prior observed values; no attribution or future forecast."
+}

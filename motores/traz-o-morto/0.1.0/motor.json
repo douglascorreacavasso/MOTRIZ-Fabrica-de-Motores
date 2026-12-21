@@ -1,0 +1,289 @@
+{
+  "nome": "TRAZ O MORTO",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "codigo_importado",
+  "fonte": "TRAZ O MORTO — Recuperação Inteligente de Dados@dev/fundacao-01",
+  "descricao": "Código real importado de TRAZ O MORTO — Recuperação Inteligente de Dados@dev/fundacao-01.",
+  "linguagem": "Python",
+  "arquivos_fonte": 36,
+  "linhas_fonte": 1873,
+  "modulos": [
+    {
+      "arquivo": "programa/core.py",
+      "nota": 4.8,
+      "linhas": 152,
+      "funcoes": [
+        "png_length",
+        "jpeg_length",
+        "verify_image",
+        "scan",
+        "recover"
+      ],
+      "classes": [
+        "Candidate",
+        "Source"
+      ]
+    },
+    {
+      "arquivo": "programa/cgsecurity.py",
+      "nota": 3.6,
+      "linhas": 300,
+      "funcoes": [
+        "executable",
+        "available",
+        "check_cancel",
+        "file_hash",
+        "private_copy",
+        "assert_preserved",
+        "tree_usage",
+        "run_engine",
+        "collect",
+        "execute"
+      ],
+      "classes": [
+        "Exported"
+      ]
+    },
+    {
+      "arquivo": "programa/tsk.py",
+      "nota": 3.0,
+      "linhas": 212,
+      "funcoes": [
+        "available",
+        "run",
+        "image",
+        "identity",
+        "list_deleted",
+        "read_inode",
+        "scan",
+        "write_result",
+        "recover",
+        "extract"
+      ],
+      "classes": [
+        "Cancelled",
+        "TSKCandidate"
+      ]
+    },
+    {
+      "arquivo": "programa/windows.py",
+      "nota": 2.0,
+      "linhas": 74,
+      "funcoes": [
+        "volumes",
+        "handle",
+        "ioctl",
+        "physical",
+        "destination_disks",
+        "open_volume"
+      ],
+      "classes": [
+        "Extent",
+        "Extents"
+      ]
+    },
+    {
+      "arquivo": "programa/ntfs.py",
+      "nota": 1.4,
+      "linhas": 96,
+      "funcoes": [
+        "num",
+        "fix",
+        "attrs",
+        "resident",
+        "quick_scan"
+      ],
+      "classes": [
+        "NTFS"
+      ]
+    },
+    {
+      "arquivo": "programa/exfat.py",
+      "nota": 1.0,
+      "linhas": 100,
+      "funcoes": [
+        "u",
+        "checksum",
+        "quick_scan"
+      ],
+      "classes": [
+        "ExFAT"
+      ]
+    },
+    {
+      "arquivo": "programa/fat.py",
+      "nota": 1.0,
+      "linhas": 94,
+      "funcoes": [
+        "u16",
+        "u32",
+        "quick_scan"
+      ],
+      "classes": [
+        "FAT"
+      ]
+    },
+    {
+      "arquivo": "programa/__init__.py",
+      "nota": -2.0,
+      "linhas": 2,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "programa/theme.py",
+      "nota": -2.0,
+      "linhas": 21,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "packaging/notices.py",
+      "nota": -2.0,
+      "linhas": 25,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "packaging/launcher.py",
+      "nota": -2.0,
+      "linhas": 6,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "programa/__main__.py",
+      "nota": -4.0,
+      "linhas": 190,
+      "funcoes": [
+        "main"
+      ],
+      "classes": [
+        "Worker",
+        "Window"
+      ]
+    },
+    {
+      "arquivo": "packaging/make_icon.py",
+      "nota": -4.8,
+      "linhas": 21,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "programa/core.py",
+  "funcao_principal": "scan",
+  "entradas": [
+    {
+      "nome": "src",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "emit",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "progress",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "cancel",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "assert_preserved",
+    "attrs",
+    "available",
+    "check_cancel",
+    "checksum",
+    "destination_disks",
+    "executable",
+    "file_hash",
+    "fix",
+    "handle",
+    "identity",
+    "image",
+    "ioctl",
+    "jpeg_length",
+    "list_deleted",
+    "num",
+    "open_volume",
+    "physical",
+    "png_length",
+    "private_copy",
+    "quick_scan",
+    "read_inode",
+    "recover",
+    "resident",
+    "run",
+    "scan",
+    "u",
+    "u16",
+    "u32",
+    "verify_image"
+  ],
+  "dependencias": [
+    "PIL",
+    "PySide6",
+    "argparse",
+    "contextlib",
+    "core",
+    "ctypes",
+    "dataclasses",
+    "errno",
+    "exfat",
+    "fat",
+    "fcntl",
+    "hashlib",
+    "importlib",
+    "io",
+    "json",
+    "msvcrt",
+    "ntfs",
+    "os",
+    "pathlib",
+    "programa",
+    "pty",
+    "re",
+    "select",
+    "shutil",
+    "stat",
+    "struct",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "termios"
+  ],
+  "consumidores": [],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "30 passed in 0.63s",
+    "aprovados": 30,
+    "falhas": 0,
+    "pulados": 0,
+    "quando": "2026-12-21 22:03"
+  },
+  "observacao_importacao": "branch dev/fundacao-01 (PR #1 aberto); motor novo na fábrica",
+  "nota_versao": "código real importado de TRAZ O MORTO — Recuperação Inteligente de Dados@dev/fundacao-01",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

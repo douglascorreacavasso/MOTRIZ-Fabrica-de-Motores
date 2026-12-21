@@ -1,0 +1,290 @@
+{
+  "nome": "ÍRIS",
+  "versao": "0.6.0",
+  "categoria": "percepcao",
+  "origem": "codigo_importado",
+  "fonte": "OTA@dev/iris-v0.6.0/modulos/iris",
+  "descricao": "Segmentação e atenção visual: devolve regiões, máscaras, contornos e IDs temporais.",
+  "linguagem": "Python",
+  "arquivos_fonte": 52,
+  "linhas_fonte": 1266,
+  "modulos": [
+    {
+      "arquivo": "iris/core.py",
+      "nota": 6.0,
+      "linhas": 92,
+      "funcoes": [
+        "rgb",
+        "box_checked",
+        "grabcut",
+        "automatic",
+        "attention",
+        "propagate",
+        "overlay",
+        "metrics"
+      ],
+      "classes": [
+        "Region"
+      ]
+    },
+    {
+      "arquivo": "iris/advanced.py",
+      "nota": 1.8,
+      "linhas": 141,
+      "funcoes": [
+        "alpha_matte",
+        "mask_trimap",
+        "depth_stats",
+        "exchange",
+        "appearance",
+        "similarity",
+        "associate",
+        "descriptors",
+        "recall"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "iris/studio.py",
+      "nota": 1.6,
+      "linhas": 154,
+      "funcoes": [
+        "image_decode",
+        "grayscale_png",
+        "png",
+        "demo",
+        "run",
+        "main"
+      ],
+      "classes": [
+        "Handler"
+      ]
+    },
+    {
+      "arquivo": "studio/studio.js",
+      "nota": 1.0,
+      "linhas": 57,
+      "funcoes": [
+        "text",
+        "addlog",
+        "chip",
+        "setmode",
+        "select",
+        "paintMarks",
+        "process",
+        "download",
+        "resetMarks",
+        "read"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "iris/recovery.py",
+      "nota": 0.6,
+      "linhas": 53,
+      "funcoes": [
+        "recover_clip"
+      ],
+      "classes": [
+        "RecoveryTracker"
+      ]
+    },
+    {
+      "arquivo": "iris/runtime.py",
+      "nota": 0.6,
+      "linhas": 44,
+      "funcoes": [
+        "checkpoint_path",
+        "status",
+        "segment"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "iris/video.py",
+      "nota": 0.2,
+      "linhas": 44,
+      "funcoes": [
+        "track_clip"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "scripts/capturar_studio.py",
+      "nota": 0.0,
+      "linhas": 54,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "iris/io.py",
+      "nota": -1.6,
+      "linhas": 24,
+      "funcoes": [
+        "load_image",
+        "export"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "iris/sam.py",
+      "nota": -1.6,
+      "linhas": 36,
+      "funcoes": [],
+      "classes": [
+        "SAM2"
+      ]
+    },
+    {
+      "arquivo": "iris/cli.py",
+      "nota": -1.8,
+      "linhas": 14,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "iris/hierarchy.py",
+      "nota": -1.8,
+      "linhas": 31,
+      "funcoes": [
+        "containment"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "scripts/benchmark_sam.py",
+      "nota": -1.8,
+      "linhas": 37,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "iris/__init__.py",
+      "nota": -2.0,
+      "linhas": 2,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "scripts/capturar_v06.py",
+      "nota": -2.0,
+      "linhas": 26,
+      "funcoes": [],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "iris/core.py",
+  "funcao_principal": "automatic",
+  "entradas": [
+    {
+      "nome": "image",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "min_area",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "max_regions",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "addlog",
+    "alpha_matte",
+    "appearance",
+    "attention",
+    "automatic",
+    "box_checked",
+    "checkpoint_path",
+    "chip",
+    "demo",
+    "depth_stats",
+    "exchange",
+    "grabcut",
+    "grayscale_png",
+    "image_decode",
+    "main",
+    "mask_trimap",
+    "paintMarks",
+    "png",
+    "propagate",
+    "recover_clip",
+    "rgb",
+    "run",
+    "segment",
+    "select",
+    "setmode",
+    "similarity",
+    "status",
+    "text",
+    "track_clip"
+  ],
+  "dependencias": [
+    "PIL",
+    "advanced",
+    "argparse",
+    "base64",
+    "core",
+    "cv2",
+    "dataclasses",
+    "datetime",
+    "hashlib",
+    "hierarchy",
+    "http",
+    "importlib",
+    "io",
+    "iris",
+    "json",
+    "numpy",
+    "os",
+    "pathlib",
+    "playwright",
+    "recovery",
+    "runtime",
+    "sam",
+    "sam2",
+    "skimage",
+    "statistics",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "threading",
+    "time"
+  ],
+  "consumidores": [
+    "OTA",
+    "OCROTA",
+    "VOTRA"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "88 passed in 3.99s",
+    "aprovados": 88,
+    "falhas": 0,
+    "pulados": 0,
+    "quando": "2026-12-21 22:02"
+  },
+  "observacao_importacao": "mora dentro do repositório OTA",
+  "nota_versao": "código real importado de OTA@dev/iris-v0.6.0/modulos/iris",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

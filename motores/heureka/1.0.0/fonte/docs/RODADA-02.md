@@ -1,0 +1,2 @@
+# Rodada 02 — alpha.2
+Experimento linear com divisão ordenada 75/25, baseline constante, refutação preditiva, CLI CSV e persistência. Adaptadores opcionais PySR, DoWhy, PySINDy escritos, não homologados. Testes: python -m unittest discover -s tests -v. A execução local/CI deve ser comprovada separadamente. UI V0.2 preservada no pacote anterior; integração, instalador, causalidade validada e demais bancadas pendentes. Não é release.

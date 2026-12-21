@@ -1,0 +1,20 @@
+test_dowhy (test_engines.Native.test_dowhy) ... ok
+test_pysindy (test_engines.Native.test_pysindy) ... ok
+test_pysr (test_engines.Native.test_pysr) ... ok
+test_bad_time (test_engines.Routing.test_bad_time) ... ok
+test_failure (test_engines.Routing.test_failure) ... ok
+test_fallback_causal (test_engines.Routing.test_fallback_causal) ... ok
+test_fallback_dynamics (test_engines.Routing.test_fallback_dynamics) ... ok
+test_fallback_math (test_engines.Routing.test_fallback_math) ... ok
+test_missing (test_engines.Routing.test_missing) ... ok
+test_no_causal_without_dag (test_engines.Routing.test_no_causal_without_dag) ... ok
+test_no_leakage (test_engines.Routing.test_no_leakage) ... ok
+test_no_masking (test_engines.Routing.test_no_masking) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 204.027s
+
+OK
+NATIVE DOWHY {'estimate': 3.0403132151119188, 'assumptions': 'Estimand type: EstimandType.NONPARAMETRIC_ATE\n\n### Estimand : 1\nEstimand name: backdoor\nEstimand expression:\n d          \n────(E[Y|Z])\nd[T]        \nEstimand assumption 1, Unconfoundedness: If U→{T} and U→Y then P(Y|T,Z,U) = P(Y|T,Z)\n\n### Estimand : 2\nEstimand name: iv\nNo such variable(s) found!\n\n### Estimand : 3\nEstimand name: frontdoor\nNo such variable(s) found!\n\n### Estimand : 4\nEstimand name: general_adjustment\nEstimand expression:\n d          \n────(E[Y|Z])\nd[T]        \nEstimand assumption 1, Unconfoundedness: If U→{T} and U→Y then P(Y|T,Z,U) = P(Y|T,Z)\n', 'limitation': 'Condicional às hipóteses de identificação; refutação adicional necessária', 'engine': 'dowhy', 'effect': 3.0403132151119188, 'dag': 'digraph { Z -> T; Z -> Y; T -> Y; }', 'version': '0.14', 'runtime': 'private-science', 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 3.832783}
+NATIVE PYSINDY {'engine': 'pysindy', 'terms': ['1', 'x0', 'x1', 'x0^2', 'x0 x1', 'x1^2'], 'coefficients': [[0.0, 0.0], [-0.03999372530042639, 0.9999470164498372], [-0.9999464138222813, -0.03999347297764702], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]], 'equations': ['-0.040 x0 + -1.000 x1', ' 1.000 x0 + -0.040 x1'], 'rmse_test': 5.4922809501153935e-06, 'test_n': 251, 'limitation': 'Derivadas estimadas em treino e teste independentes; não valida previsão autônoma de trajetória.', 'version': '2.1.0', 'runtime': 'private-science', 'smooth_window': 1, 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 0.967879}
+NATIVE PYSR {'engine': 'pysr', 'equation': 'x0 + x0 + x0 + 2.0', 'rmse_test': 0.0, 'test_n': 20, 'test_predictions': [5.11392405063291, 5.265822784810126, 5.417721518987341, 5.569620253164557, 5.7215189873417724, 5.873417721518987, 6.025316455696203, 6.177215189873417, 6.329113924050633, 6.481012658227848, 6.632911392405063, 6.784810126582279, 6.936708860759493, 7.088607594936709, 7.240506329113924, 7.392405063291139, 7.544303797468355, 7.69620253164557, 7.848101265822784, 8.0], 'limitation': 'Busca limitada aos operadores configurados; teste reservado.', 'version': '2.7.3', 'runtime': 'private-science', 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 199.202184}

@@ -1,0 +1,45 @@
+name: MNEMOS Windows installer
+on: [workflow_dispatch, push]
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -e '.[test,river,sklearn]' pyinstaller pillow
+      - run: python -m pytest -q -rs
+      - run: npm install --no-save @resvg/resvg-js
+      - run: node -e "const fs=require('fs'),{Resvg}=require('@resvg/resvg-js');fs.writeFileSync('assets/mnemos.png',new Resvg(fs.readFileSync('assets/mnemos.svg'),{fitTo:{mode:'width',value:256}}).render().asPng())"
+      - run: python -c "from PIL import Image; Image.open('assets/mnemos.png').save('assets/mnemos.ico',sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+      - run: python -m PyInstaller --noconfirm --clean --onedir --name MNEMOS --icon assets/mnemos.ico --add-data 'mnemos/web;mnemos/web' --collect-all river --collect-all sklearn launch.py
+      - name: Test packaged executable
+        shell: pwsh
+        run: |
+          & .\dist\MNEMOS\MNEMOS.exe --db "$env:RUNNER_TEMP\mnemos-smoke.sqlite" demo
+          if ($LASTEXITCODE -ne 0) { throw "Executable smoke test failed" }
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup --yes --no-progress }
+          if (!(Test-Path $iscc)) { throw "Inno Setup unavailable" }
+          & $iscc installer/MNEMOS.iss
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
+      - name: Hash installer
+        shell: pwsh
+        run: |
+          $p = Get-Item release/MNEMOS-Setup-0.6.0.exe
+          $h = (Get-FileHash $p -Algorithm SHA256).Hash.ToLower()
+          "$h  $($p.Name)" | Set-Content release/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MNEMOS-Windows-0.6.0
+          path: release/*
+          if-no-files-found: error

@@ -1,0 +1,2 @@
+# Sunspots
+309 observações anuais (1700–2008). Fonte: National Geophysical Data Center (NOAA), redistribuição statsmodels.datasets.sunspots 0.15.0, domínio público conforme metadados do pacote. CSV extraído sem alteração de valores, apenas nomes de colunas. Documentação: https://www.statsmodels.org/stable/datasets/generated/sunspots.html . Uso científico: benchmark de previsão um passo à frente; sem inferência causal. Não é atualização de atividade solar atual.

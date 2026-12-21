@@ -1,0 +1,57 @@
+{
+  "optimization_synthetic": [
+    {
+      "noise_std": 0.0,
+      "seeds": 30,
+      "mean_true_regret": 4.930380657631324e-32,
+      "mean_heldout_rmse": 7.451738867980601e-16,
+      "baseline_true_regret_at_grid_midpoint": 0.30250000000000005
+    },
+    {
+      "noise_std": 0.1,
+      "seeds": 30,
+      "mean_true_regret": 0.0004166666666666659,
+      "mean_heldout_rmse": 0.116761239966616,
+      "baseline_true_regret_at_grid_midpoint": 0.30250000000000005
+    },
+    {
+      "noise_std": 0.5,
+      "seeds": 30,
+      "mean_true_regret": 0.00841666666666666,
+      "mean_heldout_rmse": 0.5838061998330796,
+      "baseline_true_regret_at_grid_midpoint": 0.30250000000000005
+    },
+    {
+      "noise_std": 1.0,
+      "seeds": 30,
+      "mean_true_regret": 0.03191666666666666,
+      "mean_heldout_rmse": 1.1676123996661594,
+      "baseline_true_regret_at_grid_midpoint": 0.30250000000000005
+    }
+  ],
+  "bootstrap_iid_normal": {
+    "samples": 100,
+    "sample_size": 100,
+    "replicates_per_sample": 1000,
+    "true_mean": 5,
+    "interval_nominal": 0.95,
+    "coverage_count": 92,
+    "mean_interval_width": 0.3774809624739079
+  },
+  "sunspots_historical": {
+    "train_n": 231,
+    "test_n": 78,
+    "question": {
+      "question": "As previsões se mantêm fora da faixa já observada?",
+      "priority": 1.0,
+      "evidence": "fração de teste fora do intervalo de treino",
+      "action": "medir observações independentes na faixa de extrapolação"
+    },
+    "tolerance_from_training": 67.77466388771883,
+    "counterexample_count": 16,
+    "first_year": 1700,
+    "last_year": 2008,
+    "limitation": "Ajuste linear secular deliberadamente restrito, não teoria solar; série dependente, não aplicar bootstrap IID."
+  },
+  "limitation": "Experimentos internos, sintéticos exceto série histórica; não validação científica independente."
+}

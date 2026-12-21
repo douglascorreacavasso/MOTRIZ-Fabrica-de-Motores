@@ -1,0 +1,5 @@
+questions a5d1333a4ccf executado
+optimize 09e31442f6ce executado
+uncertainty 4603ec06961e executado
+counterexamples 0ef48ca3e812 executado
+exchange export/import 30d7266e1d75 executado

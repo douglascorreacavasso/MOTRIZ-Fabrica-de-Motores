@@ -48,11 +48,33 @@ Todo motor executável tem um `motor.py` com `executar(entrada, parametros) -> d
 
 ## Limites honestos (v0.1.0)
 
-- Os 19 motores de 17/12 (ÍRIS, CINÉTICA, GÊNESIS…) entram como **registro**, com o ícone e os programas consumidores. O código deles fica no pacote local de cada um. O Extrator traz os módulos que achar nas pastas desses motores.
+- **Código real dos motores (21/12/2026):** 13 motores ganharam o código de verdade, como versão **candidata**. A versão em uso não muda sem passar nas provas. Detalhes na seção abaixo. **CINÉTICA, MORFOGÊNESE, ONÍRIA, ATLAS, HEFESTO, MATERIA e MERCÚRIO** continuam só como registro: não há código deles em nenhum repositório online.
 - O contrato de um motor extraído é **inferido** pela assinatura da função principal, e é preciso revisar na Bancada. Módulos JavaScript ficam como fonte registrada, sem execução automática.
 - Os exemplos gerados pelo modo automático são **de regressão**: garantem que uma versão nova não muda o comportamento. Para treinar de verdade, o motor precisa de exemplos com a resposta certa. O motor **LIMIAR** vem com 60 exemplos rotulados (limiar certo 0,40, começa em 0,50) para demonstrar.
 - Sem instalador nesta versão. O empacotamento Windows segue o Protocolo Universal e fica para a V1.0.
 
+## Código real dos motores
+
+`python ferramentas/importar_motores_reais.py --github "C:\Users\Douglas\Documents\GitHub"` busca o código de cada motor na branch onde ele está. Usa `git archive`, que só lê e não mexe em nenhum repositório. O código é copiado para `motores/<motor>/<versão>/fonte/`, e a **suíte de testes do próprio autor** roda numa cópia temporária. Cada motor vira versão candidata. Para ver a situação: `--status`. Na Bancada, o cartão "Código real do motor" mostra a origem, a suíte e os módulos, e tem os botões *Gerar adaptador desta versão*, *Provar esta versão* e *Importar código real* (de qualquer pasta).
+
+| Motor | Versão | Origem | Suíte do autor |
+|---|---|---|---|
+| HEUREKA | 1.0.0 | HEUREKA@dev/heureka-alpha | 64 ok, 3 pulados |
+| ÍRIS | 0.6.0 | OTA@dev/iris-v0.6.0 (modulos/iris) | 88 ok |
+| PRÁXIS | 0.6.0 | DOCUMENTA-O-BASE@dev/praxis-v06-source | 64 ok, 1 pulado |
+| CERBERUS | 0.6.0 | DOCUMENTA-O-BASE@cerberus/rodada-1-v060 | 62 ok, 8 pulados (precisa jsonschema ≥ 4.18) |
+| MNEMOS | 0.6.0 | MNEMOS@main | 9 ok, 2 pulados |
+| TRAZ O MORTO | 0.1.0 | TRAZ-O-MORTO@dev/fundacao-01 | 30 ok |
+| GÊNESIS | 0.7.0 | DOCUMENTA-O-BASE@main/codigo-fonte | sem suíte |
+| TÊMIS | 0.6.0 | DOCUMENTA-O-BASE@main/projetos | sem suíte |
+| PERSUAS | 0.6.0 | DOCUMENTA-O-BASE@main (só round06.py) | sem suíte |
+| MIMESIS | 0.6.0-codigo | DOCUMENTA-O-BASE@main (só dense_colmap.py) | sem suíte |
+| ÁGORA | 0.6.0 | DOCUMENTA-O-BASE@main/codigo-em-preparacao (JavaScript) | sem suíte |
+| ÂNIMA | 0.6.0 | DOCUMENTA-O-BASE@main (só a prévia HTML) | sem suíte |
+| DÉDALO | 0.6.0-codigo | DOCUMENTA-O-BASE@dev/dedalo-v060 | **não roda sozinho**: é o delta sobre a v0.5.0 local |
+
+A função escolhida para o adaptador é um **palpite** (nome de motor/análise, com entradas, sem efeito colateral como instalar, gravar ou apagar). Confira na Bancada antes de gerar o adaptador e provar. Exemplo testado: o PRÁXIS `point_segment` roda dentro da fábrica e devolve a distância certa.
+
 ## Testes
 
-`python -m unittest discover -s testes -v` roda 8 testes: semente, provas, treino achando o limiar, modo automático, extração com adaptador, clone, fusão, bloqueio de versão sem prova, paleta e crescimento do grafo.
+`python -m unittest discover -s testes -v` roda 9 testes: semente, provas, treino achando o limiar, modo automático, extração com adaptador, clone, fusão, bloqueio de versão sem prova, paleta, crescimento do grafo e importação de código real (candidata, suíte do autor, adaptador de pacote, versão ativa intacta).

@@ -1,0 +1,65 @@
+{
+  "nome": "MIMESIS",
+  "versao": "0.6.0-codigo",
+  "categoria": "percepcao",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@main/projetos-em-planejamento/MIMESIS-0.6",
+  "descricao": "Reconstrução visual e geométrica 3D.",
+  "linguagem": "Python",
+  "arquivos_fonte": 2,
+  "linhas_fonte": 53,
+  "modulos": [
+    {
+      "arquivo": "src/dense_colmap.py",
+      "nota": 0.2,
+      "linhas": 53,
+      "funcoes": [
+        "run"
+      ],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "src/dense_colmap.py",
+  "funcao_principal": null,
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "run"
+  ],
+  "dependencias": [
+    "argparse",
+    "json",
+    "motor",
+    "numpy",
+    "pathlib",
+    "shutil",
+    "subprocess",
+    "time",
+    "trimesh"
+  ],
+  "consumidores": [
+    "PLAYER",
+    "ORIGAMI",
+    "Mesa 3D"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "sem suíte de testes",
+    "aprovados": 0,
+    "falhas": 0
+  },
+  "observacao_importacao": "só src/dense_colmap.py está online",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@main/projetos-em-planejamento/MIMESIS-0.6",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

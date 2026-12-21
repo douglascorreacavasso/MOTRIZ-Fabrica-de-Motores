@@ -1,0 +1,59 @@
+{
+  "method": "offline render with actual API responses",
+  "screens": [
+    {
+      "tab": "central",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "events",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "learn",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "memory",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "retention",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "drift",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "replay",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "versions",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "transfer",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "passport",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "audit",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "flow",
+      "horizontal_overflow": false
+    },
+    {
+      "tab": "settings",
+      "horizontal_overflow": false
+    }
+  ],
+  "errors": [],
+  "synthetic": true
+}

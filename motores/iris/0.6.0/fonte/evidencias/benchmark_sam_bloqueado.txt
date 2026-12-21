@@ -1,0 +1,1 @@
+SAM indisponível: {"engine": "sam2.1", "package": false, "checkpoint": false, "checkpoint_path": "/mnt/data/iris_work/IRIS-v0.6-local/models/sam2.1_hiera_tiny.pt", "variant": "tiny", "device": "cpu", "loaded": false}

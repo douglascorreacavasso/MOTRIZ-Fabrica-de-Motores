@@ -1,0 +1,136 @@
+{
+  "schema": "dedalo.topology/1",
+  "links": [
+    {
+      "name": "base",
+      "parent": null,
+      "size": [
+        0.16,
+        0.16,
+        0.12
+      ],
+      "mass": 1.0,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "fixed",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -1.57,
+      "upper": 1.57,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "superior",
+      "parent": "base",
+      "size": [
+        0.06,
+        0.06,
+        0.36
+      ],
+      "mass": 0.72,
+      "offset": [
+        0.0,
+        0.0,
+        -0.24
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.18
+      ]
+    },
+    {
+      "name": "inferior",
+      "parent": "superior",
+      "size": [
+        0.06,
+        0.06,
+        0.34
+      ],
+      "mass": 0.68,
+      "offset": [
+        0.0,
+        0.0,
+        -0.35
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.17
+      ]
+    },
+    {
+      "name": "ponta",
+      "parent": "inferior",
+      "size": [
+        0.06,
+        0.06,
+        0.16
+      ],
+      "mass": 0.32,
+      "offset": [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "joint": "fixed",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.08
+      ]
+    }
+  ],
+  "metrics": {
+    "mass_kg": 2.72,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      -0.30985294117647055
+    ],
+    "links": 4,
+    "movable_joints": 2,
+    "neutral_box_overlaps": []
+  }
+}

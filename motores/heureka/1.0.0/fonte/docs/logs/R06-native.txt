@@ -1,0 +1,54 @@
+test_causal (test_benches.Benches.test_causal) ... CAUSAL {'engine': 'numpy-OLS', 'effect': 2.9743902807318743, 'limitation': 'Ajuste condicionado a confundidores medidos e pressupostos causais explícitos.'}
+ok
+test_dynamic (test_benches.Benches.test_dynamic) ... LOTKA {'engine': 'numpy-library', 'terms': ['1', 'x', 'y', 'x²', 'xy', 'y²'], 'coefficients': [[-2.4225662397419815e-15, -7.038092321125739e-16], [1.5000000000000002, -1.9984014443252818e-15], [-9.488877953409993e-17, -2.9999999999999996], [2.02047318144115e-16, -8.166330928901963e-16], [-1.0000000000000007, 1.000000000000002], [6.848995739503862e-17, -3.069317524812497e-17]]}
+ok
+test_experiment (test_benches.Benches.test_experiment) ... ok
+test_math (test_benches.Benches.test_math) ... FREE FALL {'engine': 'numpy-polynomial', 'coefficients': [20.000000000000018, 1.999999999999995, -4.905000000000008]}
+ok
+test_refutation (test_benches.Benches.test_refutation) ... ok
+test_stats (test_benches.Benches.test_stats) ... ok
+test_invalid (test_core.CoreTests.test_invalid) ... ok
+test_persistence (test_core.CoreTests.test_persistence) ... ok
+test_ranking (test_core.CoreTests.test_ranking) ... ok
+test_dowhy (test_engines.Native.test_dowhy) ... NATIVE DOWHY {'estimate': 3.0403132151119188, 'assumptions': 'Estimand type: EstimandType.NONPARAMETRIC_ATE\n\n### Estimand : 1\nEstimand name: backdoor\nEstimand expression:\n d          \n────(E[Y|Z])\nd[T]        \nEstimand assumption 1, Unconfoundedness: If U→{T} and U→Y then P(Y|T,Z,U) = P(Y|T,Z)\n\n### Estimand : 2\nEstimand name: iv\nNo such variable(s) found!\n\n### Estimand : 3\nEstimand name: frontdoor\nNo such variable(s) found!\n\n### Estimand : 4\nEstimand name: general_adjustment\nEstimand expression:\n d          \n────(E[Y|Z])\nd[T]        \nEstimand assumption 1, Unconfoundedness: If U→{T} and U→Y then P(Y|T,Z,U) = P(Y|T,Z)\n', 'limitation': 'Condicional às hipóteses de identificação; refutação adicional necessária', 'engine': 'dowhy', 'effect': 3.0403132151119188, 'dag': 'digraph { Z -> T; Z -> Y; T -> Y; }', 'version': '0.14', 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 2.406551}
+ok
+test_pysindy (test_engines.Native.test_pysindy) ... NATIVE PYSINDY {'engine': 'pysindy', 'terms': ['1', 'x0', 'x1', 'x0^2', 'x0 x1', 'x1^2'], 'coefficients': [[0.0, 0.0], [-0.03999372530042639, 0.9999470164498372], [-0.9999464138222813, -0.03999347297764702], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]], 'equations': ['-0.040 x0 + -1.000 x1', ' 1.000 x0 + -0.040 x1'], 'rmse_test': 5.4922809501153935e-06, 'test_n': 251, 'limitation': 'Derivadas estimadas em treino e teste independentes; não valida previsão autônoma de trajetória.', 'version': '2.1.0', 'smooth_window': 1, 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 0.933681}
+ok
+test_pysr (test_engines.Native.test_pysr) ... NATIVE PYSR {'engine': 'pysr', 'equation': 'x0 + x0 + x0 + 2.0', 'rmse_test': 0.0, 'test_n': 20, 'test_predictions': [5.11392405063291, 5.265822784810126, 5.417721518987341, 5.569620253164557, 5.7215189873417724, 5.873417721518987, 6.025316455696203, 6.177215189873417, 6.329113924050633, 6.481012658227848, 6.632911392405063, 6.784810126582279, 6.936708860759493, 7.088607594936709, 7.240506329113924, 7.392405063291139, 7.544303797468355, 7.69620253164557, 7.848101265822784, 8.0], 'limitation': 'Busca limitada aos operadores configurados; teste reservado.', 'version': '2.7.3', 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 11.613474}
+ok
+test_bad_time (test_engines.Routing.test_bad_time) ... ok
+test_failure (test_engines.Routing.test_failure) ... ok
+test_fallback_causal (test_engines.Routing.test_fallback_causal) ... ok
+test_fallback_dynamics (test_engines.Routing.test_fallback_dynamics) ... ok
+test_fallback_math (test_engines.Routing.test_fallback_math) ... ok
+test_missing (test_engines.Routing.test_missing) ... ok
+test_no_causal_without_dag (test_engines.Routing.test_no_causal_without_dag) ... ok
+test_no_leakage (test_engines.Routing.test_no_leakage) ... ok
+test_no_masking (test_engines.Routing.test_no_masking) ... ok
+test_availability (test_experiments.ExperimentTests.test_availability) ... ok
+test_invalid (test_experiments.ExperimentTests.test_invalid) ... ok
+test_known_linear (test_experiments.ExperimentTests.test_known_linear) ... ok
+test_no_leakage (test_experiments.ExperimentTests.test_no_leakage) ... ok
+test_null (test_experiments.ExperimentTests.test_null) ... ok
+test_causal_null_confounding (test_validation.ValidationTests.test_causal_null_confounding) ... ok
+test_no_tuning_leak (test_validation.ValidationTests.test_no_tuning_leak) ... ok
+test_noise_comparison (test_validation.ValidationTests.test_noise_comparison) ... ok
+test_real_historical (test_validation.ValidationTests.test_real_historical) ... ok
+test_smoothing_polynomial (test_validation.ValidationTests.test_smoothing_polynomial) ... ok
+test_stress (test_validation.ValidationTests.test_stress) ... ok
+test_window_validation (test_validation.ValidationTests.test_window_validation) ... ok
+test_all_connected (test_workspace.WorkspaceTests.test_all_connected) ... ok
+test_database_reopen (test_workspace.WorkspaceTests.test_database_reopen) ... ok
+test_failure_evidence (test_workspace.WorkspaceTests.test_failure_evidence) ... ok
+test_server (test_workspace.WorkspaceTests.test_server) ... 127.0.0.1 - - [20/Dec/2026 13:18:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:18:30] "GET /api/history HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 13:18:30] "POST /api/run HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 13:18:30] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:18:30] "GET /api/evidence/583d452978ef3ba4b6b89fc9a99fd22fc22e1ed3d28e27bda782c8e65365e602 HTTP/1.1" 200 -
+ok
+test_unsupported (test_workspace.WorkspaceTests.test_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 15.640s
+
+OK

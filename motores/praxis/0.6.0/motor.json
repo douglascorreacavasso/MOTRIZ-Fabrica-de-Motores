@@ -1,0 +1,321 @@
+{
+  "nome": "PRÁXIS",
+  "versao": "0.6.0",
+  "categoria": "robotica",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@dev/praxis-v06-source/projetos/PRAXIS/V0.6",
+  "descricao": "Manipulação e aprendizado motor: alcançar, segurar, montar.",
+  "linguagem": "Python",
+  "arquivos_fonte": 37,
+  "linhas_fonte": 1111,
+  "modulos": [
+    {
+      "arquivo": "praxis/core.py",
+      "nota": 7.8,
+      "linhas": 129,
+      "funcoes": [
+        "dist",
+        "point_segment",
+        "fk",
+        "ik",
+        "validate_scene",
+        "valid",
+        "edge",
+        "route",
+        "verify",
+        "plan_task"
+      ],
+      "classes": [
+        "PlanError",
+        "Circle",
+        "Scene",
+        "Plan"
+      ]
+    },
+    {
+      "arquivo": "praxis/physics3d.py",
+      "nota": 3.4,
+      "linhas": 98,
+      "funcoes": [
+        "add",
+        "sub",
+        "mul",
+        "norm",
+        "dist",
+        "fk",
+        "ik",
+        "segment_distance",
+        "check_arm",
+        "simulate"
+      ],
+      "classes": [
+        "Scenario"
+      ]
+    },
+    {
+      "arquivo": "praxis/memory.py",
+      "nota": 1.8,
+      "linhas": 44,
+      "funcoes": [
+        "connection",
+        "fingerprint"
+      ],
+      "classes": [
+        "Memory"
+      ]
+    },
+    {
+      "arquivo": "praxis/planner3d.py",
+      "nota": 1.6,
+      "linhas": 46,
+      "funcoes": [
+        "candidates",
+        "evaluate",
+        "search"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "ui/app.js",
+      "nota": 1.4,
+      "linhas": 42,
+      "funcoes": [
+        "log",
+        "scene",
+        "proj",
+        "line",
+        "ellipse",
+        "label",
+        "draw",
+        "api",
+        "req",
+        "stop"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "praxis/hand.py",
+      "nota": 1.2,
+      "linhas": 114,
+      "funcoes": [
+        "cross",
+        "dot",
+        "fk_finger",
+        "jacobian",
+        "quality",
+        "simulate_hand"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "praxis/grasp.py",
+      "nota": 0.8,
+      "linhas": 59,
+      "funcoes": [
+        "assess",
+        "simulate_grip"
+      ],
+      "classes": [
+        "Grip"
+      ]
+    },
+    {
+      "arquivo": "run.py",
+      "nota": 0.6,
+      "linhas": 104,
+      "funcoes": [
+        "payload"
+      ],
+      "classes": [
+        "Handler"
+      ]
+    },
+    {
+      "arquivo": "praxis/skills3d.py",
+      "nota": 0.4,
+      "linhas": 47,
+      "funcoes": [],
+      "classes": [
+        "Skills3D"
+      ]
+    },
+    {
+      "arquivo": "ui/physics.js",
+      "nota": 0.2,
+      "linhas": 35,
+      "funcoes": [
+        "api",
+        "log",
+        "stop",
+        "choose",
+        "project",
+        "line",
+        "ball",
+        "label",
+        "draw",
+        "summary"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "praxis/warmstart.py",
+      "nota": -0.8,
+      "linhas": 30,
+      "funcoes": [
+        "first_feasible"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "adapters/mujoco_probe.py",
+      "nota": -0.8,
+      "linhas": 18,
+      "funcoes": [
+        "probe"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "ui/hand.js",
+      "nota": -1.4,
+      "linhas": 10,
+      "funcoes": [
+        "post",
+        "proj",
+        "draw"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "praxis/parallel.py",
+      "nota": -1.6,
+      "linhas": 25,
+      "funcoes": [
+        "worker",
+        "batch"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "adapters/mujoco_hand.py",
+      "nota": -1.6,
+      "linhas": 39,
+      "funcoes": [
+        "model_xml",
+        "probe"
+      ],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "praxis/core.py",
+  "funcao_principal": "point_segment",
+  "entradas": [
+    {
+      "nome": "p",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "add",
+    "assess",
+    "candidates",
+    "connection",
+    "cross",
+    "dist",
+    "dot",
+    "ellipse",
+    "evaluate",
+    "fingerprint",
+    "fk",
+    "fk_finger",
+    "ik",
+    "jacobian",
+    "label",
+    "line",
+    "log",
+    "mul",
+    "norm",
+    "payload",
+    "point_segment",
+    "proj",
+    "quality",
+    "scene",
+    "search",
+    "simulate_grip",
+    "simulate_hand",
+    "sub",
+    "valid",
+    "validate_scene"
+  ],
+  "dependencias": [
+    "argparse",
+    "concurrent",
+    "contextlib",
+    "core",
+    "dataclasses",
+    "hashlib",
+    "http",
+    "importlib",
+    "json",
+    "lerobot",
+    "math",
+    "memory",
+    "mimetypes",
+    "mujoco",
+    "multiprocessing",
+    "numpy",
+    "os",
+    "pathlib",
+    "physics3d",
+    "planner3d",
+    "praxis",
+    "random",
+    "scipy",
+    "sqlite3",
+    "tempfile",
+    "threading",
+    "time",
+    "typing",
+    "urllib",
+    "warmstart"
+  ],
+  "consumidores": [
+    "ROBOFICINA",
+    "VOTRA",
+    "CAIN Lab"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "64 passed, 1 skipped, 3 subtests passed in 11.45s",
+    "aprovados": 64,
+    "falhas": 0,
+    "pulados": 1,
+    "quando": "2026-12-21 22:02"
+  },
+  "observacao_importacao": "mora no DOCUMENTA-O-BASE",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@dev/praxis-v06-source/projetos/PRAXIS/V0.6",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

@@ -1,0 +1,246 @@
+{
+  "nome": "ÁGORA",
+  "versao": "0.6.0",
+  "categoria": "comercio",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@main/codigo-em-preparacao/AGORA/v0.6.0",
+  "descricao": "Mercados artificiais multiagentes.",
+  "linguagem": "JavaScript",
+  "arquivos_fonte": 20,
+  "linhas_fonte": 258,
+  "modulos": [
+    {
+      "arquivo": "engine.js",
+      "nota": 2.6,
+      "linhas": 28,
+      "funcoes": [
+        "rng",
+        "config",
+        "gini",
+        "compare",
+        "csv",
+        "parseSeries"
+      ],
+      "classes": [
+        "World"
+      ]
+    },
+    {
+      "arquivo": "worker-sources.js",
+      "nota": 2.0,
+      "linhas": 2,
+      "funcoes": [
+        "rng",
+        "config",
+        "gini",
+        "compare",
+        "csv",
+        "parseSeries",
+        "config",
+        "rng",
+        "config",
+        "config"
+      ],
+      "classes": [
+        "World",
+        "Book",
+        "Economy",
+        "Economy",
+        "Economy"
+      ]
+    },
+    {
+      "arquivo": "systemic.js",
+      "nota": 1.2,
+      "linhas": 44,
+      "funcoes": [
+        "config",
+        "corr",
+        "taylor",
+        "compare"
+      ],
+      "classes": [
+        "Economy"
+      ]
+    },
+    {
+      "arquivo": "app.js",
+      "nota": 0.8,
+      "linhas": 45,
+      "funcoes": [
+        "cfg",
+        "preset",
+        "fail",
+        "safe",
+        "pause",
+        "buttons",
+        "reset",
+        "step",
+        "download",
+        "chart"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "extras.js",
+      "nota": -1.0,
+      "linhas": 24,
+      "funcoes": [
+        "depthMarkup",
+        "barChart",
+        "profileRows",
+        "renderExtra",
+        "drawNetwork"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "book.js",
+      "nota": -1.2,
+      "linhas": 22,
+      "funcoes": [
+        "config",
+        "rng"
+      ],
+      "classes": [
+        "Book"
+      ]
+    },
+    {
+      "arquivo": "production.js",
+      "nota": -1.4,
+      "linhas": 25,
+      "funcoes": [
+        "config"
+      ],
+      "classes": [
+        "Economy"
+      ]
+    },
+    {
+      "arquivo": "parallel.js",
+      "nota": -1.4,
+      "linhas": 9,
+      "funcoes": [
+        "cancelWorldBatch",
+        "startBatch",
+        "chunk"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "credit.js",
+      "nota": -1.4,
+      "linhas": 17,
+      "funcoes": [
+        "config"
+      ],
+      "classes": [
+        "Economy"
+      ]
+    },
+    {
+      "arquivo": "multi-ui.js",
+      "nota": -2.8,
+      "linhas": 9,
+      "funcoes": [
+        "multiConfig",
+        "multiRun",
+        "multiCancel",
+        "multiStart",
+        "chunk",
+        "renderMulti"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "systemic-ui.js",
+      "nota": -3.8,
+      "linhas": 5,
+      "funcoes": [
+        "renderSystemic"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "production-ui.js",
+      "nota": -3.8,
+      "linhas": 6,
+      "funcoes": [
+        "renderProduction"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "credit-ui.js",
+      "nota": -3.8,
+      "linhas": 6,
+      "funcoes": [
+        "renderCredit"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "book-ui.js",
+      "nota": -3.8,
+      "linhas": 16,
+      "funcoes": [
+        "renderBook"
+      ],
+      "classes": []
+    }
+  ],
+  "arquivo_original": null,
+  "funcao_principal": null,
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "barChart",
+    "buttons",
+    "cancelWorldBatch",
+    "cfg",
+    "chunk",
+    "compare",
+    "config",
+    "corr",
+    "csv",
+    "depthMarkup",
+    "drawNetwork",
+    "fail",
+    "gini",
+    "parseSeries",
+    "pause",
+    "preset",
+    "profileRows",
+    "renderExtra",
+    "rng",
+    "safe",
+    "startBatch",
+    "taylor"
+  ],
+  "dependencias": [],
+  "consumidores": [
+    "BOLSA DE VALORES",
+    "PREGÃO"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "sem suíte de testes",
+    "aprovados": 0,
+    "falhas": 0
+  },
+  "observacao_importacao": "JavaScript (navegador): sem adaptador Python; prova por arquivo",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@main/codigo-em-preparacao/AGORA/v0.6.0",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

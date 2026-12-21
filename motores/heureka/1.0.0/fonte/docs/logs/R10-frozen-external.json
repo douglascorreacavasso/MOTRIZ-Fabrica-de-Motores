@@ -1,0 +1,156 @@
+{
+  "literature": {
+    "id": "453949ef39455c3b05ce498f3be3402614fb9759ef459a1dc122a995c8df67af",
+    "schema": 1,
+    "bench": 17,
+    "dataset_sha256": "94f18c08e8a01a0c40db37d976b7e40c9b8da279e831dc5071fffd5599151943",
+    "data": {
+      "operation": "literature",
+      "query": "symbolic regression scientific discovery",
+      "limit": 5,
+      "allow_network": true
+    },
+    "mode": "fallback",
+    "note": "",
+    "status": "executado",
+    "result": {
+      "query": "symbolic regression scientific discovery",
+      "source": "Crossref REST metadata",
+      "references": [
+        {
+          "doi": "10.1145/3637528.3671464",
+          "title": "Symbolic Regression: A Pathway to Interpretability Towards Automated Scientific Discovery",
+          "year": 2024,
+          "url": "https://doi.org/10.1145/3637528.3671464"
+        },
+        {
+          "doi": "10.2139/ssrn.6611338",
+          "title": "Symbolic Regime Laws: Automated Discovery of Time-Varying Alpha Factor Equations via Symbolic Regression",
+          "year": 2026,
+          "url": "https://doi.org/10.2139/ssrn.6611338"
+        },
+        {
+          "doi": "10.1007/s10462-023-10622-0",
+          "title": "Interpretable scientific discovery with symbolic regression: a review",
+          "year": 2024,
+          "url": "https://doi.org/10.1007/s10462-023-10622-0"
+        },
+        {
+          "doi": "10.1145/3795095.3805119",
+          "title": "Prior-Informed Symbolic Regression for Multiview Scientific Discovery",
+          "year": 2026,
+          "url": "https://doi.org/10.1145/3795095.3805119"
+        },
+        {
+          "doi": "10.1109/ssci50451.2021.9659860",
+          "title": "Symbolic regression for scientific discovery: an application to wind speed forecasting",
+          "year": 2021,
+          "url": "https://doi.org/10.1109/ssci50451.2021.9659860"
+        }
+      ],
+      "limitation": "Metadados retornados pelo serviço; não leitura de artigo completo nem revisão sistemática."
+    }
+  },
+  "novelty": {
+    "id": "7a97cf8485b6b75e02354ab7332528da65c8fe627c6879b0a08eaa081023bb77",
+    "schema": 1,
+    "bench": 17,
+    "dataset_sha256": "119d3aa803b4d991202163a20da42cec84fb7ba875c6506679d79ca4701cc60e",
+    "data": {
+      "operation": "novelty_from_evidence",
+      "claim": "interpretable scientific discovery with symbolic regression",
+      "id": "453949ef39455c3b05ce498f3be3402614fb9759ef459a1dc122a995c8df67af"
+    },
+    "mode": "fallback",
+    "note": "",
+    "status": "executado",
+    "result": {
+      "corpus_size": 5,
+      "matches": [
+        {
+          "id": "10.1007/s10462-023-10622-0",
+          "title": "Interpretable scientific discovery with symbolic regression: a review",
+          "jaccard": 0.8333333333333334,
+          "matched_terms": [
+            "discovery",
+            "interpretable",
+            "regression",
+            "scientific",
+            "symbolic"
+          ]
+        },
+        {
+          "id": "10.1145/3795095.3805119",
+          "title": "Prior-Informed Symbolic Regression for Multiview Scientific Discovery",
+          "jaccard": 0.5,
+          "matched_terms": [
+            "discovery",
+            "regression",
+            "scientific",
+            "symbolic"
+          ]
+        },
+        {
+          "id": "10.1109/ssci50451.2021.9659860",
+          "title": "Symbolic regression for scientific discovery: an application to wind speed forecasting",
+          "jaccard": 0.4444444444444444,
+          "matched_terms": [
+            "discovery",
+            "regression",
+            "scientific",
+            "symbolic"
+          ]
+        },
+        {
+          "id": "10.1145/3637528.3671464",
+          "title": "Symbolic Regression: A Pathway to Interpretability Towards Automated Scientific Discovery",
+          "jaccard": 0.4444444444444444,
+          "matched_terms": [
+            "discovery",
+            "regression",
+            "scientific",
+            "symbolic"
+          ]
+        },
+        {
+          "id": "10.2139/ssrn.6611338",
+          "title": "Symbolic Regime Laws: Automated Discovery of Time-Varying Alpha Factor Equations via Symbolic Regression",
+          "jaccard": 0.21428571428571427,
+          "matched_terms": [
+            "discovery",
+            "regression",
+            "symbolic"
+          ]
+        }
+      ],
+      "state": "novidade_nao_estabelecida",
+      "limitation": "Triagem lexical no corpus fornecido; ausência de coincidência não prova novidade.",
+      "source_evidence": "453949ef39455c3b05ce498f3be3402614fb9759ef459a1dc122a995c8df67af"
+    }
+  },
+  "audit": {
+    "id": "1ab112474cdbdf6767140392ed36fa93282c2e9eb0bec0a92980db6f58f0f7e7",
+    "schema": 1,
+    "bench": 21,
+    "dataset_sha256": "e43c564869102dce81ef3003fea5881e21c5e72dcc32b5fd518502061899d4da",
+    "data": {
+      "operation": "audit_integrity"
+    },
+    "mode": "fallback",
+    "note": "",
+    "status": "executado",
+    "result": {
+      "checked": 2,
+      "integrity_ok": true,
+      "invalid_ids": [],
+      "invalid_count": 0,
+      "limitation": "Verificação local de integridade, não assinatura, autoria ou auditoria científica independente."
+    }
+  },
+  "updater_initial": {
+    "state": "nao_consultado",
+    "current": "1.0.0",
+    "auto_check": false,
+    "platform_supported": false
+  }
+}

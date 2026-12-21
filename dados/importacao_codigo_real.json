@@ -1,0 +1,198 @@
+[
+ {
+  "motor": "HEUREKA",
+  "slug": "heureka",
+  "versao": "1.0.0",
+  "arquivos": 106,
+  "linhas": 2224,
+  "suite": {
+   "resumo": "64 passed, 3 skipped, 24 subtests passed in 2.68s",
+   "aprovados": 64,
+   "falhas": 0,
+   "pulados": 3,
+   "quando": "2026-12-21 22:02"
+  },
+  "funcao_principal": "compare",
+  "arquivo_original": "heureka/core.py"
+ },
+ {
+  "motor": "ÍRIS",
+  "slug": "iris",
+  "versao": "0.6.0",
+  "arquivos": 52,
+  "linhas": 1266,
+  "suite": {
+   "resumo": "88 passed in 3.99s",
+   "aprovados": 88,
+   "falhas": 0,
+   "pulados": 0,
+   "quando": "2026-12-21 22:02"
+  },
+  "funcao_principal": "automatic",
+  "arquivo_original": "iris/core.py"
+ },
+ {
+  "motor": "PRÁXIS",
+  "slug": "praxis",
+  "versao": "0.6.0",
+  "arquivos": 37,
+  "linhas": 1111,
+  "suite": {
+   "resumo": "64 passed, 1 skipped, 3 subtests passed in 11.45s",
+   "aprovados": 64,
+   "falhas": 0,
+   "pulados": 1,
+   "quando": "2026-12-21 22:02"
+  },
+  "funcao_principal": "point_segment",
+  "arquivo_original": "praxis/core.py"
+ },
+ {
+  "motor": "GÊNESIS",
+  "slug": "genesis",
+  "versao": "0.7.0",
+  "arquivos": 10,
+  "linhas": 274,
+  "suite": {
+   "resumo": "sem suíte de testes",
+   "aprovados": 0,
+   "falhas": 0
+  },
+  "funcao_principal": "verify",
+  "arquivo_original": "genesis/updater.py"
+ },
+ {
+  "motor": "CERBERUS",
+  "slug": "cerberus",
+  "versao": "0.6.0",
+  "arquivos": 58,
+  "linhas": 1704,
+  "suite": {
+   "resumo": "62 passed, 8 skipped in 3.69s",
+   "aprovados": 62,
+   "falhas": 0,
+   "pulados": 8,
+   "quando": "2026-12-21 22:03"
+  },
+  "funcao_principal": "audit",
+  "arquivo_original": "cerberus/core.py"
+ },
+ {
+  "motor": "TÊMIS",
+  "slug": "temis",
+  "versao": "0.6.0",
+  "arquivos": 6,
+  "linhas": 215,
+  "suite": {
+   "resumo": "sem suíte de testes",
+   "aprovados": 0,
+   "falhas": 0
+  },
+  "funcao_principal": "tick",
+  "arquivo_original": "temis/monitor.py"
+ },
+ {
+  "motor": "PERSUAS",
+  "slug": "persuas",
+  "versao": "0.6.0",
+  "arquivos": 3,
+  "linhas": 142,
+  "suite": {
+   "resumo": "sem suíte de testes",
+   "aprovados": 0,
+   "falhas": 0
+  },
+  "funcao_principal": "causal_rows",
+  "arquivo_original": "persuas/round06.py"
+ },
+ {
+  "motor": "MIMESIS",
+  "slug": "mimesis",
+  "versao": "0.6.0-codigo",
+  "arquivos": 2,
+  "linhas": 53,
+  "suite": {
+   "resumo": "sem suíte de testes",
+   "aprovados": 0,
+   "falhas": 0
+  },
+  "funcao_principal": null,
+  "arquivo_original": "src/dense_colmap.py"
+ },
+ {
+  "motor": "DÉDALO",
+  "slug": "dedalo",
+  "versao": "0.6.0-codigo",
+  "arquivos": 15,
+  "linhas": 539,
+  "suite": {
+   "resumo": "1 error in 0.13s",
+   "aprovados": 0,
+   "falhas": 1,
+   "pulados": 0,
+   "quando": "2026-12-21 22:03"
+  },
+  "funcao_principal": "segment_distance",
+  "arquivo_original": "delta/dedalo/advanced.py"
+ },
+ {
+  "motor": "MNEMOS",
+  "slug": "mnemos",
+  "versao": "0.6.0",
+  "arquivos": 41,
+  "linhas": 846,
+  "suite": {
+   "resumo": "9 passed, 2 skipped in 15.61s",
+   "aprovados": 9,
+   "falhas": 0,
+   "pulados": 2,
+   "quando": "2026-12-21 22:03"
+  },
+  "funcao_principal": "digest",
+  "arquivo_original": "mnemos/core.py"
+ },
+ {
+  "motor": "ÁGORA",
+  "slug": "agora",
+  "versao": "0.6.0",
+  "arquivos": 20,
+  "linhas": 258,
+  "suite": {
+   "resumo": "sem suíte de testes",
+   "aprovados": 0,
+   "falhas": 0
+  },
+  "funcao_principal": null,
+  "arquivo_original": null
+ },
+ {
+  "motor": "ÂNIMA",
+  "slug": "anima",
+  "versao": "0.6.0",
+  "arquivos": 3,
+  "linhas": 0,
+  "suite": {
+   "resumo": "sem suíte de testes",
+   "aprovados": 0,
+   "falhas": 0
+  },
+  "funcao_principal": null,
+  "arquivo_original": null
+ },
+ {
+  "motor": "TRAZ O MORTO",
+  "slug": "traz-o-morto",
+  "versao": "0.1.0",
+  "arquivos": 36,
+  "linhas": 1873,
+  "suite": {
+   "resumo": "30 passed in 0.63s",
+   "aprovados": 30,
+   "falhas": 0,
+   "pulados": 0,
+   "quando": "2026-12-21 22:03"
+  },
+  "funcao_principal": "scan",
+  "arquivo_original": "programa/core.py"
+ }
+]

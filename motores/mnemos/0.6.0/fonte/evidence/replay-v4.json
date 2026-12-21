@@ -1,0 +1,24 @@
+{
+  "backend": "sgd-reference",
+  "seed": 42,
+  "history": 300,
+  "new": 300,
+  "replay": 50,
+  "recent_only": {
+    "retention": 0.51,
+    "recent": 0.51,
+    "updates": 300
+  },
+  "all_history": {
+    "retention": 0.51,
+    "recent": 0.51,
+    "updates": 600
+  },
+  "sampled_replay": {
+    "retention": 0.85,
+    "recent": 0.89,
+    "updates": 350
+  },
+  "promoted": false,
+  "note": "Experimento isolado; divisão por ordem de chegada, não por timestamp de ocorrência."
+}

@@ -1,0 +1,147 @@
+{
+  "nome": "GÊNESIS",
+  "versao": "0.7.0",
+  "categoria": "evolucao",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@main/codigo-fonte/GENESIS/V0.7",
+  "descricao": "Evolução criativa: gera alternativas e preserva famílias de soluções.",
+  "linguagem": "Python",
+  "arquivos_fonte": 10,
+  "linhas_fonte": 274,
+  "modulos": [
+    {
+      "arquivo": "genesis/updater.py",
+      "nota": 2.4,
+      "linhas": 105,
+      "funcoes": [
+        "version",
+        "canonical",
+        "verify",
+        "atomic_json",
+        "read_pointer",
+        "executable",
+        "probe",
+        "download",
+        "install",
+        "rollback"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "genesis/physics.py",
+      "nota": 0.6,
+      "linhas": 113,
+      "funcoes": [
+        "backend",
+        "simulate",
+        "evolve"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "tools/physics_benchmark.py",
+      "nota": -1.8,
+      "linhas": 30,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "packaging/launcher.py",
+      "nota": -1.8,
+      "linhas": 24,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "genesis/__init__.py",
+      "nota": -2.0,
+      "linhas": 2,
+      "funcoes": [],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "genesis/updater.py",
+  "funcao_principal": "verify",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "key",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "atomic_json",
+    "backend",
+    "canonical",
+    "evolve",
+    "executable",
+    "main",
+    "read_pointer",
+    "simulate",
+    "verify",
+    "version"
+  ],
+  "dependencias": [
+    "argparse",
+    "cryptography",
+    "csv",
+    "deap",
+    "genesis",
+    "hashlib",
+    "importlib",
+    "json",
+    "math",
+    "msvcrt",
+    "numpy",
+    "os",
+    "pathlib",
+    "random",
+    "re",
+    "scipy",
+    "shutil",
+    "statistics",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "time",
+    "torch",
+    "urllib"
+  ],
+  "consumidores": [
+    "CAIN Lab",
+    "BIM — o Jarvis",
+    "XODÓ",
+    "NERAEL",
+    "PLAYER"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "sem suíte de testes",
+    "aprovados": 0,
+    "falhas": 0
+  },
+  "observacao_importacao": "mora no DOCUMENTA-O-BASE (codigo-fonte)",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@main/codigo-fonte/GENESIS/V0.7",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

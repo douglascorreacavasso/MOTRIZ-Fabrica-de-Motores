@@ -1,0 +1,295 @@
+{
+  "photograph": {
+    "source": "skimage.data.coffee (real photo)",
+    "box": [
+      48,
+      3,
+      409,
+      331
+    ],
+    "ms": 493.4664749998774,
+    "area": 85844,
+    "approx_reference": {
+      "iou": 0.8815533551410132,
+      "dice": 0.9370484793666083
+    }
+  },
+  "video_type": "controlled simulation from real photograph; NOT filmed video",
+  "frames": [
+    {
+      "index": 0,
+      "state": "tracked_candidate",
+      "similarity": 0.9999999403953552,
+      "margin": 0.8117450773715973,
+      "gap": 0,
+      "ms": 8.795,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 1,
+      "state": "tracked_candidate",
+      "similarity": 0.9985001087188721,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.526,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 2,
+      "state": "tracked_candidate",
+      "similarity": 0.9984845519065857,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.027,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 3,
+      "state": "tracked_candidate",
+      "similarity": 0.9985107779502869,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 6.642,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 4,
+      "state": "tracked_candidate",
+      "similarity": 0.9986714124679565,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.528,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 5,
+      "state": "tracked_candidate",
+      "similarity": 0.9984989166259766,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 13.993,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 6,
+      "state": "tracked_candidate",
+      "similarity": 0.998485267162323,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.346,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 7,
+      "state": "tracked_candidate",
+      "similarity": 0.9985105395317078,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 6.689,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 8,
+      "state": "lost",
+      "similarity": 0.23122769594192505,
+      "margin": 4.1812658309936523e-05,
+      "gap": 1,
+      "ms": 7.831,
+      "iou": 1.0,
+      "dice": 1.0,
+      "expected_visible": false
+    },
+    {
+      "index": 9,
+      "state": "lost",
+      "similarity": 0.23122769594192505,
+      "margin": 4.1812658309936523e-05,
+      "gap": 2,
+      "ms": 7.035,
+      "iou": 1.0,
+      "dice": 1.0,
+      "expected_visible": false
+    },
+    {
+      "index": 10,
+      "state": "lost",
+      "similarity": 0.23122769594192505,
+      "margin": 4.1812658309936523e-05,
+      "gap": 3,
+      "ms": 7.345,
+      "iou": 1.0,
+      "dice": 1.0,
+      "expected_visible": false
+    },
+    {
+      "index": 11,
+      "state": "lost",
+      "similarity": 0.23122769594192505,
+      "margin": 4.1812658309936523e-05,
+      "gap": 4,
+      "ms": 7.211,
+      "iou": 1.0,
+      "dice": 1.0,
+      "expected_visible": false
+    },
+    {
+      "index": 12,
+      "state": "lost",
+      "similarity": 0.23122769594192505,
+      "margin": 4.1812658309936523e-05,
+      "gap": 5,
+      "ms": 7.798,
+      "iou": 1.0,
+      "dice": 1.0,
+      "expected_visible": false
+    },
+    {
+      "index": 13,
+      "state": "lost",
+      "similarity": 0.23122769594192505,
+      "margin": 4.1812658309936523e-05,
+      "gap": 6,
+      "ms": 6.688,
+      "iou": 1.0,
+      "dice": 1.0,
+      "expected_visible": false
+    },
+    {
+      "index": 14,
+      "state": "recovered_candidate",
+      "similarity": 0.998485267162323,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.959,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 15,
+      "state": "tracked_candidate",
+      "similarity": 0.9985108375549316,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.122,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 16,
+      "state": "tracked_candidate",
+      "similarity": 0.9986761212348938,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.329,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 17,
+      "state": "tracked_candidate",
+      "similarity": 0.9985001087188721,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 8.835,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 18,
+      "state": "tracked_candidate",
+      "similarity": 0.9984845519065857,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.182,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 19,
+      "state": "tracked_candidate",
+      "similarity": 0.9985107779502869,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.75,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 20,
+      "state": "tracked_candidate",
+      "similarity": 0.9986714124679565,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 8.438,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 21,
+      "state": "tracked_candidate",
+      "similarity": 0.9984989166259766,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.24,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 22,
+      "state": "tracked_candidate",
+      "similarity": 0.9984849691390991,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.638,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    },
+    {
+      "index": 23,
+      "state": "tracked_candidate",
+      "similarity": 0.9985105395317078,
+      "margin": 2.0,
+      "gap": 0,
+      "ms": 7.2,
+      "iou": 0.9182625478189943,
+      "dice": 0.9573898514184418,
+      "expected_visible": true
+    }
+  ],
+  "summary": {
+    "frames": 24,
+    "visible_iou_mean_approx": 0.9182625478189943,
+    "occluded_false_mask_frames": 0,
+    "mean_ms": 7.756125,
+    "median_ms": 7.3454999999999995,
+    "recovery_frames": [
+      14
+    ],
+    "video_sha256": "accc89d0321aa45fa157d0731d6e23bc255cf195bb86894a4b5670f9d865dbbd"
+  }
+}

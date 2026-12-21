@@ -1,0 +1,4 @@
+R05 Windows core run 50649076725 job 156286266389: FAILED (errors=6, skipped=3).
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process
+Affected: test_persistence, test_all_connected, test_database_reopen, test_failure_evidence, test_server, test_unsupported.
+Root cause: sqlite3 connection context manager commits/rolls back but does not close; fixed with contextlib.closing in core/workspace/recovery. Remote revalidation required.

@@ -1,0 +1,102 @@
+127.0.0.1 - - [20/Dec/2026 13:15:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:07] "GET /assets/icone.svg HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:07] "GET /backend.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:07] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:07] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:07] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:07] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:07] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:08] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:08] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:08] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:08] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:08] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:08] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:08] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:08] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:09] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:09] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:09] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:09] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:09] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:09] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:09] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:09] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:10] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:10] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:10] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:10] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:10] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:10] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:10] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:10] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:11] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:11] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:11] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:11] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:11] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:11] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:11] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:11] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:12] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:12] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:12] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:12] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:12] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:12] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:12] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:12] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/88ba1f767d8713bc8dac51684b68b2041f4f80ba04ac7ce1d5a346f9ad9a319d HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/2c672b17abf4be8dfcb8df8bacd91b903a8a57736b78cd8d8a976fcda2e1f8da HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/f72f35da139fde3ff92bb7407491dab17601d4d41d1f51647e179d852dd5e6e8 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/175b5d5045e9ff45ec0dfe88bd702649400989d227cb50bf1520c09efe34dbf8 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/872f9a62021a22b85b4efa59d93154bb146add6601e2671f345fd61c3bc33d09 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/f505f561f7e4b94360ccdae14b3c8e1f9029a09226c76a7a6daf6ae8249494b0 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/13d780cf0fc2be13bacd5fb1064c03883a848bf7f8bb2a634d3770e3ad67c3ea HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/08aafd2693fc10fe592c5f903ebcc1cd20cf5f7aca8304bfdf9fd76ed795d2c8 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/54ddfcb04089e775a750800c68183ab26b95a3a45077e2a695787d91f9df9c33 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/024eb7bde89531c7f4fb516446a51ca517a40875bb3a7cf0dd4611083306304e HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/8142960108ac06e9e92ea020e0c72c19d1edabb0abf215f91b5beec94b963b74 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/0bf5a95dd873736f2ed250f57cada844c014740ea9e52db5831452498fbdc249 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/a370185b8703760e91a9036964a1aac6d16e52d31abf6f6c946679ef21a10063 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/b3dfd74a36ce87fad6d1b57547d7498f20174ab6aa4b9ca7754c9d9f24975d40 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/215397e27b65e90c5102dc01657de89292fc21146b2c439483867e1e7069a190 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/52172595167bc680946dae07ff7f2b63ce1d0c3dec65cc14f95086fce43e7b9e HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/337df404f1266943a218670c5c597670e83a0ea392161b5c6e15eb07bcde1fe8 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/995e72d2550d7704d5e31a4ff130ba956fae84d2e8296364d720c89697d59b1d HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/84d4ffa10fc319bab263a6a4bfce006d840d9f8eb508152a42ff39cef03093f6 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/0dc3c6fe518133f4f1bdd1ec9155896ca17de1a061b489be0efd0adffd17fda3 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/040b692f4d808f722277904705a112c2672afb585173257c9eb84f0b872447f6 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/3149590071a1c503842c2e46d4476a9655609183faced6a38b036c492383685d HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/af480bfceeacbf5b3b98b80520e381a6aea172174d8f9ab5b45864196a3d3cc6 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 13:15:13] "GET /api/evidence/4c928834af1cac56d842003cd6b2492c58acb8f7a82dfc0f275d9ed312c4ec98 HTTP/1.1" 200 -
+UI bench=05 backend=executado evidence=af480bfceeac
+UI bench=01 backend=executado evidence=3149590071a1
+UI bench=02 backend=executado evidence=0dc3c6fe5181
+UI bench=03 backend=executado evidence=040b692f4d80
+UI bench=04 backend=executado evidence=84d4ffa10fc3
+UI bench=06 backend=executado evidence=52172595167b
+UI bench=07 backend=executado evidence=4c928834af1c
+UI bench=08 backend=executado evidence=215397e27b65
+UI bench=09 backend=executado evidence=995e72d2550d
+UI bench=10 backend=executado evidence=337df404f126
+UI bench=11 backend=executado evidence=b3dfd74a36ce
+UI bench=12 backend=executado evidence=a370185b8703
+UI bench=13 backend=executado evidence=0bf5a95dd873
+UI bench=14 backend=executado evidence=8142960108ac
+UI bench=15 backend=executado evidence=024eb7bde895
+UI bench=16 backend=executado evidence=54ddfcb04089
+UI bench=17 backend=executado evidence=08aafd2693fc
+UI bench=18 backend=executado evidence=f505f561f7e4
+UI bench=19 backend=executado evidence=13d780cf0fc2
+UI bench=20 backend=executado evidence=f72f35da139f
+UI bench=21 backend=executado evidence=872f9a62021a
+UI bench=22 backend=executado evidence=175b5d5045e9
+UI bench=23 backend=executado evidence=2c672b17abf4
+UI bench=24 backend=executado evidence=88ba1f767d87
+24/24 operações GUI aprovadas no escopo alpha; 24 registros exportados.

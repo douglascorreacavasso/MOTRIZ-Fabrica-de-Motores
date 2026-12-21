@@ -1,0 +1,166 @@
+{
+  "schema": "dedalo.topology/1",
+  "links": [
+    {
+      "name": "base",
+      "parent": null,
+      "size": [
+        0.16,
+        0.16,
+        0.12
+      ],
+      "mass": 1.0,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "fixed",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -1.57,
+      "upper": 1.57,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "dedo1",
+      "parent": "base",
+      "size": [
+        0.024,
+        0.024,
+        0.16
+      ],
+      "mass": 0.32,
+      "offset": [
+        -0.05,
+        0.0,
+        0.14
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.08
+      ]
+    },
+    {
+      "name": "dedo1_ponta",
+      "parent": "dedo1",
+      "size": [
+        0.022,
+        0.022,
+        0.10400000000000001
+      ],
+      "mass": 0.20800000000000002,
+      "offset": [
+        0.0,
+        0.0,
+        0.132
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.052000000000000005
+      ]
+    },
+    {
+      "name": "dedo2",
+      "parent": "base",
+      "size": [
+        0.024,
+        0.024,
+        0.16
+      ],
+      "mass": 0.32,
+      "offset": [
+        0.05,
+        0.0,
+        0.14
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.08
+      ]
+    },
+    {
+      "name": "dedo2_ponta",
+      "parent": "dedo2",
+      "size": [
+        0.022,
+        0.022,
+        0.10400000000000001
+      ],
+      "mass": 0.20800000000000002,
+      "offset": [
+        0.0,
+        0.0,
+        0.132
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.052000000000000005
+      ]
+    }
+  ],
+  "metrics": {
+    "mass_kg": 2.056,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.09861478599221792
+    ],
+    "links": 5,
+    "movable_joints": 4,
+    "neutral_box_overlaps": []
+  }
+}

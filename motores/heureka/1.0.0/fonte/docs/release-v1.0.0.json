@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "commit": "e3f88d58dd71a327d5a4c37536f1d9b130bcdc60",
+  "ci_run": 50723449556,
+  "scope": "V1 bounded research operations; not independent scientific certification",
+  "assets": {
+    "Instalar_Windows.exe": {
+      "sha256": "957a8d87386dc3d188744c5412ccb97502b8713054c6383c457ad4e08e1fbbdb",
+      "bytes": 184198718
+    },
+    "HEUREKA-linux-candidate.tar.gz": {
+      "sha256": "0e81a1cd98a8f6bddcb3106c3b01832d13d01f7f7579e447e867b290dcdf1805",
+      "bytes": 40684656
+    }
+  }
+}

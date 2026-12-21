@@ -1,0 +1,301 @@
+{
+  "nome": "HEUREKA",
+  "versao": "1.0.0",
+  "categoria": "ciencia",
+  "origem": "codigo_importado",
+  "fonte": "HEUREKA — Motor de Descoberta Científica@dev/heureka-alpha",
+  "descricao": "Descoberta científica: hipóteses concorrentes, protocolos, refutação e evidência reproduzível.",
+  "linguagem": "Python",
+  "arquivos_fonte": 106,
+  "linhas_fonte": 2224,
+  "modulos": [
+    {
+      "arquivo": "heureka/core.py",
+      "nota": 4.6,
+      "linhas": 44,
+      "funcoes": [
+        "compare",
+        "record",
+        "export"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "heureka/engines.py",
+      "nota": 4.6,
+      "linhas": 174,
+      "funcoes": [
+        "vector",
+        "prepare",
+        "rmse",
+        "derivative",
+        "dynamics_split",
+        "execute"
+      ],
+      "classes": [
+        "EngineUnavailable"
+      ]
+    },
+    {
+      "arquivo": "heureka/validation.py",
+      "nota": 2.0,
+      "linhas": 88,
+      "funcoes": [
+        "rolling_forecast",
+        "noise_study",
+        "causal_study",
+        "run",
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "heureka/updater.py",
+      "nota": 1.8,
+      "linhas": 131,
+      "funcoes": [
+        "verify_installer",
+        "stage_update",
+        "version_tuple",
+        "check_channel",
+        "download_channel"
+      ],
+      "classes": [
+        "OfficialRedirect",
+        "UpdateManager"
+      ]
+    },
+    {
+      "arquivo": "heureka/native_runtime.py",
+      "nota": 1.4,
+      "linhas": 140,
+      "funcoes": [
+        "runtime_root",
+        "bundled_info",
+        "cache_root",
+        "invoke",
+        "probe"
+      ],
+      "classes": [
+        "RuntimeUnavailable"
+      ]
+    },
+    {
+      "arquivo": "heureka/frontier.py",
+      "nota": 1.2,
+      "linhas": 95,
+      "funcoes": [
+        "literature",
+        "novelty",
+        "curiosity",
+        "temporal",
+        "counterfactual",
+        "cumulative"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "heureka/methods.py",
+      "nota": 1.0,
+      "linhas": 74,
+      "funcoes": [
+        "paired",
+        "questions",
+        "optimize",
+        "uncertainty",
+        "counterexamples"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "heureka/ui/backend.js",
+      "nota": 1.0,
+      "linhas": 163,
+      "funcoes": [
+        "methodInput",
+        "configureInput",
+        "display",
+        "draw",
+        "showUpdate"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "heureka/recovery.py",
+      "nota": 0.8,
+      "linhas": 53,
+      "funcoes": [
+        "sha256",
+        "integrity",
+        "backup",
+        "restore_copy"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "heureka/workspace.py",
+      "nota": 0.8,
+      "linhas": 211,
+      "funcoes": [
+        "canonical",
+        "digest"
+      ],
+      "classes": [
+        "Workspace"
+      ]
+    },
+    {
+      "arquivo": "launcher.py",
+      "nota": 0.2,
+      "linhas": 63,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "heureka/native_worker.py",
+      "nota": 0.2,
+      "linhas": 45,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "examples/benchmark_r09.py",
+      "nota": 0.2,
+      "linhas": 41,
+      "funcoes": [
+        "run"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "installer/science_runtime.py",
+      "nota": 0.2,
+      "linhas": 60,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "heureka/fallbacks.py",
+      "nota": -0.2,
+      "linhas": 22,
+      "funcoes": [
+        "fit",
+        "polynomial",
+        "dynamic",
+        "adjusted"
+      ],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "heureka/core.py",
+  "funcao_principal": "compare",
+  "entradas": [
+    {
+      "nome": "observed",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "candidates",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "bundled_info",
+    "cache_root",
+    "causal_study",
+    "check_channel",
+    "compare",
+    "configureInput",
+    "counterexamples",
+    "counterfactual",
+    "cumulative",
+    "curiosity",
+    "derivative",
+    "display",
+    "download_channel",
+    "draw",
+    "dynamics_split",
+    "execute",
+    "export",
+    "invoke",
+    "literature",
+    "main",
+    "methodInput",
+    "noise_study",
+    "novelty",
+    "optimize",
+    "paired",
+    "prepare",
+    "probe",
+    "questions",
+    "record",
+    "rmse"
+  ],
+  "dependencias": [
+    "adapters",
+    "argparse",
+    "contextlib",
+    "core",
+    "csv",
+    "ctypes",
+    "datetime",
+    "dowhy",
+    "engines",
+    "experiments",
+    "fallbacks",
+    "hashlib",
+    "heureka",
+    "http",
+    "importlib",
+    "json",
+    "math",
+    "methods",
+    "multiprocessing",
+    "native_runtime",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "pysindy",
+    "pysr",
+    "re",
+    "recovery",
+    "secrets",
+    "shutil"
+  ],
+  "consumidores": [
+    "MRC",
+    "NERAEL"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "64 passed, 3 skipped, 24 subtests passed in 2.68s",
+    "aprovados": 64,
+    "falhas": 0,
+    "pulados": 3,
+    "quando": "2026-12-21 22:02"
+  },
+  "observacao_importacao": "branch dev/heureka-alpha (PR #1 ainda não mesclado na main)",
+  "nota_versao": "código real importado de HEUREKA — Motor de Descoberta Científica@dev/heureka-alpha",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

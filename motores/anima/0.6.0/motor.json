@@ -1,0 +1,43 @@
+{
+  "nome": "ÂNIMA",
+  "versao": "0.6.0",
+  "categoria": "movimento",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@main/projetos/ANIMA/v0.6",
+  "descricao": "Comportamento e animação de corpos.",
+  "linguagem": "?",
+  "arquivos_fonte": 3,
+  "linhas_fonte": 0,
+  "modulos": [],
+  "arquivo_original": null,
+  "funcao_principal": null,
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [],
+  "dependencias": [],
+  "consumidores": [
+    "PLAYER",
+    "Studio Games",
+    "XODÓ"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "sem suíte de testes",
+    "aprovados": 0,
+    "falhas": 0
+  },
+  "observacao_importacao": "só a prévia HTML está online, não o motor",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@main/projetos/ANIMA/v0.6",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

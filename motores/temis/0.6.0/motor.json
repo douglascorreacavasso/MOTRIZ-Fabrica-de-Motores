@@ -1,0 +1,145 @@
+{
+  "nome": "TÊMIS",
+  "versao": "0.6.0",
+  "categoria": "risco",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@main/projetos/TEMIS/0.6.0",
+  "descricao": "Avaliação de riscos.",
+  "linguagem": "Python",
+  "arquivos_fonte": 6,
+  "linhas_fonte": 215,
+  "modulos": [
+    {
+      "arquivo": "temis/monitor.py",
+      "nota": 0.8,
+      "linhas": 43,
+      "funcoes": [
+        "set_watch",
+        "tick",
+        "status",
+        "worker"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "temis/storage.py",
+      "nota": 0.6,
+      "linhas": 71,
+      "funcoes": [
+        "migrate",
+        "connect",
+        "restore_offline"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "temis/csv_import.py",
+      "nota": 0.4,
+      "linhas": 53,
+      "funcoes": [
+        "import_series",
+        "decode_import"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "temis/backtest.py",
+      "nota": -1.6,
+      "linhas": 25,
+      "funcoes": [
+        "coverage",
+        "backtest"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "desktop.py",
+      "nota": -4.8,
+      "linhas": 23,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "temis/monitor.py",
+  "funcao_principal": "tick",
+  "entradas": [
+    {
+      "nome": "path",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "now",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "backtest",
+    "connect",
+    "coverage",
+    "decode_import",
+    "import_series",
+    "main",
+    "migrate",
+    "restore_offline",
+    "set_watch",
+    "status",
+    "tick",
+    "worker"
+  ],
+  "dependencias": [
+    "app",
+    "argparse",
+    "base64",
+    "binascii",
+    "contextlib",
+    "core",
+    "csv",
+    "datetime",
+    "hashlib",
+    "http",
+    "io",
+    "json",
+    "math",
+    "os",
+    "pathlib",
+    "shutil",
+    "sqlite3",
+    "storage",
+    "sys",
+    "temis",
+    "threading",
+    "time",
+    "uuid",
+    "webview"
+  ],
+  "consumidores": [
+    "BOLSA DE VALORES",
+    "PREGÃO",
+    "VA - Vendedor Assistente"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "sem suíte de testes",
+    "aprovados": 0,
+    "falhas": 0
+  },
+  "observacao_importacao": "sem suíte de testes no repositório",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@main/projetos/TEMIS/0.6.0",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

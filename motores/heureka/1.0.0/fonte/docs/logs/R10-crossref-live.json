@@ -1,0 +1,37 @@
+{
+  "query": "symbolic regression scientific discovery",
+  "source": "Crossref REST metadata",
+  "references": [
+    {
+      "doi": "10.1145/3637528.3671464",
+      "title": "Symbolic Regression: A Pathway to Interpretability Towards Automated Scientific Discovery",
+      "year": 2024,
+      "url": "https://doi.org/10.1145/3637528.3671464"
+    },
+    {
+      "doi": "10.2139/ssrn.6611338",
+      "title": "Symbolic Regime Laws: Automated Discovery of Time-Varying Alpha Factor Equations via Symbolic Regression",
+      "year": 2026,
+      "url": "https://doi.org/10.2139/ssrn.6611338"
+    },
+    {
+      "doi": "10.1007/s10462-023-10622-0",
+      "title": "Interpretable scientific discovery with symbolic regression: a review",
+      "year": 2024,
+      "url": "https://doi.org/10.1007/s10462-023-10622-0"
+    },
+    {
+      "doi": "10.1145/3795095.3805119",
+      "title": "Prior-Informed Symbolic Regression for Multiview Scientific Discovery",
+      "year": 2026,
+      "url": "https://doi.org/10.1145/3795095.3805119"
+    },
+    {
+      "doi": "10.1109/ssci50451.2021.9659860",
+      "title": "Symbolic regression for scientific discovery: an application to wind speed forecasting",
+      "year": 2021,
+      "url": "https://doi.org/10.1109/ssci50451.2021.9659860"
+    }
+  ],
+  "limitation": "Metadados retornados pelo serviço; não leitura de artigo completo nem revisão sistemática."
+}

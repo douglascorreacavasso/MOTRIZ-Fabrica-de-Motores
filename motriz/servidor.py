@@ -58,7 +58,8 @@ def criar(fab):
                  "/api/varrer": lambda: fab.varrer(d["programa"]),
                  "/api/extrair": lambda: fab.extrair(d["programa"], d.get("arquivos")),
                  "/api/extrair_todos": lambda: fab.extrair_todos(),
-                 "/api/adaptar": lambda: fab.adaptar(d["slug"]),
+                 "/api/adaptar": lambda: fab.adaptar(d["slug"], d.get("versao")),
+                 "/api/importar_codigo": lambda: fab.importar_codigo(d["slug"], d["pasta"], d.get("fonte") or d["pasta"], d.get("versao"), d.get("nome"), d.get("categoria"), d.get("descricao"), d.get("rodar_suite", True)),
                  "/api/exportar": lambda: fab.exportar(d["slug"]),
                  "/api/config": lambda: (fab.cfg.update({k: v for k, v in d.items() if k in ("raiz_programas",)}), fab._salvar_cfg(), fab.cfg)[2]}
             if p not in R: return self._env({"erro": "rota desconhecida"}, 404)

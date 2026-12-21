@@ -1,0 +1,4 @@
+# Versões executadas/testadas parcialmente na R04; PySR exige Julia.
+pysindy==2.1.0
+dowhy==0.14
+pysr==2.7.3

@@ -1,0 +1,75 @@
+40 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+41 INFO: Python: 3.12.16
+42 INFO: Platform: Linux-6.18.64-x86_64-with-glibc2.41
+42 INFO: Python environment: /opt/codex/runtimes/codex-primary-runtime/dependencies/python
+42 INFO: wrote /workspace/scratch/f23464f1d491/base/HEUREKA.spec
+42 INFO: Removing temporary files and cleaning cache in /home/agent/.cache/pyinstaller
+44 INFO: Module search paths (PYTHONPATH):
+['/workspace/scratch/f23464f1d491/base',
+ '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python312.zip',
+ '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12',
+ '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload',
+ '/home/agent/.local/lib/python3.12/site-packages',
+ '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages',
+ '/workspace/scratch/f23464f1d491/base']
+224 INFO: Appending 'datas' from .spec
+224 INFO: checking Analysis
+224 INFO: Building Analysis because Analysis-00.toc is non existent
+224 INFO: Looking for Python shared library...
+231 INFO: Using Python shared library: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/libpython3.12.so.1.0
+231 INFO: Running Analysis Analysis-00.toc
+231 INFO: Target bytecode optimization level: 0
+231 INFO: Initializing module dependency graph...
+231 INFO: Initializing module graph hook caches...
+235 INFO: Analyzing modules for base_library.zip ...
+761 INFO: Processing standard module hook 'hook-encodings.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+935 INFO: Processing standard module hook 'hook-math.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+1496 INFO: Processing standard module hook 'hook-pickle.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+2064 INFO: Processing standard module hook 'hook-heapq.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+2239 INFO: Caching module dependency graph...
+2259 INFO: Analyzing /workspace/scratch/f23464f1d491/base/launcher.py
+2277 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+2353 INFO: Processing standard module hook 'hook-xml.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+2468 INFO: Processing standard module hook 'hook-_ctypes.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+2503 INFO: Processing standard module hook 'hook-webbrowser.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+2586 INFO: Processing standard module hook 'hook-sqlite3.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+2696 INFO: Processing standard module hook 'hook-numpy.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+2927 INFO: Processing standard module hook 'hook-difflib.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+3343 INFO: Processing standard module hook 'hook-sysconfig.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+3385 INFO: Processing standard module hook 'hook-platform.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks'
+3616 INFO: Processing standard module hook 'hook-psutil.py' from '/home/agent/.local/lib/python3.12/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+4063 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks/pre_safe_import_module'
+4063 INFO: SetuptoolsInfo: initializing cached setuptools info...
+4478 INFO: Processing standard module hook 'hook-charset_normalizer.py' from '/home/agent/.local/lib/python3.12/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+4635 INFO: Processing module hooks (post-graph stage)...
+4672 INFO: Performing binary vs. data reclassification (6 entries)
+4675 INFO: Looking for ctypes DLLs
+4705 INFO: Analyzing run-time hooks ...
+4706 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks/rthooks'
+4707 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks/rthooks'
+4708 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from '/home/agent/.local/lib/python3.12/site-packages/PyInstaller/hooks/rthooks'
+4712 INFO: Creating base_library.zip...
+4722 INFO: Looking for dynamic libraries
+5074 INFO: Warnings written to /workspace/scratch/f23464f1d491/base/build/HEUREKA/warn-HEUREKA.txt
+5088 INFO: Graph cross-reference written to /workspace/scratch/f23464f1d491/base/build/HEUREKA/xref-HEUREKA.html
+5098 INFO: checking PYZ
+5098 INFO: Building PYZ because PYZ-00.toc is non existent
+5098 INFO: Building PYZ (ZlibArchive) /workspace/scratch/f23464f1d491/base/build/HEUREKA/PYZ-00.pyz
+5421 INFO: Building PYZ (ZlibArchive) /workspace/scratch/f23464f1d491/base/build/HEUREKA/PYZ-00.pyz completed successfully.
+5430 INFO: checking PKG
+5430 INFO: Building PKG because PKG-00.toc is non existent
+5430 INFO: Building PKG (CArchive) HEUREKA.pkg
+5444 INFO: Building PKG (CArchive) HEUREKA.pkg completed successfully.
+5444 INFO: Bootloader /home/agent/.local/lib/python3.12/site-packages/PyInstaller/bootloader/Linux-64bit-intel/run
+5444 INFO: checking EXE
+5444 INFO: Building EXE because EXE-00.toc is non existent
+5444 INFO: Building EXE from EXE-00.toc
+5444 INFO: Copying bootloader EXE to /workspace/scratch/f23464f1d491/base/build/HEUREKA/HEUREKA
+5445 INFO: Appending PKG archive to custom ELF section in EXE
+5464 INFO: Building EXE from EXE-00.toc completed successfully.
+5464 INFO: checking COLLECT
+5464 INFO: Building COLLECT because COLLECT-00.toc is non existent
+5465 INFO: Removing dir /workspace/scratch/f23464f1d491/base/dist/HEUREKA
+5469 INFO: Building COLLECT COLLECT-00.toc
+5562 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+5563 INFO: Build complete! The results are available in: /workspace/scratch/f23464f1d491/base/dist

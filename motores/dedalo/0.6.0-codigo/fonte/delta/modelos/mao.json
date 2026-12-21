@@ -1,0 +1,346 @@
+{
+  "schema": "dedalo.topology/1",
+  "links": [
+    {
+      "name": "base",
+      "parent": null,
+      "size": [
+        0.16,
+        0.16,
+        0.12
+      ],
+      "mass": 1.0,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "fixed",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -1.57,
+      "upper": 1.57,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "dedo1",
+      "parent": "base",
+      "size": [
+        0.024,
+        0.024,
+        0.1
+      ],
+      "mass": 0.2,
+      "offset": [
+        -0.07,
+        0.0,
+        0.11
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.05
+      ]
+    },
+    {
+      "name": "dedo1_ponta",
+      "parent": "dedo1",
+      "size": [
+        0.022,
+        0.022,
+        0.065
+      ],
+      "mass": 0.13,
+      "offset": [
+        0.0,
+        0.0,
+        0.0825
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.0325
+      ]
+    },
+    {
+      "name": "dedo2",
+      "parent": "base",
+      "size": [
+        0.024,
+        0.024,
+        0.1
+      ],
+      "mass": 0.2,
+      "offset": [
+        -0.035,
+        0.0,
+        0.11
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.05
+      ]
+    },
+    {
+      "name": "dedo2_ponta",
+      "parent": "dedo2",
+      "size": [
+        0.022,
+        0.022,
+        0.065
+      ],
+      "mass": 0.13,
+      "offset": [
+        0.0,
+        0.0,
+        0.0825
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.0325
+      ]
+    },
+    {
+      "name": "dedo3",
+      "parent": "base",
+      "size": [
+        0.024,
+        0.024,
+        0.1
+      ],
+      "mass": 0.2,
+      "offset": [
+        0.0,
+        0.0,
+        0.11
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.05
+      ]
+    },
+    {
+      "name": "dedo3_ponta",
+      "parent": "dedo3",
+      "size": [
+        0.022,
+        0.022,
+        0.065
+      ],
+      "mass": 0.13,
+      "offset": [
+        0.0,
+        0.0,
+        0.0825
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.0325
+      ]
+    },
+    {
+      "name": "dedo4",
+      "parent": "base",
+      "size": [
+        0.024,
+        0.024,
+        0.1
+      ],
+      "mass": 0.2,
+      "offset": [
+        0.035,
+        0.0,
+        0.11
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.05
+      ]
+    },
+    {
+      "name": "dedo4_ponta",
+      "parent": "dedo4",
+      "size": [
+        0.022,
+        0.022,
+        0.065
+      ],
+      "mass": 0.13,
+      "offset": [
+        0.0,
+        0.0,
+        0.0825
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.0325
+      ]
+    },
+    {
+      "name": "dedo5",
+      "parent": "base",
+      "size": [
+        0.024,
+        0.024,
+        0.1
+      ],
+      "mass": 0.2,
+      "offset": [
+        0.07,
+        0.0,
+        0.11
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.05
+      ]
+    },
+    {
+      "name": "dedo5_ponta",
+      "parent": "dedo5",
+      "size": [
+        0.022,
+        0.022,
+        0.065
+      ],
+      "mass": 0.13,
+      "offset": [
+        0.0,
+        0.0,
+        0.0825
+      ],
+      "joint": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 5.0,
+      "velocity": 2.0,
+      "pivot": [
+        0.0,
+        0.0,
+        -0.0325
+      ]
+    }
+  ],
+  "metrics": {
+    "mass_kg": 2.65,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.08872641509433964
+    ],
+    "links": 11,
+    "movable_joints": 10,
+    "neutral_box_overlaps": []
+  }
+}

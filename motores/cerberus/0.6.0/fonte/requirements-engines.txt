@@ -1,0 +1,4 @@
+# Optional offline engines; install in a dedicated environment.
+jsonschema>=4.22,<5
+trimesh>=4,<5
+numpy>=1.26,<3

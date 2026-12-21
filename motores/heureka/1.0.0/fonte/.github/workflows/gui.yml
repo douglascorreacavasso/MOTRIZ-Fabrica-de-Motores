@@ -1,0 +1,34 @@
+name: HEUREKA browser validation
+on:
+  push:
+    branches: [dev/heureka-alpha]
+    paths: ['heureka/**','tests/browser_*.py','tests/test_*.py','.github/workflows/gui.yml']
+  workflow_dispatch:
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: .
+      HEUREKA_CAPTURES: captures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          set -o pipefail
+          python tests/browser_smoke.py | tee browser-regression.log
+          python tests/browser_methods.py | tee browser-methods.log
+          python tests/browser_frontier.py | tee browser-frontier.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HEUREKA-browser-evidence
+          path: |
+            captures/
+            browser-regression.log
+            browser-methods.log
+            browser-frontier.log

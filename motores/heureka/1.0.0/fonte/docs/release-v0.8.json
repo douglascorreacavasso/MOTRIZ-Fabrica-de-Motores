@@ -1,0 +1,29 @@
+{
+  "version": "0.8.0-alpha.3",
+  "status": "candidate_validated",
+  "commit": "8031e6208d56727a6341327a6386e3909ccc57b7",
+  "validated_ci_run": 50720006582,
+  "windows": {
+    "architecture": "x64",
+    "artifact_name": "HEUREKA-Windows-candidate",
+    "artifact_url": "https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/actions/runs/50720006582/artifacts/17403809294",
+    "file": "Instalar_Windows.exe",
+    "artifact_zip_sha256": "5d645ba24be5ec9ca39a79fc228692ac2d49e3a80514a9c87b2d2f46c8b081c6",
+    "installer_sha256": "677aa403e65ce9e94053c8474d40779b4868ef9d3d0b30fa2075eff034796137",
+    "installer_bytes": 184170423,
+    "ci_validated": true,
+    "artifact_expires": "2027-03-21"
+  },
+  "linux": {
+    "architecture": "x64",
+    "artifact_url": "https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/actions/runs/50720006582/artifacts/17403543786",
+    "package_sha256": "95cb5b2dd93a77615a4384658c00d1dc457c70e1e66739eb3ad23017f1205346",
+    "ci_validated": true,
+    "artifact_expires": "2027-03-21"
+  },
+  "limitations": [
+    "Windows com runtime científico privado; primeira inicialização PySR requer rede para Julia",
+    "Linux offline NumPy",
+    "V1 em homologação; artefatos candidatos preservados"
+  ]
+}

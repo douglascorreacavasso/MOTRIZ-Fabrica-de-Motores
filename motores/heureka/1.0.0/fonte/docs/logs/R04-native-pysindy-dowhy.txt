@@ -1,0 +1,9 @@
+test_dowhy (test_engines.Native.test_dowhy) ... ok
+test_pysindy (test_engines.Native.test_pysindy) ... NATIVE DOWHY {'estimate': 3.0403132151119188, 'assumptions': 'Estimand type: EstimandType.NONPARAMETRIC_ATE\n\n### Estimand : 1\nEstimand name: backdoor\nEstimand expression:\n d          \n────(E[Y|Z])\nd[T]        \nEstimand assumption 1, Unconfoundedness: If U→{T} and U→Y then P(Y|T,Z,U) = P(Y|T,Z)\n\n### Estimand : 2\nEstimand name: iv\nNo such variable(s) found!\n\n### Estimand : 3\nEstimand name: frontdoor\nNo such variable(s) found!\n\n### Estimand : 4\nEstimand name: general_adjustment\nEstimand expression:\n d          \n────(E[Y|Z])\nd[T]        \nEstimand assumption 1, Unconfoundedness: If U→{T} and U→Y then P(Y|T,Z,U) = P(Y|T,Z)\n', 'limitation': 'Condicional às hipóteses de identificação; refutação adicional necessária', 'engine': 'dowhy', 'effect': 3.0403132151119188, 'dag': 'digraph { Z -> T; Z -> Y; T -> Y; }', 'version': '0.14', 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 3.924904}
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.898s
+
+OK
+NATIVE PYSINDY {'engine': 'pysindy', 'terms': ['1', 'x0', 'x1', 'x0^2', 'x0 x1', 'x1^2'], 'coefficients': [[0.0, 0.0], [-0.03999372530042639, 0.9999470164498372], [-0.9999464138222813, -0.03999347297764702], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]], 'equations': ['-0.040 x0 + -1.000 x1', ' 1.000 x0 + -0.040 x1'], 'rmse_test': 5.4922809501153935e-06, 'test_n': 251, 'limitation': 'Derivadas estimadas em treino e teste independentes; não valida previsão autônoma de trajetória.', 'version': '2.1.0', 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 0.957554}

@@ -1,0 +1,23 @@
+# R10 — encerramento da V1 operacional (21/12/2026)
+- V0.8.0-alpha.3 recuperável: CI 50720006582 (Windows + Linux aprovados), artefato Windows 17403809294 conferido, EXE 184.170.423 bytes, SHA-256 677aa403e65ce9e94053c8474d40779b4868ef9d3d0b30fa2075eff034796137. Recuperação em CI: upgrade, reinstalação, desinstalação e rollback para V0.7 com preservação do SQLite; PySR RMSE 0; PySINDy RMSE 5,49e-6; DoWhy efeito 3,0403132151 (verdade sintética 3).
+- V1: Crossref sob autorização explícita (somente texto da consulta); referência com DOI e registro persistente; triagem lexical em corpus declarado sem afirmação de ineditismo. Busca de memória local por termos, parecer metodológico automático, verificação integral do histórico SHA-256. Fila de no máximo oito tarefas científicas offline, interrompida em falha; sem código arbitrário.
+- Previsão AR de um passo (passado observado, escolha hiperparamétrica apenas no desenvolvimento); contrafactual SCM condicionado a hipóteses estruturais; comparação A/B de treinamento cumulativo com teste separado.
+- Atualizador: canal GitHub Releases fixo, HTTPS, versão estável, download por consentimento, tamanho/digest SHA-256 e limites, cópia SQLite; verificação automática opt-in. Não executa instaladores sem autorização. Integridade não é assinatura digital.
+- Gate de release V1: todos os testes Core/Science e GUI no mesmo commit, validação do binário instalado, rollback da 0.8, Linux offline e somente então publicação de ativos permanentes no repositório existente. Não publicar antes do sucesso.
+- Limites: 28 motores têm operação delimitada, não autonomia irrestrita; autenticação de autoria, certificação de programas vizinhos, validade científica independente, macOS/GPU não foram homologados. Esses itens são extensão posterior, não apresentados como entregues.
+
+## Evidência adicional real
+Consulta Crossref por API da aplicação e em binário Linux V1 congelado: cinco DOIs retornados, triagem por registros persistidos e auditoria de integridade OK. Logs R10-live-literature-api.json e R10-frozen-external.json.
+Segundo benchmark histórico: NOAA/GML Mauna Loa mensal (Xin Lan/NOAA-GML e Ralph Keeling/Scripps, fonte https://gml.noaa.gov/ccgg/trends/data.html). 576 meses 1974–2021, 432 desenvolvimento, 144 teste cronológico. RMSE AR ridge = 0,405468 ppm, persistência anterior = 1,348415 ppm, persistência sazonal 12 = 2,468313 ppm; previsão de um passo com valores passados observados, sem previsão futura ou atribuição causal. Dados de origem e SHA-256 registrados; resultado em logs/R10-noaa-benchmark.json.
+
+
+## Encerramento comprovado — V1.0.0
+Release estável oficial: https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/releases/tag/v1.0.0. Código validado: `e3f88d58dd71a327d5a4c37536f1d9b130bcdc60`. Nenhum código de produção alterado no registro final.
+- CI testes [50723449542](https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/actions/runs/50723449542): Science 67/67, Core Windows e Linux 64 aprovados e 3 skips esperados em cada; esses três casos nativos aprovados em Science.
+- CI GUI [50723449544](https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/actions/runs/50723449544): Chromium aprovado, 24 bancadas exercitadas, 39 capturas reais; inclui operações avançadas e atualização.
+- CI distribuição [50723449556](https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/actions/runs/50723449556): Windows, Linux e publicação aprovados. Upgrade de V0.8, backup, teste do executável instalado, reinstalação, desinstalação e rollback preservando hash do SQLite. Linux x64 offline validado.
+- Windows instalado: PySR 2.7.3 RMSE 0, PySINDy 2.1.0 RMSE 5,49228e-6, DoWhy 0.14 efeito 3,0403132151 (verdade sintética 3). Evidência no asset native-science-test.json. Resultados delimitados em referências sintéticas.
+- Canal real: V1 reconhecida como atualizada; versão anterior simulada 0.9.0 encontrou V1. Download do EXE oficial conferido por SHA-256, snapshot SQLite de teste criado; nenhuma execução do EXE no ambiente Linux. Instalação validada em CI Windows separadamente.
+- Windows: 184198718 bytes, SHA-256 `957a8d87386dc3d188744c5412ccb97502b8713054c6383c457ad4e08e1fbbdb`.
+- Linux: 40684656 bytes, SHA-256 `0e81a1cd98a8f6bddcb3106c3b01832d13d01f7f7579e447e867b290dcdf1805`.
+- Encerramento do escopo operacional V1: 24 bancadas e 28 operações motoras delimitadas; não equivale à autonomia científica ilimitada. Não homologados: PC independente/manual, macOS, GPU, certificação científica externa, assinatura digital e integração efetiva dos programas vizinhos. Auditoria jurídica de distribuição não concluída. Nenhuma rodada adicional obrigatória para o escopo V1.

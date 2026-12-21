@@ -1,0 +1,12 @@
+{
+  "nome": "MNEMOS",
+  "versao": "0.1.0",
+  "fonte": "windows-installer.yml",
+  "artefato": "MNEMOS-Windows-*",
+  "arquivos": [
+    "*.exe"
+  ],
+  "prerelease": false,
+  "observacao": "Versão interna do programa: 0.6.0.",
+  "revisao": 2
+}

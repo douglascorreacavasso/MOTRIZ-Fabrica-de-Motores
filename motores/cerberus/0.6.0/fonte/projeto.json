@@ -1,0 +1,22 @@
+{
+  "name": "CERBERUS Studio",
+  "version": "0.6.0",
+  "status": "candidate",
+  "modality": "desktop-local",
+  "target_platform": "Windows x64",
+  "tested_platform": "Linux",
+  "entry": "python -m cerberus.studio",
+  "portal": "index.html",
+  "source": "cerberus/",
+  "ui": "ui/",
+  "docs": "docs/",
+  "tests": "tests/",
+  "installer_recipe": "windows/",
+  "installer_available": false,
+  "repository_published": "candidate-branch",
+  "runner": "python -m cerberus.execution",
+  "runner_platform": "Linux x86_64 with namespaces and Debian-style system Python",
+  "repository": "douglascorreacavasso/DOCUMENTA-O-BASE",
+  "repository_path": "projetos/CERBERUS",
+  "branch": "cerberus/rodada-1-v060"
+}

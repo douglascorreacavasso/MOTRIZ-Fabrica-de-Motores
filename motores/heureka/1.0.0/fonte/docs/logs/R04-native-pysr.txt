@@ -1,0 +1,366 @@
+test_pysr (test_engines.Native.test_pysr) ...   Installing known registries into `~/.julia`
+       Added `General` registry to ~/.julia/registries
+   Resolving package versions...
+   Installed ForwardDiff ───────────────── v1.5.1
+   Installed MacroTools ────────────────── v0.5.17
+   Installed DataStructures ────────────── v0.19.7
+   Installed FillArrays ────────────────── v1.19.0
+   Installed Tricks ────────────────────── v0.1.13
+   Installed Adapt ─────────────────────── v4.8.1
+   Installed ConstructionBase ──────────── v1.6.1
+   Installed Optim ─────────────────────── v2.2.2
+   Installed AliasTables ───────────────── v1.1.3
+   Installed DiffResults ───────────────── v1.1.0
+   Installed micromamba_jll ────────────── v2.3.1+0
+   Installed ArrayInterface ────────────── v7.31.0
+   Installed SymbolicRegression ────────── v2.7.2
+   Installed OrderedCollections ────────── v2.0.3
+   Installed IteratorInterfaceExtensions ─ v1.0.0
+   Installed PositiveFactorizations ────── v0.2.4
+   Installed DataAPI ───────────────────── v1.16.0
+   Installed Statistics ────────────────── v1.11.5
+   Installed PrecompileTools ───────────── v1.4.0
+   Installed Compat ────────────────────── v4.18.1
+   Installed StatsBase ─────────────────── v0.34.14
+   Installed UnsafePointers ────────────── v1.0.0
+   Installed CommonSubexpressions ──────── v0.3.1
+   Installed MicroMamba ────────────────── v0.1.15
+   Installed DataValueInterfaces ───────── v1.0.0
+   Installed DispatchDoctor ────────────── v0.4.29
+   Installed CondaPkg ──────────────────── v0.2.38
+   Installed StatsAPI ──────────────────── v1.8.0
+   Installed ProgressMeter ─────────────── v1.11.0
+   Installed DynamicDiff ───────────────── v0.3.2
+   Installed NaNMath ───────────────────── v1.2.0
+   Installed StaticArraysCore ──────────── v1.4.5
+   Installed DiffRules ─────────────────── v1.18.1
+   Installed LogExpFunctions ───────────── v1.0.6
+   Installed ChainRulesCore ────────────── v1.27.0
+   Installed IrrationalConstants ───────── v0.2.7
+   Installed StructUtils ───────────────── v2.12.1
+   Installed DynamicQuantities ─────────── v1.14.0
+   Installed OpenSpecFun_jll ───────────── v0.5.6+0
+   Installed Interfaces ────────────────── v0.3.2
+   Installed JSON ──────────────────────── v1.13.4
+   Installed EnumX ─────────────────────── v1.0.7
+   Installed FiniteDiff ────────────────── v2.33.0
+   Installed Parsers ───────────────────── v3.0.6
+   Installed PtrArrays ─────────────────── v1.4.0
+   Installed Tables ────────────────────── v1.14.0
+   Installed SpecialFunctions ──────────── v2.9.2
+   Installed Setfield ──────────────────── v1.2.0
+   Installed LossFunctions ─────────────── v1.2.2
+   Installed InverseFunctions ──────────── v0.1.18
+   Installed Preferences ───────────────── v1.6.1
+   Installed Reexport ──────────────────── v1.2.2
+   Installed Missings ──────────────────── v1.2.1
+   Installed Scratch ───────────────────── v1.3.0
+   Installed ScientificTypesBase ───────── v3.1.0
+   Installed NLSolversBase ─────────────── v8.0.1
+   Installed DynamicExpressions ────────── v2.13.0
+   Installed pixi_jll ──────────────────── v0.84.2+0
+   Installed TestItems ─────────────────── v1.1.0
+   Installed JLLWrappers ───────────────── v1.8.0
+   Installed TableTraits ───────────────── v1.0.1
+   Installed ADTypes ───────────────────── v1.25.0
+   Installed SortingAlgorithms ─────────── v1.2.3
+   Installed LineSearches ──────────────── v7.8.2
+   Installed StatisticalTraits ─────────── v4.0.0
+   Installed PythonCall ────────────────── v0.9.36
+   Installed DocStringExtensions ───────── v0.10.2
+   Installed MLJModelInterface ─────────── v1.12.2
+   Installed DifferentiationInterface ──── v0.7.22
+  Installing 1 artifacts
+   Installed artifact OpenSpecFun 105.4 KiB
+    Updating `~/.julia/environments/pyjuliapkg/Project.toml`
+⌅ [6099a3de] + PythonCall v0.9.36
+⌅ [8254be44] + SymbolicRegression v2.7.2
+  [9e88b42a] ~ Serialization ⇒ v1.11.0
+  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.10+0
+    Updating `~/.julia/environments/pyjuliapkg/Manifest.toml`
+  [47edcb42] + ADTypes v1.25.0
+  [79e6a3ab] + Adapt v4.8.1
+  [66dad0bd] + AliasTables v1.1.3
+  [4fba245c] + ArrayInterface v7.31.0
+  [d360d2e6] + ChainRulesCore v1.27.0
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [34da2185] + Compat v4.18.1
+  [992eb4ea] + CondaPkg v0.2.38
+  [187b0558] + ConstructionBase v1.6.1
+  [9a962f9c] + DataAPI v1.16.0
+  [864edb3b] + DataStructures v0.19.7
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.18.1
+  [a0c0ee7d] + DifferentiationInterface v0.7.22
+  [8d63f2c5] + DispatchDoctor v0.4.29
+  [ffbed154] + DocStringExtensions v0.10.2
+  [7317a516] + DynamicDiff v0.3.2
+⌅ [a40a106e] + DynamicExpressions v2.13.0
+  [06fc5a27] + DynamicQuantities v1.14.0
+  [4e289a0a] + EnumX v1.0.7
+  [1a297f60] + FillArrays v1.19.0
+  [6a86dc24] + FiniteDiff v2.33.0
+  [f6369f11] + ForwardDiff v1.5.1
+  [85a1e053] + Interfaces v0.3.2
+  [3587e190] + InverseFunctions v0.1.18
+  [92d709cd] + IrrationalConstants v0.2.7
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.13.4
+  [d3d80556] + LineSearches v7.8.2
+  [2ab3a3ac] + LogExpFunctions v1.0.6
+  [30fc2ffe] + LossFunctions v1.2.2
+  [e80e1ace] + MLJModelInterface v1.12.2
+  [1914dd2f] + MacroTools v0.5.17
+  [0b3b1443] + MicroMamba v0.1.15
+  [e1d29d7a] + Missings v1.2.1
+  [d41bc354] + NLSolversBase v8.0.1
+  [77ba4419] + NaNMath v1.2.0
+⌅ [429524aa] + Optim v2.2.2
+  [bac558e1] + OrderedCollections v2.0.3
+  [69de0a69] + Parsers v3.0.6
+  [85a6dd25] + PositiveFactorizations v0.2.4
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+⌅ [92933f4c] + ProgressMeter v1.11.0
+  [43287f4e] + PtrArrays v1.4.0
+⌅ [6099a3de] + PythonCall v0.9.36
+  [189a3867] + Reexport v1.2.2
+  [30f210dd] + ScientificTypesBase v3.1.0
+  [6c6a2e73] + Scratch v1.3.0
+  [efcf1570] + Setfield v1.2.0
+  [a2af1166] + SortingAlgorithms v1.2.3
+  [276daf66] + SpecialFunctions v2.9.2
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [64bff920] + StatisticalTraits v4.0.0
+  [10745b16] + Statistics v1.11.5
+  [82ae8749] + StatsAPI v1.8.0
+  [2913bbd2] + StatsBase v0.34.14
+  [ec057cc2] + StructUtils v2.12.1
+⌅ [8254be44] + SymbolicRegression v2.7.2
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.14.0
+  [1c621080] + TestItems v1.1.0
+  [410a4b4d] + Tricks v0.1.13
+  [e17b2a0c] + UnsafePointers v1.0.0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [f8abcde7] + micromamba_jll v2.3.1+0
+  [4d7b5844] + pixi_jll v0.84.2+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [4af54fe1] + LazyArtifacts v1.11.0
+  [b27032c2] + LibCURL v1.0.0
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.13.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.13.0
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.0.0
+  [9e88b42a] ~ Serialization ⇒ v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.13.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [deac9b47] + LibCURL_jll v8.23.0+0
+  [e37daf67] + LibGit2_jll v1.9.7+0
+  [29816b5a] + LibSSH2_jll v1.11.104+0
+  [14a3606d] + MozillaCACerts_jll v2026.12.3
+  [4536629a] + OpenBLAS_jll v0.3.30+1
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.10+0
+  [efcefdf7] + PCRE2_jll v10.49.1+0
+  [bea87d4a] + SuiteSparse_jll v7.10.1+0
+  [83775a58] + Zlib_jll v1.4.0+0
+  [3161d3a3] + Zstd_jll v1.6.0+1
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.70.0+0
+  [3f19e933] + p7zip_jll v17.8.5+0
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+   0.3 s  ✓ Reexport
+   0.3 s  ✓ DataAPI
+   0.3 s  ✓ PositiveFactorizations
+   0.4 s  ✓ Interfaces
+   0.4 s  ✓ Adapt
+   0.4 s  ✓ TestItems
+   0.4 s  ✓ Statistics
+   0.5 s  ✓ ConstructionBase
+   0.5 s  ✓ Tricks
+   0.3 s  ✓ UnsafePointers
+   0.3 s  ✓ DataValueInterfaces
+   0.2 s  ✓ StatsAPI
+   0.4 s  ✓ StaticArraysCore
+   0.3 s  ✓ InverseFunctions
+   0.3 s  ✓ PtrArrays
+   0.3 s  ✓ EnumX
+   0.5 s  ✓ OrderedCollections
+   0.2 s  ✓ IteratorInterfaceExtensions
+   0.4 s  ✓ Scratch
+   0.4 s  ✓ Compat
+   1.2 s  ✓ IrrationalConstants
+   0.7 s  ✓ NaNMath
+   0.9 s  ✓ FillArrays
+   1.1 s  ✓ DocStringExtensions
+   1.2 s  ✓ ChainRulesCore
+   0.4 s  ✓ Missings
+   0.6 s  ✓ ScientificTypesBase
+   0.5 s  ✓ ArrayInterface
+   0.5 s  ✓ Adapt → AdaptSparseArraysExt
+   0.6 s  ✓ Statistics → SparseArraysExt
+   1.3 s  ✓ ProgressMeter
+   0.9 s  ✓ Preferences
+   0.3 s  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+   1.3 s  ✓ StructUtils
+   2.3 s  ✓ MacroTools
+   0.3 s  ✓ DiffResults
+   0.7 s  ✓ LossFunctions
+   0.2 s  ✓ TableTraits
+   0.4 s  ✓ InverseFunctions → InverseFunctionsDatesExt
+   0.4 s  ✓ AliasTables
+   0.3 s  ✓ Compat → CompatLinearAlgebraExt
+   0.3 s  ✓ FillArrays → FillArraysStatisticsExt
+   0.4 s  ✓ LogExpFunctions
+   0.2 s  ✓ ArrayInterface → ArrayInterfaceChainRulesCoreExt
+   0.6 s  ✓ JLLWrappers
+   0.4 s  ✓ StatisticalTraits
+   0.4 s  ✓ ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+   0.4 s  ✓ ArrayInterface → ArrayInterfaceFillArraysExt
+   0.6 s  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+   0.5 s  ✓ ArrayInterface → ArrayInterfaceSparseArraysExt
+   0.4 s  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+   0.5 s  ✓ PrecompileTools
+   1.0 s  ✓ NaNMath → ChainRulesCoreExt
+   0.5 s  ✓ CommonSubexpressions
+   0.6 s  ✓ FillArrays → FillArraysSparseArraysExt
+   0.5 s  ✓ LogExpFunctions → LogExpFunctionsInverseFunctionsExt
+   0.8 s  ✓ Setfield
+   1.7 s  ✓ DataStructures
+   0.7 s  ✓ OpenSpecFun_jll
+   1.3 s  ✓ DispatchDoctor
+   1.3 s  ✓ Tables
+   1.0 s  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+   0.4 s  ✓ FiniteDiff
+   1.1 s  ✓ pixi_jll
+   1.0 s  ✓ MLJModelInterface
+   0.4 s  ✓ SortingAlgorithms
+   0.9 s  ✓ ADTypes
+   0.4 s  ✓ StructUtils → StructUtilsTablesExt
+   0.3 s  ✓ ADTypes → ADTypesConstructionBaseExt
+   0.4 s  ✓ FiniteDiff → FiniteDiffSparseArraysExt
+   0.6 s  ✓ DispatchDoctor → DispatchDoctorChainRulesCoreExt
+   1.5 s  ✓ micromamba_jll
+   0.3 s  ✓ ADTypes → ADTypesChainRulesCoreExt
+ Downloading artifact: micromamba
+   1.0 s  ✓ DifferentiationInterface
+   0.4 s  ✓ DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+   0.4 s  ✓ DifferentiationInterface → DifferentiationInterfaceFiniteDiffExt
+   0.4 s  ✓ DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
+   1.5 s  ✓ StatsBase
+   2.1 s  ✓ SpecialFunctions
+   0.7 s  ✓ NLSolversBase
+   0.4 s  ✓ DiffRules
+   0.7 s  ✓ LineSearches
+   1.1 s  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+   4.3 s  ✓ DynamicQuantities
+   2.2 s  ✓ ForwardDiff
+   0.6 s  ✓ DynamicQuantities → DynamicQuantitiesLinearAlgebraExt
+   2.0 s  ✓ Optim
+   0.3 s  ✓ ArrayInterface → ArrayInterfaceForwardDiffExt
+   0.4 s  ✓ DifferentiationInterface → DifferentiationInterfaceForwardDiffExt
+   9.7 s  ✓ MicroMamba
+  11.7 s  ✓ DynamicExpressions
+  12.8 s  ✓ Parsers
+   0.3 s  ✓ DynamicExpressions → DynamicExpressionsDistributedExt
+   0.6 s  ✓ DynamicExpressions → DynamicExpressionsOptimExt
+   1.0 s  ✓ DynamicDiff
+   7.3 s  ✓ JSON
+   0.3 s  ✓ JSON → JSONSerializationExt
+ Downloading artifact: pixi
+  13.7 s  ✓ CondaPkg
+   8.1 s  ✓ PythonCall
+  37.7 s  ✓ SymbolicRegression
+   1.4 s  ✓ SymbolicRegression → SymbolicRegressionTablesExt
+   1.5 s  ✓ SymbolicRegression → SymbolicRegressionJSONExt
+   9.8 s  ✓ SymbolicRegression → SymbolicRegressionPythonCallExt
+  103 dependencies successfully precompiled in 65 seconds. 38 already precompiled.
+
+  2 dependencies had output during precompilation:
+┌ MicroMamba
+│  Downloading artifact: micromamba
+└  
+┌ CondaPkg
+│  Downloading artifact: pixi
+└  
+     Project No packages added to or removed from `~/.julia/environments/pyjuliapkg/Project.toml`
+    Manifest No packages added to or removed from `~/.julia/environments/pyjuliapkg/Manifest.toml`
+[juliapkg] Found dependencies: /home/agent/.local/lib/python3.12/site-packages/juliacall/juliapkg.json
+[juliapkg] Found dependencies: /home/agent/.local/lib/python3.12/site-packages/juliapkg/juliapkg.json
+[juliapkg] Found dependencies: /home/agent/.local/lib/python3.12/site-packages/pysr/juliapkg.json
+[juliapkg] Locating Julia ^1.10.3
+[juliapkg] Querying Julia versions from https://julialang-s3.julialang.org/bin/versions.json
+[juliapkg] WARNING: About to install Julia 1.13.5 to /home/agent/.julia/environments/pyjuliapkg/pyjuliapkg/install.
+[juliapkg]   If you use juliapkg in more than one environment, you are likely to
+[juliapkg]   have Julia installed in multiple locations. It is recommended to
+[juliapkg]   install JuliaUp (https://github.com/JuliaLang/juliaup) or Julia
+[juliapkg]   (https://julialang.org/downloads) yourself.
+[juliapkg] Downloading Julia from https://julialang-s3.julialang.org/bin/linux/x64/1.13/julia-1.13.5-linux-x86_64.tar.gz
+             downloaded 229.1 MB of 288.2 MB
+             download complete
+[juliapkg] Verifying download
+[juliapkg] Installing Julia 1.13.5 to /home/agent/.julia/environments/pyjuliapkg/pyjuliapkg/install
+[juliapkg] Using Julia 1.13.5 at /home/agent/.julia/environments/pyjuliapkg/pyjuliapkg/install/bin/julia
+[juliapkg] Finding libjulia and bindir:
+           | using Libdl
+           | print(abspath(Libdl.dlpath("libjulia")), '\0', Sys.BINDIR)
+[juliapkg] Using Julia project at /home/agent/.julia/environments/pyjuliapkg
+[juliapkg] Writing Project.toml:
+           | [deps]
+           | PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
+           | OpenSSL_jll = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
+           | SymbolicRegression = "8254be44-1295-4e6a-a16d-46603ac705cb"
+           | Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+           | 
+           | [compat]
+           | PythonCall = "=0.9.36"
+           | OpenSSL_jll = "3.0.0 - 3.5"
+           | SymbolicRegression = "~2.7.2"
+           | Serialization = "^1"
+           | 
+           | [preferences.SymbolicRegression]
+           | precompile_float64 = false
+[juliapkg] Installing packages:
+           | import Pkg
+           | Pkg.Registry.update()
+           | Pkg.add([
+           |   Pkg.PackageSpec(name="PythonCall", uuid="6099a3de-0909-46bc-b1f4-468b9a2dfc0d"),
+           |   Pkg.PackageSpec(name="OpenSSL_jll", uuid="458c3c95-2e84-50aa-8efc-19380b2a3a95"),
+           |   Pkg.PackageSpec(name="SymbolicRegression", uuid="8254be44-1295-4e6a-a16d-46603ac705cb"),
+           |   Pkg.PackageSpec(name="Serialization", uuid="9e88b42a-f829-5b0c-bbe9-9e923198166b"),
+           | ])
+           | Pkg.resolve()
+           | Pkg.precompile()
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 141.631s
+
+OK
+NATIVE PYSR {'engine': 'pysr', 'equation': 'x0 + x0 + x0 + 2.0', 'rmse_test': 0.0, 'test_n': 20, 'test_predictions': [5.11392405063291, 5.265822784810126, 5.417721518987341, 5.569620253164557, 5.7215189873417724, 5.873417721518987, 6.025316455696203, 6.177215189873417, 6.329113924050633, 6.481012658227848, 6.632911392405063, 6.784810126582279, 6.936708860759493, 7.088607594936709, 7.240506329113924, 7.392405063291139, 7.544303797468355, 7.69620253164557, 7.848101265822784, 8.0], 'limitation': 'Busca limitada aos operadores configurados; teste reservado.', 'version': '2.7.3', 'requested_mode': 'native', 'fallback_reason': None, 'elapsed_seconds': 141.624058}

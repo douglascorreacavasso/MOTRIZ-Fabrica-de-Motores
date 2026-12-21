@@ -18,7 +18,8 @@ def _py(fp):
         elif isinstance(n, ast.ImportFrom) and n.module: imps.add(n.module.split(".")[0])
     for n in t.body:
         if isinstance(n, ast.FunctionDef) and not n.name.startswith("_"):
-            funcs.append({"nome": n.name, "args": [a.arg for a in n.args.args if a.arg != "self"], "doc": (ast.get_docstring(n) or "")[:160]})
+            ar = [a.arg for a in n.args.args if a.arg != "self"]; nd = len(n.args.defaults)
+            funcs.append({"nome": n.name, "args": ar, "opcionais": ar[len(ar) - nd:] if nd else [], "doc": (ast.get_docstring(n) or "")[:160]})
         elif isinstance(n, ast.ClassDef) and not n.name.startswith("_"):
             ms = [m.name for m in n.body if isinstance(m, ast.FunctionDef) and not m.name.startswith("_")]
             classes.append({"nome": n.name, "metodos": ms[:12], "doc": (ast.get_docstring(n) or "")[:160]})
@@ -60,8 +61,11 @@ def varrer_programa(raiz, limite_s=90):
     return {"modulos": mods, "segundos": round(time.time() - t0, 1), "total": len(mods)}
 def candidatos(varredura, maximo=5):
     return [m for m in varredura["modulos"] if m["nota"] >= 2.5][:maximo]
+EFEITO = re.compile(r"^(install|uninstall|update|upgrade|write|save|salvar|grava|delete|remove|apaga|dump|set_|run$|main$|launch|download|upload|send|envia|open|close|exit|record|log|print|serve|start|stop|cli)", re.I)
 def _funcao_principal(m):
-    fs = sorted(m["funcoes"], key=lambda f: (-bool(DICA.search(f["nome"])), -len(f["args"]) if f["args"] else 5))
+    """Escolhe a função que mais parece o 'executar' do motor: nome de motor/análise e com entradas; evita funções com efeito colateral (instalar, gravar, apagar…)."""
+    fs = [f for f in m["funcoes"] if not EFEITO.search(f["nome"])] or []
+    fs = sorted(fs, key=lambda f: (-bool(DICA.search(f["nome"])), -(1 <= len(f["args"]) <= 4), -len(f["args"])))
     return fs[0] if fs else None
 def extrair(programa, raiz_programa, modulo, raiz_motores, banco=None):
     base = os.path.splitext(os.path.basename(modulo["arquivo"]))[0]
@@ -75,7 +79,7 @@ def extrair(programa, raiz_programa, modulo, raiz_motores, banco=None):
     c = {"nome": nome, "versao": "0.1.0", "categoria": conc[0], "origem": "extraido", "programa": programa,
          "arquivo_original": modulo["arquivo"], "linguagem": modulo["lingua"],
          "descricao": (modulo["doc"] or f"Módulo {modulo['arquivo']} do programa {programa}, extraído como motor candidato.")[:300],
-         "entradas": [{"nome": a, "tipo": "qualquer", "obrigatorio": True} for a in (fp["args"] if fp else [])],
+         "entradas": [{"nome": a, "tipo": "qualquer", "obrigatorio": a not in fp.get("opcionais", [])} for a in (fp["args"] if fp else [])],
          "saidas": [{"nome": "resultado", "tipo": "qualquer"}], "parametros": [],
          "capacidades": [f["nome"] for f in modulo["funcoes"]][:15] + [k["nome"] for k in modulo["classes"]][:10],
          "funcao_principal": fp["nome"] if fp else None, "dependencias": modulo["imports"][:20],
@@ -88,21 +92,30 @@ def extrair(programa, raiz_programa, modulo, raiz_motores, banco=None):
         banco.liga(mm, banco.no("conceito", conc[0], None, 0.2), "é_do_conceito")
         for f in modulo["funcoes"][:10]: banco.liga(mm, banco.no("capacidade", f["nome"], None, 0.05), "oferece", 0.2)
     return sl, c
+def _alvo_import(pasta, arquivo_original):
+    """Acha o arquivo dentro de fonte/ e devolve (pasta para o sys.path, nome do módulo com pontos) respeitando pacotes."""
+    fonte = os.path.join(pasta, "fonte"); fp = os.path.join(fonte, arquivo_original)
+    if not os.path.exists(fp): fp = os.path.join(fonte, os.path.basename(arquivo_original))
+    partes = [os.path.splitext(os.path.basename(fp))[0]]; d = os.path.dirname(fp)
+    while os.path.exists(os.path.join(d, "__init__.py")) and os.path.normpath(d) != os.path.normpath(fonte):
+        partes.insert(0, os.path.basename(d)); d = os.path.dirname(d)
+    return os.path.relpath(d, pasta).replace("\\", "/"), ".".join(partes)
 def gerar_adaptador(pasta):
-    """Cria motor.py que chama a função principal do módulo extraído (só Python). Roda isolado nas provas."""
+    """Cria motor.py que chama a função principal do módulo (extraído ou código real importado; só Python). Roda isolado nas provas."""
     c = C.ler(pasta)
     if c.get("linguagem") != "Python" or not c.get("funcao_principal"):
         return False, "adaptador automático só para módulo Python com função pública"
-    mod = os.path.splitext(os.path.basename(c["arquivo_original"]))[0]
-    code = f'''"""Adaptador gerado pelo MOTRIZ: expõe {c["funcao_principal"]}() de {c["arquivo_original"]} ({c["programa"]}) como motor."""
+    raiz_rel, mod = _alvo_import(pasta, c["arquivo_original"])
+    code = f'''"""Adaptador gerado pelo MOTRIZ: expõe {c["funcao_principal"]}() de {c["arquivo_original"]} ({c.get("programa") or c["nome"]}) como motor."""
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonte"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *{raiz_rel.split("/")!r}))
 def executar(entrada, parametros=None):
     if not isinstance(entrada, dict): return {{"erro": "entrada precisa ser um objeto"}}
-    faltam = [k for k in {[e["nome"] for e in c["entradas"]]!r} if entrada.get(k) is None]
+    faltam = [k for k in {[e["nome"] for e in c["entradas"] if e.get("obrigatorio", True)]!r} if entrada.get(k) is None]
     if faltam: return {{"erro": "faltam entradas: " + ", ".join(faltam)}}
     try:
-        import {mod} as alvo
+        import importlib
+        alvo = importlib.import_module({mod!r})
         return {{"resultado": alvo.{c["funcao_principal"]}(**entrada)}}
     except Exception as x:
         return {{"erro": f"{{type(x).__name__}}: {{x}}"}}

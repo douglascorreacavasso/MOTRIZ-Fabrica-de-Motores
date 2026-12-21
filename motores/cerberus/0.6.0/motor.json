@@ -1,0 +1,284 @@
+{
+  "nome": "CERBERUS",
+  "versao": "0.6.0",
+  "categoria": "validacao",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@cerberus/rodada-1-v060/projetos/CERBERUS",
+  "descricao": "Validação universal: provas, regressão e evidência.",
+  "linguagem": "Python",
+  "arquivos_fonte": 58,
+  "linhas_fonte": 1704,
+  "modulos": [
+    {
+      "arquivo": "cerberus/core.py",
+      "nota": 5.8,
+      "linhas": 135,
+      "funcoes": [
+        "now",
+        "dump",
+        "load",
+        "sha",
+        "strict_json",
+        "snapshot",
+        "compare",
+        "result",
+        "gate",
+        "stress"
+      ],
+      "classes": [
+        "Store"
+      ]
+    },
+    {
+      "arquivo": "cerberus/validators.py",
+      "nota": 2.8,
+      "linhas": 172,
+      "funcoes": [
+        "file_bytes",
+        "document",
+        "row",
+        "pending",
+        "report",
+        "contract",
+        "openapi",
+        "metrics",
+        "persistence",
+        "mesh"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "cerberus/execution.py",
+      "nota": 1.0,
+      "linhas": 212,
+      "funcoes": [
+        "canonical",
+        "run_python",
+        "main"
+      ],
+      "classes": [
+        "RegressionStore"
+      ]
+    },
+    {
+      "arquivo": "cerberus/extra_checks.py",
+      "nota": 0.8,
+      "linhas": 86,
+      "funcoes": [
+        "sbom",
+        "ai_eval",
+        "stability",
+        "ptsa_check"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "cerberus/votra_campaign.py",
+      "nota": 0.8,
+      "linhas": 99,
+      "funcoes": [
+        "expected",
+        "fixed_cases",
+        "run",
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "cerberus/ptsa.py",
+      "nota": 0.6,
+      "linhas": 73,
+      "funcoes": [
+        "read_limited",
+        "evaluate",
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "cerberus/studio.py",
+      "nota": 0.4,
+      "linhas": 72,
+      "funcoes": [
+        "serve",
+        "main"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "examples/ecosystem/votra_timebase.py",
+      "nota": 0.4,
+      "linhas": 48,
+      "funcoes": [],
+      "classes": [
+        "FrameClock"
+      ]
+    },
+    {
+      "arquivo": "cerberus/geometry.py",
+      "nota": 0.2,
+      "linhas": 44,
+      "funcoes": [
+        "transverse_crossings"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "ui/app.js",
+      "nota": -1.6,
+      "linhas": 20,
+      "funcoes": [
+        "getPlan",
+        "nav",
+        "motors",
+        "render",
+        "vals",
+        "save",
+        "download",
+        "api",
+        "compareImages",
+        "junit"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "launch_studio.py",
+      "nota": -2.0,
+      "linhas": 3,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "launch.py",
+      "nota": -2.0,
+      "linhas": 3,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "cerberus/catalog.py",
+      "nota": -2.0,
+      "linhas": 2,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "cerberus/__init__.py",
+      "nota": -2.0,
+      "linhas": 3,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "ui/banks.py",
+      "nota": -2.0,
+      "linhas": 30,
+      "funcoes": [],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "cerberus/core.py",
+  "funcao_principal": "audit",
+  "entradas": [
+    {
+      "nome": "root",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "policy",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "baseline",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ai_eval",
+    "canonical",
+    "contract",
+    "document",
+    "dump",
+    "evaluate",
+    "expected",
+    "file_bytes",
+    "fixed_cases",
+    "load",
+    "main",
+    "now",
+    "pending",
+    "ptsa_check",
+    "read_limited",
+    "report",
+    "row",
+    "run",
+    "run_python",
+    "sbom",
+    "serve",
+    "sha",
+    "snapshot",
+    "stability",
+    "strict_json"
+  ],
+  "dependencias": [
+    "__future__",
+    "argparse",
+    "ast",
+    "catalog",
+    "cerberus",
+    "collections",
+    "core",
+    "ctypes",
+    "datetime",
+    "execution",
+    "extra_checks",
+    "geometry",
+    "gui",
+    "hashlib",
+    "html",
+    "http",
+    "hypothesis",
+    "importlib",
+    "io",
+    "itertools",
+    "json",
+    "jsonschema",
+    "math",
+    "numpy",
+    "os",
+    "pathlib",
+    "platform",
+    "ptsa",
+    "queue",
+    "random"
+  ],
+  "consumidores": [
+    "MOTRIZ (Banco de Provas)"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "62 passed, 8 skipped in 3.69s",
+    "aprovados": 62,
+    "falhas": 0,
+    "pulados": 8,
+    "quando": "2026-12-21 22:03"
+  },
+  "observacao_importacao": "suíte completa precisa de jsonschema>=4.18",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@cerberus/rodada-1-v060/projetos/CERBERUS",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

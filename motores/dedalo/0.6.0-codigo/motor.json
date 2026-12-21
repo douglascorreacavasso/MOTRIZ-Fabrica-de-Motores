@@ -1,0 +1,151 @@
+{
+  "nome": "DÉDALO",
+  "versao": "0.6.0-codigo",
+  "categoria": "robotica",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@dev/dedalo-v060/projetos-em-preparacao/DEDALO/v0.6.0",
+  "descricao": "Engenharia robótica evolutiva: corpos, articulações e locomoção.",
+  "linguagem": "Python",
+  "arquivos_fonte": 15,
+  "linhas_fonte": 539,
+  "modulos": [
+    {
+      "arquivo": "delta/dedalo/advanced.py",
+      "nota": 2.6,
+      "linhas": 186,
+      "funcoes": [
+        "chain",
+        "endpoint",
+        "solve3",
+        "ik",
+        "point_segment",
+        "segment_distance",
+        "clearance",
+        "interval_ccd",
+        "linear_ccd",
+        "capsule"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "delta/dedalo/mujoco_adapter.py",
+      "nota": 0.4,
+      "linhas": 42,
+      "funcoes": [
+        "run",
+        "check_topology"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "delta/dedalo/__init__.py",
+      "nota": -2.0,
+      "linhas": 2,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "delta/dedalo/ui.py",
+      "nota": -4.4,
+      "linhas": 182,
+      "funcoes": [
+        "launch"
+      ],
+      "classes": [
+        "App"
+      ]
+    },
+    {
+      "arquivo": "delta/dedalo/advanced_ui.py",
+      "nota": -4.6,
+      "linhas": 57,
+      "funcoes": [],
+      "classes": [
+        "AdvancedUI"
+      ]
+    }
+  ],
+  "arquivo_original": "delta/dedalo/advanced.py",
+  "funcao_principal": "segment_distance",
+  "entradas": [
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "c",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "chain",
+    "check_topology",
+    "endpoint",
+    "ik",
+    "launch",
+    "point_segment",
+    "run",
+    "segment_distance",
+    "solve3"
+  ],
+  "dependencias": [
+    "advanced_ui",
+    "assembly",
+    "assembly_ui",
+    "core",
+    "dataclasses",
+    "importlib",
+    "json",
+    "kinematics_ui",
+    "math",
+    "mujoco",
+    "pathlib",
+    "queue",
+    "random",
+    "threading",
+    "tkinter",
+    "topology",
+    "topology_ui"
+  ],
+  "consumidores": [
+    "ROBOFICINA",
+    "XODÓ",
+    "Mesa 3D",
+    "CAIN Lab"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "1 error in 0.13s",
+    "aprovados": 0,
+    "falhas": 1,
+    "pulados": 0,
+    "quando": "2026-12-21 22:03"
+  },
+  "observacao_importacao": "é só o DELTA sobre a v0.5.0 local: não roda sozinho (faltam topology/kinematics)",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@dev/dedalo-v060/projetos-em-preparacao/DEDALO/v0.6.0",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

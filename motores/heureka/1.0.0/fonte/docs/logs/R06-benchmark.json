@@ -1,0 +1,139 @@
+{
+  "historical_sunspots": {
+    "train_n": 231,
+    "validation_start": 173,
+    "test_n": 78,
+    "lag": 5,
+    "penalty": 10.0,
+    "validation_rmse": 11.90107821272285,
+    "rmse": {
+      "AR_ridge": 22.84738760601671,
+      "persistencia": 31.78195746823692,
+      "media_treino": 56.846090264598104
+    },
+    "beats_persistence": true,
+    "limitation": "Previsão histórica de um passo, valores passados observados; sem previsão multi-passo ou causalidade.",
+    "first_year": 1700,
+    "last_year": 2008,
+    "test_first_year": 1931,
+    "sha256": "c2c48cbebe31d19fa231add574fc854a12c43e5cd8076f654068547b50b25830"
+  },
+  "synthetic_noise": [
+    {
+      "noise_std": 0.0,
+      "seed": 2,
+      "raw_truth_rmse": 2.0228634955604815e-05,
+      "smoothed_truth_rmse": 0.0012802299754249822
+    },
+    {
+      "noise_std": 0.0,
+      "seed": 7,
+      "raw_truth_rmse": 2.0228634955604815e-05,
+      "smoothed_truth_rmse": 0.0012802299754249822
+    },
+    {
+      "noise_std": 0.0,
+      "seed": 42,
+      "raw_truth_rmse": 2.0228634955604815e-05,
+      "smoothed_truth_rmse": 0.0012802299754249822
+    },
+    {
+      "noise_std": 0.002,
+      "seed": 2,
+      "raw_truth_rmse": 0.002212229484674577,
+      "smoothed_truth_rmse": 0.0013660676099434112
+    },
+    {
+      "noise_std": 0.002,
+      "seed": 7,
+      "raw_truth_rmse": 0.0004646401566067864,
+      "smoothed_truth_rmse": 0.001258981759294144
+    },
+    {
+      "noise_std": 0.002,
+      "seed": 42,
+      "raw_truth_rmse": 0.0024600643204624358,
+      "smoothed_truth_rmse": 0.0013162889868415556
+    },
+    {
+      "noise_std": 0.01,
+      "seed": 2,
+      "raw_truth_rmse": 0.010579012850715485,
+      "smoothed_truth_rmse": 0.002378299676256617
+    },
+    {
+      "noise_std": 0.01,
+      "seed": 7,
+      "raw_truth_rmse": 0.0025514474082651175,
+      "smoothed_truth_rmse": 0.0016805829360284567
+    },
+    {
+      "noise_std": 0.01,
+      "seed": 42,
+      "raw_truth_rmse": 0.012717511601621895,
+      "smoothed_truth_rmse": 0.0030094510111199663
+    },
+    {
+      "noise_std": 0.03,
+      "seed": 2,
+      "raw_truth_rmse": 0.03097237495408285,
+      "smoothed_truth_rmse": 0.006374164878582147
+    },
+    {
+      "noise_std": 0.03,
+      "seed": 7,
+      "raw_truth_rmse": 0.010667852909861468,
+      "smoothed_truth_rmse": 0.003804652942680675
+    },
+    {
+      "noise_std": 0.03,
+      "seed": 42,
+      "raw_truth_rmse": 0.0401381314318341,
+      "smoothed_truth_rmse": 0.007838118293483173
+    }
+  ],
+  "synthetic_causality": [
+    {
+      "truth": 0.0,
+      "seed": 2,
+      "adjusted": 0.00048158428776590156,
+      "unadjusted": 0.9976108166715225
+    },
+    {
+      "truth": 0.0,
+      "seed": 7,
+      "adjusted": 0.008938239659379343,
+      "unadjusted": 1.000303478403387
+    },
+    {
+      "truth": 0.0,
+      "seed": 42,
+      "adjusted": 0.04497308235957953,
+      "unadjusted": 1.024902998969918
+    },
+    {
+      "truth": 3.0,
+      "seed": 2,
+      "adjusted": 3.000481584287768,
+      "unadjusted": 3.9976108166715236
+    },
+    {
+      "truth": 3.0,
+      "seed": 7,
+      "adjusted": 3.0089382396593787,
+      "unadjusted": 4.000303478403387
+    },
+    {
+      "truth": 3.0,
+      "seed": 42,
+      "adjusted": 3.044973082359578,
+      "unadjusted": 4.024902998969916
+    }
+  ],
+  "stress": {
+    "n": 100000,
+    "rmse_test": 1.0005321027960391e-15,
+    "wall_seconds": 0.26913260800006356
+  },
+  "limitation": "Benchmarks internos de escopo limitado. Não certificam descoberta científica autônoma."
+}

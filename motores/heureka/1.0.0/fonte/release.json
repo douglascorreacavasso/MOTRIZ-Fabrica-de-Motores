@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "commit": "e3f88d58dd71a327d5a4c37536f1d9b130bcdc60",
+  "ci_run": 50723449556,
+  "scope": "V1 bounded research operations; not independent scientific certification",
+  "assets": {
+    "Instalar_Windows.exe": {
+      "sha256": "957a8d87386dc3d188744c5412ccb97502b8713054c6383c457ad4e08e1fbbdb",
+      "bytes": 184198718,
+      "url": "https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/releases/download/v1.0.0/Instalar_Windows.exe"
+    },
+    "HEUREKA-linux-candidate.tar.gz": {
+      "sha256": "0e81a1cd98a8f6bddcb3106c3b01832d13d01f7f7579e447e867b290dcdf1805",
+      "bytes": 40684656,
+      "url": "https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/releases/download/v1.0.0/HEUREKA-linux-candidate.tar.gz"
+    }
+  },
+  "status": "stable_published",
+  "release_url": "https://github.com/douglascorreacavasso/HEUREKA-Motor-de-Descoberta-Cient-fica/releases/tag/v1.0.0",
+  "validation_scope": "CI Windows x64, Linux x64, Science e Chromium; métodos delimitados, sem certificação científica independente",
+  "tests_ci_run": 50723449542,
+  "gui_ci_run": 50723449544,
+  "limitations": [
+    "Windows: PySR pode baixar Julia no primeiro uso; sem assinatura digital",
+    "Linux x64: NumPy offline",
+    "macOS/GPU e teste manual em PC independente não homologados",
+    "Integrações por contrato, sem certificação dos programas vizinhos"
+  ]
+}

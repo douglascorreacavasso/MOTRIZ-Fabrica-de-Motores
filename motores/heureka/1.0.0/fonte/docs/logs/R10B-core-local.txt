@@ -1,0 +1,80 @@
+test_causal (test_benches.Benches.test_causal) ... ok
+test_dynamic (test_benches.Benches.test_dynamic) ... ok
+test_experiment (test_benches.Benches.test_experiment) ... ok
+test_math (test_benches.Benches.test_math) ... ok
+test_refutation (test_benches.Benches.test_refutation) ... ok
+test_stats (test_benches.Benches.test_stats) ... ok
+test_invalid (test_core.CoreTests.test_invalid) ... ok
+test_persistence (test_core.CoreTests.test_persistence) ... ok
+test_ranking (test_core.CoreTests.test_ranking) ... ok
+test_dowhy (test_engines.Native.test_dowhy) ... skipped 'native suite opt-in'
+test_pysindy (test_engines.Native.test_pysindy) ... skipped 'native suite opt-in'
+test_pysr (test_engines.Native.test_pysr) ... skipped 'native suite opt-in'
+test_bad_time (test_engines.Routing.test_bad_time) ... ok
+test_failure (test_engines.Routing.test_failure) ... ok
+test_fallback_causal (test_engines.Routing.test_fallback_causal) ... ok
+test_fallback_dynamics (test_engines.Routing.test_fallback_dynamics) ... ok
+test_fallback_math (test_engines.Routing.test_fallback_math) ... ok
+test_missing (test_engines.Routing.test_missing) ... ok
+test_no_causal_without_dag (test_engines.Routing.test_no_causal_without_dag) ... ok
+test_no_leakage (test_engines.Routing.test_no_leakage) ... ok
+test_no_masking (test_engines.Routing.test_no_masking) ... ok
+test_numeric_lexemes_survive_browser_roundtrip (test_exchange.ExchangeTests.test_numeric_lexemes_survive_browser_roundtrip) ... ok
+test_reject_unknown_source (test_exchange.ExchangeTests.test_reject_unknown_source) ... ok
+test_roundtrip_and_tamper (test_exchange.ExchangeTests.test_roundtrip_and_tamper) ... ok
+test_workspace (test_exchange.ExchangeTests.test_workspace) ... ok
+test_availability (test_experiments.ExperimentTests.test_availability) ... ok
+test_invalid (test_experiments.ExperimentTests.test_invalid) ... ok
+test_known_linear (test_experiments.ExperimentTests.test_known_linear) ... ok
+test_no_leakage (test_experiments.ExperimentTests.test_no_leakage) ... ok
+test_null (test_experiments.ExperimentTests.test_null) ... ok
+test_batch_and_audit (test_frontier.FrontierTests.test_batch_and_audit) ... ok
+test_counterfactual_known_scm (test_frontier.FrontierTests.test_counterfactual_known_scm) ... ok
+test_cumulative_ab_and_holdout (test_frontier.FrontierTests.test_cumulative_ab_and_holdout) ... ok
+test_curiosity_bounded (test_frontier.FrontierTests.test_curiosity_bounded) ... ok
+test_literature_consent_and_parse (test_frontier.FrontierTests.test_literature_consent_and_parse) ... ok
+test_memory_and_method_review (test_frontier.FrontierTests.test_memory_and_method_review) ... ok
+test_novelty_is_triage_only (test_frontier.FrontierTests.test_novelty_is_triage_only) ... ok
+test_temporal_no_leakage_and_gap (test_frontier.FrontierTests.test_temporal_no_leakage_and_gap) ... ok
+test_counterexamples (test_methods.ScientificMethods.test_counterexamples) ... ok
+test_optimize (test_methods.ScientificMethods.test_optimize) ... ok
+test_optimize_reject_extrapolation (test_methods.ScientificMethods.test_optimize_reject_extrapolation) ... ok
+test_questions_extrapolation (test_methods.ScientificMethods.test_questions_extrapolation) ... ok
+test_uncertainty (test_methods.ScientificMethods.test_uncertainty) ... ok
+test_uncertainty_assumptions (test_methods.ScientificMethods.test_uncertainty_assumptions) ... ok
+test_workspace_methods (test_methods.ScientificMethods.test_workspace_methods) ... ok
+test_error_not_fallback (test_native_runtime.RuntimeProtocol.test_error_not_fallback) ... ok
+test_invalid_protocol (test_native_runtime.RuntimeProtocol.test_invalid_protocol) ... ok
+test_manifest_missing (test_native_runtime.RuntimeProtocol.test_manifest_missing) ... ok
+test_missing_result (test_native_runtime.RuntimeProtocol.test_missing_result) ... ok
+test_probe_transport (test_native_runtime.RuntimeProtocol.test_probe_transport) ... ok
+test_timeout (test_native_runtime.RuntimeProtocol.test_timeout) ... ok
+test_backup_restore (test_recovery.RecoveryTests.test_backup_restore) ... ok
+test_channel_download_and_tamper (test_updater.UpdateTests.test_channel_download_and_tamper) ... ok
+test_integrity_check_only (test_updater.UpdateTests.test_integrity_check_only) ... ok
+test_stage_update_and_preserve_database (test_updater.UpdateTests.test_stage_update_and_preserve_database) ... ok
+test_causal_null_confounding (test_validation.ValidationTests.test_causal_null_confounding) ... ok
+test_no_tuning_leak (test_validation.ValidationTests.test_no_tuning_leak) ... ok
+test_noise_comparison (test_validation.ValidationTests.test_noise_comparison) ... ok
+test_real_historical (test_validation.ValidationTests.test_real_historical) ... ok
+test_smoothing_polynomial (test_validation.ValidationTests.test_smoothing_polynomial) ... ok
+test_stress (test_validation.ValidationTests.test_stress) ... ok
+test_window_validation (test_validation.ValidationTests.test_window_validation) ... ok
+test_all_connected (test_workspace.WorkspaceTests.test_all_connected) ... ok
+test_database_reopen (test_workspace.WorkspaceTests.test_database_reopen) ... ok
+test_failure_evidence (test_workspace.WorkspaceTests.test_failure_evidence) ... ok
+test_server (test_workspace.WorkspaceTests.test_server) ... 127.0.0.1 - - [21/Dec/2026 00:45:57] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 00:45:57] "GET /api/history HTTP/1.1" 403 -
+127.0.0.1 - - [21/Dec/2026 00:45:57] "POST /api/run HTTP/1.1" 403 -
+127.0.0.1 - - [21/Dec/2026 00:45:57] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 00:45:57] "GET /api/evidence/40762dd762d151f0a7b604f44f9a873f33fa1aa5feeab6c42e21d7b0f66fb2a3 HTTP/1.1" 200 -
+ok
+test_unsupported (test_workspace.WorkspaceTests.test_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 67 tests in 1.232s
+
+OK (skipped=3)
+CAUSAL {'engine': 'numpy-OLS', 'effect': 2.9743902807318743, 'limitation': 'Ajuste condicionado a confundidores medidos e pressupostos causais explícitos.'}
+LOTKA {'engine': 'numpy-library', 'terms': ['1', 'x', 'y', 'x²', 'xy', 'y²'], 'coefficients': [[-2.4225662397419815e-15, -7.038092321125739e-16], [1.5000000000000002, -1.9984014443252818e-15], [-9.488877953409993e-17, -2.9999999999999996], [2.02047318144115e-16, -8.166330928901963e-16], [-1.0000000000000007, 1.000000000000002], [6.848995739503862e-17, -3.069317524812497e-17]]}
+FREE FALL {'engine': 'numpy-polynomial', 'coefficients': [20.000000000000018, 1.999999999999995, -4.905000000000008]}

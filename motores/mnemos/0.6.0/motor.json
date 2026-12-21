@@ -1,0 +1,204 @@
+{
+  "nome": "MNEMOS",
+  "versao": "0.6.0",
+  "categoria": "memoria",
+  "origem": "codigo_importado",
+  "fonte": "MNEMOS — Motor de Aprendizado Contínuo@main",
+  "descricao": "Aprendizado contínuo: memória por projeto, drift e transferência.",
+  "linguagem": "Python",
+  "arquivos_fonte": 41,
+  "linhas_fonte": 846,
+  "modulos": [
+    {
+      "arquivo": "mnemos/core.py",
+      "nota": 6.8,
+      "linhas": 154,
+      "funcoes": [
+        "now",
+        "dump",
+        "digest",
+        "identifier",
+        "features",
+        "learner"
+      ],
+      "classes": [
+        "SGD",
+        "River",
+        "SklearnOnline",
+        "Engine"
+      ]
+    },
+    {
+      "arquivo": "mnemos/validated.py",
+      "nota": 0.4,
+      "linhas": 87,
+      "funcoes": [],
+      "classes": [
+        "ValidatedEngine"
+      ]
+    },
+    {
+      "arquivo": "mnemos/webstudio.py",
+      "nota": 0.4,
+      "linhas": 75,
+      "funcoes": [
+        "server",
+        "launch"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "mnemos/governance.py",
+      "nota": 0.4,
+      "linhas": 127,
+      "funcoes": [],
+      "classes": [
+        "GovernedEngine"
+      ]
+    },
+    {
+      "arquivo": "mnemos/continuous.py",
+      "nota": 0.4,
+      "linhas": 102,
+      "funcoes": [],
+      "classes": [
+        "ContinuousEngine"
+      ]
+    },
+    {
+      "arquivo": "mnemos/quarantine.py",
+      "nota": 0.4,
+      "linhas": 74,
+      "funcoes": [],
+      "classes": [
+        "ReviewedEngine"
+      ]
+    },
+    {
+      "arquivo": "mnemos/demo.py",
+      "nota": -1.8,
+      "linhas": 11,
+      "funcoes": [
+        "seed"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "launch.py",
+      "nota": -2.0,
+      "linhas": 6,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "mnemos/__init__.py",
+      "nota": -2.0,
+      "linhas": 3,
+      "funcoes": [],
+      "classes": []
+    },
+    {
+      "arquivo": "mnemos/web/app.js",
+      "nota": -2.8,
+      "linhas": 29,
+      "funcoes": [
+        "api",
+        "notice",
+        "refresh",
+        "run",
+        "graph",
+        "render"
+      ],
+      "classes": []
+    },
+    {
+      "arquivo": "mnemos/__main__.py",
+      "nota": -3.8,
+      "linhas": 13,
+      "funcoes": [
+        "main"
+      ],
+      "classes": []
+    }
+  ],
+  "arquivo_original": "mnemos/core.py",
+  "funcao_principal": "digest",
+  "entradas": [
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "digest",
+    "dump",
+    "features",
+    "identifier",
+    "launch",
+    "learner",
+    "now",
+    "seed",
+    "server"
+  ],
+  "dependencias": [
+    "argparse",
+    "collections",
+    "contextlib",
+    "continuous",
+    "core",
+    "datetime",
+    "demo",
+    "governance",
+    "hashlib",
+    "http",
+    "importlib",
+    "json",
+    "math",
+    "mnemos",
+    "os",
+    "pathlib",
+    "quarantine",
+    "random",
+    "re",
+    "river",
+    "secrets",
+    "sklearn",
+    "sqlite3",
+    "statistics",
+    "sys",
+    "urllib",
+    "uuid",
+    "validated",
+    "webbrowser",
+    "webstudio"
+  ],
+  "consumidores": [
+    "NERAEL",
+    "XODÓ",
+    "BIM — o Jarvis"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "9 passed, 2 skipped in 15.61s",
+    "aprovados": 9,
+    "falhas": 0,
+    "pulados": 2,
+    "quando": "2026-12-21 22:03"
+  },
+  "observacao_importacao": "repositório próprio, branch main",
+  "nota_versao": "código real importado de MNEMOS — Motor de Aprendizado Contínuo@main",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

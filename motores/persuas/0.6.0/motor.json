@@ -1,0 +1,89 @@
+{
+  "nome": "PERSUAS",
+  "versao": "0.6.0",
+  "categoria": "comercio",
+  "origem": "codigo_importado",
+  "fonte": "DOCUMENTAÇÂO BASE@main/projetos/PERSUAS/v0.6.0",
+  "descricao": "Eficiência comercial: o que funciona em campanhas, com evidência.",
+  "linguagem": "Python",
+  "arquivos_fonte": 3,
+  "linhas_fonte": 142,
+  "modulos": [
+    {
+      "arquivo": "persuas/round06.py",
+      "nota": 2.2,
+      "linhas": 142,
+      "funcoes": [
+        "ab_report",
+        "ab_example",
+        "causal_rows",
+        "causal_example",
+        "online_replay",
+        "online_status",
+        "growthbook_sdk_config",
+        "compare_creatives",
+        "graph_audit"
+      ],
+      "classes": [
+        "LocalMean"
+      ]
+    }
+  ],
+  "arquivo_original": "persuas/round06.py",
+  "funcao_principal": "causal_rows",
+  "entradas": [
+    {
+      "nome": "seed",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "n",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ab_example",
+    "ab_report",
+    "causal_example",
+    "causal_rows",
+    "online_replay",
+    "online_status"
+  ],
+  "dependencias": [
+    "dowhy",
+    "hashlib",
+    "json",
+    "math",
+    "pandas",
+    "random",
+    "river",
+    "statistics"
+  ],
+  "consumidores": [
+    "Marketron",
+    "VA - Vendedor Assistente"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 1024,
+    "rede": false
+  },
+  "suite_do_autor": {
+    "resumo": "sem suíte de testes",
+    "aprovados": 0,
+    "falhas": 0
+  },
+  "observacao_importacao": "só o módulo da rodada 06 está online",
+  "nota_versao": "código real importado de DOCUMENTAÇÂO BASE@main/projetos/PERSUAS/v0.6.0",
+  "licenca": "própria do autor",
+  "exemplos": []
+}

@@ -83,12 +83,24 @@ TELAS.bancada = async () => {
     <div class="card" style="grid-column:1/3"><h3 style="margin-top:0">Peças do motor</h3>${(c.capacidades || []).length ? `<div class="row">${c.capacidades.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>` : '<span class="mu">—</span>'}
     ${d.codigo ? `<h3>Código (motor.py)</h3><textarea id="codigo" rows="14" style="font-family:monospace;font-size:12px">${esc(d.codigo)}</textarea><div style="margin-top:6px"><span class="btn" id="salvarcod">Salvar código como candidata</span></div>`
       : `<div class="vazio" style="margin-top:8px">Este motor não tem código executável dentro da fábrica. ${esc(c.nota || "")}${d.pode_adaptar ? '<br><br><span class="btn pri" id="adaptar">Gerar adaptador executável (Python)</span>' : ""}</div>`}
-    <h3>Arquivos</h3><div class="mu">${d.arquivos.map(esc).join(" · ")}</div></div></div>
+    <h3>Arquivos</h3><div class="mu">${d.arquivos.map(esc).join(" · ")}</div></div>
+    <div class="card" style="grid-column:1/3"><h3 style="margin-top:0">Código real do motor</h3>${(d.codigo_importado || []).length ? d.codigo_importado.map(k => `<div style="border-top:1px solid var(--linha,#2a3140);padding:8px 0">
+      <b>v${esc(k.versao)}</b> <span class="tag">${esc(k.estado)}</span> <span class="mu">${esc(k.fonte || "")}</span><br>
+      <span class="mu">${k.arquivos} arquivos · ${k.linhas} linhas · função principal: ${esc(k.funcao_principal || "—")} ${k.arquivo_original ? "(" + esc(k.arquivo_original) + ")" : ""}</span><br>
+      ${k.suite ? `<span class="${k.suite.falhas ? "er" : "ok"}">● suíte do autor: ${esc(k.suite.resumo)}</span>` : ""}${k.observacao ? `<div class="mu">⚠ ${esc(k.observacao)}</div>` : ""}
+      <div class="row" style="margin-top:4px">${(k.modulos || []).map(x => `<span class="tag" title="${esc((x.funcoes || []).join(", "))}">${esc(x.arquivo)}</span>`).join("")}</div>
+      <div class="row" style="margin-top:6px">${k.funcao_principal ? `<span class="btn" data-adv="${esc(k.versao)}">Gerar adaptador desta versão</span>` : ""}<span class="btn" data-prv="${esc(k.versao)}">Provar esta versão</span></div></div>`).join("")
+      : '<div class="mu">Nenhum código real importado ainda.</div>'}
+      <h3>Importar código real</h3><div class="row"><input id="impp" placeholder="pasta com o código (ex.: C:\\Users\\...\\HEUREKA)" style="flex:2"><input id="impf" placeholder="origem (ex.: repo@branch)" style="flex:1"><span class="btn pri" id="impb">Importar como candidata</span></div>
+      <div class="mu" style="margin-top:4px">Copia o código para a fábrica, roda a suíte de testes do autor numa cópia temporária e cria uma versão candidata. A versão em uso não muda.</div></div></div>
     <div class="row" style="margin-top:12px"><span class="btn pri" id="rprov">Rodar provas</span><span class="btn" id="rtreino">Treinar</span><span class="btn" id="rexp">Exportar .motor</span><span class="btn" data-go="versoes">Versões</span></div>`;
   ligaSel();
   if ($("#salvarpar")) $("#salvarpar").onclick = async () => { const v = {}; document.querySelectorAll("[data-par]").forEach(i => v[i.dataset.par] = isNaN(+i.value) ? i.value : +i.value); const r = await api("parametros", { slug: atual, valores: v }); toast("Candidata " + r.versao + " criada. Rode as provas."); render(); };
   if ($("#salvarcod")) $("#salvarcod").onclick = async () => { const r = await api("codigo", { slug: atual, codigo: $("#codigo").value }); toast("Candidata " + r.versao + " criada."); render(); };
   if ($("#adaptar")) $("#adaptar").onclick = async () => { const r = await api("adaptar", { slug: atual }); toast(r.mensagem); render(); };
+  document.querySelectorAll("[data-adv]").forEach(e => e.onclick = async () => { const r = await api("adaptar", { slug: atual, versao: e.dataset.adv }); toast(r.mensagem); render(); });
+  document.querySelectorAll("[data-prv]").forEach(e => e.onclick = async () => { await api("provar", { slug: atual, versao: e.dataset.prv }); toast("Provas da v" + e.dataset.prv + " rodando."); ir("provas"); });
+  $("#impb").onclick = async () => { if (!$("#impp").value) return toast("Informe a pasta."); toast("Importando e rodando a suíte do autor…"); const r = await api("importar_codigo", { slug: atual, pasta: $("#impp").value, fonte: $("#impf").value }); toast(r.erro ? "Erro: " + r.erro : `Candidata v${r.versao}: ${r.arquivos} arquivos` + (r.suite ? " · " + r.suite.resumo : "")); render(); };
   $("#rprov").onclick = () => ir("provas"); $("#rtreino").onclick = () => ir("treino");
   $("#rexp").onclick = async () => { const r = await api("exportar", { slug: atual }); toast("Exportado: " + r.arquivo); };
   document.querySelectorAll("[data-go]").forEach(e => e.onclick = () => ir(e.dataset.go));
