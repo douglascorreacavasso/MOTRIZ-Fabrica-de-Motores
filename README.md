@@ -53,6 +53,16 @@ Todo motor executável tem um `motor.py` com `executar(entrada, parametros) -> d
 - Os exemplos gerados pelo modo automático são **de regressão**: garantem que uma versão nova não muda o comportamento. Para treinar de verdade, o motor precisa de exemplos com a resposta certa. O motor **LIMIAR** vem com 60 exemplos rotulados (limiar certo 0,40, começa em 0,50) para demonstrar.
 - Sem instalador nesta versão. O empacotamento Windows segue o Protocolo Universal e fica para a V1.0.
 
+## Várias pastas de programas (v0.2.0)
+
+Em **Configurações** você põe uma pasta por linha, por exemplo `Documents\GitHub`, `E:\PROJETOS`, `Downloads` e `Desktop`. Cada subpasta de cada uma vira um programa. Também dá para ajustar quantos motores tirar por programa (padrão 8), quanto tempo gastar em cada um (padrão 90 s) e o máximo de arquivos de código (padrão 4.000).
+
+- Se duas pastas têm um programa com o mesmo nome, cada um aparece com a pasta-raiz entre colchetes: `MARKETING [GitHub]` e `MARKETING [PROJETOS]`.
+- **Arquivo igual não vira motor repetido.** A fábrica guarda a impressão digital (SHA-1) de cada módulo extraído. Uma cópia (backup, versão antiga) só liga o programa ao motor que já existe ("contém cópia de").
+- A varredura **para de verdade** ao estourar o tempo ou o limite de arquivos. Ela lê cada programa **uma vez só** e pula a própria pasta do MOTRIZ, pastas de mídia, cache e lixeira.
+- O grafo aprende mais em cada extração: as bibliotecas que cada motor usa, a linguagem e as palavras da documentação do módulo ligadas ao conceito.
+- O Extrator mostra a **última extração geral** (novos, cópias, cortados, erros), continua mostrando o progresso se você sair e voltar, e tem o botão **Parar**.
+
 ## Código real dos motores
 
 `python ferramentas/importar_motores_reais.py --github "C:\Users\Douglas\Documents\GitHub"` busca o código de cada motor na branch onde ele está. Usa `git archive`, que só lê e não mexe em nenhum repositório. O código é copiado para `motores/<motor>/<versão>/fonte/`, e a **suíte de testes do próprio autor** roda numa cópia temporária. Cada motor vira versão candidata. Para ver a situação: `--status`. Na Bancada, o cartão "Código real do motor" mostra a origem, a suíte e os módulos, e tem os botões *Gerar adaptador desta versão*, *Provar esta versão* e *Importar código real* (de qualquer pasta).

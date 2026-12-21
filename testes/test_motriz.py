@@ -57,3 +57,27 @@ class TImportarCodigo(unittest.TestCase):
         self.assertEqual(out["resultados"][0]["saida"]["resultado"], 3.0)
         self.assertEqual(f.importar_codigo("iris", src, "teste@local", "0.6.0").get("ja_existia"), True)
         self.assertEqual(len(f.detalhe("iris")["codigo_importado"]), 1)
+class TVariasPastas(unittest.TestCase):
+    """Várias pastas de programas, nome repetido, cópia do mesmo arquivo vira um motor só, corte por tempo/arquivos e a própria fábrica pulada."""
+    def test_varias_pastas_e_copias(self):
+        tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados"))
+        shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
+        codigo = '"""Motor de previsão."""\ndef prever_serie(valores, passos):\n    return valores[-1]\ndef media(valores):\n    return sum(valores)/len(valores)\ndef maximo(v):\n    return max(v)\n' + "\n" * 40
+        for raiz in ("A", "B"):
+            os.makedirs(os.path.join(tmp, raiz, "APP")); open(os.path.join(tmp, raiz, "APP", "motor_previsao.py"), "w").write(codigo)
+        os.makedirs(os.path.join(tmp, "A", "Videos", "x")); open(os.path.join(tmp, "A", "Videos", "x", "motor_lixo.py"), "w").write(codigo + "\n#2")
+        f = Fabrica(tmp, os.path.join(tmp, "A"))
+        cfg = f.salvar_config({"raizes": os.path.join(tmp, "A") + "\n" + os.path.join(tmp, "B") + "\n" + os.path.join(tmp, "NAO-EXISTE"), "max_por_programa": "3"})
+        self.assertEqual(len(cfg["faltando"]), 1); self.assertEqual(f.cfg["max_por_programa"], 3)
+        nomes = {p["nome"] for p in f.programas()["programas"]}
+        self.assertIn("APP [A]", nomes); self.assertIn("APP [B]", nomes)
+        r1 = f.extrair("APP [A]"); r2 = f.extrair("APP [B]")
+        self.assertEqual(len(r1["extraidos"]), 1); self.assertEqual(r2["extraidos"], []); self.assertEqual(r2["copias"], r1["extraidos"])
+        self.assertEqual(len(f.b.q("SELECT * FROM consumo WHERE slug=?", (r1["extraidos"][0],))), 2)
+        from motriz import extrator as X
+        v = X.varrer_programa(os.path.join(tmp, "A"), ignorar=[os.path.join(tmp, "A", "APP")])
+        self.assertEqual(v["total"], 0)  # APP ignorada e Videos é pasta de mídia
+        v = X.varrer_programa(os.path.join(tmp, "B"), max_arquivos=0); self.assertTrue(v["cortado"])
+        j = f.extrair_todos()["trabalho"]
+        while f.trabalhos[j]["estado"] == "rodando": time.sleep(.1)
+        u = f.ultima_extracao(); self.assertIsNotNone(u); self.assertEqual(u["erros"], [])

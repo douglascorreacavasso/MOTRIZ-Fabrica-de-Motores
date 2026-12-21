@@ -238,15 +238,23 @@ TELAS.extrator = async () => {
   const res = pr && pr.resumo;
   $("#main").innerHTML = cabeca("Extrator <small>tirar motores de dentro dos programas</small>", "Lê os programas da sua pasta (somente leitura), acha os módulos que já funcionam como motor e registra cada um. O original nunca é alterado.") +
     `<div class="row" style="margin-bottom:10px"><select id="selp">${P.programas.map(p => `<option ${p.nome == sel ? "selected" : ""}>${esc(p.nome)}</option>`).join("")}</select><span class="btn" id="varrer">Varrer este programa</span><span class="btn pri" id="todos">Varrer e extrair TODOS</span></div>
-    <div class="grid" style="grid-template-columns:260px 1fr"><div class="card"><h3 style="margin-top:0">Programa</h3><b>${esc(sel || "—")}</b><div class="mu" style="word-break:break-all;font-size:11px">${esc(P.raiz)}</div>
+    <div class="grid" style="grid-template-columns:260px 1fr"><div class="card"><h3 style="margin-top:0">Programa</h3><b>${esc(sel || "—")}</b><div class="mu" style="word-break:break-all;font-size:11px">${esc((pr && pr.caminho) || P.raiz)}</div>
     <h3>Varredura</h3>${res ? `<div class="kv"><div>Módulos</div><div>${res.total}</div><div>Linhas</div><div>${res.linhas}</div><div>Candidatos</div><div>${res.candidatos.length}</div><div>Tempo</div><div>${res.segundos}s</div></div>` : '<span class="mu">ainda não varrido</span>'}
-    <h3>Todos os programas</h3><div class="mu">${P.programas.filter(p => p.escaneado).length} de ${P.programas.length} já varridos</div></div>
+    ${res && res.cortado ? `<div class="al" style="margin-top:6px">⚠ varredura cortada: ${esc(res.cortado)}</div>` : ""}
+    <h3>Todos os programas</h3><div class="mu">${P.programas.filter(p => p.escaneado && !p.fora).length} de ${P.programas.filter(p => !p.fora).length} já varridos em ${(P.raizes || []).length} pasta(s)</div><div class="mu" style="font-size:11px;word-break:break-all">${(P.raizes || []).map(esc).join("<br>")}</div></div>
     <div class="card"><h3 style="margin-top:0">Motores encontrados</h3>${res && res.candidatos.length ? `<table><tr><th></th><th>Módulo</th><th>Faz</th><th>Acoplamento</th><th>Pronto</th></tr>${res.candidatos.map((m, i) => `<tr><td><input type="checkbox" data-arq="${esc(m.arquivo)}" checked></td><td><b>${esc(m.arquivo)}</b><div class="mu">${m.lingua} · ${m.linhas} linhas</div></td><td class="mu">${esc((m.doc || m.funcoes.slice(0, 5).join(", ")).slice(0, 110))}</td><td class="${m.ui ? "al" : "ok"}">${m.ui ? "alto (tela)" : "baixo"}</td><td><div class="bar" style="width:100px"><b style="width:${Math.min(100, m.nota * 12)}%"></b></div></td></tr>`).join("")}</table>
-    <div class="row" style="margin-top:10px"><span class="btn pri" id="extrair">Extrair os selecionados</span></div>` : '<div class="vazio">Varra o programa para ver os candidatos.</div>'}</div></div><div id="todosres"></div>`;
+    <div class="row" style="margin-top:10px"><span class="btn pri" id="extrair">Extrair os selecionados</span></div>` : '<div class="vazio">Varra o programa para ver os candidatos.</div>'}</div></div><div id="todosres"></div><div id="ultima"></div>`;
+  const U = await api("ultima_extracao");
+  if (U) $("#ultima").innerHTML = `<div class="card" style="margin-top:10px"><h3 style="margin-top:0">Última extração geral <small class="mu">${esc(U.quando || "")}</small></h3>
+    <div class="kv"><div>Programas</div><div>${U.programas.length}</div><div>Motores novos</div><div>${U.motores_extraidos}</div><div>Cópias reconhecidas</div><div>${U.copias_reconhecidas || 0}</div><div>Cortados por limite</div><div>${(U.cortados || []).length}</div><div>Erros</div><div>${(U.erros || []).length}</div></div>
+    <table style="margin-top:8px"><tr><th>Programa</th><th>Módulos</th><th>Novos</th><th>Tempo</th><th></th></tr>${U.programas.filter(t => (t.extraidos || []).length || t.cortado || t.erro).slice(0, 40).map(t => `<tr><td>${esc(t.programa)}</td><td>${t.modulos ?? ""}</td><td>${(t.extraidos || []).length}</td><td>${t.segundos ?? ""}s</td><td class="${t.erro ? "er" : "al"}">${esc(t.erro || (t.cortado ? "cortado: " + t.cortado : ""))}</td></tr>`).join("")}</table></div>`;
   $("#selp").onchange = () => { sessionStorage.setItem("ex_prog", $("#selp").value); render(); };
   $("#varrer").onclick = async () => { $("#varrer").setAttribute("disabled", ""); const j = await api("varrer", { programa: sel }); toast("Varrendo " + sel + "…"); await esperar(j.trabalho); render(); };
   if ($("#extrair")) $("#extrair").onclick = async () => { const arqs = [...document.querySelectorAll("[data-arq]:checked")].map(x => x.dataset.arq); const r = await api("extrair", { programa: sel, arquivos: arqs }); toast(`${r.extraidos.length} motor(es) extraído(s).`); render(); };
-  $("#todos").onclick = async () => { $("#todos").setAttribute("disabled", ""); const j = await api("extrair_todos", {}); const t = await esperar(j.trabalho, t => $("#todosres").innerHTML = `<div class="card" style="margin-top:10px">Varrendo: <b>${esc(t.dados.atual || "")}</b><div class="bar" style="margin-top:6px"><b style="width:${t.progresso * 100}%"></b></div></div>`); toast(`${t.resultado ? t.resultado.motores_extraidos : 0} motores extraídos ao todo.`); render(); };
+  const acompanhar = async (jid) => { const t = await esperar(jid, t => { if (!$("#todosres")) return; $("#todosres").innerHTML = `<div class="card" style="margin-top:10px">Varrendo: <b>${esc(t.dados.atual || "")}</b> · ${t.dados.feitos || 0} motores novos até agora <span class="btn" id="parar" style="float:right">Parar</span><div class="bar" style="margin-top:6px"><b style="width:${t.progresso * 100}%"></b></div></div>`; $("#parar").onclick = () => api("parar", { id: jid }); }); return t; };
+  const rodando = (await api("trabalhos")).filter(t => t.tipo == "extrair_todos" && t.estado == "rodando").pop();
+  if (rodando) { $("#todos").setAttribute("disabled", ""); acompanhar(rodando.id).then(t => { if (location.hash == "#extrator") render(); }); }
+  $("#todos").onclick = async () => { $("#todos").setAttribute("disabled", ""); const j = await api("extrair_todos", {}); const t = await acompanhar(j.trabalho); toast(`${t.resultado ? t.resultado.motores_extraidos : 0} motores extraídos ao todo.`); render(); };
   $("#insp").innerHTML = `<h3 style="margin-top:0">Como a extração funciona</h3><div class="mu" style="line-height:1.75">1. Lê os arquivos .py e .js (pula node_modules, venv, dist, backups).<br>2. Mede funções, classes, importações e se o módulo depende de tela.<br>3. Dá nota: nome de motor, muitas funções, pouco acoplamento.<br>4. Copia o módulo para dentro da fábrica e escreve o contrato inferido.<br>5. Registra no Galpão como 0.1.0 e liga no grafo (programa → motor → conceito).</div>
     <h3>Limites honestos</h3><div class="mu">O contrato inferido sai da assinatura da função principal — revise na Bancada. Módulos JavaScript ficam como fonte registrada (sem execução automática).</div>`;
 };
@@ -330,9 +338,17 @@ TELAS.grafo = async () => {
 };
 TELAS.config = async () => {
   const c = await api("config");
-  $("#main").innerHTML = cabeca("Configurações", "Onde a fábrica procura seus programas.") + `<div class="card"><label>Pasta dos programas (repositórios)</label><input id="rp" value="${esc(c.raiz_programas)}" style="width:100%"><div style="margin-top:10px"><span class="btn pri" id="salvar">Salvar</span></div></div>`;
-  $("#salvar").onclick = async () => { await api("config", { raiz_programas: $("#rp").value }); toast("Salvo."); };
-  $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.1.0 · Douglas Corrêa Cavasso · local, sem rede, sem dependências além do Python.</div>`;
+  $("#main").innerHTML = cabeca("Configurações", "Onde a fábrica procura seus programas e quanto ela lê de cada um.") + `<div class="card"><label>Pastas dos programas (uma por linha). Cada subpasta de cada uma vira um programa.</label>
+    <textarea id="rz" rows="6" style="width:100%;font-family:monospace">${esc((c.raizes || [c.raiz_programas]).join("\n"))}</textarea>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+      <div><label>Motores por programa (máx.)</label><input id="mpp" type="number" value="${c.max_por_programa || 8}" style="width:100%"></div>
+      <div><label>Tempo por programa (s)</label><input id="lim" type="number" value="${c.limite_s || 90}" style="width:100%"></div>
+      <div><label>Arquivos de código por programa (máx.)</label><input id="maq" type="number" value="${c.max_arquivos || 4000}" style="width:100%"></div></div>
+    <div style="margin-top:10px"><span class="btn pri" id="salvar">Salvar</span></div><div id="cfgmsg" class="mu" style="margin-top:6px"></div></div>`;
+  $("#salvar").onclick = async () => { const r = await api("config", { raizes: $("#rz").value, max_por_programa: $("#mpp").value, limite_s: $("#lim").value, max_arquivos: $("#maq").value });
+    $("#cfgmsg").innerHTML = r.faltando && r.faltando.length ? `<span class="er">⚠ não encontrei: ${esc(r.faltando.join(", "))}</span>` : `<span class="ok">● ${r.raizes.length} pasta(s) salvas.</span>`; toast("Salvo."); };
+  $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.2.0 · Douglas Corrêa Cavasso · local, sem rede, sem dependências além do Python.</div>
+    <h3>Dicas</h3><div class="mu" style="line-height:1.7">A própria pasta do MOTRIZ é sempre pulada. Pastas de mídia, cache, lixeira e ambientes virtuais também. Arquivo igual em dois programas vira um motor só (o segundo programa fica ligado a ele no grafo).</div>`;
 };
 async function rodape() {
   try { trabalhos = await api("trabalhos"); } catch (e) { return; }

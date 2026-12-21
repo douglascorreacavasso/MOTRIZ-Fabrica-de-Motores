@@ -9,7 +9,8 @@ class Fabrica:
         self.b = Banco(os.path.join(self.dir_dados, "motriz.db"))
         self.cfg_arq = os.path.join(self.dir_dados, "config.json")
         self.cfg = json.load(open(self.cfg_arq, encoding="utf-8")) if os.path.exists(self.cfg_arq) else {}
-        if raiz_programas: self.cfg["raiz_programas"] = raiz_programas
+        if raiz_programas:
+            self.cfg["raiz_programas"] = raiz_programas; self.cfg["raizes"] = [raiz_programas] + [r for r in self.cfg.get("raizes", []) if r != raiz_programas]
         self.cfg.setdefault("raiz_programas", os.path.join(os.path.expanduser("~"), "Documents", "GitHub")); self._salvar_cfg()
         self.trabalhos = {}; self._sem = threading.Semaphore(2)
         if not self.b.q("SELECT 1 FROM nos LIMIT 1"): D.semear(self.b)
@@ -273,48 +274,96 @@ def executar(entrada, parametros=None):
         n = self.b.no("motor", c["nome"]); self.b.liga(n, self.b.no("motor", ca["nome"]), "fundido_de"); self.b.liga(n, self.b.no("motor", cb["nome"]), "fundido_de")
         self.provar(ns); return {"slug": ns}
     # ------------------------------------------------------------- extrator
+    # várias pastas de programas: cfg["raizes"] (a primeira também fica em raiz_programas, por compatibilidade)
+    def raizes(self):
+        rs = self.cfg.get("raizes") or [self.cfg["raiz_programas"]]
+        return [r for r in dict.fromkeys(os.path.normpath(x) for x in rs if x and str(x).strip())]
+    def _mapa_programas(self):
+        """nome exibido → caminho. Nome repetido em pastas diferentes ganha o nome da pasta-raiz entre colchetes."""
+        achados = []
+        for raiz in self.raizes():
+            if not os.path.isdir(raiz): continue
+            try: nomes = sorted(os.listdir(raiz))
+            except OSError: continue
+            for d in nomes:
+                cp = os.path.join(raiz, d)
+                if d.startswith((".", "_", "$")) or d in ("del", "System Volume Information", "Recovery", "Boot", "Config.Msi"): continue
+                if os.path.normcase(os.path.abspath(cp)) == os.path.normcase(os.path.abspath(self.raiz)): continue
+                if os.path.isdir(cp): achados.append((d, raiz, cp))
+        cont = {}
+        for d, _, _ in achados: cont[d] = cont.get(d, 0) + 1
+        return {(d if cont[d] == 1 else f"{d} [{os.path.basename(raiz.rstrip(os.sep)) or raiz}]"): cp for d, raiz, cp in achados}
+    def _caminho(self, programa):
+        m = self._mapa_programas()
+        if programa in m: return m[programa]
+        r = self.b.q("SELECT caminho FROM programas WHERE nome=?", (programa,))
+        if r and r[0]["caminho"] and os.path.isdir(r[0]["caminho"]): return r[0]["caminho"]
+        return os.path.join(self.raizes()[0], programa)
     def programas(self):
-        raiz = self.cfg["raiz_programas"]; vistos = {r["nome"]: r for r in self.b.q("SELECT * FROM programas")}; out = []
-        if os.path.isdir(raiz):
-            for d in sorted(os.listdir(raiz)):
-                if os.path.isdir(os.path.join(raiz, d)) and not d.startswith((".", "_")) and d not in ("del",):
-                    v = vistos.get(d); out.append({"nome": d, "escaneado": v["escaneado"] if v else None, "resumo": json.loads(v["resumo"]) if v and v["resumo"] else None})
+        vistos = {r["nome"]: r for r in self.b.q("SELECT * FROM programas")}; out = []; m = self._mapa_programas()
+        for n, cp in m.items():
+            v = vistos.get(n); out.append({"nome": n, "caminho": cp, "escaneado": v["escaneado"] if v else None, "resumo": json.loads(v["resumo"]) if v and v["resumo"] else None})
         for n, v in vistos.items():
-            if n not in [o["nome"] for o in out]: out.append({"nome": n, "escaneado": v["escaneado"], "resumo": json.loads(v["resumo"] or "null")})
-        return {"raiz": raiz, "programas": out}
+            if n not in m: out.append({"nome": n, "caminho": v["caminho"], "fora": True, "escaneado": v["escaneado"], "resumo": json.loads(v["resumo"] or "null")})
+        return {"raiz": self.cfg["raiz_programas"], "raizes": self.raizes(), "programas": out}
+    def _varredura(self, programa):
+        raiz = self._caminho(programa)
+        v = X.varrer_programa(raiz, limite_s=int(self.cfg.get("limite_s", 90)), max_arquivos=int(self.cfg.get("max_arquivos", 4000)), ignorar=[self.raiz])
+        cand = X.candidatos(v, int(self.cfg.get("max_por_programa", 8)))
+        res = {"total": v["total"], "segundos": v["segundos"], "linhas": sum(m["linhas"] for m in v["modulos"]), "cortado": v.get("cortado"),
+               "candidatos": [{k: m[k] for k in ("arquivo", "lingua", "linhas", "nota", "ui", "doc")} | {"funcoes": [f["nome"] for f in m["funcoes"]][:12], "classes": [c["nome"] for c in m["classes"]][:8]} for m in cand]}
+        self.b.x("INSERT OR REPLACE INTO programas VALUES(?,?,?,?)", (programa, raiz, json.dumps(res, ensure_ascii=False), time.time()))
+        pn = self.b.no("programa", programa, {"modulos": v["total"], "caminho": raiz})
+        for lg in {m["lingua"] for m in v["modulos"]}: self.b.liga(pn, self.b.no("linguagem", lg, None, 0.05), "escrito_em", 0.1)
+        return raiz, v, cand, res
     def varrer(self, programa):
-        raiz = os.path.join(self.cfg["raiz_programas"], programa)
-        def fn(j):
-            v = X.varrer_programa(raiz); cand = X.candidatos(v)
-            res = {"total": v["total"], "segundos": v["segundos"], "linhas": sum(m["linhas"] for m in v["modulos"]),
-                   "candidatos": [{k: m[k] for k in ("arquivo", "lingua", "linhas", "nota", "ui", "doc")} | {"funcoes": [f["nome"] for f in m["funcoes"]][:12], "classes": [c["nome"] for c in m["classes"]][:8]} for m in cand]}
-            self.b.x("INSERT OR REPLACE INTO programas VALUES(?,?,?,?)", (programa, raiz, json.dumps(res, ensure_ascii=False), time.time()))
-            self.b.no("programa", programa, {"modulos": v["total"]}); return res
-        return self._job("varredura", programa, fn)
-    def extrair(self, programa, arquivos=None):
-        raiz = os.path.join(self.cfg["raiz_programas"], programa); v = X.varrer_programa(raiz)
-        mods = [m for m in v["modulos"] if (arquivos is None and m in X.candidatos(v)) or (arquivos and m["arquivo"] in arquivos)]; feitos = []
+        return self._job("varredura", programa, lambda j: self._varredura(programa)[3])
+    def varrer_sync(self, programa):
+        return self._varredura(programa)[3]
+    def _extrair_de(self, programa, raiz, mods):
+        feitos = []; copias = []
         for m in mods:
             sl, c = X.extrair(programa, raiz, m, self.dir_motores, self.b)
-            if c:
+            if c and c.get("copia_de"):
+                self.b.x("INSERT OR IGNORE INTO consumo VALUES(?,?,?)", (programa, sl, "0.1.0")); copias.append(sl)
+            elif c:
                 self.registrar(sl, c, "0.1.0", os.path.join(self.dir_motores, sl, "0.1.0"), programa=programa)
                 self.b.x("INSERT OR REPLACE INTO consumo VALUES(?,?,?)", (programa, sl, "0.1.0")); feitos.append(sl)
-        return {"extraidos": feitos}
+        return feitos, copias
+    def extrair(self, programa, arquivos=None):
+        raiz, v, cand, _ = self._varredura(programa)
+        mods = cand if arquivos is None else [m for m in v["modulos"] if m["arquivo"] in arquivos]
+        feitos, copias = self._extrair_de(programa, raiz, mods)
+        return {"extraidos": feitos, "copias": copias}
     def extrair_todos(self):
         def fn(j):
-            ps = self.programas()["programas"]; tot = []
+            ps = [p for p in self.programas()["programas"] if not p.get("fora")]; tot = []
             for i, p in enumerate(ps):
-                j["progresso"] = i / max(1, len(ps)); j["dados"]["atual"] = p["nome"]
+                if j.get("parar"): break
+                j["progresso"] = i / max(1, len(ps)); j["dados"]["atual"] = p["nome"]; t0 = time.time()
                 try:
-                    r = self.varrer_sync(p["nome"]); tot.append({"programa": p["nome"], "candidatos": len(r["candidatos"]), "extraidos": self.extrair(p["nome"])["extraidos"]})
-                except Exception as e: tot.append({"programa": p["nome"], "erro": str(e)})
-            return {"programas": tot, "motores_extraidos": sum(len(t.get("extraidos", [])) for t in tot)}
+                    raiz, v, cand, res = self._varredura(p["nome"]); feitos, copias = self._extrair_de(p["nome"], raiz, cand)
+                    tot.append({"programa": p["nome"], "modulos": v["total"], "candidatos": len(cand), "extraidos": feitos, "copias": len(copias), "cortado": v.get("cortado"), "segundos": round(time.time() - t0, 1)})
+                except Exception as e: tot.append({"programa": p["nome"], "erro": f"{type(e).__name__}: {e}"})
+                j["dados"]["feitos"] = sum(len(t.get("extraidos", [])) for t in tot)
+            r = {"programas": tot, "motores_extraidos": sum(len(t.get("extraidos", [])) for t in tot), "copias_reconhecidas": sum(t.get("copias", 0) for t in tot),
+                 "cortados": [t["programa"] for t in tot if t.get("cortado")], "erros": [t for t in tot if t.get("erro")], "raizes": self.raizes(), "quando": time.strftime("%Y-%m-%d %H:%M")}
+            json.dump(r, open(os.path.join(self.dir_dados, "ultima_extracao.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            return r
         return self._job("extrair_todos", "*", fn)
-    def varrer_sync(self, programa):
-        raiz = os.path.join(self.cfg["raiz_programas"], programa); v = X.varrer_programa(raiz, limite_s=60); cand = X.candidatos(v)
-        res = {"total": v["total"], "segundos": v["segundos"], "linhas": sum(m["linhas"] for m in v["modulos"]),
-               "candidatos": [{k: m[k] for k in ("arquivo", "lingua", "linhas", "nota", "ui", "doc")} | {"funcoes": [f["nome"] for f in m["funcoes"]][:12], "classes": [c["nome"] for c in m["classes"]][:8]} for m in cand]}
-        self.b.x("INSERT OR REPLACE INTO programas VALUES(?,?,?,?)", (programa, raiz, json.dumps(res, ensure_ascii=False), time.time())); self.b.no("programa", programa, {"modulos": v["total"]}); return res
+    def salvar_config(self, d):
+        if "raizes" in d:
+            rs = d["raizes"].splitlines() if isinstance(d["raizes"], str) else list(d["raizes"])
+            rs = [r.strip().strip('"') for r in rs if r.strip()]
+            if rs: self.cfg["raizes"] = rs; self.cfg["raiz_programas"] = rs[0]
+        elif d.get("raiz_programas"):
+            self.cfg["raiz_programas"] = d["raiz_programas"]; self.cfg["raizes"] = [d["raiz_programas"]] + [r for r in self.cfg.get("raizes", []) if r != d["raiz_programas"]]
+        for k, lo, hi in (("max_por_programa", 1, 50), ("limite_s", 10, 900), ("max_arquivos", 100, 50000)):
+            if d.get(k) not in (None, ""): self.cfg[k] = max(lo, min(hi, int(d[k])))
+        self._salvar_cfg(); return self.cfg | {"raizes": self.raizes(), "faltando": [r for r in self.raizes() if not os.path.isdir(r)]}
+    def ultima_extracao(self):
+        f = os.path.join(self.dir_dados, "ultima_extracao.json")
+        return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
     def adaptar(self, sl, versao=None):
         versao, pasta = self.versao_pasta(sl, versao); ok, msg = X.gerar_adaptador(pasta)
         if ok: self.b.log(sl, msg)
@@ -380,7 +429,7 @@ def executar(entrada, parametros=None):
         return {"resumo": txt.strip("= ")[:160], "aprovados": num("passed"), "falhas": num("failed") + num("error"), "pulados": num("skipped"), "quando": time.strftime("%Y-%m-%d %H:%M")}
     # ------------------------------------------------------------- grafo e conexões
     def grafo(self, limite=160):
-        nos = self.b.q("SELECT id,tipo,nome,peso FROM nos ORDER BY peso DESC LIMIT ?", (limite,)); ids = {n["id"] for n in nos}
+        nos = self.b.q("SELECT id,tipo,nome,peso FROM nos WHERE tipo<>'arquivo' ORDER BY peso DESC LIMIT ?", (limite,)); ids = {n["id"] for n in nos}
         ar = [a for a in self.b.q("SELECT origem,destino,tipo,peso FROM arestas") if a["origem"] in ids and a["destino"] in ids]
         est = self.b.q("SELECT tipo, COUNT(*) n, ROUND(SUM(peso),1) peso FROM nos GROUP BY tipo ORDER BY n DESC")
         return {"nos": nos, "arestas": ar, "estatisticas": est, "total_nos": self.b.q("SELECT COUNT(*) n FROM nos")[0]["n"], "total_arestas": self.b.q("SELECT COUNT(*) n FROM arestas")[0]["n"]}

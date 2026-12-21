@@ -1,6 +1,6 @@
 """Extrator: varre uma CÓPIA de leitura dos programas, acha módulos que já funcionam como motor e registra cada um como motor independente.
 O programa original nunca é alterado. Python é analisado por AST; JavaScript por padrões de função/classe."""
-import ast, os, re, json, shutil, time
+import ast, os, re, json, shutil, time, warnings
 from . import contrato as C
 from .automatico import _detectar_conceitos, norm
 PULAR = {"node_modules", ".git", "venv", ".venv", "site-packages", "MATERIAL_BASE", "dist", "build", "__pycache__", ".next", "vendor",
@@ -10,8 +10,10 @@ DICA = re.compile(r"(motor|engine|nucleo|core|analis|calcul|gerador|gera|simul|o
 MAX_BYTES = 400_000
 def _py(fp):
     src = open(fp, encoding="utf-8", errors="ignore").read()
-    try: t = ast.parse(src)
-    except SyntaxError: return None
+    try:
+        with warnings.catch_warnings():  # código de terceiros com "\s" e afins não deve inundar o console
+            warnings.simplefilter("ignore"); t = ast.parse(src)
+    except (SyntaxError, ValueError): return None
     imps = set(); funcs = []; classes = []
     for n in ast.walk(t):
         if isinstance(n, ast.Import): imps |= {a.name.split(".")[0] for a in n.names}
@@ -41,15 +43,21 @@ def nota_modulo(nome, info):
     if info["linhas"] < 40: s -= 2
     if re.search(r"(main|app|gui|tela|janela|ui|interface|server|servidor|setup|config|install|teste|test_)", nome, re.I): s -= 2
     return round(s, 2)
-def varrer_programa(raiz, limite_s=90):
-    t0 = time.time(); mods = []
+PULAR_MIDIA = {"videos", "video", "fotos", "photos", "musicas", "music", "audio", "audios", "renders", "frames", "datasets", "dataset", "models", "checkpoints", "cache", ".cache", "logs", "temp", "tmp", "recycle.bin", "$recycle.bin", "system volume information", "crashpad"}
+def varrer_programa(raiz, limite_s=90, max_arquivos=4000, ignorar=()):
+    """Varre UMA vez. Para tudo quando passa do tempo ou do número de arquivos (antes só parava o arquivo da vez e
+    continuava andando pela árvore inteira). ignorar: pastas absolutas que não entram (ex.: a própria fábrica)."""
+    t0 = time.time(); mods = []; vistos = 0; cortado = None; ign = {os.path.normcase(os.path.abspath(i)) for i in ignorar}
     for r, ds, fs in os.walk(raiz):
-        ds[:] = [d for d in ds if d not in PULAR and not d.startswith((".", "bak", "_bak", "old"))]
+        if time.time() - t0 > limite_s: cortado = f"tempo ({limite_s}s)"; break
+        if vistos >= max_arquivos: cortado = f"limite de {max_arquivos} arquivos de código"; break
+        ds[:] = [d for d in ds if d not in PULAR and d.lower() not in PULAR_MIDIA and not d.startswith((".", "bak", "_bak", "old", "$"))
+                 and os.path.normcase(os.path.abspath(os.path.join(r, d))) not in ign]
         for f in fs:
-            if time.time() - t0 > limite_s: break
             ext = f.rsplit(".", 1)[-1].lower()
             if ext not in ("py", "js", "mjs") or f.endswith(".min.js"): continue
-            fp = os.path.join(r, f)
+            if time.time() - t0 > limite_s: cortado = f"tempo ({limite_s}s)"; break
+            fp = os.path.join(r, f); vistos += 1
             try:
                 if os.path.getsize(fp) > MAX_BYTES: continue
                 info = _py(fp) if ext == "py" else _js(fp)
@@ -57,9 +65,13 @@ def varrer_programa(raiz, limite_s=90):
             if not info: continue
             info["arquivo"] = os.path.relpath(fp, raiz); info["lingua"] = "Python" if ext == "py" else "JavaScript"
             info["nota"] = nota_modulo(f, info); mods.append(info)
+        if cortado: break
     mods.sort(key=lambda m: -m["nota"])
-    return {"modulos": mods, "segundos": round(time.time() - t0, 1), "total": len(mods)}
-def candidatos(varredura, maximo=5):
+    return {"modulos": mods, "segundos": round(time.time() - t0, 1), "total": len(mods), "cortado": cortado}
+def hash_arquivo(fp):
+    import hashlib
+    with open(fp, "rb") as f: return hashlib.sha1(f.read()).hexdigest()
+def candidatos(varredura, maximo=8):
     return [m for m in varredura["modulos"] if m["nota"] >= 2.5][:maximo]
 EFEITO = re.compile(r"^(install|uninstall|update|upgrade|write|save|salvar|grava|delete|remove|apaga|dump|set_|run$|main$|launch|download|upload|send|envia|open|close|exit|record|log|print|serve|start|stop|cli)", re.I)
 def _funcao_principal(m):
@@ -69,6 +81,14 @@ def _funcao_principal(m):
     return fs[0] if fs else None
 def extrair(programa, raiz_programa, modulo, raiz_motores, banco=None):
     base = os.path.splitext(os.path.basename(modulo["arquivo"]))[0]
+    hs = hash_arquivo(os.path.join(raiz_programa, modulo["arquivo"]))
+    if banco:
+        ja = banco.q("SELECT dados FROM nos WHERE tipo='arquivo' AND nome=?", (hs,))
+        if ja and ja[0]["dados"]:
+            sl0 = json.loads(ja[0]["dados"]).get("slug")
+            if sl0 and banco.q("SELECT 1 FROM motores WHERE slug=?", (sl0,)):
+                p = banco.no("programa", programa, None, 0.2); banco.liga(p, banco.no("motor", banco.q("SELECT nome FROM motores WHERE slug=?", (sl0,))[0]["nome"]), "contém_cópia_de", 0.5)
+                return sl0, {"copia_de": sl0}
     nome = f"{C.slug(programa)[:18]}-{C.slug(base)[:22]}".upper().replace("-", "·", 1)
     sl = C.slug(nome); pasta = os.path.join(raiz_motores, sl, "0.1.0")
     if os.path.exists(pasta): return sl, None
@@ -91,6 +111,15 @@ def extrair(programa, raiz_programa, modulo, raiz_motores, banco=None):
         p = banco.no("programa", programa, None, 0.2); mm = banco.no("motor", nome, {"slug": sl}); banco.liga(p, mm, "contém_motor")
         banco.liga(mm, banco.no("conceito", conc[0], None, 0.2), "é_do_conceito")
         for f in modulo["funcoes"][:10]: banco.liga(mm, banco.no("capacidade", f["nome"], None, 0.05), "oferece", 0.2)
+        for i in modulo["imports"][:12]: banco.liga(mm, banco.no("biblioteca", i, None, 0.05), "usa_biblioteca", 0.2)
+        banco.liga(mm, banco.no("linguagem", modulo["lingua"], None, 0.05), "escrito_em", 0.1)
+        banco.no("arquivo", hs, {"slug": sl, "programa": programa, "arquivo": modulo["arquivo"]})
+        if conc[0] != "geral" and modulo["doc"]:  # aprende vocabulário: palavras da documentação do módulo → conceito (peso baixo)
+            stop = set("para como sobre entre quando sendo with from that this the and returns return class function module".split())
+            ws = [w for w in dict.fromkeys(re.findall(r"[a-z]{5,}", norm(modulo["doc"]))) if w not in stop][:12]
+            cn = banco.no("conceito", conc[0], None, 0.05)
+            for w in ws: banco.liga(banco.no("palavra", w, None, 0.02), cn, "indica", 0.1)
+    c["hash_fonte"] = hs; C.gravar(pasta, c)
     return sl, c
 def _alvo_import(pasta, arquivo_original):
     """Acha o arquivo dentro de fonte/ e devolve (pasta para o sys.path, nome do módulo com pontos) respeitando pacotes."""

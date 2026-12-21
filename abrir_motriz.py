@@ -1,5 +1,5 @@
 """MOTRIZ — Fábrica de Motores. Rode:  python abrir_motriz.py   (abre o Studio no navegador)
-Opções: --porta 8765  --sem-navegador  --programas "C:\\Users\\Douglas\\Documents\\GitHub"
+Opções: --porta 8765  --sem-navegador  --programas "C:\\Users\\Douglas\\Documents\\GitHub"  (as outras pastas ficam em Configurações)
         --extrair-todos  (varre todos os programas e extrai os motores sem abrir a tela)
         --exportar-base  (grava dados/base_aprendida.json com tudo que a fábrica aprendeu)"""
 import argparse, os, sys, time
@@ -15,9 +15,10 @@ if __name__ == "__main__":
         if o.extrair_todos:
             for p in f.programas()["programas"]:
                 t = time.time()
+                if p.get("fora"): continue
                 try:
-                    r = f.varrer_sync(p["nome"]); e = f.extrair(p["nome"])
-                    print(f"{p['nome'][:50]:50} {r['total']:4} módulos · {len(r['candidatos'])} candidatos · {len(e['extraidos'])} extraídos · {time.time()-t:.0f}s", flush=True)
+                    raiz, v, cand, r = f._varredura(p["nome"]); feitos, copias = f._extrair_de(p["nome"], raiz, cand)
+                    print(f"{p['nome'][:50]:50} {r['total']:4} módulos · {len(cand)} candidatos · {len(feitos)} novos · {len(copias)} cópias · {time.time()-t:.0f}s" + (f" · CORTADO: {v['cortado']}" if v.get("cortado") else ""), flush=True)
                 except Exception as x: print(p["nome"], "ERRO", x, flush=True)
         if o.exportar_base: print("base:", f.exportar_base(os.path.join(RAIZ, "dados", "base_aprendida.json")))
     else:

@@ -27,7 +27,8 @@ def criar(fab):
                 if p == "/api/conexoes": return self._env(fab.conexoes())
                 if p == "/api/design": return self._env({"cores": D.CORES, "conceitos": D.CONCEITOS, "regras": D.REGRAS})
                 if p == "/api/retornos": return self._env(fab.b.q("SELECT * FROM retorno ORDER BY id DESC LIMIT 20"))
-                if p == "/api/config": return self._env(fab.cfg)
+                if p == "/api/config": return self._env(fab.cfg | {"raizes": fab.raizes()})
+                if p == "/api/ultima_extracao": return self._env(fab.ultima_extracao())
             except Exception as e:
                 traceback.print_exc(); return self._env({"erro": f"{type(e).__name__}: {e}"}, 400)
             arq = os.path.normpath(os.path.join(WEB, p.lstrip("/") or "index.html"))
@@ -61,7 +62,7 @@ def criar(fab):
                  "/api/adaptar": lambda: fab.adaptar(d["slug"], d.get("versao")),
                  "/api/importar_codigo": lambda: fab.importar_codigo(d["slug"], d["pasta"], d.get("fonte") or d["pasta"], d.get("versao"), d.get("nome"), d.get("categoria"), d.get("descricao"), d.get("rodar_suite", True)),
                  "/api/exportar": lambda: fab.exportar(d["slug"]),
-                 "/api/config": lambda: (fab.cfg.update({k: v for k, v in d.items() if k in ("raiz_programas",)}), fab._salvar_cfg(), fab.cfg)[2]}
+                 "/api/config": lambda: fab.salvar_config(d)}
             if p not in R: return self._env({"erro": "rota desconhecida"}, 404)
             try: return self._env(R[p]())
             except Exception as e:
