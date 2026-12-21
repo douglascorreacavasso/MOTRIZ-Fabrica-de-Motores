@@ -81,3 +81,17 @@ class TVariasPastas(unittest.TestCase):
         j = f.extrair_todos()["trabalho"]
         while f.trabalhos[j]["estado"] == "rodando": time.sleep(.1)
         u = f.ultima_extracao(); self.assertIsNotNone(u); self.assertEqual(u["erros"], [])
+class TDocumento(unittest.TestCase):
+    """Documento técnico Word: arquivo .docx válido, com contrato, funções, exemplo executado de verdade e provas."""
+    def test_documento_word(self):
+        import zipfile, xml.dom.minidom
+        tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados"))
+        shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados")); f = Fabrica(tmp, tmp)
+        espera(f, f.provar("eco")["trabalho"])
+        r = f.documentar("eco"); self.assertTrue(r["arquivo"].endswith(".docx")); self.assertTrue(r["executou_exemplo"])
+        z = zipfile.ZipFile(r["arquivo"])
+        for n in z.namelist():
+            if n.endswith(".xml") or n.endswith(".rels"): xml.dom.minidom.parseString(z.read(n))
+        t = z.read("word/document.xml").decode("utf-8")
+        for trecho in ("Identificação", "Interface (contrato)", "Referência técnica das funções", "Exemplo de caso de uso", "Saída real", "APROVADA", "def executar("): self.assertIn(trecho, t)
+        self.assertTrue(f.documentar("iris")["arquivo"].endswith(".docx"))  # motor só com ficha também gera

@@ -1,7 +1,8 @@
 """MOTRIZ — Fábrica de Motores. Rode:  python abrir_motriz.py   (abre o Studio no navegador)
 Opções: --porta 8765  --sem-navegador  --programas "C:\\Users\\Douglas\\Documents\\GitHub"  (as outras pastas ficam em Configurações)
         --extrair-todos  (varre todos os programas e extrai os motores sem abrir a tela)
-        --exportar-base  (grava dados/base_aprendida.json com tudo que a fábrica aprendeu)"""
+        --exportar-base  (grava dados/base_aprendida.json com tudo que a fábrica aprendeu)
+        --documentar MOTOR|todos  (gera o documento técnico Word de cada motor em dados/exportados/documentos)"""
 import argparse, os, sys, time
 RAIZ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, RAIZ)
 from motriz.servidor import iniciar
@@ -9,8 +10,15 @@ from motriz.servico import Fabrica
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--porta", type=int, default=8765); a.add_argument("--sem-navegador", action="store_true")
     a.add_argument("--programas"); a.add_argument("--extrair-todos", action="store_true"); a.add_argument("--exportar-base", action="store_true")
+    a.add_argument("--documentar", metavar="MOTOR|todos", help="gera o documento técnico Word (.docx) de um motor ou de todos")
     o = a.parse_args()
-    if o.extrair_todos or o.exportar_base:
+    if o.documentar:
+        f = Fabrica(RAIZ, o.programas); from motriz import documento as DOC
+        alvos = [r["slug"] for r in f.b.q("SELECT slug FROM motores ORDER BY nome")] if o.documentar == "todos" else [o.documentar]
+        for sl in alvos:
+            try: print(DOC.gerar(f, sl)["arquivo"], flush=True)
+            except Exception as x: print(sl, "ERRO", x, flush=True)
+    elif o.extrair_todos or o.exportar_base:
         f = Fabrica(RAIZ, o.programas)
         if o.extrair_todos:
             for p in f.programas()["programas"]:

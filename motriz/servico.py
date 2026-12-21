@@ -315,7 +315,8 @@ def executar(entrada, parametros=None):
     def _varredura(self, programa):
         raiz = self._caminho(programa)
         v = X.varrer_programa(raiz, limite_s=int(self.cfg.get("limite_s", 90)), max_arquivos=int(self.cfg.get("max_arquivos", 4000)), ignorar=[self.raiz])
-        cand = X.candidatos(v, int(self.cfg.get("max_por_programa", 8)))
+        base = int(self.cfg.get("max_por_programa", 8))  # programa grande rende mais motores: cresce com a raiz do nº de módulos, até 40
+        cand = X.candidatos(v, max(base, min(40, int(round(v["total"] ** 0.5 / 2)))))
         res = {"total": v["total"], "segundos": v["segundos"], "linhas": sum(m["linhas"] for m in v["modulos"]), "cortado": v.get("cortado"),
                "candidatos": [{k: m[k] for k in ("arquivo", "lingua", "linhas", "nota", "ui", "doc")} | {"funcoes": [f["nome"] for f in m["funcoes"]][:12], "classes": [c["nome"] for c in m["classes"]][:8]} for m in cand]}
         self.b.x("INSERT OR REPLACE INTO programas VALUES(?,?,?,?)", (programa, raiz, json.dumps(res, ensure_ascii=False), time.time()))
@@ -367,6 +368,23 @@ def executar(entrada, parametros=None):
         for k, lo, hi in (("max_por_programa", 1, 50), ("limite_s", 10, 900), ("max_arquivos", 100, 50000)):
             if d.get(k) not in (None, ""): self.cfg[k] = max(lo, min(hi, int(d[k])))
         self._salvar_cfg(); return self.cfg | {"raizes": self.raizes(), "faltando": [r for r in self.raizes() if not os.path.isdir(r)]}
+    # ------------------------------------------------------------- documento técnico (Word)
+    def documentar(self, sl, versao=None):
+        from . import documento as DOC
+        r = DOC.gerar(self, sl, versao)
+        r["relativo"] = os.path.relpath(r["arquivo"], os.path.join(self.dir_dados, "exportados")).replace("\\", "/"); return r
+    def documentar_todos(self, so_com_codigo=False):
+        def fn(j):
+            from . import documento as DOC
+            ms = self.b.q("SELECT slug, origem FROM motores ORDER BY nome"); feitos = []; erros = []
+            if so_com_codigo: ms = [m for m in ms if m["origem"] != "registrado"]
+            for i, m in enumerate(ms):
+                if j.get("parar"): break
+                j["progresso"] = i / max(1, len(ms)); j["dados"]["atual"] = m["slug"]
+                try: feitos.append(os.path.basename(DOC.gerar(self, m["slug"], executar_exemplo=True)["arquivo"]))
+                except Exception as e: erros.append({"slug": m["slug"], "erro": f"{type(e).__name__}: {e}"})
+            return {"documentos": len(feitos), "erros": erros, "pasta": os.path.join(self.dir_dados, "exportados", "documentos")}
+        return self._job("documentar_todos", "*", fn)
     def ultima_extracao(self):
         f = os.path.join(self.dir_dados, "ultima_extracao.json")
         return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None

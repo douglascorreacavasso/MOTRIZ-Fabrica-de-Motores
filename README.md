@@ -63,6 +63,27 @@ Em **Configurações** você põe uma pasta por linha, por exemplo `Documents\Gi
 - O grafo aprende mais em cada extração: as bibliotecas que cada motor usa, a linguagem e as palavras da documentação do módulo ligadas ao conceito.
 - O Extrator mostra a **última extração geral** (novos, cópias, cortados, erros), continua mostrando o progresso se você sair e voltar, e tem o botão **Parar**.
 
+## Documento técnico em Word de cada motor
+
+Na Bancada, o botão **📄 Documento Word** gera e baixa o `.docx` do motor. No Galpão, **Documentar todos (Word)** gera um por motor em `dados/exportados/documentos/`. Pela linha de comando: `python abrir_motriz.py --documentar ECO` ou `--documentar todos`. Só usa a biblioteca padrão do Python.
+
+O documento traz:
+1. Identificação: origem, programa, fonte, linguagem, SHA-1 e pasta.
+2. Objetivo.
+3. Funcionalidades e módulos.
+4. Contrato: tabelas de entradas, saídas, parâmetros e limites.
+5. **Referência técnica de cada função e classe**, lida do código: assinatura, linha e documentação.
+6. **Exemplo de caso de uso**: cenário, entrada de exemplo e **saída real executada** quando é seguro (motores da fábrica ou com exemplos de verdade). Código extraído de terceiros não é executado com dados inventados.
+7. Como chamar pelo código.
+8. Provas, treinos e suíte do autor.
+9. Versões e diário.
+10. Ligações no grafo.
+11. Dependências.
+12. Limites e riscos.
+13. O `motor.py`.
+
+Se a versão em uso é só a ficha, o documento sai da versão mais nova que tem código.
+
 ## Código real dos motores
 
 `python ferramentas/importar_motores_reais.py --github "C:\Users\Douglas\Documents\GitHub"` busca o código de cada motor na branch onde ele está. Usa `git archive`, que só lê e não mexe em nenhum repositório. O código é copiado para `motores/<motor>/<versão>/fonte/`, e a **suíte de testes do próprio autor** roda numa cópia temporária. Cada motor vira versão candidata. Para ver a situação: `--status`. Na Bancada, o cartão "Código real do motor" mostra a origem, a suíte e os módulos, e tem os botões *Gerar adaptador desta versão*, *Provar esta versão* e *Importar código real* (de qualquer pasta).

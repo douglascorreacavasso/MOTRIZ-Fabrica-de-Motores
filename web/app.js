@@ -58,13 +58,16 @@ TELAS.galpao = async () => {
   const lista = motores.filter(m => !q || (m.nome + m.categoria + (m.programa || "") + m.descricao).toLowerCase().includes(q));
   const cont = s => motores.filter(m => m.saude == s).length;
   $("#main").innerHTML = cabeca(`Galpão <small>${motores.length} motores no registro</small>`, "Cada cartão é um motor com contrato próprio. Clique para abrir na Bancada.") +
-    `<div class="row" style="margin-bottom:12px"><span class="btn pri" data-go="automatico">✦ Novo motor (modo automático)</span><span class="btn" data-go="prancheta">＋ Do zero (Prancheta)</span><span class="btn" data-go="extrator">⇲ Extrair de um programa</span><span class="btn" data-go="clonar">⧉ Clonar</span><span class="btn" data-go="fusao">⊕ Fundir dois</span></div>
+    `<div class="row" style="margin-bottom:12px"><span class="btn pri" data-go="automatico">✦ Novo motor (modo automático)</span><span class="btn" data-go="prancheta">＋ Do zero (Prancheta)</span><span class="btn" data-go="extrator">⇲ Extrair de um programa</span><span class="btn" data-go="clonar">⧉ Clonar</span><span class="btn" data-go="fusao">⊕ Fundir dois</span><span class="btn" id="docall">📄 Documentar todos (Word)</span></div>
     <div class="grid" style="grid-template-columns:repeat(4,1fr)">${lista.map(m => { const [c, t] = SAUDE[m.saude] || ["#888", m.saude]; return `
     <div class="card click" data-slug="${m.slug}" style="padding:10px"><div style="display:flex;gap:9px;align-items:center">${icone(m)}<div style="min-width:0"><b>${esc(m.nome)}</b> <span class="mu">v${esc(m.versao_ativa || "—")}</span>
     <div class="mu" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.categoria)} · ${esc(m.origem)}${m.programa ? " · " + esc(m.programa) : ""}</div></div></div>
     <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:11.5px"><span><span class="dot" style="background:${c}"></span>${t}</span><span class="mu">${m.consumidores} programa(s)</span></div></div>`; }).join("") || '<div class="vazio">Nenhum motor com esse filtro.</div>'}</div>`;
   document.querySelectorAll("[data-slug]").forEach(e => e.onclick = () => ir("bancada", e.dataset.slug));
   document.querySelectorAll("[data-go]").forEach(e => e.onclick = () => ir(e.dataset.go));
+  if ($("#docall")) $("#docall").onclick = async () => { $("#docall").setAttribute("disabled", ""); const j = await api("documentar_todos", {}); toast("Gerando um documento Word por motor…");
+    const t = await esperar(j.trabalho, t => $("#docall").textContent = `📄 ${Math.round(t.progresso * 100)}% · ${t.dados.atual || ""}`);
+    toast(t.resultado ? `${t.resultado.documentos} documentos em ${t.resultado.pasta}` + (t.resultado.erros.length ? ` · ${t.resultado.erros.length} com erro` : "") : "Erro: " + t.erro); render(); };
   const tr = trabalhos.filter(t => t.estado == "rodando");
   $("#insp").innerHTML = `<h3 style="margin-top:0">Saúde do galpão</h3><div class="kv"><div>Motores</div><div><b>${motores.length}</b></div><div>Saudáveis</div><div class="ok">${cont("saudável")}</div>
     <div>Sem prova</div><div class="al">${cont("sem prova")}</div><div>Falhando</div><div class="er">${cont("falhando")}</div><div>Só registro</div><div>${cont("só registro")}</div>
@@ -93,7 +96,7 @@ TELAS.bancada = async () => {
       : '<div class="mu">Nenhum código real importado ainda.</div>'}
       <h3>Importar código real</h3><div class="row"><input id="impp" placeholder="pasta com o código (ex.: C:\\Users\\...\\HEUREKA)" style="flex:2"><input id="impf" placeholder="origem (ex.: repo@branch)" style="flex:1"><span class="btn pri" id="impb">Importar como candidata</span></div>
       <div class="mu" style="margin-top:4px">Copia o código para a fábrica, roda a suíte de testes do autor numa cópia temporária e cria uma versão candidata. A versão em uso não muda.</div></div></div>
-    <div class="row" style="margin-top:12px"><span class="btn pri" id="rprov">Rodar provas</span><span class="btn" id="rtreino">Treinar</span><span class="btn" id="rexp">Exportar .motor</span><span class="btn" data-go="versoes">Versões</span></div>`;
+    <div class="row" style="margin-top:12px"><span class="btn pri" id="rprov">Rodar provas</span><span class="btn" id="rtreino">Treinar</span><span class="btn" id="rexp">Exportar .motor</span><span class="btn" id="rdoc">📄 Documento Word</span><span class="btn" data-go="versoes">Versões</span></div>`;
   ligaSel();
   if ($("#salvarpar")) $("#salvarpar").onclick = async () => { const v = {}; document.querySelectorAll("[data-par]").forEach(i => v[i.dataset.par] = isNaN(+i.value) ? i.value : +i.value); const r = await api("parametros", { slug: atual, valores: v }); toast("Candidata " + r.versao + " criada. Rode as provas."); render(); };
   if ($("#salvarcod")) $("#salvarcod").onclick = async () => { const r = await api("codigo", { slug: atual, codigo: $("#codigo").value }); toast("Candidata " + r.versao + " criada."); render(); };
@@ -103,6 +106,7 @@ TELAS.bancada = async () => {
   $("#impb").onclick = async () => { if (!$("#impp").value) return toast("Informe a pasta."); toast("Importando e rodando a suíte do autor…"); const r = await api("importar_codigo", { slug: atual, pasta: $("#impp").value, fonte: $("#impf").value }); toast(r.erro ? "Erro: " + r.erro : `Candidata v${r.versao}: ${r.arquivos} arquivos` + (r.suite ? " · " + r.suite.resumo : "")); render(); };
   $("#rprov").onclick = () => ir("provas"); $("#rtreino").onclick = () => ir("treino");
   $("#rexp").onclick = async () => { const r = await api("exportar", { slug: atual }); toast("Exportado: " + r.arquivo); };
+  $("#rdoc").onclick = async () => { toast("Gerando o documento técnico…"); const r = await api("documentar", { slug: atual }); if (r.erro) return toast("Erro: " + r.erro); toast("Documento pronto: " + r.arquivo); location.href = "/api/baixar?arquivo=" + encodeURIComponent(r.relativo); };
   document.querySelectorAll("[data-go]").forEach(e => e.onclick = () => ir(e.dataset.go));
   $("#insp").innerHTML = `<div style="text-align:center">${icone(d, "icg")}<h2 style="margin-top:6px">${esc(m.nome)}</h2><div class="mu">${esc(m.descricao)}</div></div>
     <h3>Ficha</h3><div class="kv"><div>Versão ativa</div><div>${esc(m.versao_ativa || "—")}</div><div>Origem</div><div>${esc(m.origem)}${m.programa ? " · " + esc(m.programa) : ""}</div>

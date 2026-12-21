@@ -3,3 +3,5 @@ __pycache__/
 dados/motriz.db*
 dados/config.json
 dados/exportados/
+
+dados/ultima_extracao.json

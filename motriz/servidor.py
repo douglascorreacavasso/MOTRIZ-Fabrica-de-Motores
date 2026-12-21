@@ -29,6 +29,16 @@ def criar(fab):
                 if p == "/api/retornos": return self._env(fab.b.q("SELECT * FROM retorno ORDER BY id DESC LIMIT 20"))
                 if p == "/api/config": return self._env(fab.cfg | {"raizes": fab.raizes()})
                 if p == "/api/ultima_extracao": return self._env(fab.ultima_extracao())
+                if p == "/api/baixar":  # só arquivos gerados pela fábrica em dados/exportados
+                    from urllib.parse import parse_qs
+                    nome = (parse_qs(u.query).get("arquivo") or [""])[0]; base = os.path.join(fab.dir_dados, "exportados")
+                    arq = os.path.normpath(os.path.join(base, nome))
+                    if not arq.startswith(os.path.normpath(base) + os.sep) or not os.path.isfile(arq): return self._env({"erro": "arquivo não encontrado"}, 404)
+                    b = open(arq, "rb").read(); self.send_response(200)
+                    self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document" if arq.endswith(".docx") else "application/octet-stream")
+                    from urllib.parse import quote
+                    self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{quote(os.path.basename(arq))}")
+                    self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
             except Exception as e:
                 traceback.print_exc(); return self._env({"erro": f"{type(e).__name__}: {e}"}, 400)
             arq = os.path.normpath(os.path.join(WEB, p.lstrip("/") or "index.html"))
@@ -63,6 +73,8 @@ def criar(fab):
                  "/api/adaptar": lambda: fab.adaptar(d["slug"], d.get("versao")),
                  "/api/importar_codigo": lambda: fab.importar_codigo(d["slug"], d["pasta"], d.get("fonte") or d["pasta"], d.get("versao"), d.get("nome"), d.get("categoria"), d.get("descricao"), d.get("rodar_suite", True)),
                  "/api/exportar": lambda: fab.exportar(d["slug"]),
+                 "/api/documentar": lambda: fab.documentar(d["slug"], d.get("versao")),
+                 "/api/documentar_todos": lambda: fab.documentar_todos(bool(d.get("so_com_codigo", False))),
                  "/api/config": lambda: fab.salvar_config(d)}
             if p not in R: return self._env({"erro": "rota desconhecida"}, 404)
             try: return self._env(R[p]())
