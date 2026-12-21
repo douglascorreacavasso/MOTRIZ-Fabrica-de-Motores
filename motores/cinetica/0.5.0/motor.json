@@ -1,0 +1,17 @@
+{
+  "nome": "CINÉTICA",
+  "versao": "0.5.0",
+  "categoria": "fisica",
+  "descricao": "Movimento e física: corpos rígidos, articulados e deformáveis, colisão, atrito e vínculos.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "PLAYER",
+    "ROBOFICINA",
+    "Studio Games"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

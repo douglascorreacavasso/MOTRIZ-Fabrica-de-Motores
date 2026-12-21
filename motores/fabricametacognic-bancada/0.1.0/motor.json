@@ -1,0 +1,71 @@
+{
+  "nome": "FABRICA·METACOGNIC-BANCADA",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Fabrica_Metacognicao",
+  "arquivo_original": "app/bancada.py",
+  "linguagem": "Python",
+  "descricao": "Bancada de agentes de teste determinísticos, não modelos de IA independentes.\nCada ciclo executa todos os perfis; interrompe em falha para correção e reexecução.",
+  "entradas": [
+    {
+      "nome": "c",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "msg",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "exigir",
+    "math_agent",
+    "logic_agent",
+    "govern_agent",
+    "planning_agent",
+    "pattern_agent",
+    "learning_agent",
+    "graph_agent",
+    "mix_agent",
+    "recipe_budget",
+    "main"
+  ],
+  "funcao_principal": "exigir",
+  "dependencias": [
+    "argparse",
+    "collections",
+    "estresse_governanca",
+    "fabrica",
+    "json",
+    "math",
+    "mcrmeta",
+    "meta",
+    "mfo",
+    "mrc",
+    "mre",
+    "numpy",
+    "pathlib",
+    "random",
+    "tempfile",
+    "time",
+    "unittest"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

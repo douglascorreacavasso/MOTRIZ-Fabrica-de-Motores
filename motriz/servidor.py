@@ -1,0 +1,76 @@
+"""Servidor local do Studio MOTRIZ (só 127.0.0.1)."""
+import json, os, mimetypes, traceback
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from urllib.parse import urlparse, unquote
+from .servico import Fabrica
+from . import design as D
+WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
+def criar(fab):
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def _env(self, obj, cod=200):
+            b = json.dumps(obj, ensure_ascii=False, default=str).encode("utf-8")
+            self.send_response(cod); self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+        def _host_ok(self):
+            h = (self.headers.get("Host") or "").split(":")[0]
+            return h in ("127.0.0.1", "localhost")
+        def do_GET(self):
+            if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
+            u = urlparse(self.path); p = unquote(u.path)
+            try:
+                if p == "/api/motores": return self._env(fab.motores())
+                if p.startswith("/api/motor/"): return self._env(fab.detalhe(p.split("/")[-1]))
+                if p == "/api/trabalhos": return self._env(list(fab.trabalhos.values())[-30:])
+                if p.startswith("/api/trabalho/"): return self._env(fab.trabalhos.get(p.split("/")[-1], {"erro": "não existe"}))
+                if p == "/api/programas": return self._env(fab.programas())
+                if p == "/api/grafo": return self._env(fab.grafo())
+                if p == "/api/conexoes": return self._env(fab.conexoes())
+                if p == "/api/design": return self._env({"cores": D.CORES, "conceitos": D.CONCEITOS, "regras": D.REGRAS})
+                if p == "/api/retornos": return self._env(fab.b.q("SELECT * FROM retorno ORDER BY id DESC LIMIT 20"))
+                if p == "/api/config": return self._env(fab.cfg)
+            except Exception as e:
+                traceback.print_exc(); return self._env({"erro": f"{type(e).__name__}: {e}"}, 400)
+            arq = os.path.normpath(os.path.join(WEB, p.lstrip("/") or "index.html"))
+            if not arq.startswith(WEB) or not os.path.isfile(arq): arq = os.path.join(WEB, "index.html")
+            b = open(arq, "rb").read(); self.send_response(200)
+            self.send_header("Content-Type", (mimetypes.guess_type(arq)[0] or "text/plain") + ("; charset=utf-8" if arq.endswith((".html", ".js", ".css")) else ""))
+            self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+        def do_POST(self):
+            if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
+            p = urlparse(self.path).path; n = int(self.headers.get("Content-Length") or 0)
+            try: d = json.loads(self.rfile.read(n) or b"{}")
+            except Exception: return self._env({"erro": "JSON inválido"}, 400)
+            R = {"/api/provar": lambda: fab.provar(d["slug"], d.get("versao")),
+                 "/api/treinar": lambda: fab.treinar(d["slug"], int(d.get("epocas", 30)), int(d.get("semente", 2026))),
+                 "/api/parar": lambda: (fab.trabalhos[d["id"]].__setitem__("parar", True), {"ok": True})[1],
+                 "/api/melhorar": lambda: fab.melhorar(d["slug"]),
+                 "/api/aplicar": lambda: fab.aplicar_proposta(d["slug"], d["parametros"], d.get("nota", "melhoria aplicada")),
+                 "/api/parametros": lambda: fab.salvar_parametros(d["slug"], d["valores"]),
+                 "/api/codigo": lambda: fab.salvar_codigo(d["slug"], d["codigo"]),
+                 "/api/ativar": lambda: fab.ativar(d["slug"], d["versao"]),
+                 "/api/alternar": lambda: fab.alternar(d["programa"], d["slug"], d["versao"]),
+                 "/api/voltar": lambda: fab.voltar(int(d["id"])),
+                 "/api/planejar": lambda: fab.planejar(d.get("descricao", ""), d.get("fluxograma")),
+                 "/api/construir": lambda: fab.construir(d.get("descricao", ""), d.get("fluxograma"), d.get("nome")),
+                 "/api/clonar": lambda: fab.clonar(d["slug"], d["nome"], d.get("foco", ""), bool(d.get("levar_dados"))),
+                 "/api/casar": lambda: fab.casar(d["a"], d["b"]),
+                 "/api/fundir": lambda: fab.fundir(d["a"], d["b"], d["nome"]),
+                 "/api/varrer": lambda: fab.varrer(d["programa"]),
+                 "/api/extrair": lambda: fab.extrair(d["programa"], d.get("arquivos")),
+                 "/api/extrair_todos": lambda: fab.extrair_todos(),
+                 "/api/adaptar": lambda: fab.adaptar(d["slug"]),
+                 "/api/exportar": lambda: fab.exportar(d["slug"]),
+                 "/api/config": lambda: (fab.cfg.update({k: v for k, v in d.items() if k in ("raiz_programas",)}), fab._salvar_cfg(), fab.cfg)[2]}
+            if p not in R: return self._env({"erro": "rota desconhecida"}, 404)
+            try: return self._env(R[p]())
+            except Exception as e:
+                traceback.print_exc(); return self._env({"erro": f"{e}"}, 400)
+    return H
+def iniciar(raiz, porta=8765, abrir=True, raiz_programas=None):
+    fab = Fabrica(raiz, raiz_programas); srv = ThreadingHTTPServer(("127.0.0.1", porta), criar(fab))
+    url = f"http://127.0.0.1:{porta}/"
+    print(f"MOTRIZ · Fábrica de Motores rodando em {url}  (Ctrl+C para fechar)")
+    if abrir:
+        import webbrowser, threading; threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    try: srv.serve_forever()
+    except KeyboardInterrupt: pass

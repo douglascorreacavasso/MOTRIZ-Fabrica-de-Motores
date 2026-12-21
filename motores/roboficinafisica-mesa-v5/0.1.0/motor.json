@@ -1,0 +1,68 @@
+{
+  "nome": "ROBOFICINA·FISICA-MESA-V5",
+  "versao": "0.1.0",
+  "categoria": "fisica",
+  "origem": "extraido",
+  "programa": "ROBOFICINA",
+  "arquivo_original": "PROGRAMA/web/fisica_mesa_v5.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA/web/fisica_mesa_v5.js do programa ROBOFICINA, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dt",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "mesa",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "{raio=20",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "atrito=.35",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "restituicao=.6}={}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "raioRobo",
+    "limitesMesa",
+    "posicaoLivre",
+    "limitarMovimento",
+    "encontrarLugar",
+    "passoBola"
+  ],
+  "funcao_principal": "passoBola",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

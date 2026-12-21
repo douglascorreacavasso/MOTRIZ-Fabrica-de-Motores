@@ -1,0 +1,16 @@
+{
+  "nome": "PERSUAS",
+  "versao": "0.4.0",
+  "categoria": "comercio",
+  "descricao": "Eficiência comercial: o que funciona em campanhas, com evidência.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "Marketron",
+    "VA - Vendedor Assistente"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

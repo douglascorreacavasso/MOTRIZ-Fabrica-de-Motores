@@ -1,0 +1,42 @@
+{
+  "nome": "ANALISTA·DE-MARKET-PADROES",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "Analista de Marketing",
+  "arquivo_original": "app/padroes.py",
+  "linguagem": "Python",
+  "descricao": "Comparação descritiva pareada de criativos; sem inferência causal.",
+  "entradas": [
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "comparar"
+  ],
+  "funcao_principal": "comparar",
+  "dependencias": [
+    "campanhas",
+    "collections",
+    "datetime"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

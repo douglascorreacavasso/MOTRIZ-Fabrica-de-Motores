@@ -1,0 +1,60 @@
+{
+  "nome": "RIP·STUDIO-PLANEJA-MELHORIAS",
+  "versao": "0.1.0",
+  "categoria": "otimizacao",
+  "origem": "extraido",
+  "programa": "RIP STUDIO — Planejamento da arquitetura unificada",
+  "arquivo_original": "src/core/melhorias.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src/core/melhorias.js do programa RIP STUDIO — Planejamento da arquitetura unificada, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "motivo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "qtd",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "at",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "createMelhorias",
+    "restore",
+    "load",
+    "nivel",
+    "addPoints",
+    "aulas",
+    "completarAula",
+    "aulaConcluida",
+    "analyze",
+    "nota",
+    "suggestTests",
+    "stress",
+    "selfTest"
+  ],
+  "funcao_principal": "addPoints",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 2.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

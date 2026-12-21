@@ -1,0 +1,70 @@
+{
+  "nome": "MARKETRON·REGRAS",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "Marketron",
+  "arquivo_original": "marketron/core/regras.py",
+  "linguagem": "Python",
+  "descricao": "Motor de regras editável: condição -> ação, sem programação.\n\nA condição é um JSON simples, avaliado contra um contexto de fatos:\n    {\"campo\": \"ctr\", \"op\": \"<\", \"valor\": 0.01}\n\nAs ações são nomes conhecidos pelo programa. Cada execução fic",
+  "entradas": [
+    {
+      "nome": "regra_id",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nome",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "condicao",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "acao",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "prioridade",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ativa",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "executar_acao",
+    "executar",
+    "salvar",
+    "alternar"
+  ],
+  "funcao_principal": "salvar",
+  "dependencias": [
+    "__future__",
+    "json",
+    "typing"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

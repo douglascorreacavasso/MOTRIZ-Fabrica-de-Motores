@@ -1,0 +1,41 @@
+{
+  "nome": "SCAN3D·APRENDIZADO",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "extraido",
+  "programa": "SCAN3D",
+  "arquivo_original": "scan3d/aprendizado.py",
+  "linguagem": "Python",
+  "descricao": "SCAN3D — camada de aprendizado no formato do cérebro (contrato GEP V1, FORJA\\CONTRATO_GRAFO_PROGRAMAS\\gep.py).\n\nEscrito pelo Claude em 17/11/2026 (infraestrutura). Arquivo: E:\\NERAEL_GEP\\scan3d.gep.sqlite.\n- cada escaneamento / ficha / roda",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "registrar_ficha",
+    "registrar_escaneamento",
+    "registrar_rodada",
+    "aval_do_doug",
+    "aprender_do_aval"
+  ],
+  "funcao_principal": "aprender_do_aval",
+  "dependencias": [
+    "gep",
+    "json",
+    "os",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

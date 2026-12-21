@@ -1,0 +1,88 @@
+{
+  "nome": "HEM·HIPNOSE-E-MEDI-GERAR-RODADA4",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "HEM - HIPNOSE E MEDITACAO",
+  "arquivo_original": "HIPNOLAB_PESQUISA/vozes_100_rodada4/gerar_rodada4.py",
+  "linguagem": "Python",
+  "descricao": "RODADA 4 das vozes (Claude, 30/11/2026) - pedido do doug depois das notas da rodada 3 (24 audios) e da rodada 2 no celular.\n\nO que o doug pediu:\n  - TODAS as 20 vozes da rodada 2 (10 femininas e 10 masculinas), cada uma em 10 TONS:\n    ASMR",
+  "entradas": [
+    {
+      "nome": "tts",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "A",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "texto",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "voz",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "vel",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "temp",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tmp",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "conferir_frases",
+    "pedacos",
+    "pedacos_com_virgula",
+    "escutar",
+    "falar_pedaco",
+    "tratar",
+    "main"
+  ],
+  "funcao_principal": "falar_pedaco",
+  "dependencias": [
+    "TTS",
+    "aud_base",
+    "json",
+    "librosa",
+    "numpy",
+    "os",
+    "pagina_rodada4",
+    "re",
+    "scipy",
+    "soundfile",
+    "sys",
+    "time",
+    "torch"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

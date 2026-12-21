@@ -1,0 +1,77 @@
+{
+  "nome": "STUDIO·XODO-GERADOR-TERRENOS",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Studio XODO",
+  "arquivo_original": "ferramentas/gerador-terrenos.py",
+  "linguagem": "Python",
+  "descricao": "Gerador de mundos de APRENDIZADO DE TERRENO (V34, 06/12/2026) para o XODÓ Oficina/Studio.\nCada mundo tem 56 x 56 u: 16 estações de terreno em grade 4x4, ligadas por corredores com caminho, placas, jardins e rochas; (escadas, rampas, degraus",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cx",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cz",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nome",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "inter",
+    "z_escadaria",
+    "z_rampas",
+    "z_irregular",
+    "z_ponte",
+    "z_pedras",
+    "z_vala",
+    "z_zigurate",
+    "z_espiral",
+    "z_pisos",
+    "z_tunel",
+    "z_labirinto",
+    "z_obstaculos",
+    "enfeites",
+    "placa",
+    "Mundo",
+    "Zona"
+  ],
+  "funcao_principal": "placa",
+  "dependencias": [
+    "PIL",
+    "base64",
+    "json",
+    "math",
+    "pathlib",
+    "random",
+    "re"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 8.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

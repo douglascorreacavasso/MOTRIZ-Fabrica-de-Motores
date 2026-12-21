@@ -1,0 +1,72 @@
+{
+  "nome": "BIM·O-JARVIS-MOTOR-V12",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "BIM---o-Jarvis",
+  "arquivo_original": "ORIGEM_D_MY_AI/BIM/cerebro/motor_v12.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo ORIGEM_D_MY_AI/BIM/cerebro/motor_v12.js do programa BIM---o-Jarvis, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "turno",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "entrada",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "relProp",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "relHebb",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "grafo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "imagemParaDadosPuros",
+    "lerBonusTipo",
+    "carregarGrafo",
+    "tokenizar",
+    "normalizarParaBusca",
+    "streamarCaracteres",
+    "localizarNosPorTexto",
+    "criarNosPorNecessidade",
+    "v112_rotear",
+    "convergenciaHierarquica",
+    "reforcarCaminhoCompleto",
+    "setorExecutivo",
+    "modularProcesso",
+    "arenaCompeticao",
+    "manutencaoSaturacao"
+  ],
+  "funcao_principal": "exibirFisicaNoTerminal",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

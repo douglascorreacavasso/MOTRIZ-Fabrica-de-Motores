@@ -1,0 +1,49 @@
+{
+  "nome": "OTA·GRAFO3D",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "OTA",
+  "arquivo_original": "ota/grafo3d.py",
+  "linguagem": "Python",
+  "descricao": "OTA V9: conservative camera-relative spatial relations between observed regions.",
+  "entradas": [
+    {
+      "nome": "rgb",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "graph",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "build_graph",
+    "render_graph"
+  ],
+  "funcao_principal": "render_graph",
+  "dependencias": [
+    "cv2",
+    "itertools",
+    "numpy",
+    "visao3d"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

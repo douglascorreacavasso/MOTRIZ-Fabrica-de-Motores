@@ -1,0 +1,91 @@
+{
+  "nome": "CIS·CATALOGO-APRENDER",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "CIS",
+  "arquivo_original": "catalogo_aprender.py",
+  "linguagem": "Python",
+  "descricao": "(30/11, doug) DETECTOR APRENDIDO DO CATÁLOGO — \"qualquer marcação minha num item que ele não detectou vira aprendizado\".\n\nTrês partes, todas só com OpenCV + numpy + sklearn (floresta de árvores; nenhum modelo de IA de fora):\n  foto    — cad",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "im",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "elementos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "itens",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "M",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pf",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "iou",
+    "casa_forte",
+    "feats_blocos",
+    "mapa_foto",
+    "rotulos_blocos",
+    "cand_icones",
+    "feats_icones",
+    "propostas",
+    "feats_propostas",
+    "prop_imagens",
+    "partes_sem_texto",
+    "feats_imagens",
+    "rotular_imagens",
+    "prever_imagens",
+    "rotular",
+    "Mapas"
+  ],
+  "funcao_principal": "prever",
+  "dependencias": [
+    "caminhos_cis",
+    "catalogo",
+    "cv2",
+    "json",
+    "numpy",
+    "os",
+    "pickle",
+    "re",
+    "sklearn",
+    "sys",
+    "time",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 8.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

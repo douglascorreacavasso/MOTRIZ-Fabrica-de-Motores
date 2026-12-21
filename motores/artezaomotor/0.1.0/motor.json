@@ -1,0 +1,61 @@
+{
+  "nome": "ARTEZAO·MOTOR",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "extraido",
+  "programa": "ARTEZAO",
+  "arquivo_original": "web/js/motor.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo web/js/motor.js do programa ARTEZAO, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "pts",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cum",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "t",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "comprimentos",
+    "dist",
+    "amostrar",
+    "prefixo",
+    "texturaMadeiraV36",
+    "texturaFibraV35",
+    "material",
+    "tuboGeo",
+    "uvPoligonoV36",
+    "triangulosSuperficie",
+    "formaMesh",
+    "Estado",
+    "Gif",
+    "Motor"
+  ],
+  "funcao_principal": "amostrar",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,19 @@
+{
+  "nome": "GÊNESIS",
+  "versao": "0.5.0",
+  "categoria": "evolucao",
+  "descricao": "Evolução criativa: gera alternativas e preserva famílias de soluções.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "CAIN Lab",
+    "BIM — o Jarvis",
+    "XODÓ",
+    "NERAEL",
+    "PLAYER"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

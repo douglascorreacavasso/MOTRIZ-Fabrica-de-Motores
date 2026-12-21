@@ -1,0 +1,42 @@
+{
+  "nome": "ANALISTA·DE-MARKET-PREVISAO",
+  "versao": "0.1.0",
+  "categoria": "previsao",
+  "origem": "extraido",
+  "programa": "Analista de Marketing",
+  "arquivo_original": "app/previsao.py",
+  "linguagem": "Python",
+  "descricao": "Previsão exploratória de cliques diários, com backtest cronológico.",
+  "entradas": [
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "prever"
+  ],
+  "funcao_principal": "prever",
+  "dependencias": [
+    "campanhas",
+    "datetime",
+    "statistics"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

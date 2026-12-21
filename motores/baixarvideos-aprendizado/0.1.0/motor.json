@@ -1,0 +1,80 @@
+{
+  "nome": "BAIXAR·VIDEOS-APRENDIZADO",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "BAIXAR-VIDEOS",
+  "arquivo_original": "BAIXAR VIDEO V6/baixador/aprendizado.py",
+  "linguagem": "Python",
+  "descricao": "Aprendizado de máquina do baixador.\n\n1) MODELO (regressão logística, em Python puro): recebe as características de cada candidato a vídeo\n   (de onde veio, tipo, palavras do endereço, se está dentro de um link de \"relacionados\", se é vídeo ",
+  "entradas": [
+    {
+      "nome": "cands",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "modelo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pagina_host",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "memoria_site",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "casamento",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pagina_url",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "sigmoide",
+    "ids_da_pagina",
+    "caracteristicas",
+    "ranquear",
+    "escolher_grupo",
+    "Modelo",
+    "Memoria"
+  ],
+  "funcao_principal": "ranquear",
+  "dependencias": [
+    "__future__",
+    "base",
+    "detector",
+    "grafo",
+    "json",
+    "math",
+    "re",
+    "threading",
+    "time",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,99 @@
+{
+  "nome": "SCAN3D·FOTOGRAMETRIA",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "SCAN3D",
+  "arquivo_original": "scan3d/fotogrametria.py",
+  "linguagem": "Python",
+  "descricao": "SCAN3D — FOTOGRAMETRIA: várias fotos e vídeos JUNTOS -> objeto 3D na escala certa, pronto para imprimir.\n\nEscrito pelo Claude em 02/12/2026 (infraestrutura; nada disto é aprendizado do Nerael). Pedido do doug de 01/12: \"mando um\nvídeo ou fo",
+  "entradas": [
+    {
+      "nome": "fotos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "videos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "medidas",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pasta_saida",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "res",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ao_progredir",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nome",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cache_dir",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "nitidez",
+    "ler_img",
+    "quadros_do_video",
+    "preparar_entradas",
+    "caracteristicas",
+    "casar_todos",
+    "trilhas",
+    "achar_cameras",
+    "orientar",
+    "colorir",
+    "escala_pelas_medidas",
+    "reconstruir",
+    "nuvem_em_mm",
+    "escanear",
+    "Foto",
+    "Cena"
+  ],
+  "funcao_principal": "escanear",
+  "dependencias": [
+    "cv2",
+    "hashlib",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "pathlib",
+    "qualidade",
+    "scipy",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

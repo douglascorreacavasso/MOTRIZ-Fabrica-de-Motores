@@ -1,0 +1,68 @@
+{
+  "nome": "STUDIO·XODO-COMIDA",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "Studio XODO",
+  "arquivo_original": "ferramentas/fabrica/comida.py",
+  "linguagem": "Python",
+  "descricao": "Comidas desenhadas (formas macias e arredondadas). 40 formas × cores/nomes -> cardápio da loja.\nEscala: o prato/alimento cabe em ~0.5 de largura (o desenhador ajusta o enquadramento).",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "c",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "c2",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "N",
+    "f_esfera",
+    "f_pera",
+    "f_banana",
+    "f_uva",
+    "f_melancia",
+    "f_abacaxi",
+    "f_morango",
+    "f_cereja",
+    "f_cenoura",
+    "f_brocolis",
+    "f_milho",
+    "f_pimentao",
+    "f_folha",
+    "f_cogumelo"
+  ],
+  "funcao_principal": "f_esfera",
+  "dependencias": [
+    "math",
+    "modelo",
+    "random",
+    "unicodedata",
+    "zlib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

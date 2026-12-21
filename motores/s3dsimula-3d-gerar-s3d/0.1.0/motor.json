@@ -1,0 +1,91 @@
+{
+  "nome": "S3D·SIMULA-3D-GERAR-S3D",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "S3D - Simula 3D",
+  "arquivo_original": "TELAS_V2/_gerador/gerar_s3d.py",
+  "linguagem": "Python",
+  "descricao": "Módulo TELAS_V2/_gerador/gerar_s3d.py do programa S3D - Simula 3D, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "arq",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "titulo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ativa",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "corpo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "classe",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "status",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "extra_css",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fora",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "pagina",
+    "lateral",
+    "cena_circuito",
+    "tela01",
+    "tela02",
+    "tela03",
+    "tela_app",
+    "tela04",
+    "tela05",
+    "tela06",
+    "tela07",
+    "tela08",
+    "tela09",
+    "tela10",
+    "tela11"
+  ],
+  "funcao_principal": "pagina",
+  "dependencias": [
+    "os",
+    "s3d_pecas",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

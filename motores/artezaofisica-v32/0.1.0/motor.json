@@ -1,0 +1,96 @@
+{
+  "nome": "ARTEZAO·FISICA-V32",
+  "versao": "0.1.0",
+  "categoria": "fisica",
+  "origem": "extraido",
+  "programa": "ARTEZAO",
+  "arquivo_original": "web/js/fisica-v32.mjs",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo web/js/fisica-v32.mjs do programa ARTEZAO, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "entrada",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "{fracao=.55",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "amplitude=.04",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "quadros=12",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "iteracoes=12",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "limite=600000",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "regiao=null",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "modo='pulso'",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "eixo=1",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "obstaculos=[]",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ignorados=[]}={}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "prepararFios",
+    "local",
+    "certificarConjunto",
+    "inverseXYZ72",
+    "extrairRigidosV72",
+    "distanciaRigidoV72",
+    "certificarRigidosV72",
+    "pesoInducao",
+    "simularReceita"
+  ],
+  "funcao_principal": "simularReceita",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,40 @@
+{
+  "nome": "S3D·SIMULA-3D-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "S3D - Simula 3D",
+  "arquivo_original": "PROGRAMA/web/oficina_circuitos/core.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA/web/oficina_circuitos/core.js do programa S3D - Simula 3D, extraído como motor candidato.",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "circuitCore",
+    "validate",
+    "add",
+    "wire",
+    "remove",
+    "networks",
+    "find",
+    "join",
+    "example"
+  ],
+  "funcao_principal": "circuitCore",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

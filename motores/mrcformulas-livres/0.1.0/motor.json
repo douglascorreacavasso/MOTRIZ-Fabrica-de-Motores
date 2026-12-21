@@ -1,0 +1,62 @@
+{
+  "nome": "MRC·FORMULAS-LIVRES",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "extraido",
+  "programa": "MRC",
+  "arquivo_original": "programa/ferramentas/formulas_livres.py",
+  "linguagem": "Python",
+  "descricao": "Fórmulas livres da Mega (MRC 0.1.21) — operação \"formula\" da área de importação.\n\nQualquer arquivo JSON pode trazer fórmulas novas, sem o MRC conhecê-las antes:\n  {\"formulas\": [{\"nome\": \"atrasada com frequência\", \"expressao\": \"atraso * medi",
+  "entradas": [
+    {
+      "nome": "datas",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nomes",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "astro_nome",
+    "longitudes_extras",
+    "base",
+    "lon_datas",
+    "proxima_data",
+    "compilar",
+    "validar",
+    "avaliar"
+  ],
+  "funcao_principal": "longitudes_extras",
+  "dependencias": [
+    "__future__",
+    "ast",
+    "astro_mapas",
+    "csv",
+    "datetime",
+    "math",
+    "mrc_duas_levas",
+    "numpy",
+    "os",
+    "pathlib",
+    "threading"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,17 @@
+{
+  "nome": "ÂNIMA",
+  "versao": "0.4.0",
+  "categoria": "movimento",
+  "descricao": "Comportamento e animação de corpos.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "PLAYER",
+    "Studio Games",
+    "XODÓ"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

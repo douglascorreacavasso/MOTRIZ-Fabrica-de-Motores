@@ -1,0 +1,64 @@
+{
+  "nome": "BAIXAR·VIDEOS-DETECTOR",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "BAIXAR-VIDEOS",
+  "arquivo_original": "BAIXAR VIDEO V6/baixador/detector.py",
+  "linguagem": "Python",
+  "descricao": "Detector de vídeo em páginas: lê o HTML (e os scripts) e lista TODOS os candidatos a vídeo com o contexto\nde onde cada um apareceu. Quem decide qual é o vídeo certo é o aprendizado (aprendizado.py), não este arquivo.\n\nCobre: <video>/<source",
+  "entradas": [
+    {
+      "nome": "html_txt",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "url_base",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "extensao",
+    "tipo_da_url",
+    "chave_grupo",
+    "altura_da_url",
+    "molde_da_url",
+    "desescapar",
+    "players_da_pagina",
+    "analisar_html",
+    "normalizar_url",
+    "juntar_candidatos",
+    "contar_moldes",
+    "Candidato",
+    "Pagina"
+  ],
+  "funcao_principal": "analisar_html",
+  "dependencias": [
+    "__future__",
+    "base64",
+    "binascii",
+    "dataclasses",
+    "html",
+    "json",
+    "re",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

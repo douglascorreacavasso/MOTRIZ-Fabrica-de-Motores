@@ -1,0 +1,76 @@
+{
+  "nome": "STUDIO·GAMES-TEXTURE-ENGINE",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "extraido",
+  "programa": "Studio Games",
+  "arquivo_original": "src/texture-engine.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src/texture-engine.js do programa Studio Games, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "id",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "level",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "installed",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dimensions",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "activeChannels",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "generatedResolution",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "hash",
+    "noise",
+    "profile",
+    "materialAt",
+    "noiseField",
+    "generate",
+    "write",
+    "source",
+    "key",
+    "resolve",
+    "describe",
+    "assess",
+    "entityMaterial",
+    "auditScene"
+  ],
+  "funcao_principal": "assess",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

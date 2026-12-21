@@ -1,0 +1,70 @@
+{
+  "nome": "MCRF·PADROES-DE-DA-ANALISE",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "extraido",
+  "programa": "MCRF - padrões de dados menores",
+  "arquivo_original": "BACKUP_SUTIL_V1_antes_21NOV/sutil/analise.py",
+  "linguagem": "Python",
+  "descricao": "SUTIL · varredura de uma tabela pequena (tela 05) e montagem dos achados (tela 06). Claude, 20/11/2026.\nOrdem: cópia congelada da tabela → 8 famílias → ajuste pelo número de testes (Benjamini-Hochberg) → frases em português.\nRegra de ouro: ",
+  "entradas": [
+    {
+      "nome": "tab",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "embaralhamentos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "semente",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pesos_familia",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "registro",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ajuste",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "impressao",
+    "analisar"
+  ],
+  "funcao_principal": "analisar",
+  "dependencias": [
+    "acaso",
+    "hashlib",
+    "json",
+    "numpy",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

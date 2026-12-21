@@ -1,0 +1,110 @@
+{
+  "nome": "STUDIO·XODO-CORPOS",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "Studio XODO",
+  "arquivo_original": "ferramentas/fabrica/corpos.py",
+  "linguagem": "Python",
+  "descricao": "Fábrica de CORPOS do XODÓ: 48 formatos-base × variações = centenas de corpos.\nCada construtor monta peças (ver modelo.py). Opções (v) mudam acessórios e proporções.\nOs corpos seguem a evolução do jogo: sensor/ovo -> motores simples -> garra",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "z",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "w",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "h",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "j",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "antena",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "orelhas",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "visor",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "chifres",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "cabeca",
+    "roda",
+    "esteira_lado",
+    "membro",
+    "mao_garra",
+    "mao",
+    "luz_peito",
+    "placa_ombro",
+    "tronco_rb",
+    "b_ovo",
+    "b_oscilante",
+    "b_duas_rodas",
+    "b_quatro_rodas",
+    "b_seis_rodas",
+    "b_esteiras"
+  ],
+  "funcao_principal": "cabeca",
+  "dependencias": [
+    "math",
+    "modelo"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

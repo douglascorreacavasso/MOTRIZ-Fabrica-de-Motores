@@ -1,0 +1,72 @@
+{
+  "nome": "ORIGAMI·GEO-CALCULOS",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "ORIGAMI",
+  "arquivo_original": "js/geo_calculos.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo js/geo_calculos.js do programa ORIGAMI, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "P",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "Q",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dp",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dq",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "longe",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "sub",
+    "add",
+    "mul",
+    "dot",
+    "cruz",
+    "len",
+    "unit",
+    "d3",
+    "d2",
+    "chave",
+    "normal",
+    "centro",
+    "areaFace",
+    "areas",
+    "arestas"
+  ],
+  "funcao_principal": "terceiro",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

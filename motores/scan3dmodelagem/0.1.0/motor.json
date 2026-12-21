@@ -1,0 +1,94 @@
+{
+  "nome": "SCAN3D·MODELAGEM",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "SCAN3D",
+  "arquivo_original": "scan3d/modelagem.py",
+  "linguagem": "Python",
+  "descricao": "SCAN3D — motor de modelagem 3D por campos de distância (SDF).\n\nEscrito pelo Claude em 17/11/2026 a pedido do doug (infraestrutura; não é aprendizado do Nerael).\nNível básico pedido: o do Paint 3D (formas prontas, inflar desenho, extrudar, j",
+  "entradas": [
+    {
+      "nome": "P",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "mask",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "largura_mm",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "profundidade_mm",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "centro",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "plano",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "raio_borda",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "sdf_esfera",
+    "sdf_caixa",
+    "sdf_cilindro",
+    "sdf_capsula",
+    "sdf_toro",
+    "sdf_cone",
+    "sdf_extrudar",
+    "sdf_inflar",
+    "sdf_tornear",
+    "juntar",
+    "cortar",
+    "intersecao",
+    "casca",
+    "espelhar_x",
+    "malha_de_grade",
+    "Grade",
+    "Malha"
+  ],
+  "funcao_principal": "sdf_extrudar",
+  "dependencias": [
+    "base64",
+    "cv2",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "re",
+    "skimage",
+    "struct"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

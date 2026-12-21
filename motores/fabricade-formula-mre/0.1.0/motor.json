@@ -1,0 +1,57 @@
+{
+  "nome": "FABRICA·DE-FORMULA-MRE",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "origem": "extraido",
+  "programa": "FABRICA_DE_FORMULAS",
+  "arquivo_original": "PROGRAMA/mre.py",
+  "linguagem": "Python",
+  "descricao": "MRE-28.1 — Motor de Regras (Claude, 11/11/2026; parte do protótipo V28 de outra IA, ampliado).\n\nMantido da V28: verdade em 4 valores (verdadeiro, falso, desconhecido, conflitante), precedência por camada (1 manda mais),\ncandidato não decide",
+  "entradas": [
+    {
+      "nome": "observacoes",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "chave",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "valor_fato",
+    "Verdade",
+    "Observacao",
+    "Regra",
+    "HipoteseRegra",
+    "MotorRegras"
+  ],
+  "funcao_principal": "valor_fato",
+  "dependencias": [
+    "__future__",
+    "dataclasses",
+    "enum",
+    "hashlib",
+    "itertools",
+    "json",
+    "random",
+    "typing"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

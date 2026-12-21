@@ -1,0 +1,38 @@
+{
+  "nome": "PESQUISADOR·GRAVAR-GRAFO-GEP",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "Pesquisador",
+  "arquivo_original": "V3_AMPLIACAO/gravar_grafo_gep.py",
+  "linguagem": "Python",
+  "descricao": "Grava no grafo GEP do Pesquisador (E:\\PROJETOS\\_COMUM\\NERAEL_GEP\\pesquisador.gep.sqlite) a camada de REDE da V3:\ncanais (internet aberta, onion, rede local), regras de conduta, variáveis de ritmo e o episódio do teste de 22/11.\nInfraestrutu",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "main"
+  ],
+  "funcao_principal": "main",
+  "dependencias": [
+    "camada_busca",
+    "gep",
+    "json",
+    "os",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

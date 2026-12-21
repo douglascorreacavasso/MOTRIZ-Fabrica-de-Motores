@@ -1,0 +1,17 @@
+{
+  "nome": "MNEMOS",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "descricao": "Aprendizado contínuo: memória por projeto, drift e transferência.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "NERAEL",
+    "XODÓ",
+    "BIM — o Jarvis"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

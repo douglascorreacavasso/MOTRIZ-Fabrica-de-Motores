@@ -1,0 +1,60 @@
+{
+  "nome": "MEGA·SENA-MACHINE-LEARNING-GERAR",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "MEGA-SENA",
+  "arquivo_original": "programa/motores/Machine_Learning_gerar_hipoteses.py",
+  "linguagem": "Python",
+  "descricao": "Módulo programa/motores/Machine_Learning_gerar_hipoteses.py do programa MEGA-SENA, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "numeros_disponiveis",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tamanho_jogo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "max_amostras",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "carregar_modelos",
+    "gerar_possiveis_jogos",
+    "extrair_features_para_jogo",
+    "pontuar_jogos",
+    "salvar_resultados",
+    "main"
+  ],
+  "funcao_principal": "gerar_possiveis_jogos",
+  "dependencias": [
+    "itertools",
+    "joblib",
+    "logging",
+    "numpy",
+    "os",
+    "pandas"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

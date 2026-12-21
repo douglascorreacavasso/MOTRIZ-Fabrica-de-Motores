@@ -1,0 +1,60 @@
+{
+  "nome": "ARQUITETO·INFINITY-ROLE-SCORES",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "origem": "extraido",
+  "programa": "-Arquiteto-Infinity",
+  "arquivo_original": "role_scores.py",
+  "linguagem": "Python",
+  "descricao": "Gerente de modelos por papel (v0.30.0).\n\nAprende, a partir do histórico real de chamadas e de um pré-teste curto, qual\nmodelo serve melhor para cada papel da equipe. Cada nota vem acompanhada do\nmotivo em português, para a interface explica",
+  "entradas": [
+    {
+      "nome": "role",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "stats",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pretest",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "role_kind",
+    "ensure_schema",
+    "role_stats",
+    "pretest_results",
+    "score_model",
+    "rank_role",
+    "record_pretest",
+    "evaluate_pretest",
+    "assignment_summary",
+    "dumps"
+  ],
+  "funcao_principal": "score_model",
+  "dependencias": [
+    "json",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

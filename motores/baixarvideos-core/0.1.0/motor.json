@@ -1,0 +1,57 @@
+{
+  "nome": "BAIXAR·VIDEOS-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "BAIXAR-VIDEOS",
+  "arquivo_original": "extensao-navegadores/core.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo extensao-navegadores/core.js do programa BAIXAR-VIDEOS, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "model",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "v",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "urlOf",
+    "decodeName",
+    "pathBasename",
+    "basename",
+    "suffix",
+    "ext",
+    "typeFor",
+    "kind",
+    "byteLen",
+    "truncate",
+    "safe",
+    "areaParts",
+    "fileTitle",
+    "pathFor",
+    "sameType"
+  ],
+  "funcao_principal": "feedbackScore",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

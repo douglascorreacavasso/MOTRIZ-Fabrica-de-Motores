@@ -1,0 +1,84 @@
+{
+  "nome": "NERAEL·JOGO-ESFERA-GERAR-PLACAS",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "nerael-jogo-esferas",
+  "arquivo_original": "ferramentas/gerar_placas.py",
+  "linguagem": "Python",
+  "descricao": "Placas (fundos) das telas no padrão da página 1 que o doug fez no CIS (17/11/2026):\na PRÓPRIA imagem original é o fundo da tela, e por cima vai só o que muda no jogo ou é clicável.\n\nPara cada tela: pega a imagem original (modo escuro) e apa",
+  "entradas": [
+    {
+      "nome": "img",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cx",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cy",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "rx",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ry",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pena",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "semente",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ler",
+    "gravar",
+    "limpar",
+    "limpar_texto",
+    "circulo_liso",
+    "copiar",
+    "borrar",
+    "disco_vazio",
+    "disco_vidro",
+    "fundo_universo",
+    "tirar_contas",
+    "main"
+  ],
+  "funcao_principal": "fundo_universo",
+  "dependencias": [
+    "cv2",
+    "numpy",
+    "os",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

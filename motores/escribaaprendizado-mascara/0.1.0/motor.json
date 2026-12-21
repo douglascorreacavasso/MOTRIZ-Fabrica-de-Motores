@@ -1,0 +1,57 @@
+{
+  "nome": "ESCRIBA·APRENDIZADO-MASCARA",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "ESCRIBA",
+  "arquivo_original": "PROGRAMA/escriba/aprendizado_mascara.py",
+  "linguagem": "Python",
+  "descricao": "Aprendizado local por frequências de erro em páginas explicitamente revisadas.\nNão altera a máscara automaticamente nem infere significado de glifos.",
+  "entradas": [
+    {
+      "nome": "livro",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "alvo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "digest",
+    "carregar",
+    "chaves",
+    "aprovar",
+    "exemplo",
+    "aprender",
+    "sugerir"
+  ],
+  "funcao_principal": "aprender",
+  "dependencias": [
+    "cv2",
+    "hashlib",
+    "integridade_revisao",
+    "json",
+    "laboratorio",
+    "numpy",
+    "pathlib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

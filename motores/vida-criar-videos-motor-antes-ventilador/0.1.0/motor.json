@@ -1,0 +1,95 @@
+{
+  "nome": "VID·A-CRIAR-VIDEOS-MOTOR-ANTES-VENTILADOR",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "VID&A – criar  vídeos",
+  "arquivo_original": "ORIGEM_E/VIDA - Criar Videos/nucleo/motor.antes_ventilador.py",
+  "linguagem": "Python",
+  "descricao": "Motor de criação do VID&A (Claude, 16/11/2026, infraestrutura). Sem modelo: geometria, cor e som sintetizado.\n\nRecebe um PLANO (cenas com foto, duração, câmera, transição, texto, cor) e escreve um MP4.\n- Câmera: aproximar, afastar, panorâmi",
+  "entradas": [
+    {
+      "nome": "cam",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "t",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "inten",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "L",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "A",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "W",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "H",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "semente",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ffmpeg",
+    "suave",
+    "validar",
+    "separar_camadas",
+    "compor_no_cenario",
+    "matriz_camera",
+    "aplicar_cor",
+    "escrever",
+    "transicao",
+    "sintetizar_som",
+    "nvenc_ok",
+    "renderizar",
+    "ErroPlano",
+    "Cena"
+  ],
+  "funcao_principal": "matriz_camera",
+  "dependencias": [
+    "PIL",
+    "cv2",
+    "math",
+    "numpy",
+    "os",
+    "subprocess",
+    "time",
+    "wave"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

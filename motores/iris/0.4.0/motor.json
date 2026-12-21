@@ -1,0 +1,17 @@
+{
+  "nome": "ÍRIS",
+  "versao": "0.4.0",
+  "categoria": "percepcao",
+  "descricao": "Segmentação e atenção visual: devolve regiões, máscaras, contornos e IDs temporais.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "OTA",
+    "OCROTA",
+    "VOTRA"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

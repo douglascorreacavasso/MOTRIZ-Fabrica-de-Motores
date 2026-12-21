@@ -1,0 +1,96 @@
+{
+  "nome": "HEM·HIPNOSE-E-MEDI-ENGINE-MANDALA",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "origem": "extraido",
+  "programa": "HEM---HIPNOSE-E-MEDITACAO",
+  "arquivo_original": "PROGRAMA/app/engine_mandala.py",
+  "linguagem": "Python",
+  "descricao": "engine_mandala.py - Motor de render da mandala hipnotica.\nExtraido e adaptado de mandala_transe.py (projeto Mega ML do Doug).\nAuto-contido: sem dependencia de pandas nem do historico Mega-Sena.\nRequer apenas Pillow (PIL).",
+  "entradas": [
+    {
+      "nome": "cena",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "t",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "w",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "h",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pal",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "estilo_cfg",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fundo_cfg",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fade",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "hsla",
+    "paleta3d_de",
+    "pal_hue",
+    "pal_shift",
+    "fase_respiracao",
+    "desenhar_fundo",
+    "render_pulse",
+    "render_caleido",
+    "GRUPO_PAVAO65",
+    "render_pavao65",
+    "render_girassol",
+    "render_novos",
+    "render_param",
+    "montar_cena",
+    "montar_quadro",
+    "Paleta"
+  ],
+  "funcao_principal": "montar_cena",
+  "dependencias": [
+    "PIL",
+    "colorsys",
+    "logging",
+    "mandala3d",
+    "math",
+    "os",
+    "random"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

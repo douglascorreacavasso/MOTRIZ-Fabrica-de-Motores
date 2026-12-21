@@ -1,0 +1,37 @@
+{
+  "nome": "ARQUITETO·INFINITY-CREDENTIAL-VAULT",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "-Arquiteto-Infinity",
+  "arquivo_original": "credential_vault.py",
+  "linguagem": "Python",
+  "descricao": "Windows DPAPI: user-scoped encryption, no plaintext fallback.",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "VaultError",
+    "DATA_BLOB",
+    "WindowsVault"
+  ],
+  "funcao_principal": null,
+  "dependencias": [
+    "ctypes",
+    "os"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

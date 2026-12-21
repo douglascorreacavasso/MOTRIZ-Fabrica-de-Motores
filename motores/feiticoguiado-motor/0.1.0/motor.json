@@ -1,0 +1,68 @@
+{
+  "nome": "FEITICO·GUIADO-MOTOR",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "Feitiço Guiado",
+  "arquivo_original": "ORIGEM_D_MY_AI/FEITICO_GUIADO/motor.py",
+  "linguagem": "Python",
+  "descricao": "Feitiço Guiado - motor (escrito por Claude, 15/11/2026).\n\nTransforma um texto guiado (meditação, ritual, visualização) em áudio pronto e\nguarda na biblioteca com a categoria. Reaproveita o HIPNO-LAB (AutoHipnose) sem\nalterar nada nele: as v",
+  "entradas": [
+    {
+      "nome": "pedido",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "log",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ler_catalogo",
+    "gravar_catalogo",
+    "categorias",
+    "vozes",
+    "dividir_falas",
+    "gerar_audio",
+    "ler_roteiro",
+    "gerar_roteiros_pendentes"
+  ],
+  "funcao_principal": "gerar_audio",
+  "dependencias": [
+    "__future__",
+    "audio_freq",
+    "imageio_ffmpeg",
+    "json",
+    "numpy",
+    "os",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "threading",
+    "time",
+    "tts_voz",
+    "unicodedata",
+    "uuid",
+    "wave"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

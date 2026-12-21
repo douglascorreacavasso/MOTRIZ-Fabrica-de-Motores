@@ -1,0 +1,52 @@
+{
+  "nome": "OS·OLHA-SONAR-OS",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "OS - OLHA SONAR",
+  "arquivo_original": "TELAS_V2/os.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo TELAS_V2/os.js do programa OS - OLHA SONAR, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "cv",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "cmap",
+    "montar",
+    "seg",
+    "campo",
+    "amostra",
+    "leque",
+    "grade",
+    "rotulo",
+    "linha",
+    "mascara",
+    "geometria",
+    "superficie",
+    "eixo",
+    "ascan",
+    "camadas"
+  ],
+  "funcao_principal": "grafo",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

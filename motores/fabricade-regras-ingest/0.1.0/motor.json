@@ -1,0 +1,94 @@
+{
+  "nome": "FABRICA·DE-REGRAS-INGEST",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "Fábrica de Regras",
+  "arquivo_original": "original_mcr/MCR_META_V3_FUNCIONAL/mcrmeta/ingest.py",
+  "linguagem": "Python",
+  "descricao": "Ingestao segura em fluxo de XLSX, XLSM, CSV, JSONL; JSON com teto de leitura.\nXLSX = OOXML ZIP+XML. Formula preservada, valor em cache nunca recalculado.",
+  "entradas": [
+    {
+      "nome": "db",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "sid",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "sheet",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "addr",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "expr",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cached",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "to_float",
+    "to_date",
+    "index_to_col",
+    "col_to_index",
+    "excel_date",
+    "flatten",
+    "json_tables",
+    "read_csv",
+    "read_json",
+    "read_jsonl",
+    "local",
+    "xlsx_sheets",
+    "xlsx_shared",
+    "xlsx_date_styles",
+    "xlsx_rows",
+    "TableSink"
+  ],
+  "funcao_principal": "record_formula",
+  "dependencias": [
+    "__future__",
+    "collections",
+    "csv",
+    "database",
+    "datetime",
+    "formulas",
+    "io",
+    "json",
+    "math",
+    "os",
+    "pathlib",
+    "posixpath",
+    "re",
+    "xml",
+    "zipfile"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

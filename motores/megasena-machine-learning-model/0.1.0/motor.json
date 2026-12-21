@@ -1,0 +1,74 @@
+{
+  "nome": "MEGA·SENA-MACHINE-LEARNING-MODEL",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "MEGA-SENA",
+  "arquivo_original": "programa/motores/Machine_Learning_modelo_aprendizado.py",
+  "linguagem": "Python",
+  "descricao": "Módulo programa/motores/Machine_Learning_modelo_aprendizado.py do programa MEGA-SENA, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "modelo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nome",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "X_train",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "X_test",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y_train",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y_test",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "carregar_dados",
+    "preparar_dados",
+    "treinar_modelo",
+    "analisar_importancia",
+    "main"
+  ],
+  "funcao_principal": "treinar_modelo",
+  "dependencias": [
+    "joblib",
+    "logging",
+    "numpy",
+    "os",
+    "pandas",
+    "sklearn"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

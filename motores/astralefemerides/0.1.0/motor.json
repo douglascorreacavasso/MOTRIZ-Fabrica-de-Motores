@@ -1,0 +1,53 @@
+{
+  "nome": "ASTRAL·EFEMERIDES",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "origem": "extraido",
+  "programa": "ASTRAL",
+  "arquivo_original": "ASTRAL_PC/astral/efemerides.py",
+  "linguagem": "Python",
+  "descricao": "ASTRAL · motor de efemérides PRÓPRIO, 100% offline (sem biblioteca de fora, sem internet).\nV2 (Claude, 19/11/2026): planetas pela teoria VSOP87D truncada e Plutão por Meeus cap. 37 (tabelas no arquivo LOCAL\nefem_tabelas.json, montado uma ve",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "n360",
+    "sin_d",
+    "cos_d",
+    "juliano",
+    "jd_de",
+    "delta_t",
+    "jd_tt",
+    "obliquidade",
+    "precisao_aviso",
+    "tempo_sideral",
+    "signo_idx",
+    "casa_de",
+    "fmt_grau",
+    "fuso_local",
+    "em_hora_media_local"
+  ],
+  "funcao_principal": "versao_calculo",
+  "dependencias": [
+    "copy",
+    "datetime",
+    "functools",
+    "json",
+    "math",
+    "os"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

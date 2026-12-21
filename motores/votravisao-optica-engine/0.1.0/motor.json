@@ -1,0 +1,78 @@
+{
+  "nome": "VOTRA·VISAO-OPTICA-ENGINE",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "VOTRA — Visão Óptica Tridimensional em Robôs e Ambientes",
+  "arquivo_original": "votra/engine.py",
+  "linguagem": "Python",
+  "descricao": "Live perception: object instances, independent depth, tracking and relations.",
+  "entradas": [
+    {
+      "nome": "detector",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "rgb",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tiled",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "threshold",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "grid",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "detect_multiscale",
+    "depth_for_pair",
+    "describe_objects",
+    "overlay",
+    "Detector",
+    "Engine"
+  ],
+  "funcao_principal": "detect_multiscale",
+  "dependencias": [
+    "cena3d",
+    "cv2",
+    "grafo3d",
+    "memory",
+    "numpy",
+    "ocrota_depth",
+    "ocrota_quality",
+    "optics",
+    "rastreio3d",
+    "segmentation",
+    "time",
+    "torch",
+    "transformers",
+    "visao3d"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

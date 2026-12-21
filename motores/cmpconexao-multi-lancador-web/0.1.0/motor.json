@@ -1,0 +1,51 @@
+{
+  "nome": "CMP·CONEXAO-MULTI--LANCADOR-WEB",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "CMP---Conexao-multi-plataformas",
+  "arquivo_original": "ferramentas_instalador/lancador_web.py",
+  "linguagem": "Python",
+  "descricao": "Lançador de programas web (HTML/JS) instalados no Windows.\n\nServe a pasta web/ só em 127.0.0.1 e abre numa janela própria (Edge/Chrome em modo app);\nsem Edge/Chrome, usa o navegador padrão. Porta fixa por programa, então abrir de novo\nreapr",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ja_no_ar",
+    "subir",
+    "navegador_app",
+    "abrir_janela",
+    "teste",
+    "principal",
+    "Manipulador"
+  ],
+  "funcao_principal": "ja_no_ar",
+  "dependencias": [
+    "functools",
+    "hashlib",
+    "http",
+    "json",
+    "os",
+    "socket",
+    "subprocess",
+    "sys",
+    "threading",
+    "time",
+    "urllib",
+    "webbrowser"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 2.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

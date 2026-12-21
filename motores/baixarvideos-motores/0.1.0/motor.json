@@ -1,0 +1,64 @@
+{
+  "nome": "BAIXAR·VIDEOS-MOTORES",
+  "versao": "0.1.0",
+  "categoria": "classificacao",
+  "origem": "extraido",
+  "programa": "BAIXAR-VIDEOS",
+  "arquivo_original": "BAIXAR VIDEO V6/baixador/motores.py",
+  "linguagem": "Python",
+  "descricao": "Motores de download: yt-dlp, HTTP direto (com retomada), ffmpeg (HLS/DASH) e streamlink.\nCada motor devolve o caminho do arquivo baixado ou levanta ErroMotor com a CATEGORIA do erro, para o\npipeline decidir: tentar outro formato, outro moto",
+  "entradas": [
+    {
+      "nome": "msg",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "classificar_erro",
+    "opcoes_ytdlp",
+    "ytdlp_info",
+    "ytdlp_baixar",
+    "baixar_direto",
+    "baixar_ffmpeg",
+    "baixar_streamlink",
+    "decodifica",
+    "verificar_e_converter",
+    "Cancelado",
+    "ErroMotor",
+    "Contexto"
+  ],
+  "funcao_principal": "classificar_erro",
+  "dependencias": [
+    "__future__",
+    "base",
+    "dataclasses",
+    "os",
+    "pathlib",
+    "re",
+    "rede",
+    "requests",
+    "shutil",
+    "subprocess",
+    "threading",
+    "time",
+    "typing",
+    "yt_dlp"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,71 @@
+{
+  "nome": "HEM·HIPNOSE-E-MEDI-ANALISE-VOZES",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "HEM---HIPNOSE-E-MEDITACAO",
+  "arquivo_original": "PROGRAMA/ferramentas/analise_vozes.py",
+  "linguagem": "Python",
+  "descricao": "analise_vozes.py - ANALISE de fala de inducao (ferramenta de pesquisa, 15/11).\n\nPedido do doug: estudar videos de hipnose/meditacao guiada (chakras, resolver\nproblemas, habilidades) - o que e falado, COMO e falado, que sons sao usados - e\nc",
+  "entradas": [
+    {
+      "nome": "caminho",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "falas",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "offset",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "sem_acento",
+    "ler_vtt",
+    "palavras_tempo",
+    "falas_de_palavras",
+    "ritmo_palavras",
+    "analisar_texto",
+    "decodificar",
+    "f0_yin",
+    "analisar_audio",
+    "decodificar_estereo",
+    "analisar_camadas",
+    "main"
+  ],
+  "funcao_principal": "analisar_camadas",
+  "dependencias": [
+    "collections",
+    "glob",
+    "imageio_ffmpeg",
+    "json",
+    "numpy",
+    "os",
+    "re",
+    "subprocess",
+    "sys",
+    "unicodedata",
+    "wave"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

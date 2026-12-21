@@ -1,0 +1,17 @@
+{
+  "nome": "MIMESIS",
+  "versao": "0.6.0",
+  "categoria": "percepcao",
+  "descricao": "Reconstrução visual e geométrica 3D.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "PLAYER",
+    "ORIGAMI",
+    "Mesa 3D"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

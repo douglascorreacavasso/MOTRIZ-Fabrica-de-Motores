@@ -1,0 +1,63 @@
+{
+  "nome": "NEXSQL·GRAFO-RELACIONAL",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "NexSQL",
+  "arquivo_original": "APP/grafo_relacional.py",
+  "linguagem": "Python",
+  "descricao": "Grafo derivado de evidências SQL, não de restrições declaradas do banco.",
+  "entradas": [
+    {
+      "nome": "g",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "start",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "end",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "max_hops",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ident",
+    "table",
+    "build",
+    "probes",
+    "paths",
+    "cardinality_probe"
+  ],
+  "funcao_principal": "paths",
+  "dependencias": [
+    "collections",
+    "hashlib",
+    "json",
+    "re"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

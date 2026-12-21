@@ -1,0 +1,209 @@
+[
+ {
+  "nome": "ÍRIS",
+  "categoria": "percepcao",
+  "versao": "0.4.0",
+  "descricao": "Segmentação e atenção visual: devolve regiões, máscaras, contornos e IDs temporais.",
+  "consumidores": [
+   "OTA",
+   "OCROTA",
+   "VOTRA"
+  ]
+ },
+ {
+  "nome": "CINÉTICA",
+  "categoria": "fisica",
+  "versao": "0.5.0",
+  "descricao": "Movimento e física: corpos rígidos, articulados e deformáveis, colisão, atrito e vínculos.",
+  "consumidores": [
+   "PLAYER",
+   "ROBOFICINA",
+   "Studio Games"
+  ]
+ },
+ {
+  "nome": "GÊNESIS",
+  "categoria": "evolucao",
+  "versao": "0.5.0",
+  "descricao": "Evolução criativa: gera alternativas e preserva famílias de soluções.",
+  "consumidores": [
+   "CAIN Lab",
+   "BIM — o Jarvis",
+   "XODÓ",
+   "NERAEL",
+   "PLAYER"
+  ]
+ },
+ {
+  "nome": "HEUREKA",
+  "categoria": "ciencia",
+  "versao": "0.7.0",
+  "descricao": "Descoberta científica: hipóteses concorrentes, protocolos, refutação e evidência reproduzível.",
+  "consumidores": [
+   "MRC",
+   "NERAEL"
+  ]
+ },
+ {
+  "nome": "DÉDALO",
+  "categoria": "robotica",
+  "versao": "0.6.0",
+  "descricao": "Engenharia robótica evolutiva: corpos, articulações e locomoção.",
+  "consumidores": [
+   "ROBOFICINA",
+   "XODÓ",
+   "Mesa 3D",
+   "CAIN Lab"
+  ]
+ },
+ {
+  "nome": "MORFOGÊNESE",
+  "categoria": "vida",
+  "versao": "0.5.0",
+  "descricao": "Vida artificial: auto-organização, tecidos e criaturas digitais.",
+  "consumidores": [
+   "XODÓ",
+   "PLAYER"
+  ]
+ },
+ {
+  "nome": "ONÍRIA",
+  "categoria": "previsao",
+  "versao": "0.7.0",
+  "descricao": "Imaginação preditiva: imagina trajetórias e valida previsões antes de agir.",
+  "consumidores": [
+   "NERAEL",
+   "CAIN Lab"
+  ]
+ },
+ {
+  "nome": "PRÁXIS",
+  "categoria": "robotica",
+  "versao": "0.4.0",
+  "descricao": "Manipulação e aprendizado motor: alcançar, segurar, montar.",
+  "consumidores": [
+   "ROBOFICINA",
+   "VOTRA",
+   "CAIN Lab"
+  ]
+ },
+ {
+  "nome": "MNEMOS",
+  "categoria": "memoria",
+  "versao": "0.1.0",
+  "descricao": "Aprendizado contínuo: memória por projeto, drift e transferência.",
+  "consumidores": [
+   "NERAEL",
+   "XODÓ",
+   "BIM — o Jarvis"
+  ]
+ },
+ {
+  "nome": "ATLAS",
+  "categoria": "otimizacao",
+  "versao": "0.4.0",
+  "descricao": "Otimização universal sob objetivos e restrições.",
+  "consumidores": [
+   "Mesa 3D",
+   "BOLSA DE VALORES",
+   "VA - Vendedor Assistente"
+  ]
+ },
+ {
+  "nome": "HEFESTO",
+  "categoria": "material",
+  "versao": "0.6.0",
+  "descricao": "Engenharia generativa de peças.",
+  "consumidores": [
+   "Mesa 3D",
+   "ROBOFICINA",
+   "SCAN3D",
+   "ORIGAMI"
+  ]
+ },
+ {
+  "nome": "MATERIA",
+  "categoria": "material",
+  "versao": "0.4.0",
+  "descricao": "Física dos materiais: resistência, fratura, fadiga.",
+  "consumidores": [
+   "Mesa 3D",
+   "ROBOFICINA",
+   "ORIGAMI"
+  ]
+ },
+ {
+  "nome": "MERCÚRIO",
+  "categoria": "comercio",
+  "versao": "0.4.0",
+  "descricao": "Inteligência comercial: produtos, ofertas, preços e fornecedores.",
+  "consumidores": [
+   "Marketron",
+   "VA - Vendedor Assistente",
+   "Pesquisador",
+   "CMP"
+  ]
+ },
+ {
+  "nome": "ÂNIMA",
+  "categoria": "movimento",
+  "versao": "0.4.0",
+  "descricao": "Comportamento e animação de corpos.",
+  "consumidores": [
+   "PLAYER",
+   "Studio Games",
+   "XODÓ"
+  ]
+ },
+ {
+  "nome": "PERSUAS",
+  "categoria": "comercio",
+  "versao": "0.4.0",
+  "descricao": "Eficiência comercial: o que funciona em campanhas, com evidência.",
+  "consumidores": [
+   "Marketron",
+   "VA - Vendedor Assistente"
+  ]
+ },
+ {
+  "nome": "MIMESIS",
+  "categoria": "percepcao",
+  "versao": "0.6.0",
+  "descricao": "Reconstrução visual e geométrica 3D.",
+  "consumidores": [
+   "PLAYER",
+   "ORIGAMI",
+   "Mesa 3D"
+  ]
+ },
+ {
+  "nome": "ÁGORA",
+  "categoria": "comercio",
+  "versao": "0.4.0",
+  "descricao": "Mercados artificiais multiagentes.",
+  "consumidores": [
+   "BOLSA DE VALORES",
+   "PREGÃO"
+  ]
+ },
+ {
+  "nome": "TÊMIS",
+  "categoria": "risco",
+  "versao": "0.5.0",
+  "descricao": "Avaliação de riscos.",
+  "consumidores": [
+   "BOLSA DE VALORES",
+   "PREGÃO",
+   "VA - Vendedor Assistente"
+  ]
+ },
+ {
+  "nome": "CERBERUS",
+  "categoria": "validacao",
+  "versao": "0.5.0",
+  "descricao": "Validação universal: provas, regressão e evidência.",
+  "consumidores": [
+   "MOTRIZ (Banco de Provas)"
+  ]
+ }
+]

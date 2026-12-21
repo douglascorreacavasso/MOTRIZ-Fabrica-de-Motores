@@ -1,0 +1,77 @@
+{
+  "nome": "STUDIO·GAMES-RENDERER",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Studio Games",
+  "arquivo_original": "src/renderer.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src/renderer.js do programa Studio Games, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "tris",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cam",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "W",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "H",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "geometry",
+    "tri",
+    "camera",
+    "rayTriangle",
+    "pickAt",
+    "selectionLines",
+    "textureFrame",
+    "textureDimensions",
+    "shadowFrame",
+    "pointLightUniforms",
+    "atmosphereParticles",
+    "webgl",
+    "sh",
+    "drawParticles",
+    "uniforms"
+  ],
+  "funcao_principal": "pickAt",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,18 @@
+{
+  "nome": "HEFESTO",
+  "versao": "0.6.0",
+  "categoria": "material",
+  "descricao": "Engenharia generativa de peças.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "Mesa 3D",
+    "ROBOFICINA",
+    "SCAN3D",
+    "ORIGAMI"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

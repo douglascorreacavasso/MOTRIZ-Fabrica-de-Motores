@@ -1,0 +1,57 @@
+{
+  "nome": "OS·OLHA-SONAR-PADRAO",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "OS - OLHA SONAR",
+  "arquivo_original": "PROGRAMA/web/padrao.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA/web/padrao.js do programa OS - OLHA SONAR, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "id",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "injetarCss",
+    "iconeHtml",
+    "splash",
+    "montarInicio",
+    "esconderInicio",
+    "tutorial",
+    "refazerTutorial",
+    "ligarDicas",
+    "abrirAulas",
+    "comecarAula",
+    "hud",
+    "pararPasso",
+    "mostrarPasso",
+    "ganho",
+    "avancar"
+  ],
+  "funcao_principal": "comecarAula",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "alto (usa interface gráfica)",
+  "nota_extracao": 3.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

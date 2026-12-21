@@ -1,0 +1,80 @@
+{
+  "nome": "LABORATORIO·ESOTER-ESTATISTICA",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "LABORATORIO_ESOTERICO",
+  "arquivo_original": "lab/estatistica.py",
+  "linguagem": "Python",
+  "descricao": "LABORATÓRIO ESOTÉRICO · estatística exata, sem dependência (só a biblioteca padrão). Claude, 01/12/2026 (infraestrutura minha, não aprendizado do Nerael).\n\nTudo aqui é conta de acaso: o que a pessoa esperaria acertar se só chutasse. O progr",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ganho",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "poder",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nivel",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "n_total",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "sorteadas",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "pmf_jogo",
+    "p_exato",
+    "p_ao_menos",
+    "esperado_jogo",
+    "variancia_jogo",
+    "convolucao",
+    "pmf_soma",
+    "pmf_soma_mista",
+    "cauda_ao_menos",
+    "cauda_ate",
+    "faixa95",
+    "leitura_do_placar",
+    "pmf_binomial",
+    "p_ao_menos_binomial",
+    "prob_algum_falso"
+  ],
+  "funcao_principal": "sorteios_para_ver_ganho",
+  "dependencias": [
+    "math",
+    "statistics"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

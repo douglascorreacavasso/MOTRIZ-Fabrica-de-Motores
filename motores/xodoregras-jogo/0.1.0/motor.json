@@ -1,0 +1,97 @@
+{
+  "nome": "XODO·REGRAS-JOGO",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "extraido",
+  "programa": "XODÓ",
+  "arquivo_original": "CELULAR/regras_jogo.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo CELULAR/regras_jogo.js do programa XODÓ, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "X",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "{ terreno = 'liso'",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "minutos = 0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "v = 1",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "carga = 0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "incl = 0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "choque = 0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "bateria = 100",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "manut = 0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nivel = 0 } = {}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "slotsUsados",
+    "cabeNaBolsa",
+    "guardarNaBolsa",
+    "novoCarrinho",
+    "construirCarrinho",
+    "carrinhoAlcancavel",
+    "jogarNoCarrinho",
+    "pegarDoCarrinho",
+    "deixarCarrinhoNoMundo",
+    "precoMundo",
+    "dificuldadeDoNumero",
+    "rolarD100",
+    "mundoDoNumero",
+    "podeGirar",
+    "registrarGiro"
+  ],
+  "funcao_principal": "desgastarTrecho",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

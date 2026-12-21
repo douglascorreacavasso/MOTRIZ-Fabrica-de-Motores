@@ -1,0 +1,47 @@
+{
+  "nome": "ROBOFICINA·GERAR-GALERIA-BMO",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "ROBOFICINA",
+  "arquivo_original": "REFERENCIAS/gerar_galeria_bmo.py",
+  "linguagem": "Python",
+  "descricao": "gerar_galeria_bmo.py — GALERIA_BMO_COMPLETA.html: o BMO (Bimo, de Hora de Aventura) do Bren Poly, completo: fotos do original de vários ângulos de um lado,\no 3D que gira (feito dos STL do criador) do outro; rostos do agente; lógica do agent",
+  "entradas": [
+    {
+      "nome": "lista",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "classe",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "fotos"
+  ],
+  "funcao_principal": "fotos",
+  "dependencias": [
+    "html",
+    "os",
+    "re"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

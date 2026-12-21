@@ -1,0 +1,69 @@
+{
+  "nome": "CIS·TESTAR-RECEITAS-MARCA",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "CIS",
+  "arquivo_original": "testar_receitas_marca.py",
+  "linguagem": "Python",
+  "descricao": "Laboratório das RECEITAS ENCADEADAS de marca d'água (15/11). Usa os mesmos 5 atacantes do testar_marca_dagua.py\n(texto, logo colorido, mosaico, contorno/sombra, sujo) sobre fotos onde a resposta é conhecida.\n\n  python testar_receitas_marca.",
+  "entradas": [
+    {
+      "nome": "args",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "rodar_receitas",
+    "buscar",
+    "rodar_validacao",
+    "validar",
+    "medir_um",
+    "ler_ciclos",
+    "politica",
+    "resumo_politica",
+    "oraculo",
+    "avaliar_juizes",
+    "evoluir",
+    "pop_inicial",
+    "ciclos",
+    "ciclos_do_motor_atual",
+    "treinar_juiz_olho"
+  ],
+  "funcao_principal": "rodar_receitas",
+  "dependencias": [
+    "carimbo",
+    "collections",
+    "ctypes",
+    "cv2",
+    "json",
+    "marca_dagua",
+    "multiprocessing",
+    "numpy",
+    "os",
+    "random",
+    "re",
+    "receitas_marca",
+    "restaurador",
+    "sys",
+    "testar_marca_dagua",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

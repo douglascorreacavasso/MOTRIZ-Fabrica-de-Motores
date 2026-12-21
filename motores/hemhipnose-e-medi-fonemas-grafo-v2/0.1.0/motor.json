@@ -1,0 +1,65 @@
+{
+  "nome": "HEM·HIPNOSE-E-MEDI-FONEMAS-GRAFO-V2",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "origem": "extraido",
+  "programa": "HEM---HIPNOSE-E-MEDITACAO",
+  "arquivo_original": "PROGRAMA/app/fonemas_grafo_v2.py",
+  "linguagem": "Python",
+  "descricao": "fonemas_grafo_v2.py - APRENDIZ DE FONEMAS v2 (16/11). O v1 (fonemas_grafo.py) continua intacto.\n\nPor que o v1 acertava so ~10%:\n  - cada quadro de 10 ms era olhado sozinho (13 numeros), sem o que vem antes e depois;\n  - um so prototipo por ",
+  "entradas": [
+    {
+      "nome": "g",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "modelo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "origem",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "base",
+    "contexto",
+    "lda",
+    "projetar",
+    "mistura",
+    "emissao",
+    "alinhar_forcado",
+    "unidades_do_professor",
+    "reconhecer",
+    "decodificar",
+    "treinar",
+    "gravar_no_grafo",
+    "carregar_do_grafo"
+  ],
+  "funcao_principal": "gravar_no_grafo",
+  "dependencias": [
+    "fonemas_grafo",
+    "json",
+    "math",
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

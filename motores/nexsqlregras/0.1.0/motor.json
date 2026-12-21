@@ -1,0 +1,47 @@
+{
+  "nome": "NEXSQL·REGRAS",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "NexSQL",
+  "arquivo_original": "APP/web/js/nucleo/regras.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo APP/web/js/nucleo/regras.js do programa NexSQL, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "sql",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "detectarDialeto",
+    "lev",
+    "achado",
+    "percorrer",
+    "todosComandos",
+    "nomesCtes",
+    "trocaNome",
+    "sugerirNome",
+    "verificar",
+    "aplicarTrocas"
+  ],
+  "funcao_principal": "detectarDialeto",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

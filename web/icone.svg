@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#1c1917"/></linearGradient>
+<radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7d6"/><stop offset=".6" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></radialGradient></defs>
+<rect width="512" height="512" rx="108" fill="url(#g)"/>
+<circle cx="256" cy="256" r="214" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="6" stroke-dasharray="10 18" stroke-linecap="round"/>
+<path d="M384.00 256.00 L408.68 276.10 L404.75 295.86 L374.26 304.98 L366.85 320.00 L378.18 349.75 L364.89 364.89 L333.92 357.55 L320.00 366.85 L314.93 398.28 L295.86 404.75 L272.71 382.90 L256.00 384.00 L235.90 408.68 L216.14 404.75 L207.02 374.26 L192.00 366.85 L162.25 378.18 L147.11 364.89 L154.45 333.92 L145.15 320.00 L113.72 314.93 L107.25 295.86 L129.10 272.71 L128.00 256.00 L103.32 235.90 L107.25 216.14 L137.74 207.02 L145.15 192.00 L133.82 162.25 L147.11 147.11 L178.08 154.45 L192.00 145.15 L197.07 113.72 L216.14 107.25 L239.29 129.10 L256.00 128.00 L276.10 103.32 L295.86 107.25 L304.98 137.74 L320.00 145.15 L349.75 133.82 L364.89 147.11 L357.55 178.08 L366.85 192.00 L398.28 197.07 L404.75 216.14 L382.90 239.29 Z" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round"/>
+<polygon points="309.7,287.0 256.0,318.0 202.3,287.0 202.3,225.0 256.0,194.0 309.7,225.0" fill="url(#core)" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+<path d="M256 194V150M202 287l-38 22M310 287l38 22" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+<circle cx="256" cy="146" r="13" fill="#fff"/><circle cx="160" cy="312" r="13" fill="#fff"/><circle cx="352" cy="312" r="13" fill="#fff"/>
+<path d="M266 222l-26 40h22l-12 32 32-44h-22z" fill="#7c2d12"/>
+<circle cx="412" cy="100" r="22" fill="#fff" fill-opacity=".9"/><circle cx="98" cy="418" r="11" fill="#fff" fill-opacity=".7"/></svg>

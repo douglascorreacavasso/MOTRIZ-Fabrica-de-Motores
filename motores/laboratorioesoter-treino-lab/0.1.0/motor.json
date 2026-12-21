@@ -1,0 +1,72 @@
+{
+  "nome": "LABORATORIO·ESOTER-TREINO-LAB",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "extraido",
+  "programa": "LABORATORIO_ESOTERICO",
+  "arquivo_original": "lab/treino_lab.py",
+  "linguagem": "Python",
+  "descricao": "LABORATÓRIO ESOTÉRICO · treino selado de dezenas (m dezenas de 60 contra um jogo de 6) + Zener e dado pelo motor do Tarô. Claude, 01/12/2026.\n\nRegras (do desenho do doug e do plano 30):\n- o programa SORTEIA e TRANCA o alvo antes do palpite ",
+  "entradas": [
+    {
+      "nome": "bloco_id",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "n",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "alvo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "sal",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "concurso",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "agora",
+    "faixa_do_dia",
+    "txt_alvo",
+    "impressao",
+    "Lab"
+  ],
+  "funcao_principal": "impressao",
+  "dependencias": [
+    "datetime",
+    "entrada",
+    "hashlib",
+    "mesa_livre",
+    "os",
+    "random",
+    "re",
+    "secrets",
+    "threading"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

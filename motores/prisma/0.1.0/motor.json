@@ -1,0 +1,328 @@
+{
+  "nome": "PRISMA",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "PRISMA é um motor de design gerado do zero: Gera uma paleta de cores harmônica a partir de um matiz para ícones e telas de design. Fluxo: entrada → paleta.",
+  "objetivo": "Gera uma paleta de cores harmônica a partir de um matiz para ícones e telas de design",
+  "entradas": [
+    {
+      "nome": "valores",
+      "tipo": "lista_numeros",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "saturacao",
+      "padrao": 0.7,
+      "faixa": [
+        0.1,
+        1.0
+      ],
+      "efeito": "intensidade das cores"
+    }
+  ],
+  "capacidades": [
+    "entrada",
+    "paleta"
+  ],
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "automatico",
+  "autor": "MOTRIZ · modo automático",
+  "fluxograma": {},
+  "paleta": {
+    "claro": "#ea53b7",
+    "escuro": "#450c32",
+    "fundo": "#150a11",
+    "painel": "#24141f",
+    "destaque": "#55e786",
+    "texto": "#eef2f7",
+    "matiz": 320,
+    "familia": "magenta-criacao",
+    "contraste_traco": 15.54
+  },
+  "licenca": "própria do autor (Douglas Corrêa Cavasso)",
+  "exemplos": [
+    {
+      "entrada": {
+        "valores": [
+          5.608,
+          3.459,
+          3.248,
+          6.01,
+          6.389,
+          7.702,
+          4.96,
+          6.833,
+          7.348,
+          8.225,
+          8.306,
+          8.791,
+          9.219,
+          7.522,
+          7.895,
+          8.457
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "paleta": [
+            "#45120c",
+            "#ad2c1f",
+            "#e2675a",
+            "#dd9b3c",
+            "#52d3e0"
+          ]
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          4.092,
+          4.441,
+          6.351,
+          5.545,
+          6.335,
+          6.267,
+          6.342,
+          6.877,
+          5.88,
+          7.472,
+          8.194,
+          6.818,
+          7.381,
+          7.522,
+          8.152,
+          8.087,
+          8.717,
+          13.056,
+          11.844
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "paleta": [
+            "#45100c",
+            "#ad281f",
+            "#e2645a",
+            "#dd973c",
+            "#52d7e0"
+          ]
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          7.026,
+          7.438,
+          6.48,
+          9.243,
+          8.517,
+          8.95,
+          9.178,
+          9.084,
+          9.838,
+          11.289,
+          10.239,
+          10.898,
+          12.906
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "paleta": [
+            "#45130c",
+            "#ad2f1f",
+            "#e26a5a",
+            "#dd9f3c",
+            "#52d0e0"
+          ]
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          1.522,
+          0.699,
+          2.387,
+          2.047,
+          1.865,
+          1.243,
+          3.091,
+          3.091,
+          4.565,
+          2.846,
+          4.078,
+          4.331,
+          4.406,
+          4.632
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "paleta": [
+            "#450e0c",
+            "#ad221f",
+            "#e25e5a",
+            "#dd903c",
+            "#52dde0"
+          ]
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          7.703,
+          7.682,
+          5.67,
+          8.708,
+          9.298,
+          8.436,
+          9.024,
+          10.739,
+          10.401,
+          10.668
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "paleta": [
+            "#45140c",
+            "#ad311f",
+            "#e26c5a",
+            "#dda13c",
+            "#52cee0"
+          ]
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          5.711,
+          7.011,
+          9.882,
+          9.623,
+          11.2,
+          10.108,
+          10.184,
+          10.607,
+          11.698,
+          12.202,
+          13.014,
+          12.026,
+          12.721,
+          11.678,
+          13.454,
+          13.451,
+          13.328,
+          13.61,
+          13.097,
+          15.368
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "paleta": [
+            "#45120c",
+            "#ad2c1f",
+            "#e2675a",
+            "#dd9c3c",
+            "#52d3e0"
+          ]
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          -0.028,
+          1.706,
+          2.297,
+          1.7,
+          3.711,
+          4.574,
+          3.385,
+          2.682,
+          4.278,
+          5.496,
+          4.888,
+          4.33,
+          6.84,
+          4.535,
+          4.64,
+          5.139,
+          6.295
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "paleta": [
+            "#450c0c",
+            "#ad1f1f",
+            "#e25a5a",
+            "#dd8c3c",
+            "#52e0e0"
+          ]
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          9.797,
+          9.863,
+          9.232,
+          8.621,
+          11.862,
+          9.917,
+          11.495,
+          14.209,
+          10.844,
+          13.128,
+          13.442
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "paleta": [
+            "#45160c",
+            "#ad361f",
+            "#e2705a",
+            "#dda63c",
+            "#52c9e0"
+          ]
+        }
+      },
+      "tipo": "regressão (gerado)"
+    }
+  ]
+}

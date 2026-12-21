@@ -1,0 +1,60 @@
+{
+  "nome": "CCS·CRIA-CHAT-STUD-AUTOMATION-CORE",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "CCS - CRIA CHAT STUDIO · V12.3",
+  "arquivo_original": "PROGRAMA_V1/studio/automation_core.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA_V1/studio/automation_core.js do programa CCS - CRIA CHAT STUDIO · V12.3, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "model",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "chat",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cfg={}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "norm",
+    "normalizeCity",
+    "locate",
+    "temperature",
+    "faqRows",
+    "faqReply",
+    "lookupConfig",
+    "lookupResult",
+    "validateWorkflow",
+    "n8nBuild",
+    "nodeRedBuild",
+    "guide",
+    "testAll"
+  ],
+  "funcao_principal": "n8nBuild",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

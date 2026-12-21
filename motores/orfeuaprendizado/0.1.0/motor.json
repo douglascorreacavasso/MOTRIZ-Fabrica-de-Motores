@@ -1,0 +1,56 @@
+{
+  "nome": "ORFEU·APRENDIZADO",
+  "versao": "0.1.0",
+  "categoria": "fisica",
+  "origem": "extraido",
+  "programa": "ORFEU",
+  "arquivo_original": "programa/aprendizado.py",
+  "linguagem": "Python",
+  "descricao": "aprendizado.py - O que faz o estudio \"melhorar quanto mais voce usa\".\n\nGuarda de forma persistente:\n  - PRESETS de voz (voz + energia + tom + velocidade + volume + nome)\n  - FEEDBACK (nota) de cada preset -> o app aprende SEU gosto e sugere",
+  "entradas": [
+    {
+      "nome": "nome",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "config",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "carregar_presets",
+    "salvar_preset",
+    "apagar_preset",
+    "dar_feedback",
+    "melhor_preset",
+    "carregar_pronuncia",
+    "ensinar_pronuncia",
+    "aplicar_pronuncia",
+    "carregar_clones",
+    "adicionar_clone"
+  ],
+  "funcao_principal": "salvar_preset",
+  "dependencias": [
+    "data_root",
+    "json",
+    "os"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

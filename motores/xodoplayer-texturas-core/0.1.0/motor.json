@@ -1,0 +1,77 @@
+{
+  "nome": "XODO·PLAYER-TEXTURAS-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "XODÓ",
+  "arquivo_original": "CELULAR/player-texturas-core.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo CELULAR/player-texturas-core.js do programa XODÓ, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "ctx",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "recipe",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "w",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "h",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "normalizeBrush",
+    "strokes",
+    "stamp",
+    "strokePath",
+    "mark",
+    "applyBrushes",
+    "normalize",
+    "hash",
+    "noise",
+    "sample",
+    "available",
+    "render",
+    "estimate",
+    "canvas",
+    "tile"
+  ],
+  "funcao_principal": "drawTile",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

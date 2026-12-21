@@ -1,0 +1,71 @@
+{
+  "nome": "OTA·GERAR-ISS",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "OTA",
+  "arquivo_original": "ferramentas_instalador/gerar_iss.py",
+  "linguagem": "Python",
+  "descricao": "Gera o script Inno Setup a partir do instalador.json.\n\n  python gerar_iss.py --projeto <pasta> --payload <pasta do programa> --repo dono/repo\n                      --saida <pasta do .exe> --iss <arquivo .iss> [--versao X.Y.Z]\n\n--versao sobr",
+  "entradas": [
+    {
+      "nome": "projeto",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "payload",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "repo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "saida",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "iss",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "versao",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "gerar",
+    "main"
+  ],
+  "funcao_principal": "gerar",
+  "dependencias": [
+    "argparse",
+    "configuracao",
+    "json",
+    "pathlib",
+    "string",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

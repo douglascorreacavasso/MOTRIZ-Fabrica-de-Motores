@@ -1,0 +1,51 @@
+{
+  "nome": "FABRICA·DE-RECEITA-RECEITAS-V31",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "extraido",
+  "programa": "Fábrica de Receitas",
+  "arquivo_original": "src/receitas_v31.py",
+  "linguagem": "Python",
+  "descricao": "V31: conservative symbolic models, context guards, exact trace alignment.\nNo external actions, no inferred causality; explicit finite input contracts.",
+  "entradas": [
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "obj",
+    "nomes",
+    "env",
+    "universo",
+    "estado",
+    "grupos",
+    "aprender_acoes",
+    "condicionais",
+    "distancia",
+    "conformidade",
+    "decompor"
+  ],
+  "funcao_principal": "aprender_acoes",
+  "dependencias": [
+    "collections",
+    "fabrica"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

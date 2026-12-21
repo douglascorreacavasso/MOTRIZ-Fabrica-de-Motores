@@ -1,0 +1,54 @@
+{
+  "nome": "PESQUISADOR·DE-MAR-RECEITAS",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "Pesquisador de Marketing",
+  "arquivo_original": "app/receitas.py",
+  "linguagem": "Python",
+  "descricao": "Receitas de marketing V1: evidência anotada, estrutura abstrata e fatos próprios.\nNão coleta páginas, não copia anúncios e não infere sucesso comercial.",
+  "entradas": [
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "key",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "limite",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "canonical_url",
+    "texto",
+    "pesquisar"
+  ],
+  "funcao_principal": "texto",
+  "dependencias": [
+    "hashlib",
+    "json",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

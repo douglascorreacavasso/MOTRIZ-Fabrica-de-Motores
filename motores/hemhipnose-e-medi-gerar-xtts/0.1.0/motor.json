@@ -1,0 +1,37 @@
+{
+  "nome": "HEM·HIPNOSE-E-MEDI-GERAR-XTTS",
+  "versao": "0.1.0",
+  "categoria": "fisica",
+  "origem": "extraido",
+  "programa": "HEM - HIPNOSE E MEDITACAO",
+  "arquivo_original": "HIPNOLAB_PESQUISA/vozes_100/gerar_xtts.py",
+  "linguagem": "Python",
+  "descricao": "100 variações de voz feminina (XTTS v2, a mesma base do Orfeu e do HIPNO-LAB) - Claude, 15/11/2026.\nMesma frase (~15 s) em 20 vozes x 5 ajustes (velocidade x temperatura), para o doug ouvir e escolher.\nRoda com o Python do Orfeu (tem coqui-",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [],
+  "funcao_principal": null,
+  "dependencias": [
+    "TTS",
+    "json",
+    "os",
+    "sys",
+    "time",
+    "torch"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

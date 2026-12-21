@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+dados/motriz.db*
+dados/config.json
+dados/exportados/

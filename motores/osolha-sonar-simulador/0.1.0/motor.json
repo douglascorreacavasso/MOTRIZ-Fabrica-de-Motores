@@ -1,0 +1,84 @@
+{
+  "nome": "OS·OLHA-SONAR-SIMULADOR",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "OS - OLHA SONAR",
+  "arquivo_original": "PROGRAMA/web/simulador.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA/web/simulador.js do programa OS - OLHA SONAR, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "cena",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "{de = 0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ate = 180",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo = 2",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tilt = 0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "equip = 'E0'",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "semente = 1",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "erros = ERROS_PADRAO",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "seq0 = 0} = {}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "rand",
+    "gauss",
+    "superficies",
+    "raio",
+    "pulso",
+    "varredura",
+    "lerLinha"
+  ],
+  "funcao_principal": "varredura",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

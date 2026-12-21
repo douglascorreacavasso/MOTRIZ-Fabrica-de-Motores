@@ -1,0 +1,16 @@
+{
+  "nome": "HEUREKA",
+  "versao": "0.7.0",
+  "categoria": "ciencia",
+  "descricao": "Descoberta científica: hipóteses concorrentes, protocolos, refutação e evidência reproduzível.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "MRC",
+    "NERAEL"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

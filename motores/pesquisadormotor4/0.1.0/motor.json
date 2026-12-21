@@ -1,0 +1,64 @@
+{
+  "nome": "PESQUISADOR·MOTOR4",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "Pesquisador",
+  "arquivo_original": "PROGRAMA_V1/pq/motor4.py",
+  "linguagem": "Python",
+  "descricao": "Motor V4 do Pesquisador (Claude, 02/12/2026; infraestrutura, não é aprendizado do Nerael).\n\nAcrescenta ao motor V3 (que continua intacto em V3_AMPLIACAO\\motor_pesquisa.py):\n  * muito mais fontes (fontes.py: catálogo novo + fontes aprendidas",
+  "entradas": [
+    {
+      "nome": "corpo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "base",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "content_type",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "url_norm",
+    "extrair",
+    "Motor4"
+  ],
+  "funcao_principal": "extrair",
+  "dependencias": [
+    "ciclo",
+    "evidencias",
+    "html",
+    "json",
+    "midias",
+    "motor_pesquisa",
+    "os",
+    "procedencia",
+    "qualidade",
+    "re",
+    "sys",
+    "time",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

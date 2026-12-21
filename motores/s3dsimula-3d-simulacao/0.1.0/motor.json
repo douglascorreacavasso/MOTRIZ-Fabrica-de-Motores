@@ -1,0 +1,57 @@
+{
+  "nome": "S3D·SIMULA-3D-SIMULACAO",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "S3D - Simula 3D",
+  "arquivo_original": "PROGRAMA/web/simulacao/simulacao.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA/web/simulacao/simulacao.js do programa S3D - Simula 3D, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "C",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "P",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "simulationCore",
+    "value",
+    "linear",
+    "branchModel",
+    "dc",
+    "conductance",
+    "offset",
+    "dividerExample",
+    "ledExample",
+    "capacitance",
+    "inductance",
+    "rlcExample",
+    "transientExample",
+    "motorParameters",
+    "motorExample"
+  ],
+  "funcao_principal": "simulationCore",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

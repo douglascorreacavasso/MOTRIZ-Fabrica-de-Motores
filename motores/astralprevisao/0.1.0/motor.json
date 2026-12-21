@@ -1,0 +1,59 @@
+{
+  "nome": "ASTRAL·PREVISAO",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "origem": "extraido",
+  "programa": "ASTRAL",
+  "arquivo_original": "legado/PROGRAMA_V1/web/v2/nucleo/previsao.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo legado/PROGRAMA_V1/web/v2/nucleo/previsao.js do programa ASTRAL, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ini = INICIO",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fim = FIM",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "qualidade",
+    "significadores",
+    "calcular",
+    "periodos",
+    "chaveMotivo",
+    "motivoTexto",
+    "agrupar",
+    "proximoBom",
+    "proximoRuim",
+    "mediaEntre",
+    "motivosEntre",
+    "carreira"
+  ],
+  "funcao_principal": "calcular",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

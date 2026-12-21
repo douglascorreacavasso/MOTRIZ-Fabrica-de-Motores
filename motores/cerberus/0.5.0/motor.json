@@ -1,0 +1,15 @@
+{
+  "nome": "CERBERUS",
+  "versao": "0.5.0",
+  "categoria": "validacao",
+  "descricao": "Validação universal: provas, regressão e evidência.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "MOTRIZ (Banco de Provas)"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

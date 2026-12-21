@@ -1,0 +1,93 @@
+{
+  "nome": "TARO·TREINO",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "TARO",
+  "arquivo_original": "app/taro/treino.py",
+  "linguagem": "Python",
+  "descricao": "TARÔ · treino medido, dado virtual, mesa livre selada e precisão contra o acaso (desenho V2, telas 02 a 08 e 15).\nClaude, 20/11/2026. Regras do desenho (LISTA DESENVOLVER DOMINGO 9.00, seção 11):\n- o programa sorteia e TRANCA o alvo antes d",
+  "entradas": [
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "n",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "palpite",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "confianca",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nota",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tempo_s",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pausas_s",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cartas",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "agora",
+    "impressao",
+    "nota_pelo_acaso",
+    "alvos_do_bloco",
+    "novo_bloco",
+    "vista_bloco",
+    "selar_palpite",
+    "fechar_bloco",
+    "faixa95",
+    "p_valor_binomial",
+    "resultado_bloco",
+    "precisao",
+    "chances_sem_repor"
+  ],
+  "funcao_principal": "selar_palpite",
+  "dependencias": [
+    "datetime",
+    "evolucao",
+    "hashlib",
+    "itertools",
+    "math",
+    "random",
+    "secrets"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,340 @@
+"""Regras do MOTRIZ: tudo que as telas fazem passa por aqui."""
+import os, json, time, shutil, threading, zipfile, re, traceback, uuid
+from .banco import Banco
+from . import contrato as C, design as D, automatico as A, extrator as X, provas as P, treino as T
+class Fabrica:
+    def __init__(self, raiz, raiz_programas=None):
+        self.raiz = raiz; self.dir_motores = os.path.join(raiz, "motores"); self.dir_dados = os.path.join(raiz, "dados")
+        os.makedirs(self.dir_motores, exist_ok=True)
+        self.b = Banco(os.path.join(self.dir_dados, "motriz.db"))
+        self.cfg_arq = os.path.join(self.dir_dados, "config.json")
+        self.cfg = json.load(open(self.cfg_arq, encoding="utf-8")) if os.path.exists(self.cfg_arq) else {}
+        if raiz_programas: self.cfg["raiz_programas"] = raiz_programas
+        self.cfg.setdefault("raiz_programas", os.path.join(os.path.expanduser("~"), "Documents", "GitHub")); self._salvar_cfg()
+        self.trabalhos = {}; self._sem = threading.Semaphore(2)
+        if not self.b.q("SELECT 1 FROM nos LIMIT 1"): D.semear(self.b)
+        base = os.path.join(self.dir_dados, "base_aprendida.json")
+        if not self.b.q("SELECT 1 FROM motores LIMIT 1"):
+            if os.path.exists(base): self.importar_base(base)
+            else: self._semear_motores()
+    def _salvar_cfg(self):
+        json.dump(self.cfg, open(self.cfg_arq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # ------------------------------------------------------------- registro
+    def registrar(self, sl, c, versao, pasta, estado="ativa", svg=None, programa=None):
+        ag = time.time(); pal = c.get("paleta") or D.paleta(c.get("categoria", "geral"), self._matizes(), self.b)
+        svg = svg or (open(os.path.join(pasta, "icone.svg"), encoding="utf-8").read() if pasta and os.path.exists(os.path.join(pasta, "icone.svg")) else D.icone_svg(c.get("categoria", "geral"), pal))
+        ex = self.b.q("SELECT slug FROM motores WHERE slug=?", (sl,))
+        if not ex:
+            self.b.x("INSERT INTO motores VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)", (sl, c["nome"], c.get("categoria", "geral"), c.get("descricao", ""), c.get("origem", "proprio"),
+                     json.dumps(c.get("pais", []), ensure_ascii=False), versao if estado == "ativa" else None, svg, json.dumps(pal, ensure_ascii=False),
+                     c.get("estado_registro", "ok"), programa or c.get("programa"), ag, ag))
+        self.b.x("INSERT OR REPLACE INTO versoes VALUES(?,?,?,?,?,?,?,?)", (sl, versao, estado, os.path.relpath(pasta, self.raiz).replace("\\", "/") if pasta else None, json.dumps(c, ensure_ascii=False),
+                 json.dumps(C.parametros_padrao(c), ensure_ascii=False), c.get("nota_versao", ""), ag))
+        if estado == "ativa": self.b.x("UPDATE motores SET versao_ativa=?, atualizado=? WHERE slug=?", (versao, ag, sl))
+        self.b.log(sl, f"versão {versao} registrada ({estado})")
+    def _matizes(self):
+        return [json.loads(r["paleta"]).get("matiz") for r in self.b.q("SELECT paleta FROM motores") if r["paleta"]]
+    def _semear_motores(self):
+        for m in json.load(open(os.path.join(self.dir_dados, "motores_conhecidos.json"), encoding="utf-8")):
+            sl = C.slug(m["nome"]); pasta = os.path.join(self.dir_motores, sl, m["versao"])
+            c = {"nome": m["nome"], "versao": m["versao"], "categoria": m["categoria"], "descricao": m["descricao"], "origem": "registrado",
+                 "estado_registro": "pacote local", "entradas": [], "saidas": [], "parametros": [], "consumidores": m["consumidores"],
+                 "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."}
+            C.gravar(pasta, c)
+            ics = os.path.join(self.dir_dados, "icones_motores.json"); ics = json.load(open(ics, encoding="utf-8")) if os.path.exists(ics) else {}
+            svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><image href="{ics[sl]}" width="128" height="128"/></svg>' if sl in ics else None
+            self.registrar(sl, c, m["versao"], pasta, svg=svg)
+            mm = self.b.no("motor", m["nome"], {"slug": sl}); self.b.liga(mm, self.b.no("conceito", m["categoria"]), "é_do_conceito")
+            for p in m["consumidores"]:
+                self.b.x("INSERT OR REPLACE INTO consumo VALUES(?,?,?)", (p, sl, m["versao"])); self.b.liga(self.b.no("programa", p), mm, "usa")
+        demos = [("ECO", "Acha padrões raros numa série de valores e mede se é padrão real ou acaso: limpar ruído, suavizar, resumo estatístico e comparar com o acaso por permutação.", None),
+                 ("PRISMA", "Gera uma paleta de cores harmônica a partir de um matiz para ícones e telas de design.", None),
+                 ("PULSO", "Lê um texto, divide em palavras, conta frequência e mede o sentimento positivo ou negativo.", None)]
+        for nome, desc, fl in demos:
+            try:
+                sl, v, pasta, c, plano, svg = A.construir(self.dir_motores, desc, fl, nome, self.b); self.registrar(sl, c, v, pasta, svg=svg)
+            except Exception: traceback.print_exc()
+        self._motor_limiar()
+    def _motor_limiar(self):
+        """Motor de demonstração com dados rotulados de verdade: o limiar certo é 0,62 e o padrão começa em 0,5 — o Treino precisa achar."""
+        fl = {"nos": [{"id": "a", "rotulo": "entrada"}, {"id": "b", "rotulo": "normalizar"}, {"id": "c", "rotulo": "estatistica"}, {"id": "d", "rotulo": "classificar pelo limiar"}],
+              "arestas": [["a", "b"], ["b", "c"], ["c", "d"]]}
+        sl, v, pasta, c, plano, svg = A.construir(self.dir_motores, "Classifica uma série como alto ou baixo pela média normalizada, com limiar treinável.", fl, "LIMIAR", self.b)
+        import random; r = random.Random(5); dados = []
+        for i in range(60):
+            mu = r.uniform(0.15, 0.85); vals = [min(1, max(0, r.gauss(mu, 0.12))) for _ in range(10)] + [0.0, 1.0]
+            m = sum(vals) / len(vals)
+            dados.append({"entrada": {"valores": [round(x, 4) for x in vals]}, "esperado": {"resultado": {"classe": "alto" if m >= 0.40 else "baixo"}}})
+        json.dump(dados[6:], open(os.path.join(pasta, "dados_treino.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        c["exemplos"] = dados[:6]; c["descricao"] += " Vem com 60 exemplos rotulados (o limiar certo é 0,40; o padrão começa em 0,50 — o Treino precisa achar)."; C.gravar(pasta, c); self.registrar(sl, c, v, pasta, svg=svg)
+    # ------------------------------------------------------------- consultas
+    def motores(self):
+        out = []
+        for m in self.b.q("SELECT * FROM motores ORDER BY nome"):
+            pr = self.b.q("SELECT aprovado,quando FROM provas WHERE slug=? ORDER BY id DESC LIMIT 1", (m["slug"],))
+            cons = self.b.q("SELECT COUNT(*) n FROM consumo WHERE slug=?", (m["slug"],))[0]["n"]
+            treinando = any(t["slug"] == m["slug"] and t["estado"] == "rodando" and t["tipo"] == "treino" for t in self.trabalhos.values())
+            vv = self.b.q("SELECT pasta FROM versoes WHERE slug=? AND versao=?", (m["slug"], m["versao_ativa"]))
+            exe = bool(vv) and os.path.exists(os.path.join(self.raiz, vv[0]["pasta"] or "", "motor.py"))
+            saude = "treinando" if treinando else ("sem prova" if not pr else ("saudável" if pr[0]["aprovado"] else "falhando"))
+            if not exe: saude = "só registro"
+            out.append({**{k: m[k] for k in ("slug", "nome", "categoria", "descricao", "origem", "versao_ativa", "programa")},
+                        "icone": m["icone_svg"], "paleta": json.loads(m["paleta"] or "{}"), "saude": saude, "consumidores": cons, "executavel": exe})
+        return out
+    def versao_pasta(self, sl, versao=None):
+        if not versao: versao = self.b.q("SELECT versao_ativa FROM motores WHERE slug=?", (sl,))[0]["versao_ativa"]
+        if not versao:
+            r = self.b.q("SELECT versao FROM versoes WHERE slug=? ORDER BY criado DESC LIMIT 1", (sl,)); versao = r[0]["versao"]
+        p = self.b.q("SELECT pasta FROM versoes WHERE slug=? AND versao=?", (sl, versao))[0]["pasta"]
+        return versao, os.path.normpath(os.path.join(self.raiz, p))
+    def detalhe(self, sl):
+        m = self.b.q("SELECT * FROM motores WHERE slug=?", (sl,))
+        if not m: raise KeyError("motor não encontrado")
+        m = m[0]; versao, pasta = self.versao_pasta(sl)
+        c = C.ler(pasta); arquivos = []
+        for r, ds, fs in os.walk(pasta):
+            for f in fs: arquivos.append(os.path.relpath(os.path.join(r, f), pasta).replace("\\", "/"))
+        codigo = open(os.path.join(pasta, "motor.py"), encoding="utf-8").read() if os.path.exists(os.path.join(pasta, "motor.py")) else ""
+        return {"motor": {k: m[k] for k in ("slug", "nome", "categoria", "descricao", "origem", "versao_ativa", "programa", "estado")} | {"icone": m["icone_svg"], "paleta": json.loads(m["paleta"] or "{}")},
+                "versao": versao, "contrato": c, "problemas": C.validar(c), "arquivos": sorted(arquivos), "codigo": codigo,
+                "versoes": self.b.q("SELECT versao,estado,nota,criado FROM versoes WHERE slug=? ORDER BY criado", (sl,)),
+                "provas": [dict(r, resultado=json.loads(r["resultado"])) for r in self.b.q("SELECT * FROM provas WHERE slug=? ORDER BY id DESC LIMIT 5", (sl,))],
+                "treinos": [dict(r, curva=json.loads(r["curva"] or "[]"), resultado=json.loads(r["resultado"] or "{}")) for r in self.b.q("SELECT * FROM treinos WHERE slug=? ORDER BY id DESC LIMIT 5", (sl,))],
+                "diario": self.b.q("SELECT quando,texto FROM diario WHERE slug=? ORDER BY id DESC LIMIT 15", (sl,)),
+                "consumidores": self.b.q("SELECT programa,versao FROM consumo WHERE slug=?", (sl,)),
+                "executavel": bool(codigo), "pode_adaptar": c.get("origem") == "extraido" and not codigo and c.get("linguagem") == "Python"}
+    # ------------------------------------------------------------- versões
+    def _bump(self, sl, base, tipo="patch"):
+        vs = [r["versao"] for r in self.b.q("SELECT versao FROM versoes WHERE slug=?", (sl,))]
+        a, b_, c_ = [int(x) for x in re.findall(r"\d+", base)[:3]]
+        while True:
+            nv = f"{a}.{b_ + 1}.0" if tipo == "minor" else f"{a}.{b_}.{c_ + 1}"
+            if nv not in vs: return nv
+            if tipo == "minor": b_ += 1
+            else: c_ += 1
+    def nova_versao(self, sl, base, mudar, nota, tipo="patch"):
+        _, pasta = self.versao_pasta(sl, base); nv = self._bump(sl, base, tipo)
+        np_ = os.path.join(self.dir_motores, sl, nv); shutil.copytree(pasta, np_)
+        c = C.ler(np_); c["versao"] = nv; c["nota_versao"] = nota; mudar(c, np_); C.gravar(np_, c)
+        self.registrar(sl, c, nv, np_, estado="candidata"); return nv
+    def salvar_parametros(self, sl, valores):
+        versao, _ = self.versao_pasta(sl)
+        def m(c, _p):
+            for p in c.get("parametros", []):
+                if p["nome"] in valores: p["padrao"] = type(p["padrao"])(valores[p["nome"]]) if not isinstance(p["padrao"], bool) else bool(valores[p["nome"]])
+        return {"versao": self.nova_versao(sl, versao, m, "parâmetros ajustados na Bancada")}
+    def salvar_codigo(self, sl, codigo):
+        versao, _ = self.versao_pasta(sl)
+        def m(c, p): open(os.path.join(p, "motor.py"), "w", encoding="utf-8").write(codigo)
+        return {"versao": self.nova_versao(sl, versao, m, "código editado na Bancada")}
+    def ativar(self, sl, versao):
+        pr = self.b.q("SELECT aprovado FROM provas WHERE slug=? AND versao=? ORDER BY id DESC LIMIT 1", (sl, versao))
+        if not pr or not pr[0]["aprovado"]: raise ValueError("bloqueado: esta versão não tem prova aprovada. Rode o Banco de Provas antes.")
+        ant = self.b.q("SELECT versao_ativa FROM motores WHERE slug=?", (sl,))[0]["versao_ativa"]
+        rid = self.b.x("INSERT INTO retorno(quando,descricao,estado) VALUES(?,?,?)", (time.time(), json.dumps({"tipo": "ativar", "slug": sl, "antes": ant}), "aberto"))
+        self.b.x("UPDATE versoes SET estado='arquivada' WHERE slug=? AND estado='ativa'", (sl,))
+        self.b.x("UPDATE versoes SET estado='ativa' WHERE slug=? AND versao=?", (sl, versao))
+        self.b.x("UPDATE motores SET versao_ativa=?,atualizado=? WHERE slug=?", (versao, time.time(), sl)); self.b.log(sl, f"versão {versao} ativada (antes {ant})")
+        return {"ok": True, "retorno": rid}
+    def alternar(self, programa, sl, versao):
+        ant = self.b.q("SELECT versao FROM consumo WHERE programa=? AND slug=?", (programa, sl))
+        rid = self.b.x("INSERT INTO retorno(quando,descricao,estado) VALUES(?,?,?)", (time.time(), json.dumps({"tipo": "alternar", "programa": programa, "slug": sl, "antes": ant[0]["versao"] if ant else None}), "aberto"))
+        self.b.x("INSERT OR REPLACE INTO consumo VALUES(?,?,?)", (programa, sl, versao)); self.b.log(sl, f"{programa} passou a usar {versao}")
+        return {"ok": True, "retorno": rid}
+    def voltar(self, rid):
+        r = self.b.q("SELECT * FROM retorno WHERE id=?", (rid,))[0]; d = json.loads(r["descricao"])
+        if d["tipo"] == "ativar" and d["antes"]:
+            self.b.x("UPDATE versoes SET estado='arquivada' WHERE slug=? AND estado='ativa'", (d["slug"],))
+            self.b.x("UPDATE versoes SET estado='ativa' WHERE slug=? AND versao=?", (d["slug"], d["antes"]))
+            self.b.x("UPDATE motores SET versao_ativa=? WHERE slug=?", (d["antes"], d["slug"]))
+        elif d["tipo"] == "alternar":
+            if d["antes"]: self.b.x("INSERT OR REPLACE INTO consumo VALUES(?,?,?)", (d["programa"], d["slug"], d["antes"]))
+            else: self.b.x("DELETE FROM consumo WHERE programa=? AND slug=?", (d["programa"], d["slug"]))
+        self.b.x("UPDATE retorno SET estado='desfeito' WHERE id=?", (rid,)); self.b.log(d["slug"], "volta aplicada (ponto de retorno %s)" % rid)
+        return {"ok": True}
+    # ------------------------------------------------------------- trabalhos em segundo plano
+    def _job(self, tipo, sl, fn):
+        jid = uuid.uuid4().hex[:8]; self.trabalhos[jid] = {"id": jid, "tipo": tipo, "slug": sl, "estado": "rodando", "progresso": 0, "inicio": time.time(), "dados": {}}
+        def run():
+            with self._sem:
+                try: self.trabalhos[jid]["resultado"] = fn(self.trabalhos[jid]); self.trabalhos[jid]["estado"] = "pronto"
+                except Exception as e: self.trabalhos[jid]["estado"] = "erro"; self.trabalhos[jid]["erro"] = f"{type(e).__name__}: {e}"
+                self.trabalhos[jid]["progresso"] = 1
+        threading.Thread(target=run, daemon=True).start(); return {"trabalho": jid}
+    def provar(self, sl, versao=None):
+        versao, pasta = self.versao_pasta(sl, versao)
+        def fn(j):
+            r = P.rodar_provas(pasta); self.b.x("INSERT INTO provas(slug,versao,quando,resultado,aprovado) VALUES(?,?,?,?,?)", (sl, versao, time.time(), json.dumps(r, ensure_ascii=False), int(r["aprovado"])))
+            self.b.log(sl, f"provas da {versao}: {'aprovada' if r['aprovado'] else 'reprovada'}")
+            mm = self.b.no("motor", C.ler(pasta)["nome"]); self.b.liga(mm, self.b.no("evento", "prova aprovada" if r["aprovado"] else "prova reprovada"), "teve", 1)
+            return r
+        return self._job("provas", sl, fn)
+    def treinar(self, sl, epocas=30, semente=2026, lam=6):
+        versao, pasta = self.versao_pasta(sl)
+        def fn(j):
+            def prog(ep, tot, curva): j["progresso"] = ep / tot; j["dados"]["curva"] = curva
+            r = T.treinar(pasta, epocas=epocas, semente=semente, lam=lam, progresso=prog, parar=lambda: j.get("parar"))
+            if not r.get("ok"): return r
+            nv = None
+            if r["ganho"] > 0:
+                def m(c, p):
+                    for pp in c["parametros"]:
+                        if pp["nome"] in r["parametros"]: pp["padrao"] = r["parametros"][pp["nome"]]
+                nv = self.nova_versao(sl, versao, m, f"treino: teste {r['teste_antes']*100:.1f}% → {r['teste_depois']*100:.1f}%")
+            r["nova_versao"] = nv
+            self.b.x("INSERT INTO treinos(slug,versao,quando,receita,curva,resultado) VALUES(?,?,?,?,?,?)", (sl, versao, time.time(), json.dumps(r["receita"]), json.dumps(r["curva"]), json.dumps({k: v for k, v in r.items() if k != "curva"}, ensure_ascii=False)))
+            mm = self.b.no("motor", C.ler(pasta)["nome"], None, 0.5); self.b.liga(mm, self.b.no("evento", "treino com ganho" if r["ganho"] > 0 else "treino sem ganho"), "teve")
+            self.b.log(sl, f"treino: {r['teste_antes']*100:.1f}% → {r['teste_depois']*100:.1f}% no teste" + (f" · candidata {nv}" if nv else " · sem ganho, nada criado"))
+            return r
+        return self._job("treino", sl, fn)
+    def melhorar(self, sl):
+        versao, pasta = self.versao_pasta(sl)
+        def fn(j):
+            props = []; estr = [("Ajuste fino (ATLAS)", dict(epocas=15, lam=4, semente=1)), ("Busca larga (GÊNESIS)", dict(epocas=25, lam=10, semente=7)), ("Outra semente", dict(epocas=20, lam=6, semente=99))]
+            for i, (nome, kw) in enumerate(estr):
+                j["progresso"] = i / len(estr); r = T.treinar(pasta, **kw)
+                if not r.get("ok"): return {"ok": False, "motivo": r["motivo"]}
+                props.append({"proposta": nome, "parametros": r["parametros"], "antes": r["teste_antes"], "depois": r["teste_depois"], "ganho": r["ganho"], "alerta": r["alerta"]})
+            self.b.log(sl, f"melhoria: {sum(p['ganho'] > 0 for p in props)} de {len(props)} propostas ganharam no teste"); return {"ok": True, "propostas": props, "versao_base": versao}
+        return self._job("melhoria", sl, fn)
+    def aplicar_proposta(self, sl, parametros, nota):
+        versao, _ = self.versao_pasta(sl)
+        def m(c, p):
+            for pp in c["parametros"]:
+                if pp["nome"] in parametros: pp["padrao"] = parametros[pp["nome"]]
+        return {"versao": self.nova_versao(sl, versao, m, nota, "minor")}
+    # ------------------------------------------------------------- criar, clonar, fundir
+    def planejar(self, descricao, fluxograma):
+        p = A.planejar(descricao, fluxograma, self.b); p["icone"] = D.icone_svg(p["conceito"], p["paleta"]); p["regras_design"] = D.REGRAS
+        p["codigo"] = A.gerar_codigo(p); return p
+    def construir(self, descricao, fluxograma, nome=None):
+        sl, v, pasta, c, plano, svg = A.construir(self.dir_motores, descricao, fluxograma, nome, self.b)
+        self.registrar(sl, c, v, pasta, svg=svg); self.provar(sl); return {"slug": sl, "versao": v, "contrato": c}
+    def clonar(self, sl, novo_nome, foco="", levar_dados=False):
+        versao, pasta = self.versao_pasta(sl); ns = C.slug(novo_nome); dest = os.path.join(self.dir_motores, ns, "0.1.0")
+        if os.path.exists(dest): raise ValueError("já existe motor com esse nome")
+        shutil.copytree(pasta, dest, ignore=None if levar_dados else shutil.ignore_patterns("dados_treino.json"))
+        c = C.ler(dest); orig = c["nome"]; c.update(nome=novo_nome.upper(), versao="0.1.0", origem="clone", pais=[f"{orig} {versao}"],
+                                                    descricao=f"Clone de {orig} {versao}. Foco: {foco or 'a definir'}. " + c.get("descricao", ""))
+        c["paleta"] = D.paleta(c.get("categoria", "geral"), self._matizes(), self.b); C.gravar(dest, c)
+        svg = D.icone_svg(c.get("categoria", "geral"), c["paleta"]); open(os.path.join(dest, "icone.svg"), "w", encoding="utf-8").write(svg)
+        self.registrar(ns, c, "0.1.0", dest, svg=svg)
+        self.b.liga(self.b.no("motor", c["nome"]), self.b.no("motor", orig), "clonado_de", 1); return {"slug": ns}
+    def casar(self, a, b):
+        _, pa = self.versao_pasta(a); _, pb = self.versao_pasta(b); ca, cb = C.ler(pa), C.ler(pb); linhas = []
+        ea = {e["nome"]: e for e in ca.get("entradas", [])}; eb = {e["nome"]: e for e in cb.get("entradas", [])}
+        for k in sorted(set(ea) | set(eb)):
+            if k in ea and k in eb: linhas.append({"campo": k, "vem": "A + B", "situacao": "unificado" if ea[k].get("tipo") == eb[k].get("tipo") else "conflito de tipo", "ok": ea[k].get("tipo") == eb[k].get("tipo")})
+            else: linhas.append({"campo": k, "vem": "A" if k in ea else "B", "situacao": "herdado", "ok": True})
+        pa_ = {p["nome"] for p in ca.get("parametros", [])}; pb_ = {p["nome"] for p in cb.get("parametros", [])}
+        for k in pa_ & pb_: linhas.append({"campo": "parâmetro " + k, "vem": "A + B", "situacao": "conflito: renomeado a_/b_", "ok": False})
+        exe = os.path.exists(os.path.join(pa, "motor.py")) and os.path.exists(os.path.join(pb, "motor.py"))
+        comp = sum(l["ok"] for l in linhas) / max(1, len(linhas))
+        return {"linhas": linhas, "compatibilidade": comp, "executaveis": exe, "a": ca["nome"], "b": cb["nome"]}
+    def fundir(self, a, b, nome):
+        va, pa = self.versao_pasta(a); vb, pb = self.versao_pasta(b); ca, cb = C.ler(pa), C.ler(pb)
+        if not (os.path.exists(os.path.join(pa, "motor.py")) and os.path.exists(os.path.join(pb, "motor.py"))): raise ValueError("os dois motores precisam ser executáveis para fundir")
+        ns = C.slug(nome); dest = os.path.join(self.dir_motores, ns, "0.1.0")
+        if os.path.exists(dest): raise ValueError("já existe motor com esse nome")
+        os.makedirs(dest); shutil.copy(os.path.join(pa, "motor.py"), os.path.join(dest, "pai_a.py")); shutil.copy(os.path.join(pb, "motor.py"), os.path.join(dest, "pai_b.py"))
+        pas = [dict(p, nome="a_" + p["nome"]) for p in ca.get("parametros", [])] + [dict(p, nome="b_" + p["nome"]) for p in cb.get("parametros", [])]
+        open(os.path.join(dest, "motor.py"), "w", encoding="utf-8").write(f'''"""Motor fundido pelo MOTRIZ: {ca["nome"]} ⊕ {cb["nome"]}. Roda os dois pais sobre a mesma entrada e junta as saídas em 'a' e 'b'."""
+import os, sys, importlib.util
+_d = os.path.dirname(os.path.abspath(__file__))
+def _carrega(n):
+    s = importlib.util.spec_from_file_location(n, os.path.join(_d, n + ".py")); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+A, B = _carrega("pai_a"), _carrega("pai_b")
+def executar(entrada, parametros=None):
+    p = parametros or {{}}
+    pa = {{k[2:]: v for k, v in p.items() if k.startswith("a_")}}; pb = {{k[2:]: v for k, v in p.items() if k.startswith("b_")}}
+    ra, rb = A.executar(entrada, pa), B.executar(entrada, pb)
+    if isinstance(ra, dict) and "erro" in ra and isinstance(rb, dict) and "erro" in rb: return {{"erro": ra["erro"] + " | " + rb["erro"]}}
+    return {{"a": ra, "b": rb}}
+''')
+        ents = {e["nome"]: e for e in ca.get("entradas", []) + cb.get("entradas", [])}
+        exs = [{"entrada": e["entrada"], "esperado": {"a": e["esperado"]}} for e in ca.get("exemplos", [])] + [{"entrada": e["entrada"], "esperado": {"b": e["esperado"]}} for e in cb.get("exemplos", [])]
+        cat = ca.get("categoria", "geral")
+        c = {"nome": nome.upper(), "versao": "0.1.0", "categoria": cat, "origem": "fundido", "pais": [f'{ca["nome"]} {va}', f'{cb["nome"]} {vb}'],
+             "descricao": f'Fusão de {ca["nome"]} ({ca.get("categoria")}) com {cb["nome"]} ({cb.get("categoria")}): roda os dois sobre a mesma entrada e entrega as duas leituras juntas.',
+             "entradas": list(ents.values()), "saidas": [{"nome": "a", "tipo": "objeto"}, {"nome": "b", "tipo": "objeto"}], "parametros": pas,
+             "capacidades": ca.get("capacidades", []) + cb.get("capacidades", []), "exemplos": exs, "limites": {"ms_por_chamada": 1000, "memoria_mb": 512, "rede": False}}
+        c["paleta"] = D.paleta(cat, self._matizes(), self.b); C.gravar(dest, c)
+        svg = D.icone_svg(cat, c["paleta"]); open(os.path.join(dest, "icone.svg"), "w", encoding="utf-8").write(svg); self.registrar(ns, c, "0.1.0", dest, svg=svg)
+        n = self.b.no("motor", c["nome"]); self.b.liga(n, self.b.no("motor", ca["nome"]), "fundido_de"); self.b.liga(n, self.b.no("motor", cb["nome"]), "fundido_de")
+        self.provar(ns); return {"slug": ns}
+    # ------------------------------------------------------------- extrator
+    def programas(self):
+        raiz = self.cfg["raiz_programas"]; vistos = {r["nome"]: r for r in self.b.q("SELECT * FROM programas")}; out = []
+        if os.path.isdir(raiz):
+            for d in sorted(os.listdir(raiz)):
+                if os.path.isdir(os.path.join(raiz, d)) and not d.startswith((".", "_")) and d not in ("del",):
+                    v = vistos.get(d); out.append({"nome": d, "escaneado": v["escaneado"] if v else None, "resumo": json.loads(v["resumo"]) if v and v["resumo"] else None})
+        for n, v in vistos.items():
+            if n not in [o["nome"] for o in out]: out.append({"nome": n, "escaneado": v["escaneado"], "resumo": json.loads(v["resumo"] or "null")})
+        return {"raiz": raiz, "programas": out}
+    def varrer(self, programa):
+        raiz = os.path.join(self.cfg["raiz_programas"], programa)
+        def fn(j):
+            v = X.varrer_programa(raiz); cand = X.candidatos(v)
+            res = {"total": v["total"], "segundos": v["segundos"], "linhas": sum(m["linhas"] for m in v["modulos"]),
+                   "candidatos": [{k: m[k] for k in ("arquivo", "lingua", "linhas", "nota", "ui", "doc")} | {"funcoes": [f["nome"] for f in m["funcoes"]][:12], "classes": [c["nome"] for c in m["classes"]][:8]} for m in cand]}
+            self.b.x("INSERT OR REPLACE INTO programas VALUES(?,?,?,?)", (programa, raiz, json.dumps(res, ensure_ascii=False), time.time()))
+            self.b.no("programa", programa, {"modulos": v["total"]}); return res
+        return self._job("varredura", programa, fn)
+    def extrair(self, programa, arquivos=None):
+        raiz = os.path.join(self.cfg["raiz_programas"], programa); v = X.varrer_programa(raiz)
+        mods = [m for m in v["modulos"] if (arquivos is None and m in X.candidatos(v)) or (arquivos and m["arquivo"] in arquivos)]; feitos = []
+        for m in mods:
+            sl, c = X.extrair(programa, raiz, m, self.dir_motores, self.b)
+            if c:
+                self.registrar(sl, c, "0.1.0", os.path.join(self.dir_motores, sl, "0.1.0"), programa=programa)
+                self.b.x("INSERT OR REPLACE INTO consumo VALUES(?,?,?)", (programa, sl, "0.1.0")); feitos.append(sl)
+        return {"extraidos": feitos}
+    def extrair_todos(self):
+        def fn(j):
+            ps = self.programas()["programas"]; tot = []
+            for i, p in enumerate(ps):
+                j["progresso"] = i / max(1, len(ps)); j["dados"]["atual"] = p["nome"]
+                try:
+                    r = self.varrer_sync(p["nome"]); tot.append({"programa": p["nome"], "candidatos": len(r["candidatos"]), "extraidos": self.extrair(p["nome"])["extraidos"]})
+                except Exception as e: tot.append({"programa": p["nome"], "erro": str(e)})
+            return {"programas": tot, "motores_extraidos": sum(len(t.get("extraidos", [])) for t in tot)}
+        return self._job("extrair_todos", "*", fn)
+    def varrer_sync(self, programa):
+        raiz = os.path.join(self.cfg["raiz_programas"], programa); v = X.varrer_programa(raiz, limite_s=60); cand = X.candidatos(v)
+        res = {"total": v["total"], "segundos": v["segundos"], "linhas": sum(m["linhas"] for m in v["modulos"]),
+               "candidatos": [{k: m[k] for k in ("arquivo", "lingua", "linhas", "nota", "ui", "doc")} | {"funcoes": [f["nome"] for f in m["funcoes"]][:12], "classes": [c["nome"] for c in m["classes"]][:8]} for m in cand]}
+        self.b.x("INSERT OR REPLACE INTO programas VALUES(?,?,?,?)", (programa, raiz, json.dumps(res, ensure_ascii=False), time.time())); self.b.no("programa", programa, {"modulos": v["total"]}); return res
+    def adaptar(self, sl):
+        versao, pasta = self.versao_pasta(sl); ok, msg = X.gerar_adaptador(pasta)
+        if ok: self.b.log(sl, msg)
+        return {"ok": ok, "mensagem": msg}
+    # ------------------------------------------------------------- grafo e conexões
+    def grafo(self, limite=160):
+        nos = self.b.q("SELECT id,tipo,nome,peso FROM nos ORDER BY peso DESC LIMIT ?", (limite,)); ids = {n["id"] for n in nos}
+        ar = [a for a in self.b.q("SELECT origem,destino,tipo,peso FROM arestas") if a["origem"] in ids and a["destino"] in ids]
+        est = self.b.q("SELECT tipo, COUNT(*) n, ROUND(SUM(peso),1) peso FROM nos GROUP BY tipo ORDER BY n DESC")
+        return {"nos": nos, "arestas": ar, "estatisticas": est, "total_nos": self.b.q("SELECT COUNT(*) n FROM nos")[0]["n"], "total_arestas": self.b.q("SELECT COUNT(*) n FROM arestas")[0]["n"]}
+    def conexoes(self):
+        cons = self.b.q("SELECT c.programa, c.slug, c.versao, m.nome FROM consumo c JOIN motores m ON m.slug=c.slug ORDER BY c.programa")
+        prog = {}
+        for c in cons: prog.setdefault(c["programa"], []).append({"slug": c["slug"], "nome": c["nome"], "versao": c["versao"]})
+        uso = self.b.q("SELECT m.nome, m.slug, COUNT(*) n FROM consumo c JOIN motores m ON m.slug=c.slug GROUP BY c.slug ORDER BY n DESC LIMIT 10")
+        return {"programas": prog, "mais_usados": uso}
+    def exportar(self, sl):
+        versao, pasta = self.versao_pasta(sl); os.makedirs(os.path.join(self.dir_dados, "exportados"), exist_ok=True)
+        z = os.path.join(self.dir_dados, "exportados", f"{sl}-{versao}.motor")
+        with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
+            for r, ds, fs in os.walk(pasta):
+                for x in fs: f.write(os.path.join(r, x), os.path.relpath(os.path.join(r, x), pasta))
+        return {"arquivo": z}
+    def exportar_base(self, arq):
+        """Exporta o que a fábrica aprendeu (motores, versões, grafo, programas) em JSON — para levar a base junto no repositório."""
+        dados = {t: self.b.q(f"SELECT * FROM {t}") for t in ("motores", "versoes", "nos", "arestas", "programas", "consumo", "provas", "treinos")}
+        json.dump(dados, open(arq, "w", encoding="utf-8"), ensure_ascii=False); return arq
+    def importar_base(self, arq):
+        dados = json.load(open(arq, encoding="utf-8"))
+        for t in ("nos", "arestas", "motores", "versoes", "programas", "consumo", "provas", "treinos"):
+            for r in dados.get(t, []):
+                ks = list(r); self.b.x(f"INSERT OR REPLACE INTO {t}({','.join(ks)}) VALUES({','.join('?'*len(ks))})", [r[k] for k in ks])
+        return True

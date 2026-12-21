@@ -1,0 +1,17 @@
+{
+  "nome": "PRÁXIS",
+  "versao": "0.4.0",
+  "categoria": "robotica",
+  "descricao": "Manipulação e aprendizado motor: alcançar, segurar, montar.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "ROBOFICINA",
+    "VOTRA",
+    "CAIN Lab"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

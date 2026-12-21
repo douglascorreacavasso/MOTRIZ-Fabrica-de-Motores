@@ -1,0 +1,112 @@
+{
+  "nome": "ROBOFICINA·ROBOS",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "extraido",
+  "programa": "ROBOFICINA",
+  "arquivo_original": "PROGRAMA/web/robos.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA/web/robos.js do programa ROBOFICINA, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "R",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "estilo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "l",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pai",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "z",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nomeTela",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "spec",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "molduraCor = CORES.vidro",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "moldura = 2",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "w = 512",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "novoRobo",
+    "junta",
+    "add",
+    "sensorToque",
+    "rostoEm",
+    "emo",
+    "eilik",
+    "aibi",
+    "loona",
+    "looi",
+    "bmo",
+    "materialManchado",
+    "bmoOficial",
+    "walle",
+    "petPelucia"
+  ],
+  "funcao_principal": "rostoEm",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

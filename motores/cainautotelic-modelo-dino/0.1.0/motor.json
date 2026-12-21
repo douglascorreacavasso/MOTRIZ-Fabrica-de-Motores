@@ -1,0 +1,51 @@
+{
+  "nome": "CAIN·AUTOTELIC-MODELO-DINO",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "CAIN - Autotelic",
+  "arquivo_original": "scripts/modelo_dino.py",
+  "linguagem": "Python",
+  "descricao": "Optional local DINOv2 perception pack. No uploaded image leaves the computer.\nSource: facebook/dinov2-small (Apache-2.0); ONNX conversion by onnx-community.\nInstall requirements-models.txt in an isolated environment. Model download is expli",
+  "entradas": [
+    {
+      "nome": "path",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "verify",
+    "install",
+    "main",
+    "Encoder"
+  ],
+  "funcao_principal": "verify",
+  "dependencias": [
+    "PIL",
+    "argparse",
+    "colorsys",
+    "hashlib",
+    "json",
+    "numpy",
+    "onnxruntime",
+    "pathlib",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

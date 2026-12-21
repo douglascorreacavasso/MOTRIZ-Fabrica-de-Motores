@@ -1,0 +1,58 @@
+{
+  "nome": "ESCRIBA·GRAFO-INVESTIGATIVO",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "extraido",
+  "programa": "ESCRIBA",
+  "arquivo_original": "PROGRAMA/escriba/grafo_investigativo.py",
+  "linguagem": "Python",
+  "descricao": "Grafo tipado e fila determinística de investigação. Não é um tradutor.\nCada análise é um retrato reconstruível; nenhuma aresta implica equivalência.",
+  "entradas": [
+    {
+      "nome": "l",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "c",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "compativel",
+    "construir",
+    "reconstruir",
+    "guardar"
+  ],
+  "funcao_principal": "construir",
+  "dependencias": [
+    "contextos_cruzados",
+    "json",
+    "laboratorio",
+    "lexico_evidencial",
+    "pathlib",
+    "uuid"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

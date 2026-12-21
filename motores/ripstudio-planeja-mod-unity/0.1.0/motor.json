@@ -1,0 +1,61 @@
+{
+  "nome": "RIP·STUDIO-PLANEJA-MOD-UNITY",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "extraido",
+  "programa": "RIP STUDIO — Planejamento da arquitetura unificada",
+  "arquivo_original": "src/core/mod-unity.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src/core/mod-unity.js do programa RIP STUDIO — Planejamento da arquitetura unificada, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "map",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "spec",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "opts={}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "createModUnity",
+    "discover",
+    "validar",
+    "gerar",
+    "P_Libera$",
+    "Plugin",
+    "ItemNovo",
+    "Itens",
+    "P_Banco",
+    "P_Nome",
+    "P_Desc",
+    "P_Disparo$",
+    "P_Menu",
+    "Visuais"
+  ],
+  "funcao_principal": "gerar",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

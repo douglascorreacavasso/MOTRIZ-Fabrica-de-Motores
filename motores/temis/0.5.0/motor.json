@@ -1,0 +1,17 @@
+{
+  "nome": "TÊMIS",
+  "versao": "0.5.0",
+  "categoria": "risco",
+  "descricao": "Avaliação de riscos.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "BOLSA DE VALORES",
+    "PREGÃO",
+    "VA - Vendedor Assistente"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

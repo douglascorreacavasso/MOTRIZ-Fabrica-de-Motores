@@ -1,0 +1,64 @@
+{
+  "nome": "BIM·O-JARVIS-ORQUESTRADOR-GERAL",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "extraido",
+  "programa": "BIM---o-Jarvis",
+  "arquivo_original": "ORIGEM_D_MY_AI/BIM/agentes/orquestrador-geral/orquestrador_geral.py",
+  "linguagem": "Python",
+  "descricao": "orquestrador_geral.py — coordenação central do conjunto BIM v2 / ARCH-NEURAL.\n\nMescla o que era duas entidades no material original (\"Orquestrador-\nBlender\" e \"Gestor de Tarefas\") num único componente que cobre TODOS os\ndomínios do sistema ",
+  "entradas": [
+    {
+      "nome": "agente",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "descricao",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "conteudo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "descarregar_modelo",
+    "carregar_modelo",
+    "chamar_agente",
+    "chamar_validador",
+    "registrar_feedback",
+    "salvar_padrao_aprovado",
+    "executar_etapa_com_validacao",
+    "executar_cadeia",
+    "ResultadoEtapa"
+  ],
+  "funcao_principal": "salvar_padrao_aprovado",
+  "dependencias": [
+    "dataclasses",
+    "datetime",
+    "json",
+    "pathlib",
+    "requests",
+    "subprocess",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

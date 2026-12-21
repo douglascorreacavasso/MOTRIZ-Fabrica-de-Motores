@@ -1,0 +1,70 @@
+{
+  "nome": "MRC·PADROES-DO-DOUG",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "MRC",
+  "arquivo_original": "programa/motores/MCR_V4/padroes_do_doug.py",
+  "linguagem": "Python",
+  "descricao": "MCR - PADRÕES APONTADOS PELO DOUG + combinação + prova fora da amostra (Claude Opus 5.5, 26/11/2026).\n\nPapel (doug, 26/11 18:44): o MCR não segue contexto, só procura padrão. O doug (e o Claude) apontam padrões; o MCR junta com os\nque já pr",
+  "entradas": [
+    {
+      "nome": "combos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "H",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "n",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "inicio",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "corte_frac",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "regras_base",
+    "top_n",
+    "combinar",
+    "resumo_taxas",
+    "janela_andando",
+    "tabela_regras",
+    "rodar"
+  ],
+  "funcao_principal": "tabela_regras",
+  "dependencias": [
+    "cobertura_grupos",
+    "itertools",
+    "numpy",
+    "os",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

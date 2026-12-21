@@ -1,0 +1,357 @@
+{
+  "nome": "ECO",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "descricao": "ECO é um motor de padroes gerado do zero: Acha padrões raros numa série de valores e mede se é padrão real ou acaso: limpar ruído, suavizar, resumo estatístico e comparar com o acaso por permutação. Fluxo: entrada → acaso → filtrar → suavizar → estatistica.",
+  "objetivo": "Acha padrões raros numa série de valores e mede se é padrão real ou acaso: limpar ruído, suavizar, resumo estatístico e comparar com o acaso por permutação",
+  "entradas": [
+    {
+      "nome": "valores",
+      "tipo": "lista_numeros",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "permutacoes",
+      "padrao": 200,
+      "faixa": [
+        50,
+        2000
+      ],
+      "efeito": "quantas embaralhadas para comparar com o acaso"
+    },
+    {
+      "nome": "desvios_corte",
+      "padrao": 3.0,
+      "faixa": [
+        1.0,
+        6.0
+      ],
+      "efeito": "quantos desvios-padrão para considerar ponto fora da curva"
+    },
+    {
+      "nome": "janela",
+      "padrao": 3,
+      "faixa": [
+        1,
+        30
+      ],
+      "efeito": "tamanho da média móvel"
+    }
+  ],
+  "capacidades": [
+    "entrada",
+    "acaso",
+    "filtrar",
+    "suavizar",
+    "estatistica"
+  ],
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "automatico",
+  "autor": "MOTRIZ · modo automático",
+  "fluxograma": {},
+  "paleta": {
+    "claro": "#53b5ea",
+    "escuro": "#0c3145",
+    "fundo": "#0a1115",
+    "painel": "#141f24",
+    "destaque": "#e78855",
+    "texto": "#eef2f7",
+    "matiz": 201,
+    "familia": "ciano-dados",
+    "contraste_traco": 13.63
+  },
+  "licenca": "própria do autor (Douglas Corrêa Cavasso)",
+  "exemplos": [
+    {
+      "entrada": {
+        "valores": [
+          5.608,
+          3.459,
+          3.248,
+          6.01,
+          6.389,
+          7.702,
+          4.96,
+          6.833,
+          7.348,
+          8.225,
+          8.306,
+          8.791,
+          9.219,
+          7.522,
+          7.895,
+          8.457
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "autocorrelacao": 0.652068,
+          "p_valor": 0.004975,
+          "padrao_real": true,
+          "media": 6.68451,
+          "minimo": 4.105,
+          "maximo": 8.772,
+          "desvio": 1.536823,
+          "n": 16
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          4.092,
+          4.441,
+          6.351,
+          5.545,
+          6.335,
+          6.267,
+          6.342,
+          6.877,
+          5.88,
+          7.472,
+          8.194,
+          6.818,
+          7.381,
+          7.522,
+          8.152,
+          8.087,
+          8.717,
+          13.056,
+          11.844
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "autocorrelacao": 0.629524,
+          "p_valor": 0.004975,
+          "padrao_real": true,
+          "media": 6.909219,
+          "minimo": 4.092,
+          "maximo": 11.205666666666666,
+          "desvio": 1.706156,
+          "n": 19
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          7.026,
+          7.438,
+          6.48,
+          9.243,
+          8.517,
+          8.95,
+          9.178,
+          9.084,
+          9.838,
+          11.289,
+          10.239,
+          10.898,
+          12.906
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "autocorrelacao": 0.528839,
+          "p_valor": 0.004975,
+          "padrao_real": true,
+          "media": 8.918769,
+          "minimo": 6.981333333333333,
+          "maximo": 11.347666666666667,
+          "desvio": 1.406165,
+          "n": 13
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          1.522,
+          0.699,
+          2.387,
+          2.047,
+          1.865,
+          1.243,
+          3.091,
+          3.091,
+          4.565,
+          2.846,
+          4.078,
+          4.331,
+          4.406,
+          4.632
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "autocorrelacao": 0.585868,
+          "p_valor": 0.004975,
+          "padrao_real": true,
+          "media": 2.68794,
+          "minimo": 1.1105,
+          "maximo": 4.456333333333333,
+          "desvio": 1.114129,
+          "n": 14
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          7.703,
+          7.682,
+          5.67,
+          8.708,
+          9.298,
+          8.436,
+          9.024,
+          10.739,
+          10.401,
+          10.668
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "autocorrelacao": 0.50011,
+          "p_valor": 0.014925,
+          "padrao_real": true,
+          "media": 8.54495,
+          "minimo": 7.0183333333333335,
+          "maximo": 10.602666666666666,
+          "desvio": 1.143195,
+          "n": 10
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          5.711,
+          7.011,
+          9.882,
+          9.623,
+          11.2,
+          10.108,
+          10.184,
+          10.607,
+          11.698,
+          12.202,
+          13.014,
+          12.026,
+          12.721,
+          11.678,
+          13.454,
+          13.451,
+          13.328,
+          13.61,
+          13.097,
+          15.368
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "autocorrelacao": 0.628844,
+          "p_valor": 0.004975,
+          "padrao_real": true,
+          "media": 11.064483,
+          "minimo": 5.711,
+          "maximo": 14.025,
+          "desvio": 2.327107,
+          "n": 20
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          -0.028,
+          1.706,
+          2.297,
+          1.7,
+          3.711,
+          4.574,
+          3.385,
+          2.682,
+          4.278,
+          5.496,
+          4.888,
+          4.33,
+          6.84,
+          4.535,
+          4.64,
+          5.139,
+          6.295
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "autocorrelacao": 0.510671,
+          "p_valor": 0.004975,
+          "padrao_real": true,
+          "media": 3.577608,
+          "minimo": -0.028,
+          "maximo": 5.358,
+          "desvio": 1.662364,
+          "n": 17
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "valores": [
+          9.797,
+          9.863,
+          9.232,
+          8.621,
+          11.862,
+          9.917,
+          11.495,
+          14.209,
+          10.844,
+          13.128,
+          13.442
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "autocorrelacao": 0.290736,
+          "p_valor": 0.074627,
+          "padrao_real": false,
+          "media": 10.807333,
+          "minimo": 9.238666666666667,
+          "maximo": 12.726999999999999,
+          "desvio": 1.230409,
+          "n": 11
+        }
+      },
+      "tipo": "regressão (gerado)"
+    }
+  ]
+}

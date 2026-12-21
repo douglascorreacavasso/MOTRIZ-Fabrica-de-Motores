@@ -1,0 +1,87 @@
+{
+  "nome": "STUDIO·GAMES-RIG",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "Studio Games",
+  "arquivo_original": "src/rig.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src/rig.js do programa Studio Games, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "mesh",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "size",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fit={offset:[0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "0]",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "scale:[1",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "1",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "1]}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "rotation",
+    "legacyBody",
+    "tube",
+    "body",
+    "field",
+    "edge",
+    "face",
+    "valid",
+    "transforms",
+    "deform",
+    "preset",
+    "validPose",
+    "validClip",
+    "clip",
+    "sample"
+  ],
+  "funcao_principal": "bind",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

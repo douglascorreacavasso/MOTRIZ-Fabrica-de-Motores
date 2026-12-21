@@ -1,0 +1,16 @@
+{
+  "nome": "ONÍRIA",
+  "versao": "0.7.0",
+  "categoria": "previsao",
+  "descricao": "Imaginação preditiva: imagina trajetórias e valida previsões antes de agir.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "NERAEL",
+    "CAIN Lab"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

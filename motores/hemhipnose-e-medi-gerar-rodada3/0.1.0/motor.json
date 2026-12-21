@@ -1,0 +1,51 @@
+{
+  "nome": "HEM·HIPNOSE-E-MEDI-GERAR-RODADA3",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "HEM - HIPNOSE E MEDITACAO",
+  "arquivo_original": "HIPNOLAB_PESQUISA/vozes_100_rodada3/gerar_rodada3.py",
+  "linguagem": "Python",
+  "descricao": "RODADA 3 das vozes (Claude, 18/11/2026) - corrige o que a rodada 2 mostrou (notas do doug em FEEDBACK_DOUG_RODADA2.json):\n  - so as vozes com nota >= 0,85 na rodada 2 (8 vozes: 5 femininas, 3 masculinas);\n  - \"calma\" (pior ajuste, 0,54) sai",
+  "entradas": [
+    {
+      "nome": "t",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "frases",
+    "main",
+    "pagina"
+  ],
+  "funcao_principal": "frases",
+  "dependencias": [
+    "TTS",
+    "aud_base",
+    "json",
+    "numpy",
+    "os",
+    "re",
+    "soundfile",
+    "sys",
+    "time",
+    "torch"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

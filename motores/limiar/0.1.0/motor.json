@@ -1,0 +1,237 @@
+{
+  "nome": "LIMIAR",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "descricao": "LIMIAR é um motor de series gerado do zero: Classifica uma série como alto ou baixo pela média normalizada, com limiar treinável. Fluxo: entrada → normalizar → estatistica → classificar pelo limiar. Vem com 60 exemplos rotulados (o limiar certo é 0,40; o padrão começa em 0,50 — o Treino precisa achar).",
+  "objetivo": "Classifica uma série como alto ou baixo pela média normalizada, com limiar treinável",
+  "entradas": [
+    {
+      "nome": "valores",
+      "tipo": "lista_numeros",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "limiar",
+      "padrao": 0.5,
+      "faixa": [
+        0.0,
+        1.0
+      ],
+      "efeito": "ponto de corte entre as classes"
+    }
+  ],
+  "capacidades": [
+    "entrada",
+    "normalizar",
+    "estatistica",
+    "classificar"
+  ],
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "automatico",
+  "autor": "MOTRIZ · modo automático",
+  "fluxograma": {
+    "nos": [
+      {
+        "id": "a",
+        "rotulo": "entrada"
+      },
+      {
+        "id": "b",
+        "rotulo": "normalizar"
+      },
+      {
+        "id": "c",
+        "rotulo": "estatistica"
+      },
+      {
+        "id": "d",
+        "rotulo": "classificar pelo limiar"
+      }
+    ],
+    "arestas": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ]
+  },
+  "paleta": {
+    "claro": "#5378ea",
+    "escuro": "#0c1b45",
+    "fundo": "#0a0d15",
+    "painel": "#141824",
+    "destaque": "#e7c255",
+    "texto": "#eef2f7",
+    "matiz": 225,
+    "familia": "azul-tecnologia",
+    "contraste_traco": 16.69
+  },
+  "licenca": "própria do autor (Douglas Corrêa Cavasso)",
+  "exemplos": [
+    {
+      "entrada": {
+        "valores": [
+          0.575,
+          0.3726,
+          0.7702,
+          0.5164,
+          0.6117,
+          0.5724,
+          0.3052,
+          0.6477,
+          0.433,
+          0.3783,
+          0.0,
+          1.0
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "classe": "alto"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "valores": [
+          0.1406,
+          0.2467,
+          0.0784,
+          0.1867,
+          0.3128,
+          0.2361,
+          0.18,
+          0.492,
+          0.2362,
+          0.1588,
+          0.0,
+          1.0
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "classe": "baixo"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "valores": [
+          0.815,
+          0.8354,
+          0.713,
+          0.7131,
+          0.7649,
+          0.6485,
+          0.7814,
+          1,
+          0.777,
+          0.6367,
+          0.0,
+          1.0
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "classe": "alto"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "valores": [
+          0.6479,
+          0.779,
+          0.9031,
+          1,
+          0.709,
+          0.5317,
+          0.9024,
+          0.7604,
+          0.7765,
+          0.8784,
+          0.0,
+          1.0
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "classe": "alto"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "valores": [
+          0.3452,
+          0.2924,
+          0.2441,
+          0.246,
+          0.2043,
+          0.154,
+          0.1704,
+          0.4581,
+          0.1482,
+          0.2646,
+          0.0,
+          1.0
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "classe": "baixo"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "valores": [
+          0.4753,
+          0.4474,
+          0.5123,
+          0.4828,
+          0.4866,
+          0.2552,
+          0.6968,
+          0.5108,
+          0.3817,
+          0.6044,
+          0.0,
+          1.0
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "classe": "alto"
+        }
+      }
+    }
+  ]
+}

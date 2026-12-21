@@ -1,0 +1,102 @@
+{
+  "nome": "ARQUITETO·INFINITY-ENGINE",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "-Arquiteto-Infinity",
+  "arquivo_original": "engine.py",
+  "linguagem": "Python",
+  "descricao": "Arquiteto Infinity — persistent, evidence-based conversational orchestration.",
+  "entradas": [
+    {
+      "nome": "provider",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "model",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "key",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "system",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "prompt",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "max_tokens",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "gateway_model_allowed",
+    "gateway_response",
+    "provider_slot",
+    "http_error",
+    "parse_review",
+    "contribution_similarity",
+    "response_object",
+    "response_items",
+    "response_text",
+    "chat_message_text",
+    "openai_text",
+    "gemini_text",
+    "ollama_text",
+    "guarded_local_chat",
+    "claude_headers",
+    "ProviderError",
+    "NoRedirect",
+    "Providers",
+    "Engine"
+  ],
+  "funcao_principal": "gateway_response",
+  "dependencias": [
+    "base64",
+    "binascii",
+    "concurrent",
+    "contextlib",
+    "credential_vault",
+    "git_snapshot",
+    "hashlib",
+    "json",
+    "math",
+    "model_capabilities",
+    "model_evidence",
+    "ollama_guard",
+    "os",
+    "pathlib",
+    "re",
+    "resource_guard",
+    "role_scores",
+    "shutil",
+    "sqlite3",
+    "subprocess"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

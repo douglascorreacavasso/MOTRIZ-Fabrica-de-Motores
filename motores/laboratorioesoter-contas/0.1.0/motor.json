@@ -1,0 +1,78 @@
+{
+  "nome": "LABORATORIO·ESOTER-CONTAS",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "LABORATORIO_ESOTERICO",
+  "arquivo_original": "lab/contas.py",
+  "linguagem": "Python",
+  "descricao": "LABORATÓRIO ESOTÉRICO · banco de contas numéricas (M4) e medida de cada técnica contra o acaso. Claude, 01/12/2026.\n\nCada técnica é uma função pura com nome, entrada, tradição, fonte e MAPEAMENTO EXPLÍCITO para dezenas. O mapeamento faz par",
+  "entradas": [
+    {
+      "nome": "texto",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "data",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "concurso",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cifra",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "mapa_proprio",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "sem_acento",
+    "raiz_digital",
+    "reducao_mestra",
+    "valor_do_texto",
+    "validar_cifra_propria",
+    "dezenas_mesma_raiz",
+    "dezenas_mesma_terminacao",
+    "dezena_unica",
+    "v_concurso",
+    "v_data",
+    "v_dia",
+    "v_mes_dia",
+    "v_concurso_mais_data",
+    "v_semana",
+    "tecnicas"
+  ],
+  "funcao_principal": "calcular",
+  "dependencias": [
+    "csv",
+    "datetime",
+    "json",
+    "os",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

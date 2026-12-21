@@ -1,0 +1,226 @@
+{
+  "nome": "PULSO",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "descricao": "PULSO é um motor de texto gerado do zero: Lê um texto, divide em palavras, conta frequência e mede o sentimento positivo ou negativo. Fluxo: entrada → tokenizar → contar → sentimento.",
+  "objetivo": "Lê um texto, divide em palavras, conta frequência e mede o sentimento positivo ou negativo",
+  "entradas": [
+    {
+      "nome": "texto",
+      "tipo": "texto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "peso_negativo",
+      "padrao": 1.0,
+      "faixa": [
+        0.2,
+        3.0
+      ],
+      "efeito": "força das palavras negativas"
+    }
+  ],
+  "capacidades": [
+    "entrada",
+    "tokenizar",
+    "contar",
+    "sentimento"
+  ],
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "automatico",
+  "autor": "MOTRIZ · modo automático",
+  "fluxograma": {},
+  "paleta": {
+    "claro": "#ea53ea",
+    "escuro": "#450c45",
+    "fundo": "#150a15",
+    "painel": "#241424",
+    "destaque": "#55e755",
+    "texto": "#eef2f7",
+    "matiz": 300,
+    "familia": "magenta-criacao",
+    "contraste_traco": 15.09
+  },
+  "licenca": "própria do autor (Douglas Corrêa Cavasso)",
+  "exemplos": [
+    {
+      "entrada": {
+        "texto": "produto problema problema produto cliente ruim feliz produto problema venda cliente"
+      },
+      "esperado": {
+        "resultado": {
+          "palavras": 11,
+          "frequencias": {
+            "produto": 3,
+            "problema": 3,
+            "cliente": 2,
+            "ruim": 1,
+            "feliz": 1,
+            "venda": 1
+          },
+          "sentimento": -0.272727,
+          "humor": "negativo"
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "texto": "otimo problema triste feliz otimo produto"
+      },
+      "esperado": {
+        "resultado": {
+          "palavras": 6,
+          "frequencias": {
+            "otimo": 2,
+            "problema": 1,
+            "triste": 1,
+            "feliz": 1,
+            "produto": 1
+          },
+          "sentimento": 0.166667,
+          "humor": "positivo"
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "texto": "cliente amor problema venda"
+      },
+      "esperado": {
+        "resultado": {
+          "palavras": 4,
+          "frequencias": {
+            "cliente": 1,
+            "amor": 1,
+            "problema": 1,
+            "venda": 1
+          },
+          "sentimento": 0.0,
+          "humor": "neutro"
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "texto": "cliente bom produto otimo bom bom"
+      },
+      "esperado": {
+        "resultado": {
+          "palavras": 6,
+          "frequencias": {
+            "bom": 3,
+            "cliente": 1,
+            "produto": 1,
+            "otimo": 1
+          },
+          "sentimento": 0.666667,
+          "humor": "positivo"
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "texto": "ruim cliente bom problema erro problema cliente"
+      },
+      "esperado": {
+        "resultado": {
+          "palavras": 7,
+          "frequencias": {
+            "cliente": 2,
+            "problema": 2,
+            "ruim": 1,
+            "bom": 1,
+            "erro": 1
+          },
+          "sentimento": -0.428571,
+          "humor": "negativo"
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "texto": "produto ruim venda triste problema bom venda"
+      },
+      "esperado": {
+        "resultado": {
+          "palavras": 7,
+          "frequencias": {
+            "venda": 2,
+            "produto": 1,
+            "ruim": 1,
+            "triste": 1,
+            "problema": 1,
+            "bom": 1
+          },
+          "sentimento": -0.285714,
+          "humor": "negativo"
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "texto": "problema venda triste amor produto"
+      },
+      "esperado": {
+        "resultado": {
+          "palavras": 5,
+          "frequencias": {
+            "problema": 1,
+            "venda": 1,
+            "triste": 1,
+            "amor": 1,
+            "produto": 1
+          },
+          "sentimento": -0.2,
+          "humor": "negativo"
+        }
+      },
+      "tipo": "regressão (gerado)"
+    },
+    {
+      "entrada": {
+        "texto": "dia triste erro ruim produto"
+      },
+      "esperado": {
+        "resultado": {
+          "palavras": 5,
+          "frequencias": {
+            "dia": 1,
+            "triste": 1,
+            "erro": 1,
+            "ruim": 1,
+            "produto": 1
+          },
+          "sentimento": -0.6,
+          "humor": "negativo"
+        }
+      },
+      "tipo": "regressão (gerado)"
+    }
+  ]
+}

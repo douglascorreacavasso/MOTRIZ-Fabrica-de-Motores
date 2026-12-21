@@ -1,0 +1,73 @@
+{
+  "nome": "MRC·CALCULOS-JSON",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "MRC",
+  "arquivo_original": "programa/ferramentas/calculos_json.py",
+  "linguagem": "Python",
+  "descricao": "Laboratório de probabilidade local. JSON declarativo, sem execução de código.",
+  "entradas": [
+    {
+      "nome": "job",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "canonical",
+    "integer",
+    "number",
+    "validate_task",
+    "expand",
+    "connect",
+    "job_path",
+    "signature",
+    "submit",
+    "meta",
+    "put",
+    "status",
+    "jobs",
+    "worker_lock",
+    "exact"
+  ],
+  "funcao_principal": "process_core",
+  "dependencias": [
+    "aprendizado_local",
+    "argparse",
+    "auditoria_temporal",
+    "autoquestionamento",
+    "catalogos_mrc",
+    "cobertura_mega",
+    "concurrent",
+    "contextlib",
+    "cupy",
+    "fcntl",
+    "formulas_livres",
+    "hashlib",
+    "itertools",
+    "json",
+    "math",
+    "motor_condicional",
+    "msvcrt",
+    "multiprocessing",
+    "numpy",
+    "os"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

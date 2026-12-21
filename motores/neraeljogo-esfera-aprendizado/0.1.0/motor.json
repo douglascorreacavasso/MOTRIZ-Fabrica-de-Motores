@@ -1,0 +1,69 @@
+{
+  "nome": "NERAEL·JOGO-ESFERA-APRENDIZADO",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "nerael-jogo-esferas",
+  "arquivo_original": "js/aprendizado.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo js/aprendizado.js do programa nerael-jogo-esferas, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "acao",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "entrada",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "resultado",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nota",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "texto",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "agora",
+    "carregar",
+    "limpo",
+    "salvar",
+    "no",
+    "par",
+    "episodio",
+    "tentou",
+    "dica",
+    "exportar",
+    "resumo",
+    "zerar"
+  ],
+  "funcao_principal": "episodio",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

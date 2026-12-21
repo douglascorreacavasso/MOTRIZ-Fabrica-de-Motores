@@ -1,0 +1,87 @@
+{
+  "nome": "PLAYER·CRIAR-JOGOS-TEXTURAS-CORE",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "PLAYER -  criar jogos",
+  "arquivo_original": "PROGRAMA_V1/web/texturas_core.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA_V1/web/texturas_core.js do programa PLAYER -  criar jogos, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "input",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "size=128",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "{light=[-.5",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": ".65",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "1]",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "exposure=1",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "time=0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "optical=true}={}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "normalizeBrush",
+    "strokes",
+    "stamp",
+    "strokePath",
+    "mark",
+    "applyBrushes",
+    "validReference",
+    "bundledReference",
+    "validVoxel",
+    "normalize",
+    "hash",
+    "noise",
+    "legacySample",
+    "preset",
+    "rgb"
+  ],
+  "funcao_principal": "preview",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

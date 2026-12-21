@@ -1,0 +1,64 @@
+{
+  "nome": "ROBOFICINA·GERAR-GALERIA-3D",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "ROBOFICINA",
+  "arquivo_original": "REFERENCIAS/gerar_galeria_3d.py",
+  "linguagem": "Python",
+  "descricao": "gerar_galeria_3d.py — GALERIA_3D_ROBOS.html: de um lado VÁRIAS fotos do robô (todos os ângulos que há), do outro o robô em 3D que GIRA\n(arrastar com o mouse ou o dedo, roda/pinça para aproximar, botões de vista). Uma página só, abre com doi",
+  "entradas": [
+    {
+      "nome": "pasta",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "n",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "k",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "viz",
+    "amostra",
+    "unico",
+    "main"
+  ],
+  "funcao_principal": "viz",
+  "dependencias": [
+    "base64",
+    "glob",
+    "html",
+    "json",
+    "os",
+    "re",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

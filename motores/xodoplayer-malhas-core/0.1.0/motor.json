@@ -1,0 +1,67 @@
+{
+  "nome": "XODO·PLAYER-MALHAS-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "XODÓ",
+  "arquivo_original": "CELULAR/player-malhas-core.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo CELULAR/player-malhas-core.js do programa XODÓ, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "primitive",
+    "normals",
+    "inspect",
+    "checked",
+    "subdivide",
+    "mid",
+    "move",
+    "extrude",
+    "displace",
+    "smooth",
+    "uv",
+    "obj",
+    "insetFace",
+    "example",
+    "edgeList"
+  ],
+  "funcao_principal": "moveEdge",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

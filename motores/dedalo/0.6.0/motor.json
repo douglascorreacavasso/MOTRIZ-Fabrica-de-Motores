@@ -1,0 +1,18 @@
+{
+  "nome": "DÉDALO",
+  "versao": "0.6.0",
+  "categoria": "robotica",
+  "descricao": "Engenharia robótica evolutiva: corpos, articulações e locomoção.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "ROBOFICINA",
+    "XODÓ",
+    "Mesa 3D",
+    "CAIN Lab"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

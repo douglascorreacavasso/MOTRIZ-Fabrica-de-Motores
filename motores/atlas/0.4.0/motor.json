@@ -1,0 +1,17 @@
+{
+  "nome": "ATLAS",
+  "versao": "0.4.0",
+  "categoria": "otimizacao",
+  "descricao": "Otimização universal sob objetivos e restrições.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "Mesa 3D",
+    "BOLSA DE VALORES",
+    "VA - Vendedor Assistente"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

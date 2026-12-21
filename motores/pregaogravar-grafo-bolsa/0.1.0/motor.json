@@ -1,0 +1,33 @@
+{
+  "nome": "PREGAO·GRAVAR-GRAFO-BOLSA",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "PREGÃO",
+  "arquivo_original": "GEP/gravar_grafo_bolsa.py",
+  "linguagem": "Python",
+  "descricao": "Grava a ESTRUTURA do projeto Bolsa no formato GEP (E:\\NERAEL_GEP\\bolsa.gep.sqlite). Escrito pelo Claude em 06/12/2026.\nTudo aqui tem origem 'claude_infraestrutura': é desenho de projeto, NÃO aprendizado do Nerael. O aprendizado de verdade (",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [],
+  "funcao_principal": null,
+  "dependencias": [
+    "gep",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

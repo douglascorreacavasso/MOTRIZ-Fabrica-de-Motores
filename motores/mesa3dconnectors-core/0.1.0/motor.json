@@ -1,0 +1,46 @@
+{
+  "nome": "MESA3D·CONNECTORS-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Mesa3D",
+  "arquivo_original": "PROGRAMA/web/connectors-core.mjs",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA/web/connectors-core.mjs do programa Mesa3D, extraído como motor candidato.",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "connectorCore",
+    "sides",
+    "audit",
+    "slide",
+    "box",
+    "extrude",
+    "generate",
+    "space",
+    "multiHoleCells",
+    "add",
+    "concaveSingle",
+    "partition",
+    "merge",
+    "search",
+    "build"
+  ],
+  "funcao_principal": "connectorCore",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

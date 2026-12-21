@@ -1,0 +1,67 @@
+{
+  "nome": "CAIN·LAB-BRAIN",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "CAIN_Lab",
+  "arquivo_original": "brain.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo brain.js do programa CAIN_Lab, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "s",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "trial",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "seed",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "brain",
+    "node",
+    "edge",
+    "trim",
+    "geometryKey",
+    "structuralNovelty",
+    "features",
+    "predict",
+    "learn",
+    "sourceId",
+    "observeVisual",
+    "offer",
+    "behaviorProfile",
+    "behaviorEvent",
+    "recallDecision"
+  ],
+  "funcao_principal": "learnMotorGenome",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

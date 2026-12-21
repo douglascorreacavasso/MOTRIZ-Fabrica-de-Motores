@@ -1,0 +1,47 @@
+{
+  "nome": "ROBOFICINA·GERAR-GALERIA-BMO-EXPR",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "ROBOFICINA",
+  "arquivo_original": "REFERENCIAS/gerar_galeria_bmo_expressoes.py",
+  "linguagem": "Python",
+  "descricao": "gerar_galeria_bmo_expressoes.py — GALERIA_BMO_EXPRESSOES.html: as 6 folhas de expressões do BMO que o doug mandou (06/12/2026) de um lado, as 49 caras do programa do outro;\nestados/fantasias, tela e superfície, voz e fontes. Mesmo estilo e ",
+  "entradas": [
+    {
+      "nome": "lista",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "classe",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "fotos"
+  ],
+  "funcao_principal": "fotos",
+  "dependencias": [
+    "html",
+    "os",
+    "re"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

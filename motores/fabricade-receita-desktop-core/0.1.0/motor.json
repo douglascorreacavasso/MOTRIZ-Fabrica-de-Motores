@@ -1,0 +1,62 @@
+{
+  "nome": "FABRICA·DE-RECEITA-DESKTOP-CORE",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "Fábrica de Receitas",
+  "arquivo_original": "src/desktop_core.py",
+  "linguagem": "Python",
+  "descricao": "Contratos da interface desktop; usa os 12 motores existentes, sem HTTP.",
+  "entradas": [
+    {
+      "nome": "modo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dados",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "salvar",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "catalogo",
+    "processar",
+    "cenario",
+    "verificar",
+    "resumo"
+  ],
+  "funcao_principal": "processar",
+  "dependencias": [
+    "copy",
+    "fabrica",
+    "json",
+    "os",
+    "pathlib",
+    "receitas_v30",
+    "receitas_v31",
+    "receitas_v32",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,17 @@
+{
+  "nome": "MATERIA",
+  "versao": "0.4.0",
+  "categoria": "material",
+  "descricao": "Física dos materiais: resistência, fratura, fadiga.",
+  "origem": "registrado",
+  "estado_registro": "pacote local",
+  "entradas": [],
+  "saidas": [],
+  "parametros": [],
+  "consumidores": [
+    "Mesa 3D",
+    "ROBOFICINA",
+    "ORIGAMI"
+  ],
+  "nota": "Motor registrado a partir da ficha de 17/12/2026. O código está no pacote local do autor; importe pela Bancada ou pelo Extrator."
+}

@@ -1,0 +1,51 @@
+{
+  "nome": "RIP·STUDIO-PLANEJA-FORMULA",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "RIP STUDIO — Planejamento da arquitetura unificada",
+  "arquivo_original": "src/core/formula.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src/core/formula.js do programa RIP STUDIO — Planejamento da arquitetura unificada, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "text",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "variables={}",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "createFormula",
+    "calculate",
+    "nested",
+    "atom",
+    "power",
+    "unary",
+    "product",
+    "sum",
+    "compare"
+  ],
+  "funcao_principal": "calculate",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

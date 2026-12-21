@@ -1,0 +1,50 @@
+{
+  "nome": "MEGA·SENA-MACHINE-LEARNING-ANALI",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "MEGA-SENA",
+  "arquivo_original": "programa/motores/Machine_Learning_analisa_padroes.py",
+  "linguagem": "Python",
+  "descricao": "Módulo programa/motores/Machine_Learning_analisa_padroes.py do programa MEGA-SENA, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "df",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "carregar_dados",
+    "analisar_distribuicao_soma",
+    "correlacoes_principais",
+    "analisar_pares_impares",
+    "detectar_padroes_temporais",
+    "gerar_estatisticas_gerais",
+    "main"
+  ],
+  "funcao_principal": "analisar_distribuicao_soma",
+  "dependencias": [
+    "logging",
+    "matplotlib",
+    "os",
+    "pandas",
+    "seaborn"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

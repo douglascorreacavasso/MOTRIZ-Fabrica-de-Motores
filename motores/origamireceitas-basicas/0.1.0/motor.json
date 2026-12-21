@@ -1,0 +1,97 @@
+{
+  "nome": "ORIGAMI·RECEITAS-BASICAS",
+  "versao": "0.1.0",
+  "categoria": "movimento",
+  "origem": "extraido",
+  "programa": "ORIGAMI",
+  "arquivo_original": "desenvolvimento/js/receitas_basicas.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo desenvolvimento/js/receitas_basicas.js do programa ORIGAMI, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "t",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ap",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "mid",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ce",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cd",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "top",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "bot",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "esq",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dir",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "lim",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ladoBalao",
+    "enfiar",
+    "poseJunino",
+    "poseComeCome",
+    "abrirChapeu",
+    "sstep",
+    "poseBarcoMalha",
+    "emPe",
+    "poseBarco",
+    "poseBarcoAbre",
+    "mioloAfastar",
+    "mioloFino",
+    "mioloCandidato",
+    "mioloQuadro",
+    "mioloNivel"
+  ],
+  "funcao_principal": "abrirChapeu",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

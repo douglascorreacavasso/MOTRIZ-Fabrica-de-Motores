@@ -1,0 +1,84 @@
+{
+  "nome": "HEM·HIPNOSE-E-MEDI-GRAFO-APRENDIZADO",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "extraido",
+  "programa": "HEM---HIPNOSE-E-MEDITACAO",
+  "arquivo_original": "PROGRAMA/app/grafo_aprendizado.py",
+  "linguagem": "Python",
+  "descricao": "grafo_aprendizado.py - GRAFO DE EXPERIENCIA do HIPNO-LAB no contrato unico GEP V1 (15/11).\n\nRegra do doug: todo programa tem por baixo um aprendizado em grafo (nos, arestas com\npeso, frequencia de uso, variaveis, experiencia com feedback) n",
+  "entradas": [
+    {
+      "nome": "vars_",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tipo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "grau",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "peso_sensacao",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "origem_txt",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "peso_fonte",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "normalizar",
+    "variaveis_da_sessao",
+    "aprender_sensacao",
+    "aprender_teste_sensibilidade",
+    "aprender_nota",
+    "aprender_uso",
+    "aprender_preferencia",
+    "aprender_pronuncia",
+    "pulso",
+    "estatisticas",
+    "desenho"
+  ],
+  "funcao_principal": "aprender_sensacao",
+  "dependencias": [
+    "doses",
+    "gep",
+    "hashlib",
+    "json",
+    "math",
+    "os",
+    "sqlite3",
+    "sys",
+    "threading",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}
