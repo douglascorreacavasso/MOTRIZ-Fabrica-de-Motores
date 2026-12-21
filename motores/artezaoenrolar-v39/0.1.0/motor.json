@@ -1,0 +1,68 @@
+{
+  "nome": "ARTEZAO·ENROLAR-V39",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "ARTEZAO",
+  "arquivo_original": "web\\js\\enrolar-v39.mjs",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo web\\js\\enrolar-v39.mjs do programa ARTEZAO, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "center",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tol=.2",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "malhaDensa",
+    "raio",
+    "distBorda",
+    "enrolarEspiral",
+    "apertarFaixas",
+    "auditarEnrolado",
+    "perfilSuperiorFaixa",
+    "caminhoFaixa",
+    "encaixarNoCentro",
+    "criarGradeTinta",
+    "tingirCamadas",
+    "criarSetoresTinta",
+    "pingoCamada",
+    "enrolarRolo",
+    "sombraDobras"
+  ],
+  "funcao_principal": "encaixarNoCentro",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "38aa5b4d0ed9a9150577797a088b68f9dbe63639"
+}

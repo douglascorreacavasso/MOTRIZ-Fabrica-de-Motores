@@ -35,6 +35,7 @@ def criar(fab):
             if not arq.startswith(WEB) or not os.path.isfile(arq): arq = os.path.join(WEB, "index.html")
             b = open(arq, "rb").read(); self.send_response(200)
             self.send_header("Content-Type", (mimetypes.guess_type(arq)[0] or "text/plain") + ("; charset=utf-8" if arq.endswith((".html", ".js", ".css")) else ""))
+            self.send_header("Cache-Control", "no-cache")  # depois de atualizar o MOTRIZ a tela nova aparece sem precisar limpar o cache
             self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
         def do_POST(self):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)

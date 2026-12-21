@@ -1,0 +1,68 @@
+{
+  "nome": "STUDIO·GAMES-RUNTIME",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "Studio Games",
+  "arquivo_original": "src\\runtime.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src\\runtime.js do programa Studio Games, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "s",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "e",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "q",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "exclude=new Set(",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "terrain",
+    "bounds",
+    "overlap",
+    "clipAt",
+    "create",
+    "blockedMotion",
+    "move",
+    "applySafePose",
+    "diagnostic",
+    "animate",
+    "reject",
+    "navigateTask",
+    "duelStep",
+    "taskStep",
+    "tick"
+  ],
+  "funcao_principal": "blockedMotion",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "9bc3d08e89109478cece733b2deecda728f29bf0"
+}

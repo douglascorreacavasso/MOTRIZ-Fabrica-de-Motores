@@ -1,0 +1,40 @@
+{
+  "nome": "STUDIO·XODO-XODO-TRACK-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Studio XODO",
+  "arquivo_original": "js\\xodo-track-core.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo js\\xodo-track-core.js do programa Studio XODO, extraído como motor candidato.",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "trackCore",
+    "assert",
+    "params",
+    "ring",
+    "sectionDistance",
+    "rollers",
+    "belt",
+    "drive"
+  ],
+  "funcao_principal": "trackCore",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "1eaff1c78c20a77471ee6ded61105328f4b31d97"
+}

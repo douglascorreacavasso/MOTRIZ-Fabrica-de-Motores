@@ -1,0 +1,46 @@
+{
+  "nome": "ESCRIBA·GERAR-MANIFESTO-WINDOW",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "ESCRIBA",
+  "arquivo_original": "PROGRAMA\\empacotamento\\gerar_manifesto_windows.py",
+  "linguagem": "Python",
+  "descricao": "Gera inventário SHA256 e regras de instalação incremental para Inno Setup.",
+  "entradas": [
+    {
+      "nome": "p",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "hash_file",
+    "quoted",
+    "main"
+  ],
+  "funcao_principal": "hash_file",
+  "dependencias": [
+    "hashlib",
+    "json",
+    "pathlib",
+    "shutil"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "cde2d770c47c442a4d2beb5a16094f35c890ee67"
+}

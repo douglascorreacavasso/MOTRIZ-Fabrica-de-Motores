@@ -1,0 +1,66 @@
+{
+  "nome": "MRC·ANALISAR-SORTE",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "origem": "extraido",
+  "programa": "MRC",
+  "arquivo_original": "programa\\pesquisas\\ASTRAL_X_MEGA\\MAPA_SORTE_06DEZ\\analisar_sorte.py",
+  "linguagem": "Python",
+  "descricao": "Ideia do doug (06/12/2026): para cada sorteio, o mapa astral do dia e hora, o signo de MAIOR SORTE, os números desse signo, e a correlação com os\nsorteados; padrão histórico; teste cego nos 10 concursos seguintes sem olhar. Claude.\nREGRAS D",
+  "entradas": [
+    {
+      "nome": "h",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "janela",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "inicio",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "direcao",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "def_signo",
+    "numeros",
+    "hits",
+    "zs",
+    "andada",
+    "andada_pos"
+  ],
+  "funcao_principal": "andada",
+  "dependencias": [
+    "csv",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "827f336d2c51c48455de838a36468bdfe53ea327"
+}

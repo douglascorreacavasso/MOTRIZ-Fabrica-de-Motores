@@ -1,0 +1,48 @@
+{
+  "nome": "IMAGINE·CRIAR-IMAG-APRENDIZADO",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "IMAGINE – criar imagens",
+  "arquivo_original": "ORIGEM_E\\IMAGINE - Criar Imagens\\nucleo\\aprendizado.py",
+  "linguagem": "Python",
+  "descricao": "O IMAGINE USANDO o que aprendeu (Claude, 20/11/2026; infraestrutura), pedido do doug de 20/11 06:39:\n\"o laço de cópia passa a começar do que já aprendeu e a usar de verdade as regras, fórmulas e receitas gravadas, com\nregistro de cada uso\".",
+  "entradas": [
+    {
+      "nome": "nome",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "semente_de",
+    "Conhecimento",
+    "LacoAprendendo"
+  ],
+  "funcao_principal": "semente_de",
+  "dependencias": [
+    "clone",
+    "json",
+    "nucleo",
+    "os",
+    "random",
+    "sys",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

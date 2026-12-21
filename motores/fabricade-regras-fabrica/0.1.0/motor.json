@@ -1,0 +1,79 @@
+{
+  "nome": "FABRICA·DE-REGRAS-FABRICA",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "extraido",
+  "programa": "Fábrica de Regras",
+  "arquivo_original": "PROGRAMA\\fabrica.py",
+  "linguagem": "Python",
+  "descricao": "Fábrica de Regras local. Evidência observacional não é autorização nem causalidade.",
+  "entradas": [
+    {
+      "nome": "caminho",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "rotulo",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "semente",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "agora",
+    "serial",
+    "hash_obj",
+    "arquivo_hash",
+    "atomico",
+    "bool_csv",
+    "candidatos_estruturais",
+    "analisar",
+    "main",
+    "Banco"
+  ],
+  "funcao_principal": "analisar",
+  "dependencias": [
+    "PIL",
+    "__future__",
+    "argparse",
+    "collections",
+    "contextlib",
+    "csv",
+    "cv2",
+    "dataclasses",
+    "datetime",
+    "descoberta",
+    "evidencia",
+    "hashlib",
+    "interface",
+    "json",
+    "mre",
+    "numpy",
+    "os",
+    "pathlib",
+    "re",
+    "soundfile"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "2175ece6cb8a9e52b4e8b5af4c55ec82cd06e1aa"
+}

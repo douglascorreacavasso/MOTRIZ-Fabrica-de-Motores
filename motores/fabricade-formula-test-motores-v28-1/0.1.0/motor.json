@@ -1,0 +1,45 @@
+{
+  "nome": "FABRICA·DE-FORMULA-TEST-MOTORES-V28-1",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "extraido",
+  "programa": "FABRICA_DE_FORMULAS",
+  "arquivo_original": "PROGRAMA\\test_motores_v28_1.py",
+  "linguagem": "Python",
+  "descricao": "Os 16 testes do protótipo V28 portados para a V28.1 (mesmo comportamento) + testes das partes novas.",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "TestMRE",
+    "TestMFO",
+    "TestMRC",
+    "TestMCR31"
+  ],
+  "funcao_principal": null,
+  "dependencias": [
+    "mcr_melhorias",
+    "mfo",
+    "mrc",
+    "mre",
+    "numpy",
+    "pathlib",
+    "sys",
+    "unittest"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 2.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "f72b00d4e51e8bd67440c8b9ab4e409f300ce45a"
+}

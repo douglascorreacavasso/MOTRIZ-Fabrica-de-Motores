@@ -1,0 +1,70 @@
+{
+  "nome": "DOCUMENTACAO·BASE-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "DOCUMENTAÇÂO BASE",
+  "arquivo_original": "planejamento\\MERCURIO\\0.5.0-r1\\mercurio\\core.py",
+  "linguagem": "Python",
+  "descricao": "Offline commercial intelligence core. No network access, no external dependencies.",
+  "entradas": [
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "norm",
+    "gtin",
+    "money",
+    "now",
+    "stamp",
+    "similarity",
+    "match",
+    "price_analysis",
+    "margin",
+    "schema_products",
+    "read_rows",
+    "Offer",
+    "Store",
+    "JSONLD"
+  ],
+  "funcao_principal": "similarity",
+  "dependencias": [
+    "csv",
+    "dataclasses",
+    "datetime",
+    "decimal",
+    "difflib",
+    "engines",
+    "hashlib",
+    "html",
+    "json",
+    "pathlib",
+    "re",
+    "sqlite3",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,60 @@
+{
+  "nome": "ASTRAL·TECNICAS",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "ASTRAL",
+  "arquivo_original": "ASTRAL_PC\\astral\\tecnicas.py",
+  "linguagem": "Python",
+  "descricao": "ASTRAL · TÉCNICAS DAS 12 ÁREAS + CRUZAMENTO (Claude, 07/12/2026, pedido do doug).\n\nDoze áreas da astrologia de hoje, cada uma com técnicas CALCULADAS sobre o mapa (nada de texto pronto sem conta):\n 1 personalidade e desenvolvimento psicológ",
+  "entradas": [
+    {
+      "nome": "lons",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "L1",
+    "regente",
+    "diurno",
+    "dignidade",
+    "regentes_do_grau",
+    "area1",
+    "padrao_jones",
+    "ponto_idade",
+    "area2",
+    "repeticoes_familia",
+    "davison",
+    "area3",
+    "area4",
+    "parte",
+    "profeccao"
+  ],
+  "funcao_principal": "padrao_jones",
+  "dependencias": [
+    "datetime",
+    "html",
+    "json",
+    "math",
+    "os",
+    "statistics",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

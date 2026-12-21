@@ -1,0 +1,75 @@
+{
+  "nome": "ORFEU·GITHUB-APRENDER-BIBLIOTECA",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "programa\\aprender_biblioteca.py",
+  "linguagem": "Python",
+  "descricao": "aprender_biblioteca.py - o Orfeu aprende com as BIBLIOTECAS LIVRES (16/11/2026).\n\nBibliotecas em E:\\ORFEU_TRABALHO\\BIBLIOTECA_LIVRE (licencas no LICENCAS.md de la):\n  groove   - Groove MIDI (Google Magenta, CC BY 4.0): bateristas de verdade",
+  "entradas": [
+    {
+      "nome": "X",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "k",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ler_midi",
+    "grade_da_musica",
+    "grade_texto",
+    "parecido",
+    "groove",
+    "medir",
+    "aprender_prototipos",
+    "classificar",
+    "gravar_prototipos",
+    "vocalset",
+    "nsynth",
+    "vsco",
+    "fma",
+    "jamendo"
+  ],
+  "funcao_principal": "aprender_prototipos",
+  "dependencias": [
+    "ast",
+    "collections",
+    "csv",
+    "estilos_grafo",
+    "glob",
+    "json",
+    "librosa",
+    "numpy",
+    "os",
+    "scipy",
+    "struct",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "9cbcecf552a25d2f6d87a6576140834c302879c3"
+}

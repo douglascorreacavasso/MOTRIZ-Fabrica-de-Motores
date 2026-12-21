@@ -1,0 +1,37 @@
+{
+  "nome": "MARKETRON·M17-OTIMIZADOR",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Marketron",
+  "arquivo_original": "marketron\\motores\\m17_otimizador.py",
+  "linguagem": "Python",
+  "descricao": "M17 — Otimizador: correção de campanhas com base em desempenho real.",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "Otimizador"
+  ],
+  "funcao_principal": null,
+  "dependencias": [
+    "__future__",
+    "base",
+    "core"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "1226d92a2228f9a427eaec3afafa93af6d97865e"
+}

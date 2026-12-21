@@ -1,0 +1,69 @@
+{
+  "nome": "FABRICA·METACOGNIC-MFO",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "extraido",
+  "programa": "Fabrica_Metacognicao",
+  "arquivo_original": "app\\mfo.py",
+  "linguagem": "Python",
+  "descricao": "MFO-28.1 — Motor de Fórmulas (Claude, 11/11/2026; parte do protótipo V28 de outra IA, ampliado).\n\nO que mudou em relação ao protótipo V28 (formulas.py):\n1. aceita resposta com ERRO: um modelo de IA erra às vezes, então a fórmula é escolhida",
+  "entradas": [
+    {
+      "nome": "e1",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "f",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "xs",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tol",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "X",
+    "C",
+    "poly_expr",
+    "equivalentes",
+    "Expr",
+    "HipoteseFormula",
+    "MotorFormulas"
+  ],
+  "funcao_principal": "equivalentes",
+  "dependencias": [
+    "__future__",
+    "dataclasses",
+    "fractions",
+    "itertools",
+    "math",
+    "numpy",
+    "random",
+    "torch"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "83a634f7e66623845d9db3868748da50384ffc85"
+}

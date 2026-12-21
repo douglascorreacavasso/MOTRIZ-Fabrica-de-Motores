@@ -1,0 +1,63 @@
+{
+  "nome": "CRIATIVIDADE·E-ABS-VOO-FISICA",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Criatividade e Absorver",
+  "arquivo_original": "ORIGEM_E\\Criatividade e Absorver__ORIGEM_E_1\\OrigamiSimulator-V04-TESTE\\js\\voo_fisica.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo ORIGEM_E\\Criatividade e Absorver__ORIGEM_E_1\\OrigamiSimulator-V04-TESTE\\js\\voo_fisica.js do programa Criatividade e Absorver, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "p",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "sorte",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "lim",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "corteY",
+    "geometria",
+    "cn",
+    "alfaEquilibrio",
+    "polar",
+    "mq",
+    "rot",
+    "vento",
+    "voar",
+    "voarNoMundo",
+    "dobraInversa"
+  ],
+  "funcao_principal": "voar",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

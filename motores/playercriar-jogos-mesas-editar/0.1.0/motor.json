@@ -1,0 +1,68 @@
+{
+  "nome": "PLAYER·CRIAR-JOGOS-MESAS-EDITAR",
+  "versao": "0.1.0",
+  "categoria": "ciencia",
+  "origem": "extraido",
+  "programa": "PLAYER -  criar jogos",
+  "arquivo_original": "PROGRAMA_V1\\web\\mesas_editar.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA_V1\\web\\mesas_editar.js do programa PLAYER -  criar jogos, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "g",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "T",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ini",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "alvoCh",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "caminhoTopo",
+    "roboPara",
+    "provarFase",
+    "novoDesenho",
+    "guardarPx",
+    "desfazerPx",
+    "refazerPx",
+    "aplicar",
+    "desenharPx",
+    "desenharQ",
+    "quadroCanvas",
+    "desenharQuadros",
+    "animarPrevia",
+    "importarPx",
+    "usarPx"
+  ],
+  "funcao_principal": "caminhoTopo",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "5ce88e74b8695dfd7905b4c7d76cb1a869088587"
+}

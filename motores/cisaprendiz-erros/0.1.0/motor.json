@@ -1,0 +1,66 @@
+{
+  "nome": "CIS·APRENDIZ-ERROS",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "extraido",
+  "programa": "CIS",
+  "arquivo_original": "aprendiz_erros.py",
+  "linguagem": "Python",
+  "descricao": "Aprendizado de máquina com as MARCAÇÕES de erro do usuário (local, numpy, sem modelo externo).\n\nCada vez que o usuário marca no site \"aqui está errado\" (círculo/retângulo, com ou sem nota), a marcação vira exemplo:\n  - os pedaços (blocos de",
+  "entradas": [
+    {
+      "nome": "orig",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "site",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "analise",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "hash_imagem",
+    "caracteristicas",
+    "rotulos",
+    "guardar",
+    "ler",
+    "treinar",
+    "carregar",
+    "prever",
+    "mapa_atencao"
+  ],
+  "funcao_principal": "caracteristicas",
+  "dependencias": [
+    "avaliar",
+    "cv2",
+    "hashlib",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "3d5937377b38b2b806a0eb3ff304968d392cae68"
+}

@@ -1,0 +1,77 @@
+{
+  "nome": "DOCUMENTACAO·BASE-CONSOLIDAR-WORD",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "DOCUMENTAÇÂO BASE",
+  "arquivo_original": "ferramentas\\consolidar_word.py",
+  "linguagem": "Python",
+  "descricao": "Gera revisoes candidatas sem modificar os documentos oficiais.",
+  "entradas": [
+    {
+      "nome": "doc",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "text",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "level",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "page",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "digest",
+    "clean",
+    "para",
+    "markdown",
+    "make_section",
+    "parse",
+    "body_of",
+    "original_children",
+    "append_existing",
+    "unique",
+    "build",
+    "main"
+  ],
+  "funcao_principal": "para",
+  "dependencias": [
+    "argparse",
+    "copy",
+    "docx",
+    "hashlib",
+    "io",
+    "json",
+    "lxml",
+    "pathlib",
+    "re",
+    "urllib",
+    "zipfile"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "b2d57faabe55d5b499ee39e6212203816c120987"
+}

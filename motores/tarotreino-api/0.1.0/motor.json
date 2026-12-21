@@ -1,0 +1,39 @@
+{
+  "nome": "TARO·TREINO-API",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "TARO",
+  "arquivo_original": "app\\taro\\treino_api.py",
+  "linguagem": "Python",
+  "descricao": "TARÔ · parte do motor que guarda perfis, mesa livre, blocos de treino/dado, agenda e pulsos (DADOS\\*.json).\nO aprendizado do treino vai para o grafo comum E:\\NERAEL_GEP\\motor_treino.gep.sqlite (o mesmo para 11, 12 e 30);\na mesa selada vai p",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "TreinoAPI"
+  ],
+  "funcao_principal": null,
+  "dependencias": [
+    "datetime",
+    "hashlib",
+    "json",
+    "re",
+    "secrets"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "7123e58592f80d8f8758efde1ee36d1ff0749372"
+}

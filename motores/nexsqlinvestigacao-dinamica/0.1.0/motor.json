@@ -1,0 +1,58 @@
+{
+  "nome": "NEXSQL·INVESTIGACAO-DINAMICA",
+  "versao": "0.1.0",
+  "categoria": "tempo",
+  "origem": "extraido",
+  "programa": "NexSQL",
+  "arquivo_original": "APP\\web\\js\\modulos\\investigacao_dinamica.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo APP\\web\\js\\modulos\\investigacao_dinamica.js do programa NexSQL, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "s",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "label",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "preventive",
+    "interpretObjective",
+    "message",
+    "run",
+    "api",
+    "getScope",
+    "localDate",
+    "scopes",
+    "list",
+    "clear",
+    "enter",
+    "catalog",
+    "cardinalityView",
+    "graph",
+    "metadata"
+  ],
+  "funcao_principal": "renderMeta",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "35b2002c495eb3bf54ddc4d6e66ca0ddda2e67ad"
+}

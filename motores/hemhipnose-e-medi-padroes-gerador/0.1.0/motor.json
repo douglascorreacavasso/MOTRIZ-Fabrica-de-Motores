@@ -1,0 +1,89 @@
+{
+  "nome": "HEM·HIPNOSE-E-MEDI-PADROES-GERADOR",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "HEM---HIPNOSE-E-MEDITACAO",
+  "arquivo_original": "PROGRAMA\\app\\padroes_gerador.py",
+  "linguagem": "Python",
+  "descricao": "padroes_gerador.py - GALERIA e GERADOR de padrões das telas de transe (revisão 15/11).\n\nPedido do doug: o programa original tinha uma lista de uns 30+ padrões e dava para\nusar os que já existiam para GERAR outros (aleatório ou seguindo um p",
+  "entradas": [
+    {
+      "nome": "base_id",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "modo",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "n",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "outro_id",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "variar_fundo",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "fundo_id",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "forca",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "semente",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ler_salvos",
+    "resolver",
+    "catalogo",
+    "miniatura",
+    "gerar",
+    "salvar",
+    "apagar",
+    "config_para_sessao"
+  ],
+  "funcao_principal": "gerar",
+  "dependencias": [
+    "engine_mandala",
+    "hashlib",
+    "io",
+    "json",
+    "os",
+    "random",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "9e2a2a7be33c80b850e3c514e90701a41c4916ee"
+}

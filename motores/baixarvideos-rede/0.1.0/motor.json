@@ -1,0 +1,62 @@
+{
+  "nome": "BAIXAR·VIDEOS-REDE",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "BAIXAR-VIDEOS",
+  "arquivo_original": "BAIXAR VIDEO V6\\baixador\\rede.py",
+  "linguagem": "Python",
+  "descricao": "Rede: DNS próprio (DoH) quando o do sistema falha, Tor e a escada de rotas (ideia da V5 do doug).",
+  "entradas": [
+    {
+      "nome": "host",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "port",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "timeout",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "resolver_doh",
+    "ligar_doh",
+    "tcp_ok",
+    "tor_ligado",
+    "tor_novo_circuito",
+    "ip_publico",
+    "montar_rotas",
+    "servidor_existe"
+  ],
+  "funcao_principal": "tcp_ok",
+  "dependencias": [
+    "__future__",
+    "requests",
+    "socket",
+    "threading",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "11bcde7591206f145e7848b5c15ef6c0145ccbd7"
+}

@@ -1,0 +1,82 @@
+{
+  "nome": "VID·A-CRIAR-VIDEOS-GERADOR",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "VID&A – criar  vídeos [GitHub]",
+  "arquivo_original": "ORIGEM_E\\VIDA - Criar Videos\\nucleo\\gerador.py",
+  "linguagem": "Python",
+  "descricao": "Movimento de verdade no VID&A: GRAFO PRIMEIRO, modelo de fora como RESERVA (Claude, 26/11/2026).\n\nDecisão do doug (26/11): os modelos de fora (Wan2.2) servem por hora, até o grafo do VID&A aprender a fazer os mesmos efeitos.\nComo funciona u",
+  "entradas": [
+    {
+      "nome": "imagem",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "medidas",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "largura",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "altura",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "segundos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "caminho_cv",
+    "efeito_do_pedido",
+    "traduzir",
+    "medir_movimento",
+    "semelhanca",
+    "estado_do_efeito",
+    "decidir",
+    "plano_do_grafo",
+    "rodar_modelo",
+    "registrar",
+    "fazer"
+  ],
+  "funcao_principal": "plano_do_grafo",
+  "dependencias": [
+    "PIL",
+    "ctypes",
+    "cv2",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "re",
+    "subprocess",
+    "time",
+    "unicodedata",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "8da613394b86c49b13566e96cc730f1318bd5f80"
+}

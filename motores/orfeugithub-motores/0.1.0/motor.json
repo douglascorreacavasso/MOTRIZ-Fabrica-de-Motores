@@ -1,0 +1,55 @@
+{
+  "nome": "ORFEU·GITHUB-MOTORES",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "programa\\motores.py",
+  "linguagem": "Python",
+  "descricao": "motores.py - Arquitetura MULTI-MOTOR do ORFEU (sistema de plugins).\n\nO ORFEU e o MESTRE (orquestrador). Ele nao gera audio sozinho: coordena\nmotores especialistas por categoria:\n  - compositor : cria musica do zero (ACE-Step, MusicGen, Stab",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "python_compativel",
+    "obter",
+    "sys_exec",
+    "instalar",
+    "build_tools_ok",
+    "instalar_build_tools",
+    "instalar_faltantes",
+    "limpar_cache_motores",
+    "listar"
+  ],
+  "funcao_principal": "limpar_cache_motores",
+  "dependencias": [
+    "concurrent",
+    "imageio_ffmpeg",
+    "importlib",
+    "motor_isolado",
+    "numpy",
+    "os",
+    "shutil",
+    "subprocess",
+    "sys",
+    "threading",
+    "time",
+    "torch",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "993ea6de024ef6eda83d02e648d188eb740c918e"
+}

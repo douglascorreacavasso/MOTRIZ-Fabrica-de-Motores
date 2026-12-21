@@ -1,0 +1,51 @@
+(()=>{'use strict';
+function inventory(doc){
+ if(!doc||typeof doc!=="object"||!/^3\.[012]\.\d+$/.test(doc.openapi||"")||!doc.paths||typeof doc.paths!=="object"||Array.isArray(doc.paths))throw Error("Esperado contrato OpenAPI 3.0, 3.1 ou 3.2 em JSON.");
+ const rows=[];const methods=["get","post","put","patch","delete","head","options","trace","query"];
+ for(const [path,p] of Object.entries(doc.paths)){if(!path.startsWith("/")||!p||typeof p!=="object")continue;for(const method of methods){const op=p[method];if(!op||typeof op!=="object")continue;if(rows.length>=500)throw Error("Limite de 500 operações.");let reasons=[];if(method!=="get")reasons.push("Somente GET é compilado.");if(doc.openapi.startsWith("3.2."))reasons.push("OpenAPI 3.2: somente inventário nesta versão.");if(p.$ref||op.$ref||op.requestBody)reasons.push("Referência ou corpo não suportado.");const security=op.security??doc.security??[];if(!Array.isArray(security)||security.some(s=>!s||typeof s!=="object"||Array.isArray(s)||Object.keys(s).length))reasons.push("Autenticação de API exige configuração específica; não compilada.");const servers=op.servers??p.servers??doc.servers??[];const params=new Map();for(const list of [p.parameters??[],op.parameters??[]]){if(!Array.isArray(list)){reasons.push("Parâmetros inválidos.");continue}const seen=new Set();for(const a of list){if(!a||a.$ref||typeof a.name!=="string"||!["path","query"].includes(a.in)){reasons.push("Referência/header/cookie não suportado.");continue}const key=a.in+":"+a.name;if(seen.has(key))reasons.push("Parâmetro repetido.");seen.add(key);const s=a.schema||{};if(!["string","integer","number","boolean"].includes(s.type)||s.$ref||a.content||a.allowReserved||a.allowEmptyValue||a.explode!==undefined||a.style&&a.style!==(a.in==="path"?"simple":"form")||Object.keys(s).some(k=>!["type","description","title","example","examples","default"].includes(k)))reasons.push("Schema ou serialização fora do subconjunto simples: "+a.name);if(a.in==="path"&&a.required!==true)reasons.push("Parâmetro de caminho deve ser obrigatório.");params.set(key,{name:a.name,where:a.in,type:s.type,required:a.required===true});}}
+ rows.push({path,method:method.toUpperCase(),label:String(op.summary||op.operationId||method.toUpperCase()+" "+path).slice(0,150),servers:Array.isArray(servers)?servers.map(s=>({url:s?.url,variables:!!s?.variables})):[],params:[...params.values()],reasons:[...new Set(reasons)]});}}
+ return rows
+}
+
+function validate(c){
+ if(!c||typeof c!=="object"||c.format!=="ccs.api.read"||c.version!==1||typeof c.id!=="string"||!/^[A-Za-z0-9_-]{1,60}$/.test(c.id))throw Error("Plano CCS API inválido.");
+ if(Object.keys(c).some(k=>!["format","version","id","base","path","params","field","expected","success","failure"].includes(k)))throw Error("Campo desconhecido no plano.");
+ if(typeof c.base!=="string"||c.base.length>250||!/^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}(?:\/[a-zA-Z0-9_~-]+)*$/i.test(c.base)||/(?:^|\.)(?:localhost|local|internal|test|invalid)(?:\/|$)/i.test(c.base))throw Error("Use origem HTTPS fixa com hostname público, sem porta, credencial, query ou variáveis.");
+ const host=c.base.slice(8).split("/")[0];if(host.split(".").some(x=>!x||x.startsWith("-")||x.endsWith("-")))throw Error("Hostname inválido.");
+ if(typeof c.path!=="string"||c.path.length>250||!/^\/(?:[A-Za-z0-9_~-]+|\{[A-Za-z][A-Za-z0-9_]{0,39}\})(?:\/(?:[A-Za-z0-9_~-]+|\{[A-Za-z][A-Za-z0-9_]{0,39}\}))*$/.test(c.path))throw Error("Caminho deve usar segmentos simples ou parâmetros completos {id}.");
+ if(!Array.isArray(c.params)||c.params.length>20)throw Error("Limite de 20 parâmetros.");const seen=new Set();
+ for(const p of c.params){if(!p||Object.keys(p).some(k=>!["name","where","type","required"].includes(k))||typeof p.name!=="string"||!/^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(p.name)||["constructor","prototype","__proto__"].includes(p.name)||/token|secret|password|apikey|api_key|appid|authorization/i.test(p.name)||seen.has(p.name)||!["path","query"].includes(p.where)||!["string","integer","number","boolean"].includes(p.type)||typeof p.required!=="boolean"||p.where==="path"&&!p.required)throw Error("Parâmetro inválido, ambíguo ou sensível.");seen.add(p.name)}
+ const placeholders=[...c.path.matchAll(/\{([^}]+)\}/g)].map(m=>m[1]);const pp=c.params.filter(p=>p.where==="path").map(p=>p.name);if(new Set(placeholders).size!==placeholders.length||placeholders.length!==pp.length||placeholders.some(p=>!pp.includes(p)))throw Error("Parâmetros do caminho não correspondem ao contrato.");
+ if(typeof c.field!=="string"||!/^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*){0,7}$/.test(c.field)||c.field.split(".").some(k=>["constructor","prototype","__proto__"].includes(k)||/token|secret|password|apikey|api_key|appid|authorization/i.test(k)))throw Error("Campo JSON permitido inválido.");
+ if(c.expected!==null&&!(["string","number","boolean"].includes(typeof c.expected)&&String(c.expected).length<=200&&(typeof c.expected!=="number"||Number.isFinite(c.expected))))throw Error("Condição inválida.");
+ for(const k of ["success","failure"]){if(typeof c[k]!=="string"||!c[k].trim()||c[k].length>500)throw Error("Mensagem inválida.")}
+ if(!c.success.includes("{value}")||c.failure.includes("{value}"))throw Error("Use {value} na mensagem de sucesso, nunca na de erro.");
+ return c
+}
+
+function fromOperation(row,base,id,field){if(!row||row.method!=="GET"||row.reasons.length)throw Error("Operação não compilável: "+(row?.reasons||[]).join("; "));if(!row.servers.some(s=>s.url===base&&!s.variables))throw Error("Escolha servidor fixo declarado no contrato.");return validate({format:"ccs.api.read",version:1,id,base,path:row.path,params:row.params,field,expected:null,success:"Resultado: {value}",failure:"Não foi possível confirmar a informação."})}
+
+function request(c,input){
+ validate(c);if(!input||typeof input!=="object"||Array.isArray(input))throw Error("Entrada deve ser objeto JSON.");if(Object.keys(input).some(k=>!c.params.some(p=>p.name===k)))throw Error("Parâmetro não autorizado.");
+ let path=c.path;const query=[];
+ for(const p of c.params){const has=Object.prototype.hasOwnProperty.call(input,p.name);if(!has){if(p.required)throw Error("Falta parâmetro "+p.name);continue}const v=input[p.name];if(p.type==="string"&&(typeof v!=="string"||!v.trim()||v.length>100||/[\u0000-\u001f\u007f]/.test(v))||p.type==="integer"&&!Number.isSafeInteger(v)||p.type==="number"&&(typeof v!=="number"||!Number.isFinite(v)||Math.abs(v)>1e12)||p.type==="boolean"&&typeof v!=="boolean")throw Error("Tipo ou valor inválido: "+p.name);const s=String(v);if(p.where==="path"){if(!/^[A-Za-z0-9_~-]{1,100}$/.test(s))throw Error("Segmento de caminho inválido.");path=path.replace("{"+p.name+"}",s)}else query.push(encodeURIComponent(p.name)+"="+encodeURIComponent(s))}
+ return {method:"GET",url:c.base+path+(query.length?"?"+query.join("&"):"")}
+}
+
+function result(c,response){
+ validate(c);const fail=()=>({ok:false,message:c.failure});if(!response||response.statusCode!==200||!response.body||typeof response.body!=="object")return fail();
+ let v=response.body;for(const k of c.field.split(".")){if(!v||typeof v!=="object"||Array.isArray(v)||!Object.prototype.hasOwnProperty.call(v,k))return fail();v=v[k]}
+ if(!["string","number","boolean"].includes(typeof v)||typeof v==="number"&&!Number.isFinite(v)||String(v).length>200||!String(v).trim()||/[\u0000-\u001f\u007f]/.test(String(v))||c.expected!==null&&v!==c.expected)return fail();
+ return {ok:true,message:c.success.replaceAll("{value}",()=>String(v))}
+}
+
+function compile(c,X){
+ validate(c);if(X.audit(c).length)throw Error("Possíveis segredos no plano.");
+ const lib=[validate,request,result].map(f=>f.toString()).join("\n")+"\nconst cfg="+JSON.stringify(c)+";\n";
+ const nodes=[],connections={};function add(name,type,typeVersion,parameters,x,y,extra={}){const i=nodes.length+1;nodes.push({id:"00000000-0000-4000-8000-"+String(i).padStart(12,"0"),name,type:"n8n-nodes-base."+type,typeVersion,parameters,position:[x,y],...extra});return name}function wire(a,b,port=0){const w=connections[a]??={main:[]};while(w.main.length<=port)w.main.push([]);w.main[port].push({node:b,type:"main",index:0})}
+ const a=add("Entrada autenticada","webhook",2,{httpMethod:"POST",path:"ccs-api-"+c.id,authentication:"headerAuth",responseMode:"responseNode",options:{}},0,0,{webhookId:"ccs-api-"+c.id}),b=add("Validar parâmetros","code",2,{mode:"runOnceForAllItems",jsCode:lib+"try{return [{json:{...request(cfg,$input.first().json.body),valid:true}}]}catch{return [{json:{valid:false,ok:false,message:cfg.failure}}]}"},240,0),d=add("Entrada válida?","if",2.2,{conditions:{options:{caseSensitive:true,leftValue:"",typeValidation:"strict",version:2},conditions:[{id:"00000000-0000-4000-8000-000000000001",leftValue:"={{ $json.valid }}",rightValue:"",operator:{type:"boolean",operation:"true",singleValue:true}}],combinator:"and"},options:{}},480,0),e=add("Consultar API","httpRequest",4.2,{method:"GET",url:"={{ $json.url }}",options:{timeout:10000,redirect:{redirect:{followRedirects:false}},response:{response:{fullResponse:true,neverError:true,responseFormat:"json"}}}},720,-100,{onError:"continueRegularOutput"}),f=add("Extrair campo permitido","code",2,{mode:"runOnceForAllItems",jsCode:lib+"return [{json:result(cfg,$input.first().json)}];"},960,-100),g=add("Responder","respondToWebhook",1.4,{respondWith:"json",responseBody:"={{ { ok: $json.ok, message: $json.message } }}",options:{}},1200,0);wire(a,b);wire(b,d);wire(d,e);wire(d,g,1);wire(e,f);wire(f,g);
+ return {name:"CCS API "+c.id,nodes,connections,active:false,settings:{executionOrder:"v1"},pinData:{},tags:[]}
+}
+
+function sample(){return {openapi:"3.1.0",info:{title:"Catálogo fictício",version:"1.0"},servers:[{url:"https://example.com"}],paths:{"/produtos/{id}":{get:{summary:"Consultar produto",parameters:[{name:"id",in:"path",required:true,schema:{type:"string"}},{name:"loja",in:"query",required:false,schema:{type:"string"}}],responses:{"200":{description:"Resposta fictícia"}}}},"/pedidos":{post:{summary:"Criar pedido",responses:{"201":{description:"Criado"}}}}}}}
+const api={inventory,validate,fromOperation,request,result,compile,sample};if(typeof module!=='undefined')module.exports=api;else window.CCSApiLab=api;})();

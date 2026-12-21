@@ -1,0 +1,52 @@
+{
+  "nome": "NERAEL·JOGO-ESFERA-GERAR-PLACAS-CLARAS",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "nerael-jogo-esferas",
+  "arquivo_original": "ferramentas\\gerar_placas_claras.py",
+  "linguagem": "Python",
+  "descricao": "Versão CLARA das placas, do jeito que o doug descreveu (17/11): não redesenhar nada.\nCada tela clara é a MESMA tela escura (mesmos desenhos, mesmo formato retangular 1672 x 941), só com a paleta trocada\npela paleta da imagem clara do desafi",
+  "entradas": [
+    {
+      "nome": "img",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pal",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ler",
+    "paleta",
+    "clarear",
+    "gravar",
+    "main"
+  ],
+  "funcao_principal": "clarear",
+  "dependencias": [
+    "cv2",
+    "numpy",
+    "os"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "842e60d8c73ce15855a64157d638ae17a0a9c7bc"
+}

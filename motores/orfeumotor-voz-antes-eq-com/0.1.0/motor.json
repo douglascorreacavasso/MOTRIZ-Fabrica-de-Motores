@@ -1,0 +1,67 @@
+{
+  "nome": "ORFEU·MOTOR-VOZ-ANTES-EQ-COM",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "ORFEU",
+  "arquivo_original": "ORIGEM_E\\BACKUPS_ORFEU\\motor_voz_antes_eq_comp_20261201.py",
+  "linguagem": "Python",
+  "descricao": "motor_voz.py  (V2)\n------------------\nNovidades da V2:\n  - Detecta GPU NVIDIA (CUDA) automaticamente e acelera Piper e clonagem.\n  - AMBIENCIAS/ESTILOS de saida (Propaganda/Radio, Podcast, Cinematico, Sussurro, Telefone...).\n  - Modo ROTEIR",
+  "entradas": [
+    {
+      "nome": "chave",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "tem_cuda",
+    "info_dispositivo",
+    "caminho_modelo",
+    "voz_instalada",
+    "baixar_voz",
+    "sintetizar_piper",
+    "aplicar_efeitos",
+    "gerar",
+    "cadeia_efeitos",
+    "processar",
+    "normalizar",
+    "masterizar",
+    "aplicar_envelope",
+    "dividir_em_pausas",
+    "sintetizar_texto_pausado"
+  ],
+  "funcao_principal": "caminho_modelo",
+  "dependencias": [
+    "TTS",
+    "imageio_ffmpeg",
+    "numpy",
+    "os",
+    "pathlib",
+    "piper",
+    "re",
+    "shutil",
+    "soundfile",
+    "subprocess",
+    "tempfile",
+    "texto_pt",
+    "torch",
+    "wave"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 8.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

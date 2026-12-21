@@ -1,0 +1,74 @@
+{
+  "nome": "IMAGINE·CRIAR-IMAG-PULSOS-TEXTURA",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "IMAGINE – criar imagens",
+  "arquivo_original": "ORIGEM_E\\IMAGINE - Criar Imagens\\nucleo\\copia_cerebro\\pulsos_textura.py",
+  "linguagem": "Python",
+  "descricao": "PULSOS DE TEXTURA E PINCEL (Claude, 08/11, pedido do Douglas: \"se não existe regras de textura e pincel, pesquisa todas que existem\ne dá para ele como verdades; ele pode criar novas além destas\").\n\nFonte do levantamento: as famílias de técn",
+  "entradas": [
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "raio",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "sigma_cor",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "repeticoes",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "p_kuwahara",
+    "p_oleo",
+    "p_abstracao",
+    "p_cel",
+    "p_contorno_xdog",
+    "p_lapis",
+    "p_pinceladas",
+    "p_pontilhismo",
+    "p_hachura",
+    "p_meio_tom",
+    "p_dither",
+    "p_vitral",
+    "p_pixel_arte",
+    "p_tela",
+    "p_papel"
+  ],
+  "funcao_principal": "p_abstracao",
+  "dependencias": [
+    "PIL",
+    "cv2",
+    "math",
+    "numpy",
+    "scipy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "eeaf3c16b2e07cdadccd3c167d9d994570997ea5"
+}

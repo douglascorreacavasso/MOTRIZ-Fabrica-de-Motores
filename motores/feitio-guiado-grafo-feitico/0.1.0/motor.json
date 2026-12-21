@@ -1,0 +1,61 @@
+{
+  "nome": "FEITI·O-GUIADO-GRAFO-FEITICO",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "Feiti-o-Guiado",
+  "arquivo_original": "ORIGEM_D_MY_AI\\FEITICO_GUIADO\\feitico_v2\\grafo_feitico.py",
+  "linguagem": "Python",
+  "descricao": "Grafo de experiência do Feitiço Guiado no contrato GEP V1: E:\\NERAEL_GEP\\feitico.gep.sqlite (Claude, 01/12/2026).\nNós: tijolos, núcleos, vozes, fundos, categorias, horas, sensações, efeito.bom/efeito.ruim e as fases entrada→núcleo→saída.\nAr",
+  "entradas": [
+    {
+      "nome": "g",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "item",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "abrir",
+    "semear",
+    "registrar_geracao",
+    "registrar_pratica",
+    "sincronizar",
+    "resumo",
+    "validar"
+  ],
+  "funcao_principal": "registrar_geracao",
+  "dependencias": [
+    "__future__",
+    "gep",
+    "hashlib",
+    "json",
+    "os",
+    "re",
+    "sys",
+    "time",
+    "unicodedata",
+    "validar_gep"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "b2a0776692acd27698cbc990c2e2e2b015375f12"
+}

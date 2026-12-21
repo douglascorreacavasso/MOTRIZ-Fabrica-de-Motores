@@ -1,0 +1,83 @@
+{
+  "nome": "SCAN3D·LACO-PROFESSOR-ALUNO",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "SCAN3D",
+  "arquivo_original": "ferramentas\\laco_professor_aluno.py",
+  "linguagem": "Python",
+  "descricao": "LAÇO PROFESSOR / ALUNO DO SCANNER. Claude, 06/12/2026 (infraestrutura; números são FORA DO NERAEL).\n\nPedido do doug: a réplica do BMO não ficou igual ao arquivo certo que já existe (a superfície não sai reta). Então:\n- PROFESSOR = o arquivo",
+  "entradas": [
+    {
+      "nome": "v",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "f",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "n",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "seed",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "tolerancia_mm",
+    "verdade_em_y",
+    "casca_ideal",
+    "visiveis",
+    "amostrar",
+    "alinhar",
+    "nota",
+    "aluno_foto",
+    "aluno_video",
+    "tipo_do_caso",
+    "rodar_aluno",
+    "propor",
+    "carregar_estado",
+    "salvar_estado",
+    "registrar"
+  ],
+  "funcao_principal": "amostrar",
+  "dependencias": [
+    "argparse",
+    "copy",
+    "cv2",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "qualidade",
+    "random",
+    "scan3d",
+    "scipy",
+    "sys",
+    "time",
+    "traceback"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "e4a1ac379e89ad128aaf06f99a0110de0c1e90f2"
+}

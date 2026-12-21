@@ -1,0 +1,65 @@
+{
+  "nome": "MRC·MCR-PIRAMIDE-TRES-V2-R",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "MRC",
+  "arquivo_original": "programa\\ferramentas\\mcr_piramide_tres_v2_recalcular.py",
+  "linguagem": "Python",
+  "descricao": "MCR Pirâmide de Três V2: regime, origem, comitê e troca controlada.",
+  "entradas": [
+    {
+      "nome": "concursos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "draws",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "use",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "mod",
+    "zrow",
+    "mid",
+    "one",
+    "pontos_ampliados",
+    "engenharia",
+    "regimes",
+    "constrained",
+    "measure",
+    "main"
+  ],
+  "funcao_principal": "regimes",
+  "dependencias": [
+    "__future__",
+    "importlib",
+    "json",
+    "math",
+    "numpy",
+    "pathlib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "42aaff5604ebe0ed593543bacd239a2f6591e6d6"
+}

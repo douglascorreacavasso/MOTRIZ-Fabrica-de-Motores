@@ -1,0 +1,61 @@
+{
+  "nome": "PRAXIS·MOTOR-DE-MA-PHYSICS3D",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "PRÁXIS — Motor de Manipulação e Aprendizado Motor",
+  "arquivo_original": "V0.6\\praxis\\physics3d.py",
+  "linguagem": "Python",
+  "descricao": "Experimental 3D kinematic arm and translational sphere dynamics, SI units.\nNo hardware, rigid-body rotations, finger contacts or arm torque simulation.",
+  "entradas": [
+    {
+      "nome": "p",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "add",
+    "sub",
+    "mul",
+    "norm",
+    "dist",
+    "fk",
+    "ik",
+    "segment_distance",
+    "check_arm",
+    "simulate",
+    "Scenario"
+  ],
+  "funcao_principal": "segment_distance",
+  "dependencias": [
+    "dataclasses",
+    "math"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

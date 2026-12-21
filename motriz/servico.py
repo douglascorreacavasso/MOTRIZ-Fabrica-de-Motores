@@ -2,6 +2,11 @@
 import os, json, time, shutil, threading, zipfile, re, traceback, uuid
 from .banco import Banco
 from . import contrato as C, design as D, automatico as A, extrator as X, provas as P, treino as T
+# pastas do sistema/usuário do Windows que não são programas (código de terceiros, cache, mídia)
+SISTEMA = {"del", "System Volume Information", "Recovery", "Boot", "Config.Msi", "AppData", "Application Data", "Dados de Aplicativos", "Configurações Locais",
+           "Cookies", "Recent", "SendTo", "Menu Iniciar", "Modelos", "Ambiente de Impressão", "Ambiente de Rede", "Meus Documentos", "Favorites", "Links",
+           "Contacts", "Searches", "Saved Games", "3D Objects", "Music", "Pictures", "OneDrive", "npm-cache", "Windows", "Program Files", "Program Files (x86)",
+           "ProgramData", "PerfLogs", "Intel", "AMD", "NVIDIA", "MSOCache", "Microsoft"}
 class Fabrica:
     def __init__(self, raiz, raiz_programas=None):
         self.raiz = raiz; self.dir_motores = os.path.join(raiz, "motores"); self.dir_dados = os.path.join(raiz, "dados")
@@ -287,7 +292,8 @@ def executar(entrada, parametros=None):
             except OSError: continue
             for d in nomes:
                 cp = os.path.join(raiz, d)
-                if d.startswith((".", "_", "$")) or d in ("del", "System Volume Information", "Recovery", "Boot", "Config.Msi"): continue
+                if d.startswith((".", "_", "$")) or d in SISTEMA or d.lower() in X.PULAR_MIDIA: continue
+                if os.path.islink(cp) or os.path.normcase(os.path.realpath(cp)) != os.path.normcase(os.path.join(os.path.realpath(raiz), d)): continue  # atalhos/junções do Windows (ex.: "Meus Documentos")
                 if os.path.normcase(os.path.abspath(cp)) == os.path.normcase(os.path.abspath(self.raiz)): continue
                 if os.path.isdir(cp): achados.append((d, raiz, cp))
         cont = {}

@@ -1,0 +1,78 @@
+{
+  "nome": "CRIATIVIDADE·E-ABS-ENVIRONMENT",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "Criatividade e Absorver",
+  "arquivo_original": "ORIGEM_E\\Criatividade e Absorver__ORIGEM_E_1\\Soar\\scons\\scons-local-4.4.0\\SCons\\Environment.py",
+  "linguagem": "Python",
+  "descricao": "Base class for construction Environments.\n\nThese are the primary objects used to communicate dependency and\nconstruction information to the build engine.\n\nKeyword arguments supplied when the construction Environment is created\nare construct",
+  "entradas": [
+    {
+      "nome": "dependency",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "target",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "prev_ni",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "repo_node",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "alias_builder",
+    "apply_tools",
+    "copy_non_reserved_keywords",
+    "is_valid_construction_var",
+    "default_decide_source",
+    "default_decide_target",
+    "default_copy_from_cache",
+    "default_copy_to_cache",
+    "NoSubstitutionProxy",
+    "BuilderWrapper",
+    "BuilderDict",
+    "SubstitutionEnvironment",
+    "Base",
+    "OverrideEnvironment"
+  ],
+  "funcao_principal": "default_decide_source",
+  "dependencias": [
+    "SCons",
+    "collections",
+    "copy",
+    "json",
+    "os",
+    "pprint",
+    "re",
+    "shlex",
+    "subprocess",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "9fe4be0212875608051c41e1508e7dddb3eb542c"
+}

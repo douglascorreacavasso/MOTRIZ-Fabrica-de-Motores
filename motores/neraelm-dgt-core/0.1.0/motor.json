@@ -1,0 +1,57 @@
+{
+  "nome": "NERAEL·M-DGT-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "NERAEL",
+  "arquivo_original": "ORIGEM_D\\D_PROGRAMAS_MY_AI\\arch_neural\\cognition\\modules\\m_dgt_core.py",
+  "linguagem": "Python",
+  "descricao": "cognition/modules/m_dgt_core.py\n================================\nM-DGT-CORE — Digestão Profunda em Meditação (Estágio 4 / Nerael v19).\n\n═══════════════════════════════════════════════════════════════════════════════\nVISÃO GERAL\n════════════",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "FactConsolidated",
+    "EmotionalPattern",
+    "PersonNode",
+    "EpisodeAggregate",
+    "CrossInsight",
+    "DigestionStats",
+    "DigestionReport",
+    "MDgtCoreModule"
+  ],
+  "funcao_principal": null,
+  "dependencias": [
+    "__future__",
+    "cognition",
+    "collections",
+    "dataclasses",
+    "datetime",
+    "enum",
+    "hashlib",
+    "json",
+    "logging",
+    "pathlib",
+    "re",
+    "shutil",
+    "tempfile",
+    "threading",
+    "time",
+    "typing",
+    "uuid"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

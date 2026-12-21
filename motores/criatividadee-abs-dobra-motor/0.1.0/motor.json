@@ -1,0 +1,67 @@
+{
+  "nome": "CRIATIVIDADE·E-ABS-DOBRA-MOTOR",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Criatividade e Absorver",
+  "arquivo_original": "ORIGEM_E\\Criatividade e Absorver\\OrigamiStudio-Site-GitHub\\js\\dobra_motor.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo ORIGEM_E\\Criatividade e Absorver\\OrigamiStudio-Site-GitHub\\js\\dobra_motor.js do programa Criatividade e Absorver, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "poli",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "i0",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "lado",
+    "refletir",
+    "mix",
+    "cortarEm",
+    "cortar",
+    "areaEm",
+    "area",
+    "areaUV",
+    "papel",
+    "copiar",
+    "faixaC",
+    "centro",
+    "recortar",
+    "resolver",
+    "escolhida"
+  ],
+  "funcao_principal": "cortarEm",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

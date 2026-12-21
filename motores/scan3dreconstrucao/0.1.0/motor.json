@@ -1,0 +1,73 @@
+{
+  "nome": "SCAN3D·RECONSTRUCAO",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "SCAN3D",
+  "arquivo_original": "scan3d\\reconstrucao.py",
+  "linguagem": "Python",
+  "descricao": "SCAN3D — REPRODUÇÃO 3D a partir de 1 ou mais fotos (ângulos), ESPELHANDO os lados.\n\nEscrito pelo Claude em 17/11/2026 (infraestrutura). Sem modelo baixado. Três ideias clássicas juntas:\n  1. CASCA VISUAL (escultura por silhuetas): cada foto",
+  "entradas": [
+    {
+      "nome": "malha",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "conferencia",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "altura_mm",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "parametros",
+    "reconstruir",
+    "resumo_evidencia",
+    "malha_evidencia",
+    "medidas_com_incerteza",
+    "colorir",
+    "camadas_da_malha",
+    "de_fotos",
+    "Vista"
+  ],
+  "funcao_principal": "medidas_com_incerteza",
+  "dependencias": [
+    "cv2",
+    "json",
+    "linhas",
+    "math",
+    "modelagem",
+    "numpy",
+    "os",
+    "render",
+    "scipy",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "313c763e8285447a74278496238cdfccb7cef3ad"
+}

@@ -1,0 +1,64 @@
+{
+  "nome": "FABRICA·DE-FORMULA-MRC",
+  "versao": "0.1.0",
+  "categoria": "otimizacao",
+  "origem": "extraido",
+  "programa": "FABRICA_DE_FORMULAS",
+  "arquivo_original": "PROGRAMA\\mrc.py",
+  "linguagem": "Python",
+  "descricao": "MRC-28.1 — Motor de Receitas (Claude, 11/11/2026; parte do protótipo V28 de outra IA, ampliado).\n\nMantido da V28: planejador de custo mínimo (Dijkstra) sobre estados simulados; nada é executado fora da simulação.\nNovo:\n1. SÍNTESE de receita",
+  "entradas": [
+    {
+      "nome": "passos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "s",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ops",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "identidade_acao",
+    "aplicar",
+    "Acao",
+    "Receita",
+    "HipoteseReceita",
+    "MotorReceitas"
+  ],
+  "funcao_principal": "aplicar",
+  "dependencias": [
+    "__future__",
+    "dataclasses",
+    "hashlib",
+    "heapq",
+    "itertools",
+    "math",
+    "random",
+    "re",
+    "typing"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "fc161c6a266f06955d61c87fa5fc633fe72c1d2a"
+}

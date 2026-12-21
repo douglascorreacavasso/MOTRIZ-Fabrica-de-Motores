@@ -1,0 +1,68 @@
+{
+  "nome": "NERAEL·TREINO-XADREZ",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "extraido",
+  "programa": "NERAEL",
+  "arquivo_original": "ORIGEM_D\\D_PROGRAMAS_MY_AI\\ARCH_NEURAL_V2 TESTES LISTA FINAL\\baterias\\treino_xadrez.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo ORIGEM_D\\D_PROGRAMAS_MY_AI\\ARCH_NEURAL_V2 TESTES LISTA FINAL\\baterias\\treino_xadrez.js do programa NERAEL, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "b",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "porBrancas",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "P",
+    "isW",
+    "isB",
+    "inb",
+    "_yield",
+    "inicial",
+    "clone",
+    "pseudo",
+    "aplica",
+    "achaRei",
+    "atacado",
+    "legais",
+    "material",
+    "minimax",
+    "escolheMelhor"
+  ],
+  "funcao_principal": "atacado",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "ab6ede7fc5972dcb374c4fb4a67f82d2e689d178"
+}

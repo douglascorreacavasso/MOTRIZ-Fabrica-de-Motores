@@ -1,0 +1,58 @@
+{
+  "nome": "PESQUISADOR·PADRAO",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "Pesquisador",
+  "arquivo_original": "PROGRAMA_V1\\web\\padrao.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA_V1\\web\\padrao.js do programa Pesquisador, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "id",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "injetarCss",
+    "iconeHtml",
+    "splash",
+    "montarInicio",
+    "esconderInicio",
+    "tutorial",
+    "refazerTutorial",
+    "ligarDicas",
+    "abrirAulas",
+    "comecarAula",
+    "hud",
+    "pararPasso",
+    "mostrarPasso",
+    "ganho",
+    "avancar"
+  ],
+  "funcao_principal": "comecarAula",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "alto (usa interface gráfica)",
+  "nota_extracao": 3.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "d7d20afa92b11c26337693277d246bb2478d262d"
+}

@@ -1,0 +1,72 @@
+{
+  "nome": "STUDIO·XODO-MOVEIS",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "Studio XODO",
+  "arquivo_original": "ferramentas\\fabrica\\moveis.py",
+  "linguagem": "Python",
+  "descricao": "Móveis e utilidades da casa do XODÓ (escala real: 1.0 = 1 unidade da Oficina). Cores: $1 principal, $2 detalhe, $3 madeira/tecido claro.\nCada construtor aceita fator de tamanho (fw, fd, fh) para dar variações de dimensão.",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fw",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "fd",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "fh",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "cama",
+    "sofa",
+    "poltrona",
+    "mesa",
+    "mesa_redonda",
+    "cadeira",
+    "banqueta",
+    "estante",
+    "estante_baixa",
+    "estante_alta",
+    "armario",
+    "comoda",
+    "escrivaninha",
+    "abajur",
+    "luminaria_chao"
+  ],
+  "funcao_principal": "rede_cama",
+  "dependencias": [
+    "math",
+    "modelo",
+    "random"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "5975f81a1176211e87b25cf2449c15c845893259"
+}

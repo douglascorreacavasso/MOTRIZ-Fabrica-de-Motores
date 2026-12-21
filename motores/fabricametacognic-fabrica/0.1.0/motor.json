@@ -1,0 +1,73 @@
+{
+  "nome": "FABRICA·METACOGNIC-FABRICA",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "extraido",
+  "programa": "Fabrica_Metacognicao",
+  "arquivo_original": "app\\fabrica.py",
+  "linguagem": "Python",
+  "descricao": "MMC29: perfil metacognitivo local, observações verificáveis e memória versionada.",
+  "entradas": [
+    {
+      "nome": "v",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "encode",
+    "digest",
+    "identify",
+    "graph_profile",
+    "text_profile",
+    "image_profile",
+    "audio_profile",
+    "video_profile",
+    "sqlite_profile",
+    "analyze",
+    "aggregate",
+    "run",
+    "main",
+    "Memory"
+  ],
+  "funcao_principal": "encode",
+  "dependencias": [
+    "PIL",
+    "__future__",
+    "argparse",
+    "cognicao31",
+    "cognicao_dados",
+    "collections",
+    "contextlib",
+    "cv2",
+    "evolucao",
+    "hashlib",
+    "json",
+    "math",
+    "mimetypes",
+    "numpy",
+    "os",
+    "pathlib",
+    "re",
+    "soundfile",
+    "sqlite3",
+    "subprocess"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "246e039cc4200e05771fb2c1d2886ee58b529397"
+}

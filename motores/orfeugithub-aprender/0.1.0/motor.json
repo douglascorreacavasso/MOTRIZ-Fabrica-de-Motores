@@ -1,0 +1,61 @@
+{
+  "nome": "ORFEU·GITHUB-APRENDER",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "programa\\aprender.py",
+  "linguagem": "Python",
+  "descricao": "aprender.py — APRENDER DE UM AUDIO (v1).\n\nFluxo (o que o Douglas pediu, 1a versao concreta e honesta):\n  1. Recebe um audio.\n  2. Analisa TUDO com o dna_sonoro (ritmo, EQ, volume, ambiencia, tom, voz...).\n  3. Compara com o que JA sabe (ban",
+  "entradas": [
+    {
+      "nome": "url",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dna_dict",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "similares",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "cards_de_tags",
+    "cards_de_camada",
+    "tags_favoritas",
+    "aprender",
+    "feedback",
+    "gostos",
+    "perfil_aplicavel"
+  ],
+  "funcao_principal": "aprender",
+  "dependencias": [
+    "data_root",
+    "json",
+    "os",
+    "tags_musicais",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "2d217ff0042222d6cda8034f61af062ac6aca007"
+}

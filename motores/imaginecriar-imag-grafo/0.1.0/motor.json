@@ -1,0 +1,49 @@
+{
+  "nome": "IMAGINE·CRIAR-IMAG-GRAFO",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "IMAGINE – criar imagens",
+  "arquivo_original": "ORIGEM_E\\IMAGINE - Criar Imagens\\nucleo\\grafo.py",
+  "linguagem": "Python",
+  "descricao": "Grafo de aprendizado do IMAGINE no contrato GEP V1 (Claude, 16/11/2026; infraestrutura).\n\nArquivo: E:\\NERAEL_GEP\\imagine.gep.sqlite (um por programa, regra do contrato). Usa a biblioteca única gep.py da FORJA.\nO que fica no grafo (nós = fer",
+  "entradas": [
+    {
+      "nome": "s",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "slug",
+    "sigmoide",
+    "Grafo"
+  ],
+  "funcao_principal": "slug",
+  "dependencias": [
+    "gep",
+    "json",
+    "math",
+    "os",
+    "sqlite3",
+    "sys",
+    "threading"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "d692c93d3c395f4536613c5f5e369b0a6da8468a"
+}

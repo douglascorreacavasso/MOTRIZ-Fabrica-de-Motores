@@ -1,0 +1,68 @@
+{
+  "nome": "LABORATORIO·ESOTER-SIGILOS-V2",
+  "versao": "0.1.0",
+  "categoria": "evolucao",
+  "origem": "extraido",
+  "programa": "LABORATORIO_ESOTERICO",
+  "arquivo_original": "lab\\sigilos_v2.py",
+  "linguagem": "Python",
+  "descricao": "LABORATÓRIO ESOTÉRICO · MOTOR 2.0 DE SIGILOS E ESTUDOS DE PONTO (07/12/2026).\nAutoria: código escrito por Claude a partir da especificação \"Reconstrução dos quatro motores de geração simbólica — Laboratório Esotérico V2\",\nque o doug trouxe ",
+  "entradas": [
+    {
+      "nome": "conceito",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fundir",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "receita",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "letras_do_conceito",
+    "frequencia",
+    "detectar_intencao",
+    "interpretar",
+    "gerar_monograma",
+    "gerar_roda",
+    "validar_matrizes",
+    "gerar_quadrado",
+    "cruzamentos_do_conector",
+    "conectar_sem_colisao",
+    "conectar",
+    "contorno",
+    "geometria_sagrada",
+    "molde",
+    "letra_sintese"
+  ],
+  "funcao_principal": "gerar_monograma",
+  "dependencias": [
+    "hashlib",
+    "json",
+    "math",
+    "random",
+    "sigilos_mesa"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

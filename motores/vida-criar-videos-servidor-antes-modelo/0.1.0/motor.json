@@ -1,0 +1,84 @@
+{
+  "nome": "VID·A-CRIAR-VIDEOS-SERVIDOR-ANTES-MODELO-",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "VID&A – criar  vídeos [GitHub]",
+  "arquivo_original": "ORIGEM_E\\VIDA - Criar Videos\\servidor.antes_modelo_26nov.py",
+  "linguagem": "Python",
+  "descricao": "Servidor local do VID&A (Claude, 16/11/2026, infraestrutura). Só escuta em 127.0.0.1.\n\nLiga as 13 telas (pasta web) ao núcleo: leitor de pedido, medidor, motor, receitas, criatividade separada e grafo GEP.\nFila de trabalhos: UM trabalho por",
+  "entradas": [
+    {
+      "nome": "tipo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "args",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "titulo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "log",
+    "ler_json",
+    "gravar_json",
+    "config",
+    "permitidas",
+    "dentro",
+    "nome_limpo",
+    "carregar_criatividade",
+    "novo_trabalho",
+    "proximo_numero",
+    "trabalhador",
+    "hardware",
+    "saidas",
+    "lote_cego",
+    "main",
+    "H"
+  ],
+  "funcao_principal": "novo_trabalho",
+  "dependencias": [
+    "base64",
+    "cv2",
+    "datetime",
+    "http",
+    "json",
+    "nucleo",
+    "numpy",
+    "os",
+    "psutil",
+    "random",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "threading",
+    "time",
+    "traceback",
+    "urllib",
+    "uuid"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "ba8944df280959b0d8b06a7660f70c2ac3becad3"
+}

@@ -1,0 +1,61 @@
+{
+  "nome": "XODO·DESGASTE-MODELO",
+  "versao": "0.1.0",
+  "categoria": "fisica",
+  "origem": "extraido",
+  "programa": "XODÓ",
+  "arquivo_original": "SIMULACOES\\desgaste\\desgaste_modelo.py",
+  "linguagem": "Python",
+  "descricao": "Regras de desgaste do XODÓ (pedido do doug, 07/12/2026).\nCada peça que se move tem VIDA de 0 a 100. A vida cai com o uso conforme: o terreno, a velocidade, o peso que carrega, a inclinação, os choques e a bateria baixa.\nVida zero = a peça e",
+  "entradas": [
+    {
+      "nome": "n_total",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "bloco",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "semente",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "intensidade",
+    "dano_por_minuto",
+    "estado_da_vida",
+    "matriz",
+    "simular",
+    "uso_tipico",
+    "exportar"
+  ],
+  "funcao_principal": "simular",
+  "dependencias": [
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "aa279dc2c0ba080fae0c40a6c3a7367492dfd80a"
+}

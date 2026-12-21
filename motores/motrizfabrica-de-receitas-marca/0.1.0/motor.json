@@ -1,0 +1,81 @@
+{
+  "nome": "MOTRIZ·FABRICA-DE--RECEITAS-MARCA",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "MOTRIZ-Fabrica-de-Motores",
+  "arquivo_original": "motores\\cisreceitas-marca\\0.1.0\\fonte\\receitas_marca.py",
+  "linguagem": "Python",
+  "descricao": "RECEITAS ENCADEADAS DA REMOÇÃO DE MARCA D'ÁGUA (15/11, pedido do Douglas na \"Lista de Domingo\" v5/v6).\n\nO pedido, nas palavras dele: \"em vez de só usar 1 por vez, usar o 1, depois o 3 sobre o resultado do 1 e novamente\no 1 mais uma vez se d",
+  "entradas": [
+    {
+      "nome": "M",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "H",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "W",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "folga",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "descrever",
+    "resto",
+    "recorte",
+    "tirar_carimbo",
+    "preparar",
+    "aplicar",
+    "medidas",
+    "juiz",
+    "juiz2",
+    "juiz_olho",
+    "livro",
+    "gravar_livro",
+    "candidatas",
+    "melhorar",
+    "votar",
+    "Juiz",
+    "Juiz2",
+    "JuizOlho"
+  ],
+  "funcao_principal": "recorte",
+  "dependencias": [
+    "carimbo",
+    "cv2",
+    "json",
+    "marca_dagua",
+    "numpy",
+    "os",
+    "rede_copias",
+    "restaurador",
+    "time",
+    "variaveis_marca"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 8.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

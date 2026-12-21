@@ -1,0 +1,63 @@
+{
+  "nome": "STUDIO·XODO-MODELO",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "Studio XODO",
+  "arquivo_original": "ferramentas\\fabrica\\modelo.py",
+  "linguagem": "Python",
+  "descricao": "Montador de modelos: cada objeto/corpo é uma lista de peças geométricas (ver sdf.py).\ny das caixas/cilindros = BASE (de baixo); esferas e toros usam y = CENTRO. Frente do objeto = +z.\nCores '$1' e '$2' são trocadas pela paleta do item (corp",
+  "entradas": [
+    {
+      "nome": "m",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "desde",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dx",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "dy",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "dz",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "deslocar",
+    "Modelo",
+    "ModeloCorpo"
+  ],
+  "funcao_principal": "deslocar",
+  "dependencias": [
+    "copy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "11713cfc46303b177914157dc341674aaa82c141"
+}

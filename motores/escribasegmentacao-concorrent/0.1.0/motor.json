@@ -1,0 +1,70 @@
+{
+  "nome": "ESCRIBA·SEGMENTACAO-CONCORRENT",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "ESCRIBA",
+  "arquivo_original": "PROGRAMA\\escriba\\segmentacao_concorrente.py",
+  "linguagem": "Python",
+  "descricao": "Rede de segmentacoes candidatas; custos inteiros nao sao probabilidades.",
+  "entradas": [
+    {
+      "nome": "unidades",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "candidatos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cortes",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "k",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "custo_desconhecido",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "texto",
+    "inteiro",
+    "analisar",
+    "investigar_corpus"
+  ],
+  "funcao_principal": "analisar",
+  "dependencias": [
+    "bisect",
+    "collections",
+    "hashlib",
+    "heapq",
+    "json",
+    "random",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "1d705b982dae7fe1a4fbeb311fab3252486d7813"
+}

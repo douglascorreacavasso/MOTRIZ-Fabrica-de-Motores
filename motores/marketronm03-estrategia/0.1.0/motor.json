@@ -1,0 +1,38 @@
+{
+  "nome": "MARKETRON·M03-ESTRATEGIA",
+  "versao": "0.1.0",
+  "categoria": "series",
+  "origem": "extraido",
+  "programa": "Marketron",
+  "arquivo_original": "marketron\\motores\\m03_estrategia.py",
+  "linguagem": "Python",
+  "descricao": "M03 — Estratégia: planejamento automático de campanhas por regras.\n\nEscolhe canais por desempenho histórico (CTR), distribui os formatos ao longo\nda semana e grava o plano na agenda. Nenhuma decisão por \"intuição\": tudo sai\nde médias e regr",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "Estrategia"
+  ],
+  "funcao_principal": null,
+  "dependencias": [
+    "__future__",
+    "base",
+    "core",
+    "datetime"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.4,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "0225cda860db011fa0f59198aefd30c1f9447f83"
+}

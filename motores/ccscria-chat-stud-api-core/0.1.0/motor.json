@@ -1,0 +1,62 @@
+{
+  "nome": "CCS·CRIA-CHAT-STUD-API-CORE",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "CCS - CRIA CHAT STUDIO · V12.3",
+  "arquivo_original": "PROGRAMA_V1\\studio\\api_core.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA_V1\\studio\\api_core.js do programa CCS - CRIA CHAT STUDIO · V12.3, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "row",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "base",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "id",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "field",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "inventory",
+    "validate",
+    "fromOperation",
+    "request",
+    "result",
+    "compile",
+    "add",
+    "wire",
+    "sample"
+  ],
+  "funcao_principal": "fromOperation",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "df5e3da9959f7b1dc9f8685cac830e516d5ae49a"
+}

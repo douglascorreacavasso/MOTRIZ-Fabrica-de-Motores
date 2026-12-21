@@ -1,0 +1,88 @@
+{
+  "nome": "MOTRIZ·FABRICA-DE--ANALISADOR",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "MOTRIZ-Fabrica-de-Motores",
+  "arquivo_original": "motores\\cisanalisador\\0.1.0\\fonte\\analisador.py",
+  "linguagem": "Python",
+  "descricao": "Analisador de imagem -> estrutura de site.\nTudo local e gratuito: OpenCV (formas, círculos, bordas, recorte de fundo)\n+ Tesseract (texto, por+eng). Modelo de visão local (Ollama qwen2.5vl) é opcional.\n\nSaída: dicionário com tamanho da image",
+  "entradas": [
+    {
+      "nome": "img",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "elementos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "H",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "W",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ler_imagem",
+    "escrever_imagem",
+    "area",
+    "inter",
+    "iou",
+    "contido",
+    "uniao",
+    "promover_botoes",
+    "ocr",
+    "caixas_por_contorno",
+    "caixa_em_volta_do_texto",
+    "esferas_por_cor",
+    "esferas_brancas",
+    "manchas_luminosas",
+    "circulos"
+  ],
+  "funcao_principal": "classificar_botoes",
+  "dependencias": [
+    "aprendizado",
+    "base64",
+    "catalogo",
+    "cv2",
+    "difflib",
+    "herdar_efeitos",
+    "imagem_robusta",
+    "interface_modern",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "re",
+    "revisar_analise",
+    "subprocess",
+    "tempfile",
+    "time",
+    "unicodedata",
+    "urllib",
+    "versoes_pagina"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 8.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

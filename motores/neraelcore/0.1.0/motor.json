@@ -1,0 +1,85 @@
+{
+  "nome": "NERAEL·CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "NERAEL",
+  "arquivo_original": "ORIGEM_E\\NERAEL_COFRES\\NERAEL_COFRE_teste_librosa\\fonte\\numpy\\ma\\core.py",
+  "linguagem": "Python",
+  "descricao": "numpy.ma : a package to handle missing or invalid values.\n\nThis package was initially written for numarray by Paul F. Dubois\nat Lawrence Livermore National Laboratory.\nIn 2006, the package was completely rewritten by Pierre Gerard-Marchant\n",
+  "entradas": [
+    {
+      "nome": "a",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "mask",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "copy",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "fill_value",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "doc_note",
+    "default_fill_value",
+    "minimum_fill_value",
+    "maximum_fill_value",
+    "set_fill_value",
+    "get_fill_value",
+    "common_fill_value",
+    "filled",
+    "get_masked_subclass",
+    "getdata",
+    "fix_invalid",
+    "is_string_or_list_of_strings",
+    "make_mask_descr",
+    "getmask",
+    "getmaskarray",
+    "MaskedArrayFutureWarning",
+    "MAError",
+    "MaskError",
+    "MaskedIterator",
+    "MaskedArray",
+    "mvoid",
+    "MaskedConstant"
+  ],
+  "funcao_principal": "fix_invalid",
+  "dependencias": [
+    "builtins",
+    "copy",
+    "datetime",
+    "functools",
+    "inspect",
+    "numpy",
+    "operator",
+    "re",
+    "textwrap",
+    "warnings"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 8.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

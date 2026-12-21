@@ -1,0 +1,57 @@
+{
+  "nome": "CMP·CONEXAO-MULTI--GERAR-TELAS",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "CMP---Conexao-multi-plataformas",
+  "arquivo_original": "OUTRA VERSAO\\TELAS_V2\\gerar_telas.py",
+  "linguagem": "Python",
+  "descricao": "Módulo OUTRA VERSAO\\TELAS_V2\\gerar_telas.py do programa CMP---Conexao-multi-plataformas, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "t",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "v",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "rd",
+    "chip",
+    "arq",
+    "casca",
+    "salvar",
+    "et",
+    "tbg",
+    "opc"
+  ],
+  "funcao_principal": "opc",
+  "dependencias": [
+    "os"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 2.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

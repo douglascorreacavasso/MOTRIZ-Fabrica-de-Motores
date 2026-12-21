@@ -1,0 +1,54 @@
+{
+  "nome": "XODO·CORPOS-MODELOS",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "XODÓ",
+  "arquivo_original": "CELULAR\\corpos_modelos.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo CELULAR\\corpos_modelos.js do programa XODÓ, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "chave",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "forma",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "p",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "cilArredondado",
+    "corDe",
+    "mapas",
+    "materialN5",
+    "malha",
+    "montarCorpoModelo"
+  ],
+  "funcao_principal": "montarCorpoModelo",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "48f1fd46f96f7438780ac5b05bec60396f1dd2f7"
+}

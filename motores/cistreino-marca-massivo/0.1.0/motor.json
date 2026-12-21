@@ -1,0 +1,93 @@
+{
+  "nome": "CIS·TREINO-MARCA-MASSIVO",
+  "versao": "0.1.0",
+  "categoria": "ciencia",
+  "origem": "extraido",
+  "programa": "CIS",
+  "arquivo_original": "ferramentas\\treino_marca_massivo.py",
+  "linguagem": "Python",
+  "descricao": "TREINO MASSIVO da remoção de marca d'água do CIS (Claude, 22/11/2026; infraestrutura). Pedido do doug:\n\"treina, ensina, testa, arruma... até 3 milhões de testes, remoção de marca d'água com 100% de ênfase\".\n\nDados com resposta conhecida: fo",
+  "entradas": [
+    {
+      "nome": "p",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ficou",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "motivo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "doug_lista",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ja_mandados",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "gravar_img",
+    "estado",
+    "gravar",
+    "prova",
+    "guardar_app",
+    "voltar_app",
+    "galeria",
+    "legenda_colunas",
+    "escrever_html",
+    "notas_do_doug",
+    "pesos_do_foco",
+    "decide_ficar",
+    "para_o_grafo",
+    "main"
+  ],
+  "funcao_principal": "para_o_grafo",
+  "dependencias": [
+    "argparse",
+    "caminhos_cis",
+    "carimbo",
+    "cv2",
+    "feedback_claude_marca",
+    "gep_cis",
+    "glob",
+    "html",
+    "injetar_voz",
+    "json",
+    "numpy",
+    "os",
+    "re",
+    "receitas_marca",
+    "restaurador",
+    "shutil",
+    "sys",
+    "testar_marca_dagua",
+    "testar_receitas_marca",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "40c99f659ca48ae8fb3f11d6220d997882818afa"
+}

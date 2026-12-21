@@ -1,0 +1,62 @@
+{
+  "nome": "BIM·O-JARVIS-GERAR-V2",
+  "versao": "0.1.0",
+  "categoria": "evolucao",
+  "origem": "extraido",
+  "programa": "BIM---o-Jarvis",
+  "arquivo_original": "ORIGEM_D_MY_AI\\BIM\\workspace\\agente\\20261213_130843_no_projeto_c_users_douglas_documents_git\\arquivos\\feitico_v2\\gerar_v2.py",
+  "linguagem": "Python",
+  "descricao": "Geração V2 do Feitiço Guiado: conferência que BLOQUEIA, fala sem voz BLOQUEIA, mixagem com ducking, LUFS e pico real.\nReaproveita as funções do motor.py de 15/11 sem alterá-lo. Escrito pelo Claude, 01/12/2026.",
+  "entradas": [
+    {
+      "nome": "log",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "so_conferir",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "medir_arquivo",
+    "conferir_pedido",
+    "gerar_audio_v2",
+    "amostra_voz",
+    "gerar_roteiros_pendentes_v2",
+    "ConferenciaBloqueou",
+    "FalaSemVoz"
+  ],
+  "funcao_principal": "gerar_roteiros_pendentes_v2",
+  "dependencias": [
+    "__future__",
+    "motor",
+    "numpy",
+    "os",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "time",
+    "uuid"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "756768325d41da8788f9def2fcbbb0aafe764ac1"
+}

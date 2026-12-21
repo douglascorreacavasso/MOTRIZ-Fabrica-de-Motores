@@ -1,0 +1,67 @@
+{
+  "nome": "ROBOFICINA·ESTADO-ROBOS",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "extraido",
+  "programa": "ROBOFICINA",
+  "arquivo_original": "PROGRAMA\\web\\estado_robos.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo PROGRAMA\\web\\estado_robos.js do programa ROBOFICINA, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "r",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dados",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "arquivo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "gerar=novoId",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "chaveEstado",
+    "guardarAtor",
+    "lerAtor",
+    "importarEstados",
+    "gravadorSerial",
+    "gravar",
+    "novoRegistro",
+    "exportarRegistro",
+    "criar",
+    "criarIndividuo",
+    "identidadeXodo",
+    "vincularIdentidade",
+    "capturarIdentidade",
+    "restaurarIdentidade"
+  ],
+  "funcao_principal": "identidadeXodo",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 2.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "ab654c0f94ce7ac8e982fa11729542ab94fe3154"
+}

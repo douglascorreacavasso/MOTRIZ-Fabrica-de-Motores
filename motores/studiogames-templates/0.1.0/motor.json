@@ -1,0 +1,68 @@
+{
+  "nome": "STUDIO·GAMES-TEMPLATES",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "Studio Games",
+  "arquivo_original": "src\\templates.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src\\templates.js do programa Studio Games, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "p",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "id",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "rgba",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "source",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "installTemplates",
+    "validateEffects",
+    "validateTileAssets",
+    "validTileKind",
+    "validateTileSource",
+    "addTileAsset",
+    "tileColliders",
+    "validateTilePhysics",
+    "validateTiles",
+    "paintTiles",
+    "strokeTiles",
+    "validateSprite",
+    "setSpriteClip",
+    "spriteFrame",
+    "updateSprite"
+  ],
+  "funcao_principal": "addTileAsset",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "ca4acdfef07de873edef364a33d81ff53f5da81d"
+}

@@ -1,0 +1,68 @@
+{
+  "nome": "ORFEU·GITHUB-MEMORIA-VETORIAL",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "programa\\memoria_vetorial.py",
+  "linguagem": "Python",
+  "descricao": "memoria_vetorial.py - BANCO VETORIAL LOCAL (ORFEU v8).\n\nGuarda um vetor numerico (o \"_vetor\" do DNA sonoro) por audio e permite\nbusca por SIMILARIDADE: \"ache sons parecidos com este\", sem depender de\ntags escritas a mao.\n\nHONESTO sobre a te",
+  "entradas": [
+    {
+      "nome": "url",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "vetor",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nome",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "tipo",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "backend_nome",
+    "indexar",
+    "remover",
+    "total",
+    "tem",
+    "buscar_por_vetor",
+    "buscar_por_url",
+    "misturar"
+  ],
+  "funcao_principal": "indexar",
+  "dependencias": [
+    "data_root",
+    "faiss",
+    "json",
+    "math",
+    "numpy",
+    "os"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "f458a291543ef063820c0fa4eb32854ff89111d5"
+}

@@ -1,0 +1,82 @@
+{
+  "nome": "FINALIZADOS·MEGA-FORMULA-VETORES-M",
+  "versao": "0.1.0",
+  "categoria": "movimento",
+  "origem": "extraido",
+  "programa": "FINALIZADOS",
+  "arquivo_original": "MCR - padro de dados massivos\\ORIGEM_D_MY_AI\\MEGA SENA\\Machine_Learning_MEGA\\Machine_Learning_3\\Machine_Learning_3\\Machine_Learning_2\\src\\mega_formula_vetores_movimento10.py",
+  "linguagem": "Python",
+  "descricao": "mega_formula_vetores_movimento.py\n====================================\nETAPA 11 — MEGA VETORES DE MOVIMENTO (ideia \"10\" do Doug, completa e robusta)\n\nA IDEIA (como o Doug descreveu, em 4 fases):\n\n  FASE 1 — 30 ESTRATEGIAS DIFERENTES\n    Viz",
+  "entradas": [
+    {
+      "nome": "ctx",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "concurso_alvo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pesos_estrategia",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "bias_atual",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "pos",
+    "numero",
+    "vizinhos_direcionados",
+    "vizinhos_simples",
+    "seta_da_direcao",
+    "dist_grade",
+    "carregar_historico",
+    "calcular_proximo",
+    "centroide",
+    "est_vizinhos",
+    "est_massas",
+    "est_caos",
+    "est_fft",
+    "est_periodos",
+    "est_frequencia",
+    "Contexto"
+  ],
+  "funcao_principal": "gerar_candidatos_ensemble",
+  "dependencias": [
+    "argparse",
+    "collections",
+    "datetime",
+    "json",
+    "logging",
+    "math",
+    "numpy",
+    "openpyxl",
+    "os",
+    "pandas",
+    "shutil",
+    "sys",
+    "typing"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 8.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

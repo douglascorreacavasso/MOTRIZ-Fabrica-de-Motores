@@ -1,0 +1,57 @@
+{
+  "nome": "DOCUMENTACAO·BASE-GRAFO-APRENDIZADO",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "DOCUMENTAÇÂO BASE",
+  "arquivo_original": "grafo-aprendizado\\grafo_aprendizado.py",
+  "linguagem": "Python",
+  "descricao": "Grafo de aprendizado padrão dos programas do Douglas (stdlib, SQLite).\n\nNós são ESTADOS e AÇÕES. Cada uso registra uma transição estado --ação--> estado\ncom acerto ou erro. As arestas acumulam pesos de acerto e erro; a consulta sugere\nas pr",
+  "entradas": [
+    {
+      "nome": "acertos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "total",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "z",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "wilson",
+    "GrafoAprendizado"
+  ],
+  "funcao_principal": "wilson",
+  "dependencias": [
+    "datetime",
+    "json",
+    "math",
+    "pathlib",
+    "sqlite3",
+    "threading",
+    "uuid"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

@@ -1,0 +1,67 @@
+{
+  "nome": "IMAGINE·CRIAR-IMAG-RECEITAS",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "IMAGINE – criar imagens",
+  "arquivo_original": "ORIGEM_E\\IMAGINE - Criar Imagens\\nucleo\\receitas.py",
+  "linguagem": "Python",
+  "descricao": "Receitas de ferramentas do IMAGINE (Claude, 16/11/2026; infraestrutura).\n\nReceita = sequência de ferramentas (letras), cada passo com as suas variáveis e a camada onde age (tudo / fundo / objeto).\nA mesma ferramenta pode voltar (1 → 3 → 1, ",
+  "entradas": [
+    {
+      "nome": "rec",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "rnd",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "outra",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "permitidas",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "passo",
+    "texto",
+    "chave",
+    "aplicar",
+    "mexer_variavel",
+    "mutar",
+    "buscar",
+    "so_fica_o_que_sobe"
+  ],
+  "funcao_principal": "mutar",
+  "dependencias": [
+    "copy",
+    "ferramentas",
+    "hashlib",
+    "json",
+    "numpy",
+    "random"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

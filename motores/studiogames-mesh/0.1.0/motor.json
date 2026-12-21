@@ -1,0 +1,68 @@
+{
+  "nome": "STUDIO·GAMES-MESH",
+  "versao": "0.1.0",
+  "categoria": "geral",
+  "origem": "extraido",
+  "programa": "Studio Games",
+  "arquivo_original": "src\\mesh.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo src\\mesh.js do programa Studio Games, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "points",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "tolerance=12",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "box",
+    "subdivide",
+    "mid",
+    "moveVertex",
+    "stone",
+    "topology",
+    "sculpt",
+    "worldVertices",
+    "pickVertex",
+    "strokeSamples",
+    "insetFace",
+    "pickFace",
+    "extrudeFace",
+    "splitEdge",
+    "pickEdge"
+  ],
+  "funcao_principal": "pickVertex",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "0381f035eb5b472bc2000b09b0532b8fdd33036c"
+}

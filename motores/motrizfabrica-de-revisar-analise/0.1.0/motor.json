@@ -1,0 +1,61 @@
+{
+  "nome": "MOTRIZ·FABRICA-DE--REVISAR-ANALISE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "MOTRIZ-Fabrica-de-Motores",
+  "arquivo_original": "motores\\cisrevisar-analise\\0.1.0\\fonte\\revisar_analise.py",
+  "linguagem": "Python",
+  "descricao": "(17/11, aval do doug nos sites 1 a 6) REVISÃO DA ANÁLISE antes de gerar o site. Erros que ele apontou:\n\n  1. \"Botão enorme redondo/oval no meio do site, ocupando 70%\": era uma ESFERA achada sozinha com raio absurdo\n     (r = 0,55 da largura",
+  "entradas": [
+    {
+      "nome": "img",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "revisar",
+    "grade_de_fotos",
+    "fileiras_de_icones",
+    "interface",
+    "clicaveis_do_aval_22nov",
+    "conferir_menu_dividido",
+    "menu_do_topo",
+    "barra_de_navegacao",
+    "menu_tres_barras",
+    "setas_pela_forma",
+    "fotos_em_fileira",
+    "cartoes_e_fotos",
+    "carrossel_pelas_setas",
+    "chamada_depois_da_pergunta",
+    "pilulas_na_fileira"
+  ],
+  "funcao_principal": "formas_de_formulario",
+  "dependencias": [
+    "analisador",
+    "controles_site",
+    "copy",
+    "cv2",
+    "difflib",
+    "identificar_ui",
+    "numpy",
+    "re"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 8.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

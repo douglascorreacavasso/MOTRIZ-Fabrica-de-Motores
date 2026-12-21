@@ -1,0 +1,89 @@
+{
+  "nome": "CIS·GERADOR",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "CIS",
+  "arquivo_original": "gerador.py",
+  "linguagem": "Python",
+  "descricao": "Gerador: transforma a análise (analisador.py) num site HTML/CSS/JS.\n\nModos de reconstrução\n  fiel      : fundo extraído + recortes exatos da imagem; botões/esferas viram elementos reais clicáveis\n  misto     : fundo + recortes para esferas/",
+  "entradas": [
+    {
+      "nome": "img_original",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "analise",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pasta",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "opcoes",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "rgb",
+    "clarear",
+    "escurecer",
+    "esc",
+    "aprender_nivel_recorte",
+    "raio_do_halo",
+    "sprite_esfera",
+    "esfera_limpa",
+    "ajustar_forma_botao",
+    "preencher_piramide",
+    "extrair_fundo",
+    "estilo_medido",
+    "mascara_nuvens",
+    "gerar_site",
+    "montar_html"
+  ],
+  "funcao_principal": "gerar_site",
+  "dependencias": [
+    "analisador",
+    "apagador",
+    "astros",
+    "catalogo",
+    "colorsys",
+    "compat_site",
+    "componentes",
+    "controles_site",
+    "cv2",
+    "efeito_objeto_botao",
+    "efeitos",
+    "esfera_v3",
+    "estilos_dom",
+    "estrelas",
+    "familia_efeitos",
+    "fontes_cis",
+    "fundo_site",
+    "fundo_tirar",
+    "hierarquia_ui",
+    "html"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "7eb768bb5a058e4fa73f88139a71e54e4ee21c4b"
+}

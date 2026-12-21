@@ -1,0 +1,63 @@
+{
+  "nome": "TRIANGULO·SUPERVIS-MOTOR-V12",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "TRIANGULO - SUPERVISOR VIGIA FORJA",
+  "arquivo_original": "AULAS\\BIM - o Jarvis\\TREINO\\motor_v12.js",
+  "linguagem": "JavaScript",
+  "descricao": "Módulo AULAS\\BIM - o Jarvis\\TREINO\\motor_v12.js do programa TRIANGULO - SUPERVISOR VIGIA FORJA, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "grafo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "disparadosErro",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "disparadosCorrecao",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "imagemParaDadosPuros",
+    "lerBonusTipo",
+    "carregarGrafo",
+    "tokenizar",
+    "normalizarParaBusca",
+    "streamarCaracteres",
+    "localizarNosPorTexto",
+    "criarNosPorNecessidade",
+    "v112_rotear",
+    "convergenciaHierarquica",
+    "reforcarCaminhoCompleto",
+    "setorExecutivo",
+    "modularProcesso",
+    "arenaCompeticao",
+    "manutencaoSaturacao"
+  ],
+  "funcao_principal": "aprenderPorErro",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 7.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "dbeb0349a207ddc719a024d09da815f159808b8f"
+}

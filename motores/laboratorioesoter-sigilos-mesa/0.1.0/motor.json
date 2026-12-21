@@ -1,0 +1,61 @@
+{
+  "nome": "LABORATORIO·ESOTER-SIGILOS-MESA",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "LABORATORIO_ESOTERICO",
+  "arquivo_original": "lab\\sigilos_mesa.py",
+  "linguagem": "Python",
+  "descricao": "LABORATÓRIO ESOTÉRICO · MESA DE SIGILOS E PONTOS RISCADOS. Claude, 06/12/2026 (pedido do doug).\nQuatro métodos de desenho, todos por fórmula e sem modelo de terceiros, deterministas (mesma frase + mesma variação = mesmo desenho):\n  letras  ",
+  "entradas": [
+    {
+      "nome": "d",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "sem_acento",
+    "letras_da_frase",
+    "unicas",
+    "g_letras",
+    "g_roda",
+    "valor_da_letra",
+    "g_kamea",
+    "g_ponto",
+    "svg_de",
+    "gerar",
+    "assinatura",
+    "galeria",
+    "comparar",
+    "Biblioteca"
+  ],
+  "funcao_principal": "gerar",
+  "dependencias": [
+    "functools",
+    "hashlib",
+    "math",
+    "random",
+    "secrets",
+    "threading",
+    "time",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "5c6ca0a1aceb76ee6e6b0de45baf445a79edce52"
+}

@@ -1,0 +1,61 @@
+{
+  "nome": "PESQUISADOR·MOTOR-PESQUISA",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "Pesquisador",
+  "arquivo_original": "V3_AMPLIACAO\\motor_pesquisa.py",
+  "linguagem": "Python",
+  "descricao": "Pesquisador V3 - motor de pesquisa em PROFUNDIDADE (22/11/2026, Claude, infraestrutura; não é aprendizado do Nerael).\n\nFluxo pedido pelo doug: \"sai procurando nos principais e depois vai fundo, cada vez mais fundo, trazendo os dados de acor",
+  "entradas": [
+    {
+      "nome": "corpo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "base",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "content_type",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "norm",
+    "tokens",
+    "decodificar",
+    "extrair",
+    "Motor"
+  ],
+  "funcao_principal": "extrair",
+  "dependencias": [
+    "hashlib",
+    "json",
+    "lxml",
+    "re",
+    "time",
+    "unicodedata",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "de889cdfcc7d627e8ff57df0dcec3b987bbccb0d"
+}

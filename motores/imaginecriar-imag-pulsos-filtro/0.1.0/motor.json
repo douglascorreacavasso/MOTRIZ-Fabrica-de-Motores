@@ -1,0 +1,67 @@
+{
+  "nome": "IMAGINE·CRIAR-IMAG-PULSOS-FILTRO",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "IMAGINE – criar imagens",
+  "arquivo_original": "ORIGEM_E\\IMAGINE - Criar Imagens\\nucleo\\copia_cerebro\\pulsos_filtro.py",
+  "linguagem": "Python",
+  "descricao": "PULSOS DE FILTRO DE IMAGEM (Claude, 08/11, pedido do Douglas: \"regras e diretrizes por geração de imagem\"; filtro = lista de regras).\n\nIdeia do Douglas: um modelo treinado de filtro guarda, nos pesos, regras de como mudar a imagem. Em vez d",
+  "entradas": [
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pontos",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "n",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "p_brilho",
+    "p_contraste",
+    "p_gama",
+    "p_curva",
+    "p_matriz_cor",
+    "p_saturacao",
+    "p_cinza",
+    "p_inverter",
+    "p_desfoque",
+    "p_nitidez",
+    "p_vinheta",
+    "p_grao",
+    "p_posterizar",
+    "p_matiz_seletivo",
+    "p_regras_de_cor"
+  ],
+  "funcao_principal": "p_regras_de_cor",
+  "dependencias": [
+    "hashlib",
+    "math",
+    "numpy",
+    "scipy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

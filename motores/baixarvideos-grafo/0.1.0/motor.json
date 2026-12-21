@@ -1,0 +1,48 @@
+{
+  "nome": "BAIXAR·VIDEOS-GRAFO",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "BAIXAR-VIDEOS",
+  "arquivo_original": "BAIXAR VIDEO V6\\baixador\\grafo.py",
+  "linguagem": "Python",
+  "descricao": "Grafo de experiência do Baixador — o \"pedaço de cérebro\" deste programa, no CONTRATO GEP V1.\n\nRegra do doug (15/11/2026): todo programa guarda o que aprende em nós, arestas com peso, frequência de uso,\nvariáveis e episódios com retorno, no ",
+  "entradas": [],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "caminho_gep",
+    "Grafo"
+  ],
+  "funcao_principal": "caminho_gep",
+  "dependencias": [
+    "__future__",
+    "base",
+    "concurrent",
+    "gep",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "queue",
+    "sys",
+    "threading",
+    "time",
+    "validar_gep"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "cd39268865f1e49e98fa35333af49d9dd90a53c6"
+}

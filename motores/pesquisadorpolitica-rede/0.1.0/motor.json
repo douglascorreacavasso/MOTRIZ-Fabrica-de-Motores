@@ -1,0 +1,55 @@
+{
+  "nome": "PESQUISADOR·POLITICA-REDE",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "Pesquisador",
+  "arquivo_original": "V3_AMPLIACAO\\politica_rede.py",
+  "linguagem": "Python",
+  "descricao": "Política de pausa por servidor e decisões conservadoras sobre robots.txt.",
+  "entradas": [
+    {
+      "nome": "valor",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "agora",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "padrao",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "retry_segundos",
+    "decisao_robots",
+    "Pausas"
+  ],
+  "funcao_principal": "retry_segundos",
+  "dependencias": [
+    "datetime",
+    "email",
+    "math"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "b64a7ed37f83bc5d0de141e4f057e7c27c788a53"
+}

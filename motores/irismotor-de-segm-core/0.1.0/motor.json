@@ -1,0 +1,60 @@
+{
+  "nome": "IRIS·MOTOR-DE-SEGM-CORE",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "extraido",
+  "programa": "ÍRIS — Motor de Segmentação e Atenção Visual",
+  "arquivo_original": "iris\\core.py",
+  "linguagem": "Python",
+  "descricao": "Local, model-independent visual segmentation contracts (RGB, original pixels).",
+  "entradas": [
+    {
+      "nome": "image",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "min_area",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "max_regions",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "rgb",
+    "box_checked",
+    "grabcut",
+    "automatic",
+    "attention",
+    "propagate",
+    "overlay",
+    "metrics",
+    "Region"
+  ],
+  "funcao_principal": "automatic",
+  "dependencias": [
+    "cv2",
+    "dataclasses",
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 6.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": []
+}

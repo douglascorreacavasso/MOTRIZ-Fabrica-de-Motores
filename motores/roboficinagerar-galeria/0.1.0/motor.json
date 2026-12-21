@@ -1,0 +1,53 @@
+{
+  "nome": "ROBOFICINA·GERAR-GALERIA",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "ROBOFICINA",
+  "arquivo_original": "REFERENCIAS\\gerar_galeria.py",
+  "linguagem": "Python",
+  "descricao": "Galeria numerada: ORIGINAL (foto do doug ou quadro do vídeo) ao lado da RÉPLICA da ROBOFICINA.\n\nEscrito pelo Claude em 16/11/2026; v2 em 17/11/2026 (15 robôs, expressões pedidas pelo doug item a item,\nnota de fidelidade medida pelo SCAN3D e",
+  "entradas": [
+    {
+      "nome": "robo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "original",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "foto",
+    "medicao",
+    "main"
+  ],
+  "funcao_principal": "medicao",
+  "dependencias": [
+    "html",
+    "json",
+    "os",
+    "subprocess",
+    "sys",
+    "time"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "28f3213ed2e2dffd85505bd18a0bfde47844dc86"
+}

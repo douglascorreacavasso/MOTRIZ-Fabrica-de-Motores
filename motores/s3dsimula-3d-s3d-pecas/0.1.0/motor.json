@@ -1,0 +1,63 @@
+{
+  "nome": "S3D·SIMULA-3D-S3D-PECAS",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "extraido",
+  "programa": "S3D - Simula 3D",
+  "arquivo_original": "TELAS_V2\\_gerador\\s3d_pecas.py",
+  "linguagem": "Python",
+  "descricao": "Módulo TELAS_V2\\_gerador\\s3d_pecas.py do programa S3D - Simula 3D, extraído como motor candidato.",
+  "entradas": [
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "y",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "led_l",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "cx",
+    "cil",
+    "silk",
+    "brilho",
+    "uno",
+    "protoboard",
+    "led",
+    "resistor",
+    "botao",
+    "capacitor",
+    "pot",
+    "servo",
+    "ultrassom",
+    "oled",
+    "nano"
+  ],
+  "funcao_principal": "uno",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.6,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "42a46fcec6cf4d15bc203f2b9150bac8b7e2e7e6"
+}
