@@ -50,7 +50,7 @@ def _elegivel(name):
     p=PurePosixPath(name)
     return (not p.is_absolute() and len(name)<=1024 and "\\" not in name and
             all(d not in X.PULAR and d.lower() not in X.PULAR_MIDIA and not d.startswith((".","bak","_bak","old","$")) for d in p.parts[:-1]) and
-            p.suffix.lower() in (".py",".js",".mjs") and not name.endswith(".min.js"))
+            p.suffix.lower() in (".py",".js",".mjs") and not name.endswith(".min.js") and not X.de_terceiro(name))
 
 def _status_legado(db,prog):
     versions=db.q("""SELECT v.slug,v.versao,v.pasta,v.contrato FROM versoes v
