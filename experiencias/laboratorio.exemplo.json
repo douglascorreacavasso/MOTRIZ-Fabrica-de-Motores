@@ -1,0 +1,17 @@
+{
+  "raiz_de_fontes": "/caminho/local/para/checkouts-autorizados",
+  "escopo": {
+    "Projeto aprovado": {
+      "diretorio": "Meu-Projeto-Git",
+      "arquivos": [
+        "src/modulo.py"
+      ]
+    }
+  },
+  "godot": {
+    "componentes": 0,
+    "referencias": 0,
+    "fragmentos_linux": 0,
+    "motores_executaveis": 0
+  }
+}
