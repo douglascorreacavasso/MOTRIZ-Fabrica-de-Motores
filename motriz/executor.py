@@ -28,6 +28,7 @@ def _para_empacotar():
     import math, cmath, statistics, random, itertools, functools, operator, collections, heapq, bisect, array, re, string, json, dataclasses
     import typing, enum, fractions, decimal, numbers, copy, abc, textwrap, unicodedata, hashlib, colorsys, datetime, calendar, time, base64
     import binascii, struct, hmac, html, difflib, ast, keyword, contextlib, weakref, pprint, secrets, uuid, zlib, graphlib, csv, io, pathlib
+    import numpy  # KAIRÓS, ESFINGE, QUIMERA e MÉTRON usam
     import glob, logging, argparse, tempfile, shutil, queue, threading, sqlite3, xml.etree.ElementTree, gzip, zipfile, configparser, inspect
 if __name__ == "__main__":
     main()

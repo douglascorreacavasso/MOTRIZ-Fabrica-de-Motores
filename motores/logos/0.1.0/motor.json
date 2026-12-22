@@ -1,0 +1,108 @@
+{
+  "nome": "LOGOS",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "fundido",
+  "descricao": "Confere se um texto reescrito manteve os fatos do original: preço, contato e horário. Mede também quanto do vocabulário mudou.",
+  "entradas": [
+    {
+      "nome": "original",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "texto de partida"
+    },
+    {
+      "nome": "reescrito",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "texto novo a conferir"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "RE_EMAIL",
+    "RE_HORA",
+    "RE_PRECO",
+    "RE_TEL",
+    "analisar",
+    "normalizar",
+    "para_numero",
+    "similaridade"
+  ],
+  "pais": [
+    "ccscria-chat-stud-analisador",
+    "marketronutil"
+  ],
+  "pecas": [
+    "ccscria-chat-stud-analisador:analisar",
+    "ccscria-chat-stud-analisador:RE_PRECO",
+    "ccscria-chat-stud-analisador:para_numero",
+    "ccscria-chat-stud-analisador:RE_EMAIL",
+    "ccscria-chat-stud-analisador:RE_TEL",
+    "ccscria-chat-stud-analisador:RE_HORA",
+    "marketronutil:similaridade",
+    "marketronutil:normalizar"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "original": "PIZZAS\nCalabresa R$ 45,00\nWhatsApp (41) 99999-1234",
+        "reescrito": "Calabresa quentinha por R$ 45,00! Chama no (41) 99999-1234"
+      },
+      "esperado": {
+        "fiel": true,
+        "semelhanca": 0.4286
+      }
+    },
+    {
+      "entrada": {
+        "original": "PIZZAS\nCalabresa R$ 45,00",
+        "reescrito": "Calabresa por só R$ 39,90"
+      },
+      "esperado": {
+        "fiel": false,
+        "sumiu": {
+          "precos": [
+            45.0
+          ]
+        },
+        "inventou": {
+          "precos": [
+            39.9
+          ]
+        }
+      }
+    }
+  ],
+  "serve_pra": [
+    "Criador de Conteúdo",
+    "CCS",
+    "BIM",
+    "Marketron"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Tira do texto original e do reescrito os preços, e-mails, telefones e horários e compara os dois conjuntos. O que está só no original sumiu; o que está só no reescrito foi inventado. A semelhança mede quanto do vocabulário ficou igual.",
+  "limites_honestos": [
+    "Só confere preço, e-mail, telefone e horário. Nome, prazo e promessa não são conferidos.",
+    "Não avalia se o texto ficou bom."
+  ],
+  "como_ligar": "Rodar depois de qualquer reescrita por IA e barrar quando 'fiel' for falso."
+}

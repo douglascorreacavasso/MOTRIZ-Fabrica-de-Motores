@@ -1,0 +1,302 @@
+{
+  "nome": "CADÊNCIA",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "descricao": "Mede a fluidez no aparelho: quadros por segundo, quadros perdidos, maior travada e se foi piorando com o tempo.",
+  "entradas": [
+    {
+      "nome": "tempos_ms",
+      "tipo": "lista_numeros",
+      "obrigatorio": true,
+      "descricao": "horário de cada quadro em milissegundos"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "fps",
+      "tipo": "numero",
+      "descricao": "média de quadros por segundo"
+    },
+    {
+      "nome": "quadros_perdidos",
+      "tipo": "inteiro",
+      "descricao": "quadros que não saíram"
+    },
+    {
+      "nome": "perdidos_pct",
+      "tipo": "numero",
+      "descricao": "em porcentagem"
+    },
+    {
+      "nome": "quadro_p95_ms",
+      "tipo": "numero",
+      "descricao": "95% dos quadros levaram até isso"
+    },
+    {
+      "nome": "maior_travada_ms",
+      "tipo": "numero",
+      "descricao": "maior espera"
+    },
+    {
+      "nome": "travadas",
+      "tipo": "inteiro",
+      "descricao": "esperas de 50 ms ou mais"
+    },
+    {
+      "nome": "fps_no_comeco",
+      "tipo": "numero",
+      "descricao": "primeiro terço"
+    },
+    {
+      "nome": "fps_no_fim",
+      "tipo": "numero",
+      "descricao": "último terço"
+    },
+    {
+      "nome": "piorou",
+      "tipo": "booleano",
+      "descricao": "caiu mais de 15%"
+    },
+    {
+      "nome": "veredito",
+      "tipo": "texto",
+      "descricao": "lisa, aceitável ou travando"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "alvo_fps",
+      "padrao": 60,
+      "faixa": [
+        24,
+        240
+      ],
+      "efeito": "quadros por segundo que a tela consegue"
+    }
+  ],
+  "capacidades": [
+    "medir quadros por segundo",
+    "contar quadros perdidos",
+    "ver se piorou"
+  ],
+  "pais": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "tempos_ms": [
+          0.0,
+          16.666666666666668,
+          33.333333333333336,
+          50.0,
+          66.66666666666667,
+          83.33333333333333,
+          100.0,
+          116.66666666666667,
+          133.33333333333334,
+          150.0,
+          166.66666666666666,
+          183.33333333333334,
+          200.0,
+          216.66666666666666,
+          233.33333333333334,
+          250.0,
+          266.6666666666667,
+          283.3333333333333,
+          300.0,
+          316.6666666666667,
+          333.3333333333333,
+          350.0,
+          366.6666666666667,
+          383.3333333333333,
+          400.0,
+          416.6666666666667,
+          433.3333333333333,
+          450.0,
+          466.6666666666667,
+          483.3333333333333,
+          500.0,
+          516.6666666666666,
+          533.3333333333334,
+          550.0,
+          566.6666666666666,
+          583.3333333333334,
+          600.0,
+          616.6666666666666,
+          633.3333333333334,
+          650.0,
+          666.6666666666666,
+          683.3333333333334,
+          700.0,
+          716.6666666666666,
+          733.3333333333334,
+          750.0,
+          766.6666666666666,
+          783.3333333333334,
+          800.0,
+          816.6666666666666,
+          833.3333333333334,
+          850.0,
+          866.6666666666666,
+          883.3333333333334,
+          900.0,
+          916.6666666666666,
+          933.3333333333334,
+          950.0,
+          966.6666666666666,
+          983.3333333333334,
+          1000.0
+        ]
+      },
+      "esperado": {
+        "fps": 60.0,
+        "quadros_perdidos": 0,
+        "travadas": 0,
+        "piorou": false,
+        "veredito": "lisa"
+      }
+    },
+    {
+      "entrada": {
+        "tempos_ms": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700,
+          800,
+          900,
+          1000,
+          1100,
+          1200,
+          1300,
+          1400,
+          1500,
+          1600,
+          1700,
+          1800,
+          1900,
+          2000,
+          2100,
+          2200,
+          2300,
+          2400,
+          2500,
+          2600,
+          2700,
+          2800,
+          2900,
+          3000
+        ]
+      },
+      "esperado": {
+        "fps": 10.0,
+        "quadros_perdidos": 150,
+        "travadas": 30,
+        "veredito": "travando"
+      }
+    },
+    {
+      "entrada": {
+        "tempos_ms": [
+          0.0,
+          16.666666666666668,
+          33.333333333333336,
+          50.0,
+          66.66666666666667,
+          83.33333333333333,
+          100.0,
+          116.66666666666667,
+          133.33333333333334,
+          150.0,
+          166.66666666666666,
+          183.33333333333334,
+          200.0,
+          216.66666666666666,
+          233.33333333333334,
+          250.0,
+          266.6666666666667,
+          283.3333333333333,
+          300.0,
+          316.6666666666667,
+          333.3333333333333,
+          350.0,
+          366.6666666666667,
+          383.3333333333333,
+          400.0,
+          416.6666666666667,
+          433.3333333333333,
+          450.0,
+          466.6666666666667,
+          483.3333333333333,
+          500.0,
+          550,
+          600,
+          650,
+          700,
+          750,
+          800,
+          850,
+          900,
+          950,
+          1000,
+          1050,
+          1100,
+          1150,
+          1200,
+          1250,
+          1300,
+          1350,
+          1400,
+          1450,
+          1500,
+          1550,
+          1600,
+          1650,
+          1700,
+          1750,
+          1800,
+          1850,
+          1900,
+          1950,
+          2000
+        ]
+      },
+      "esperado": {
+        "piorou": true,
+        "fps_no_comeco": 60.0,
+        "fps_no_fim": 20.0,
+        "veredito": "travando"
+      }
+    }
+  ],
+  "serve_pra": [
+    "Nerael (Jogo das Esferas)",
+    "CIS",
+    "PLAYER",
+    "Studio Games"
+  ],
+  "vem_de": "peça própria",
+  "licenca": "própria do autor",
+  "nota_versao": "motor novo da 0.4.0",
+  "embarcado": true,
+  "como_funciona": "Usa o intervalo entre os quadros. Conta quantos quadros cabiam em cada intervalo e não saíram, acha a maior travada e compara o primeiro terço com o último para ver se piorou.",
+  "limites_honestos": [
+    "Mede o que o aparelho mostrou, não a causa.",
+    "Em tela de 90 ou 120 Hz, mude 'alvo_fps'.",
+    "Piorar com o tempo sugere aquecimento, mas não prova."
+  ],
+  "como_ligar": "No celular: guardar o horário de cada requestAnimationFrame por 10 segundos e mandar a lista."
+}

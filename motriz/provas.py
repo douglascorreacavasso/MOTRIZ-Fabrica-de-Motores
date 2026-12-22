@@ -9,7 +9,7 @@ def nota(saida, esperado):
     for k, v in esperado.items():
         s = saida.get(k)
         ns.append(_cmp(s, v))
-    return sum(ns) / len(ns) if ns else 0.0
+    return sum(ns) / len(ns) if ns else (1.0 if not saida else 0.0)  # esperado {} só combina com saída vazia
 def _cmp(s, v):
     if isinstance(v, dict): return nota(s, v) if isinstance(s, dict) else 0.0
     if isinstance(v, bool) or isinstance(s, bool): return 1.0 if s == v else 0.0
@@ -30,8 +30,8 @@ def rodar_provas(pasta):
     prob = C.validar(c)
     res.append({"prova": "Contrato válido", "volume": f"{len(c.get('entradas',[]))} entradas · {len(c.get('saidas',[]))} saídas",
                 "ok": not prob, "detalhe": "; ".join(prob) or "motor.json completo"})
-    if not os.path.exists(os.path.join(pasta, "motor.py")):
-        res.append({"prova": "Executável", "volume": "—", "ok": None, "detalhe": "sem motor.py: motor só registrado (fonte extraída). Gere o adaptador na Bancada."})
+    if not C.arquivo_motor(pasta):
+        res.append({"prova": "Executável", "volume": "—", "ok": None, "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."})
         return _fecha(res, t0)
     ex = exemplos(pasta, c)
     lote = [{"entrada": e["entrada"], "parametros": par} for e in ex]
@@ -41,8 +41,10 @@ def rodar_provas(pasta):
     rr = r["resultados"]; a, b = rr[:len(ex)], rr[len(ex):]
     notas = [nota(x.get("saida"), e.get("esperado")) if x["ok"] else 0 for x, e in zip(a, ex)]
     media = sum(notas) / len(notas) if notas else 0
-    res.append({"prova": "Exemplos do contrato", "volume": f"{len(ex)} casos", "ok": bool(ex) and media >= 0.9,
-                "detalhe": f"acerto médio {media*100:.1f}%" if ex else "sem exemplos — escreva exemplos para poder provar", "valor": media})
+    # motor que aprende com dados aceita 90%; motor de conta certa precisa acertar todos (antes um caso errado em doze passava)
+    minimo = 0.9 if os.path.exists(os.path.join(pasta, "dados_treino.json")) else 1.0
+    res.append({"prova": "Exemplos do contrato", "volume": f"{len(ex)} casos", "ok": bool(ex) and media >= minimo - 1e-9,
+                "detalhe": f"acerto médio {media*100:.1f}% (mínimo {minimo*100:.0f}%)" if ex else "sem exemplos — escreva exemplos para poder provar", "valor": media})
     igual = all(json.dumps(x.get("saida"), sort_keys=True, default=str) == json.dumps(y.get("saida"), sort_keys=True, default=str) for x, y in zip(a, b))
     res.append({"prova": "Saída reprodutível (mesma entrada)", "volume": f"{len(ex)} × 2", "ok": igual, "detalhe": "idêntica nas duas rodadas" if igual else "mudou entre rodadas"})
     # entradas inválidas: vazio, tipos errados — o motor deve responder com 'erro' e não quebrar

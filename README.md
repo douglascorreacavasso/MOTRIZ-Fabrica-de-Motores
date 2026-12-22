@@ -48,12 +48,22 @@ O executável leva só a parte pública: `web/`, `motores/` e as sementes de `da
 
 `nome, versao, categoria, descricao, entradas[], saidas[], parametros[] (padrão + faixa), capacidades[], dependencias[], exemplos[], limites, origem (automatico | extraido | clone | fundido | registrado)`.
 
-Todo motor executável tem um `motor.py` com `executar(entrada, parametros) -> dict`. Entrada inválida devolve `{"erro": ...}` em vez de quebrar.
+Todo motor executável tem um `motor.py` com `executar(entrada, parametros) -> dict`. Motor JavaScript usa `motor.mjs` com `export function executar(entrada, parametros)` e roda no Node com guarda: não grava arquivo, não abre processo e não usa a rede. Entrada inválida devolve `{"erro": ...}` em vez de quebrar.
+
+## Motores novos (0.4.0)
+
+São 20, todos com ficha completa dentro do próprio `motor.json` (como funciona, como ligar e limites) e com a prova de fábrica guardada ao lado, em `prova_de_fabrica.json`. Quem já usa o MOTRIZ recebe os novos ao abrir, sem perder nada do banco.
+
+- **12 Frankensteins, montados com peças do código que já existia:** VEREDITO, KAIRÓS, ESFINGE, LOGOS, ARIADNE, GARIMPO, APRENDIZ, MÉTIS, PROTEU, QUIMERA, MÉTRON e JANUS.
+- **3 de animação e fluidez:** FLUIDO (acha no CSS o que trava e converte o que é seguro), RASTRO (transforma um movimento gravado em animação leve) e CADÊNCIA (mede a fluidez no aparelho).
+- **5 de dobra:** VINCO (dobra pelo ponto puxado), FISCAL (acusa papel esticado, rasgado ou atravessado), FOLHA (vira a página), CHARNEIRA (dobra em material com espessura) e DOBRAS (barco e tsuru exatos; precisa do Node.js).
+
+Também mudou: motor sem dados de treino precisa acertar 100% dos exemplos (antes bastavam 90%), o Extrator pula biblioteca de terceiros e script de instalação, e a ativação em lote procura primeiro entradas de verdade nos testes e nas chamadas do programa.
 
 ## Limites honestos (v0.1.0)
 
 - **Código real dos motores (21/12/2026):** 13 motores ganharam o código de verdade, como versão **candidata**. A versão em uso não muda sem passar nas provas. Detalhes na seção abaixo. **CINÉTICA, MORFOGÊNESE, ONÍRIA, ATLAS, HEFESTO, MATERIA e MERCÚRIO** continuam só como registro: não há código deles em nenhum repositório online.
-- O contrato de um motor extraído é **inferido** pela assinatura da função principal, e é preciso revisar na Bancada. Módulos JavaScript ficam como fonte registrada, sem execução automática.
+- O contrato de um motor extraído é **inferido** pela assinatura da função principal, e é preciso revisar na Bancada. Módulos JavaScript extraídos ficam como fonte registrada; para rodar, o motor precisa de um `motor.mjs` que exporte `executar` e do Node.js 22.15 ou mais novo no PC.
 - Os exemplos gerados pelo modo automático são **de regressão**: garantem que uma versão nova não muda o comportamento. Para treinar de verdade, o motor precisa de exemplos com a resposta certa. O motor **LIMIAR** vem com 60 exemplos rotulados (limiar certo 0,40, começa em 0,50) para demonstrar.
 - Sem instalador nesta versão. O empacotamento Windows segue o Protocolo Universal e fica para a V1.0.
 
@@ -139,4 +149,4 @@ A função escolhida para o adaptador é um **palpite** (nome de motor/análise,
 
 ## Testes
 
-`python -m unittest discover -s testes -v` roda 9 testes: semente, provas, treino achando o limiar, modo automático, extração com adaptador, clone, fusão, bloqueio de versão sem prova, paleta, crescimento do grafo e importação de código real (candidata, suíte do autor, adaptador de pacote, versão ativa intacta).
+`python -m unittest discover -s testes -v` roda 22 testes, entre eles: semente, provas, treino achando o limiar, modo automático, extração com adaptador, clone, fusão, bloqueio de versão sem prova, paleta, crescimento do grafo e importação de código real (candidata, suíte do autor, adaptador de pacote, versão ativa intacta).

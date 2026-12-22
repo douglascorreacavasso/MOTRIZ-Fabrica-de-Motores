@@ -1,0 +1,1419 @@
+{
+  "nome": "JANUS",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "fundido",
+  "descricao": "Compara a lista de peças do original com a da cópia e diz o que faltou, sobrou, saiu do lugar, mudou de texto ou de cor.",
+  "entradas": [
+    {
+      "nome": "original",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "lista de {id, caixa:[x0,y0,x1,y1], texto, cor}"
+    },
+    {
+      "nome": "copia",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "mesma lista, da cópia"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "sobreposicao",
+      "padrao": 0.3,
+      "faixa": [
+        0.05,
+        0.95
+      ],
+      "efeito": "quanto duas caixas precisam se cobrir para serem a mesma peça"
+    },
+    {
+      "nome": "tolerancia_px",
+      "padrao": 2,
+      "faixa": [
+        0,
+        50
+      ],
+      "efeito": "desvio de posição aceito"
+    }
+  ],
+  "capacidades": [
+    "iou",
+    "normalizar",
+    "similaridade"
+  ],
+  "pais": [
+    "escribariscos-estaveis",
+    "marketronutil"
+  ],
+  "pecas": [
+    "escribariscos-estaveis:iou",
+    "marketronutil:similaridade",
+    "marketronutil:normalizar"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "original": [
+          {
+            "id": "e0",
+            "caixa": [
+              0,
+              0,
+              80,
+              40
+            ],
+            "texto": "Botão número 0",
+            "cor": "#112233"
+          },
+          {
+            "id": "e1",
+            "caixa": [
+              100,
+              0,
+              180,
+              40
+            ],
+            "texto": "Botão número 1",
+            "cor": "#112233"
+          },
+          {
+            "id": "e2",
+            "caixa": [
+              200,
+              0,
+              280,
+              40
+            ],
+            "texto": "Botão número 2",
+            "cor": "#112233"
+          },
+          {
+            "id": "e3",
+            "caixa": [
+              300,
+              0,
+              380,
+              40
+            ],
+            "texto": "Botão número 3",
+            "cor": "#112233"
+          },
+          {
+            "id": "e4",
+            "caixa": [
+              400,
+              0,
+              480,
+              40
+            ],
+            "texto": "Botão número 4",
+            "cor": "#112233"
+          },
+          {
+            "id": "e5",
+            "caixa": [
+              500,
+              0,
+              580,
+              40
+            ],
+            "texto": "Botão número 5",
+            "cor": "#112233"
+          },
+          {
+            "id": "e6",
+            "caixa": [
+              0,
+              60,
+              80,
+              100
+            ],
+            "texto": "Botão número 6",
+            "cor": "#112233"
+          },
+          {
+            "id": "e7",
+            "caixa": [
+              100,
+              60,
+              180,
+              100
+            ],
+            "texto": "Botão número 7",
+            "cor": "#112233"
+          },
+          {
+            "id": "e8",
+            "caixa": [
+              200,
+              60,
+              280,
+              100
+            ],
+            "texto": "Botão número 8",
+            "cor": "#112233"
+          },
+          {
+            "id": "e9",
+            "caixa": [
+              300,
+              60,
+              380,
+              100
+            ],
+            "texto": "Botão número 9",
+            "cor": "#112233"
+          },
+          {
+            "id": "e10",
+            "caixa": [
+              400,
+              60,
+              480,
+              100
+            ],
+            "texto": "Botão número 10",
+            "cor": "#112233"
+          },
+          {
+            "id": "e11",
+            "caixa": [
+              500,
+              60,
+              580,
+              100
+            ],
+            "texto": "Botão número 11",
+            "cor": "#112233"
+          },
+          {
+            "id": "e12",
+            "caixa": [
+              0,
+              120,
+              80,
+              160
+            ],
+            "texto": "Botão número 12",
+            "cor": "#112233"
+          },
+          {
+            "id": "e13",
+            "caixa": [
+              100,
+              120,
+              180,
+              160
+            ],
+            "texto": "Botão número 13",
+            "cor": "#112233"
+          },
+          {
+            "id": "e14",
+            "caixa": [
+              200,
+              120,
+              280,
+              160
+            ],
+            "texto": "Botão número 14",
+            "cor": "#112233"
+          },
+          {
+            "id": "e15",
+            "caixa": [
+              300,
+              120,
+              380,
+              160
+            ],
+            "texto": "Botão número 15",
+            "cor": "#112233"
+          },
+          {
+            "id": "e16",
+            "caixa": [
+              400,
+              120,
+              480,
+              160
+            ],
+            "texto": "Botão número 16",
+            "cor": "#112233"
+          },
+          {
+            "id": "e17",
+            "caixa": [
+              500,
+              120,
+              580,
+              160
+            ],
+            "texto": "Botão número 17",
+            "cor": "#112233"
+          },
+          {
+            "id": "e18",
+            "caixa": [
+              0,
+              180,
+              80,
+              220
+            ],
+            "texto": "Botão número 18",
+            "cor": "#112233"
+          },
+          {
+            "id": "e19",
+            "caixa": [
+              100,
+              180,
+              180,
+              220
+            ],
+            "texto": "Botão número 19",
+            "cor": "#112233"
+          },
+          {
+            "id": "e20",
+            "caixa": [
+              200,
+              180,
+              280,
+              220
+            ],
+            "texto": "Botão número 20",
+            "cor": "#112233"
+          },
+          {
+            "id": "e21",
+            "caixa": [
+              300,
+              180,
+              380,
+              220
+            ],
+            "texto": "Botão número 21",
+            "cor": "#112233"
+          },
+          {
+            "id": "e22",
+            "caixa": [
+              400,
+              180,
+              480,
+              220
+            ],
+            "texto": "Botão número 22",
+            "cor": "#112233"
+          },
+          {
+            "id": "e23",
+            "caixa": [
+              500,
+              180,
+              580,
+              220
+            ],
+            "texto": "Botão número 23",
+            "cor": "#112233"
+          },
+          {
+            "id": "e24",
+            "caixa": [
+              0,
+              240,
+              80,
+              280
+            ],
+            "texto": "Botão número 24",
+            "cor": "#112233"
+          },
+          {
+            "id": "e25",
+            "caixa": [
+              100,
+              240,
+              180,
+              280
+            ],
+            "texto": "Botão número 25",
+            "cor": "#112233"
+          },
+          {
+            "id": "e26",
+            "caixa": [
+              200,
+              240,
+              280,
+              280
+            ],
+            "texto": "Botão número 26",
+            "cor": "#112233"
+          },
+          {
+            "id": "e27",
+            "caixa": [
+              300,
+              240,
+              380,
+              280
+            ],
+            "texto": "Botão número 27",
+            "cor": "#112233"
+          },
+          {
+            "id": "e28",
+            "caixa": [
+              400,
+              240,
+              480,
+              280
+            ],
+            "texto": "Botão número 28",
+            "cor": "#112233"
+          },
+          {
+            "id": "e29",
+            "caixa": [
+              500,
+              240,
+              580,
+              280
+            ],
+            "texto": "Botão número 29",
+            "cor": "#112233"
+          }
+        ],
+        "copia": [
+          {
+            "id": "e0",
+            "caixa": [
+              12,
+              0,
+              92,
+              40
+            ],
+            "texto": "Botão número 0",
+            "cor": "#112233"
+          },
+          {
+            "id": "e1",
+            "caixa": [
+              112,
+              0,
+              192,
+              40
+            ],
+            "texto": "Botão número 1",
+            "cor": "#112233"
+          },
+          {
+            "id": "e2",
+            "caixa": [
+              212,
+              0,
+              292,
+              40
+            ],
+            "texto": "Botão número 2",
+            "cor": "#112233"
+          },
+          {
+            "id": "e3",
+            "caixa": [
+              312,
+              0,
+              392,
+              40
+            ],
+            "texto": "Botão número 3",
+            "cor": "#112233"
+          },
+          {
+            "id": "e4",
+            "caixa": [
+              412,
+              0,
+              492,
+              40
+            ],
+            "texto": "Botão número 4",
+            "cor": "#112233"
+          },
+          {
+            "id": "e5",
+            "caixa": [
+              500,
+              0,
+              580,
+              40
+            ],
+            "texto": "Outra coisa",
+            "cor": "#112233"
+          },
+          {
+            "id": "e6",
+            "caixa": [
+              0,
+              60,
+              80,
+              100
+            ],
+            "texto": "Outra coisa",
+            "cor": "#112233"
+          },
+          {
+            "id": "e7",
+            "caixa": [
+              100,
+              60,
+              180,
+              100
+            ],
+            "texto": "Outra coisa",
+            "cor": "#112233"
+          },
+          {
+            "id": "e8",
+            "caixa": [
+              200,
+              60,
+              280,
+              100
+            ],
+            "texto": "Outra coisa",
+            "cor": "#112233"
+          },
+          {
+            "id": "e9",
+            "caixa": [
+              300,
+              60,
+              380,
+              100
+            ],
+            "texto": "Outra coisa",
+            "cor": "#112233"
+          },
+          {
+            "id": "e10",
+            "caixa": [
+              400,
+              60,
+              480,
+              100
+            ],
+            "texto": "Botão número 10",
+            "cor": "#ff0000"
+          },
+          {
+            "id": "e11",
+            "caixa": [
+              500,
+              60,
+              580,
+              100
+            ],
+            "texto": "Botão número 11",
+            "cor": "#ff0000"
+          },
+          {
+            "id": "e12",
+            "caixa": [
+              0,
+              120,
+              80,
+              160
+            ],
+            "texto": "Botão número 12",
+            "cor": "#ff0000"
+          },
+          {
+            "id": "e13",
+            "caixa": [
+              100,
+              120,
+              180,
+              160
+            ],
+            "texto": "Botão número 13",
+            "cor": "#ff0000"
+          },
+          {
+            "id": "e14",
+            "caixa": [
+              200,
+              120,
+              280,
+              160
+            ],
+            "texto": "Botão número 14",
+            "cor": "#ff0000"
+          },
+          {
+            "id": "e15",
+            "caixa": [
+              300,
+              120,
+              380,
+              160
+            ],
+            "texto": "Botão número 15",
+            "cor": "#112233"
+          },
+          {
+            "id": "e16",
+            "caixa": [
+              400,
+              120,
+              480,
+              160
+            ],
+            "texto": "Botão número 16",
+            "cor": "#112233"
+          },
+          {
+            "id": "e17",
+            "caixa": [
+              500,
+              120,
+              580,
+              160
+            ],
+            "texto": "Botão número 17",
+            "cor": "#112233"
+          },
+          {
+            "id": "e18",
+            "caixa": [
+              0,
+              180,
+              80,
+              220
+            ],
+            "texto": "Botão número 18",
+            "cor": "#112233"
+          },
+          {
+            "id": "e19",
+            "caixa": [
+              100,
+              180,
+              180,
+              220
+            ],
+            "texto": "Botão número 19",
+            "cor": "#112233"
+          },
+          {
+            "id": "e20",
+            "caixa": [
+              200,
+              180,
+              280,
+              220
+            ],
+            "texto": "Botão número 20",
+            "cor": "#112233"
+          },
+          {
+            "id": "e21",
+            "caixa": [
+              300,
+              180,
+              380,
+              220
+            ],
+            "texto": "Botão número 21",
+            "cor": "#112233"
+          },
+          {
+            "id": "e22",
+            "caixa": [
+              400,
+              180,
+              480,
+              220
+            ],
+            "texto": "Botão número 22",
+            "cor": "#112233"
+          },
+          {
+            "id": "e23",
+            "caixa": [
+              500,
+              180,
+              580,
+              220
+            ],
+            "texto": "Botão número 23",
+            "cor": "#112233"
+          },
+          {
+            "id": "e24",
+            "caixa": [
+              0,
+              240,
+              80,
+              280
+            ],
+            "texto": "Botão número 24",
+            "cor": "#112233"
+          },
+          {
+            "id": "e25",
+            "caixa": [
+              100,
+              240,
+              180,
+              280
+            ],
+            "texto": "Botão número 25",
+            "cor": "#112233"
+          },
+          {
+            "id": "e26",
+            "caixa": [
+              200,
+              240,
+              280,
+              280
+            ],
+            "texto": "Botão número 26",
+            "cor": "#112233"
+          },
+          {
+            "id": "x1",
+            "caixa": [
+              900,
+              900,
+              950,
+              950
+            ],
+            "texto": "sobrando"
+          },
+          {
+            "id": "x2",
+            "caixa": [
+              700,
+              900,
+              750,
+              950
+            ],
+            "texto": "sobrando"
+          }
+        ]
+      },
+      "esperado": {
+        "total": 20,
+        "igual": false
+      }
+    },
+    {
+      "entrada": {
+        "original": [
+          {
+            "id": "e0",
+            "caixa": [
+              0,
+              0,
+              80,
+              40
+            ],
+            "texto": "Botão número 0",
+            "cor": "#112233"
+          },
+          {
+            "id": "e1",
+            "caixa": [
+              100,
+              0,
+              180,
+              40
+            ],
+            "texto": "Botão número 1",
+            "cor": "#112233"
+          },
+          {
+            "id": "e2",
+            "caixa": [
+              200,
+              0,
+              280,
+              40
+            ],
+            "texto": "Botão número 2",
+            "cor": "#112233"
+          },
+          {
+            "id": "e3",
+            "caixa": [
+              300,
+              0,
+              380,
+              40
+            ],
+            "texto": "Botão número 3",
+            "cor": "#112233"
+          },
+          {
+            "id": "e4",
+            "caixa": [
+              400,
+              0,
+              480,
+              40
+            ],
+            "texto": "Botão número 4",
+            "cor": "#112233"
+          },
+          {
+            "id": "e5",
+            "caixa": [
+              500,
+              0,
+              580,
+              40
+            ],
+            "texto": "Botão número 5",
+            "cor": "#112233"
+          },
+          {
+            "id": "e6",
+            "caixa": [
+              0,
+              60,
+              80,
+              100
+            ],
+            "texto": "Botão número 6",
+            "cor": "#112233"
+          },
+          {
+            "id": "e7",
+            "caixa": [
+              100,
+              60,
+              180,
+              100
+            ],
+            "texto": "Botão número 7",
+            "cor": "#112233"
+          },
+          {
+            "id": "e8",
+            "caixa": [
+              200,
+              60,
+              280,
+              100
+            ],
+            "texto": "Botão número 8",
+            "cor": "#112233"
+          },
+          {
+            "id": "e9",
+            "caixa": [
+              300,
+              60,
+              380,
+              100
+            ],
+            "texto": "Botão número 9",
+            "cor": "#112233"
+          },
+          {
+            "id": "e10",
+            "caixa": [
+              400,
+              60,
+              480,
+              100
+            ],
+            "texto": "Botão número 10",
+            "cor": "#112233"
+          },
+          {
+            "id": "e11",
+            "caixa": [
+              500,
+              60,
+              580,
+              100
+            ],
+            "texto": "Botão número 11",
+            "cor": "#112233"
+          },
+          {
+            "id": "e12",
+            "caixa": [
+              0,
+              120,
+              80,
+              160
+            ],
+            "texto": "Botão número 12",
+            "cor": "#112233"
+          },
+          {
+            "id": "e13",
+            "caixa": [
+              100,
+              120,
+              180,
+              160
+            ],
+            "texto": "Botão número 13",
+            "cor": "#112233"
+          },
+          {
+            "id": "e14",
+            "caixa": [
+              200,
+              120,
+              280,
+              160
+            ],
+            "texto": "Botão número 14",
+            "cor": "#112233"
+          },
+          {
+            "id": "e15",
+            "caixa": [
+              300,
+              120,
+              380,
+              160
+            ],
+            "texto": "Botão número 15",
+            "cor": "#112233"
+          },
+          {
+            "id": "e16",
+            "caixa": [
+              400,
+              120,
+              480,
+              160
+            ],
+            "texto": "Botão número 16",
+            "cor": "#112233"
+          },
+          {
+            "id": "e17",
+            "caixa": [
+              500,
+              120,
+              580,
+              160
+            ],
+            "texto": "Botão número 17",
+            "cor": "#112233"
+          },
+          {
+            "id": "e18",
+            "caixa": [
+              0,
+              180,
+              80,
+              220
+            ],
+            "texto": "Botão número 18",
+            "cor": "#112233"
+          },
+          {
+            "id": "e19",
+            "caixa": [
+              100,
+              180,
+              180,
+              220
+            ],
+            "texto": "Botão número 19",
+            "cor": "#112233"
+          },
+          {
+            "id": "e20",
+            "caixa": [
+              200,
+              180,
+              280,
+              220
+            ],
+            "texto": "Botão número 20",
+            "cor": "#112233"
+          },
+          {
+            "id": "e21",
+            "caixa": [
+              300,
+              180,
+              380,
+              220
+            ],
+            "texto": "Botão número 21",
+            "cor": "#112233"
+          },
+          {
+            "id": "e22",
+            "caixa": [
+              400,
+              180,
+              480,
+              220
+            ],
+            "texto": "Botão número 22",
+            "cor": "#112233"
+          },
+          {
+            "id": "e23",
+            "caixa": [
+              500,
+              180,
+              580,
+              220
+            ],
+            "texto": "Botão número 23",
+            "cor": "#112233"
+          },
+          {
+            "id": "e24",
+            "caixa": [
+              0,
+              240,
+              80,
+              280
+            ],
+            "texto": "Botão número 24",
+            "cor": "#112233"
+          },
+          {
+            "id": "e25",
+            "caixa": [
+              100,
+              240,
+              180,
+              280
+            ],
+            "texto": "Botão número 25",
+            "cor": "#112233"
+          },
+          {
+            "id": "e26",
+            "caixa": [
+              200,
+              240,
+              280,
+              280
+            ],
+            "texto": "Botão número 26",
+            "cor": "#112233"
+          },
+          {
+            "id": "e27",
+            "caixa": [
+              300,
+              240,
+              380,
+              280
+            ],
+            "texto": "Botão número 27",
+            "cor": "#112233"
+          },
+          {
+            "id": "e28",
+            "caixa": [
+              400,
+              240,
+              480,
+              280
+            ],
+            "texto": "Botão número 28",
+            "cor": "#112233"
+          },
+          {
+            "id": "e29",
+            "caixa": [
+              500,
+              240,
+              580,
+              280
+            ],
+            "texto": "Botão número 29",
+            "cor": "#112233"
+          }
+        ],
+        "copia": [
+          {
+            "id": "e0",
+            "caixa": [
+              0,
+              0,
+              80,
+              40
+            ],
+            "texto": "Botão número 0",
+            "cor": "#112233"
+          },
+          {
+            "id": "e1",
+            "caixa": [
+              100,
+              0,
+              180,
+              40
+            ],
+            "texto": "Botão número 1",
+            "cor": "#112233"
+          },
+          {
+            "id": "e2",
+            "caixa": [
+              200,
+              0,
+              280,
+              40
+            ],
+            "texto": "Botão número 2",
+            "cor": "#112233"
+          },
+          {
+            "id": "e3",
+            "caixa": [
+              300,
+              0,
+              380,
+              40
+            ],
+            "texto": "Botão número 3",
+            "cor": "#112233"
+          },
+          {
+            "id": "e4",
+            "caixa": [
+              400,
+              0,
+              480,
+              40
+            ],
+            "texto": "Botão número 4",
+            "cor": "#112233"
+          },
+          {
+            "id": "e5",
+            "caixa": [
+              500,
+              0,
+              580,
+              40
+            ],
+            "texto": "Botão número 5",
+            "cor": "#112233"
+          },
+          {
+            "id": "e6",
+            "caixa": [
+              0,
+              60,
+              80,
+              100
+            ],
+            "texto": "Botão número 6",
+            "cor": "#112233"
+          },
+          {
+            "id": "e7",
+            "caixa": [
+              100,
+              60,
+              180,
+              100
+            ],
+            "texto": "Botão número 7",
+            "cor": "#112233"
+          },
+          {
+            "id": "e8",
+            "caixa": [
+              200,
+              60,
+              280,
+              100
+            ],
+            "texto": "Botão número 8",
+            "cor": "#112233"
+          },
+          {
+            "id": "e9",
+            "caixa": [
+              300,
+              60,
+              380,
+              100
+            ],
+            "texto": "Botão número 9",
+            "cor": "#112233"
+          },
+          {
+            "id": "e10",
+            "caixa": [
+              400,
+              60,
+              480,
+              100
+            ],
+            "texto": "Botão número 10",
+            "cor": "#112233"
+          },
+          {
+            "id": "e11",
+            "caixa": [
+              500,
+              60,
+              580,
+              100
+            ],
+            "texto": "Botão número 11",
+            "cor": "#112233"
+          },
+          {
+            "id": "e12",
+            "caixa": [
+              0,
+              120,
+              80,
+              160
+            ],
+            "texto": "Botão número 12",
+            "cor": "#112233"
+          },
+          {
+            "id": "e13",
+            "caixa": [
+              100,
+              120,
+              180,
+              160
+            ],
+            "texto": "Botão número 13",
+            "cor": "#112233"
+          },
+          {
+            "id": "e14",
+            "caixa": [
+              200,
+              120,
+              280,
+              160
+            ],
+            "texto": "Botão número 14",
+            "cor": "#112233"
+          },
+          {
+            "id": "e15",
+            "caixa": [
+              300,
+              120,
+              380,
+              160
+            ],
+            "texto": "Botão número 15",
+            "cor": "#112233"
+          },
+          {
+            "id": "e16",
+            "caixa": [
+              400,
+              120,
+              480,
+              160
+            ],
+            "texto": "Botão número 16",
+            "cor": "#112233"
+          },
+          {
+            "id": "e17",
+            "caixa": [
+              500,
+              120,
+              580,
+              160
+            ],
+            "texto": "Botão número 17",
+            "cor": "#112233"
+          },
+          {
+            "id": "e18",
+            "caixa": [
+              0,
+              180,
+              80,
+              220
+            ],
+            "texto": "Botão número 18",
+            "cor": "#112233"
+          },
+          {
+            "id": "e19",
+            "caixa": [
+              100,
+              180,
+              180,
+              220
+            ],
+            "texto": "Botão número 19",
+            "cor": "#112233"
+          },
+          {
+            "id": "e20",
+            "caixa": [
+              200,
+              180,
+              280,
+              220
+            ],
+            "texto": "Botão número 20",
+            "cor": "#112233"
+          },
+          {
+            "id": "e21",
+            "caixa": [
+              300,
+              180,
+              380,
+              220
+            ],
+            "texto": "Botão número 21",
+            "cor": "#112233"
+          },
+          {
+            "id": "e22",
+            "caixa": [
+              400,
+              180,
+              480,
+              220
+            ],
+            "texto": "Botão número 22",
+            "cor": "#112233"
+          },
+          {
+            "id": "e23",
+            "caixa": [
+              500,
+              180,
+              580,
+              220
+            ],
+            "texto": "Botão número 23",
+            "cor": "#112233"
+          },
+          {
+            "id": "e24",
+            "caixa": [
+              0,
+              240,
+              80,
+              280
+            ],
+            "texto": "Botão número 24",
+            "cor": "#112233"
+          },
+          {
+            "id": "e25",
+            "caixa": [
+              100,
+              240,
+              180,
+              280
+            ],
+            "texto": "Botão número 25",
+            "cor": "#112233"
+          },
+          {
+            "id": "e26",
+            "caixa": [
+              200,
+              240,
+              280,
+              280
+            ],
+            "texto": "Botão número 26",
+            "cor": "#112233"
+          },
+          {
+            "id": "e27",
+            "caixa": [
+              300,
+              240,
+              380,
+              280
+            ],
+            "texto": "Botão número 27",
+            "cor": "#112233"
+          },
+          {
+            "id": "e28",
+            "caixa": [
+              400,
+              240,
+              480,
+              280
+            ],
+            "texto": "Botão número 28",
+            "cor": "#112233"
+          },
+          {
+            "id": "e29",
+            "caixa": [
+              500,
+              240,
+              580,
+              280
+            ],
+            "texto": "Botão número 29",
+            "cor": "#112233"
+          }
+        ]
+      },
+      "esperado": {
+        "total": 0,
+        "igual": true,
+        "diferencas": []
+      }
+    }
+  ],
+  "serve_pra": [
+    "CIS",
+    "RIP",
+    "PLAYER"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Casa cada peça do original com a peça da cópia que mais se sobrepõe. Depois compara posição, texto e cor de cada par. O que ficou sem par faltou ou sobrou.",
+  "limites_honestos": [
+    "Recebe a lista de peças (caixa, texto e cor), não a imagem.",
+    "Peça que andou muito longe conta como 'faltou' e 'sobrou'."
+  ],
+  "como_ligar": "Gerar a lista de peças do original e da cópia e mandar corrigir só o que está em 'diferencas'."
+}

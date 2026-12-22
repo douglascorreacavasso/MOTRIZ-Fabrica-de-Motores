@@ -1,0 +1,244 @@
+{
+  "nome": "PROTEU",
+  "versao": "0.1.0",
+  "categoria": "evolucao",
+  "origem": "fundido",
+  "descricao": "Aprende uma habilidade por demonstração num programa e reescreve pro outro, trocando peças e nome das ações. Se faltar tradução, recusa.",
+  "entradas": [
+    {
+      "nome": "papeis",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "nomes genéricos das peças"
+    },
+    {
+      "nome": "demonstracoes",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "3 ou mais {vinculos, passos}"
+    },
+    {
+      "nome": "traducao",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "ação de origem para ação de destino"
+    },
+    {
+      "nome": "novo",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "papel para a peça de destino"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "digest",
+    "estado",
+    "grupos",
+    "nomes",
+    "obj",
+    "parametricas",
+    "universo"
+  ],
+  "pais": [
+    "mnemosmotor-de-ap-core",
+    "fabricade-receita-receitas-v31",
+    "fabricade-receita-receitas-v32"
+  ],
+  "pecas": [
+    "mnemosmotor-de-ap-core:digest",
+    "fabricade-receita-receitas-v31:obj",
+    "fabricade-receita-receitas-v31:nomes",
+    "fabricade-receita-receitas-v31:grupos",
+    "fabricade-receita-receitas-v31:universo",
+    "fabricade-receita-receitas-v31:estado",
+    "fabricade-receita-receitas-v32:parametricas"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "papeis": [
+          "folha",
+          "canto"
+        ],
+        "demonstracoes": [
+          {
+            "vinculos": {
+              "folha": "sulfite",
+              "canto": "c1"
+            },
+            "passos": [
+              [
+                "marcar",
+                "sulfite",
+                "c1"
+              ],
+              [
+                "dobrar",
+                "c1",
+                "180"
+              ],
+              [
+                "prensar",
+                "sulfite"
+              ]
+            ]
+          },
+          {
+            "vinculos": {
+              "folha": "kraft",
+              "canto": "c2"
+            },
+            "passos": [
+              [
+                "marcar",
+                "kraft",
+                "c2"
+              ],
+              [
+                "dobrar",
+                "c2",
+                "180"
+              ],
+              [
+                "prensar",
+                "kraft"
+              ]
+            ]
+          },
+          {
+            "vinculos": {
+              "folha": "seda",
+              "canto": "c3"
+            },
+            "passos": [
+              [
+                "marcar",
+                "seda",
+                "c3"
+              ],
+              [
+                "dobrar",
+                "c3",
+                "180"
+              ],
+              [
+                "prensar",
+                "seda"
+              ]
+            ]
+          }
+        ],
+        "traducao": {
+          "marcar": "riscar_couro",
+          "dobrar": "virar_borda",
+          "prensar": "martelar"
+        },
+        "novo": {
+          "folha": "couro",
+          "canto": "aba"
+        }
+      },
+      "esperado": {
+        "transferiu": true,
+        "passos": [
+          [
+            "riscar_couro",
+            "couro",
+            "aba"
+          ],
+          [
+            "virar_borda",
+            "aba",
+            "180"
+          ],
+          [
+            "martelar",
+            "couro"
+          ]
+        ]
+      }
+    },
+    {
+      "entrada": {
+        "papeis": [
+          "folha"
+        ],
+        "demonstracoes": [
+          {
+            "vinculos": {
+              "folha": "a"
+            },
+            "passos": [
+              [
+                "prensar",
+                "a"
+              ]
+            ]
+          },
+          {
+            "vinculos": {
+              "folha": "b"
+            },
+            "passos": [
+              [
+                "prensar",
+                "b"
+              ]
+            ]
+          },
+          {
+            "vinculos": {
+              "folha": "c"
+            },
+            "passos": [
+              [
+                "prensar",
+                "c"
+              ]
+            ]
+          }
+        ],
+        "traducao": {},
+        "novo": {
+          "folha": "couro"
+        }
+      },
+      "esperado": {
+        "transferiu": false,
+        "motivo": "falta traduzir: prensar"
+      }
+    }
+  ],
+  "serve_pra": [
+    "Artezão",
+    "ORIGAMI",
+    "ROBOFICINA",
+    "XODÓ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Tira de três ou mais demonstrações a receita comum, trocando os nomes concretos por papéis. A última demonstração fica de fora para conferir. Depois reescreve a receita com as ações e peças do outro programa. Se faltar uma tradução, recusa.",
+  "limites_honestos": [
+    "A tradução das ações é você quem dá.",
+    "O resultado é candidato: precisa do teste do programa de destino."
+  ],
+  "como_ligar": "Levar uma dobra aprovada do ORIGAMI para o Artezão, por exemplo."
+}

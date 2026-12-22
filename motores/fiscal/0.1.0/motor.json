@@ -1,0 +1,478 @@
+{
+  "nome": "FISCAL",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "descricao": "Confere uma dobra pronta: compara a folha aberta com a dobrada em 3D e acusa papel esticado, rasgado ou atravessado, dizendo quais faces.",
+  "entradas": [
+    {
+      "nome": "aberta",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "faces da folha aberta, cada uma com pontos [x,y]"
+    },
+    {
+      "nome": "dobrada",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "as mesmas faces, na mesma ordem, com pontos [x,y,z]"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "aprovada",
+      "tipo": "booleano",
+      "descricao": "verdadeiro se não achou problema"
+    },
+    {
+      "nome": "contagem",
+      "tipo": "objeto",
+      "descricao": "quantos de cada tipo"
+    },
+    {
+      "nome": "problemas",
+      "tipo": "lista",
+      "descricao": "tipo, faces e tamanho de cada um"
+    },
+    {
+      "nome": "maior_esticada",
+      "tipo": "numero",
+      "descricao": "maior mudança de distância"
+    },
+    {
+      "nome": "faces",
+      "tipo": "inteiro",
+      "descricao": "faces conferidas"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "tolerancia",
+      "padrao": 1e-06,
+      "faixa": [
+        1e-09,
+        0.05
+      ],
+      "efeito": "erro aceito, como fração do tamanho da folha"
+    }
+  ],
+  "capacidades": [
+    "achar esticada",
+    "achar rasgo",
+    "achar atravessamento"
+  ],
+  "pais": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "aberta": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.5,
+              1
+            ]
+          ]
+        ],
+        "dobrada": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.5,
+              0,
+              0
+            ],
+            [
+              0.5,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0.5,
+              0,
+              0.0
+            ],
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              0.5,
+              1,
+              0.5
+            ],
+            [
+              0.5,
+              1,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "aprovada": true,
+        "contagem": {
+          "esticou": 0,
+          "rasgou": 0,
+          "atravessou": 0
+        }
+      }
+    },
+    {
+      "entrada": {
+        "aberta": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.5,
+              1
+            ]
+          ]
+        ],
+        "dobrada": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.5,
+              0,
+              0
+            ],
+            [
+              0.5,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0.5,
+              0,
+              0
+            ],
+            [
+              1.1,
+              0,
+              0
+            ],
+            [
+              1.1,
+              1,
+              0
+            ],
+            [
+              0.5,
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "aprovada": false,
+        "contagem": {
+          "esticou": 1,
+          "rasgou": 0,
+          "atravessou": 0
+        },
+        "maior_esticada": 0.1
+      }
+    },
+    {
+      "entrada": {
+        "aberta": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.5,
+              1
+            ]
+          ]
+        ],
+        "dobrada": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.5,
+              0,
+              0
+            ],
+            [
+              0.5,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0.8,
+              0,
+              0
+            ],
+            [
+              1.3,
+              0,
+              0
+            ],
+            [
+              1.3,
+              1,
+              0
+            ],
+            [
+              0.8,
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "aprovada": false,
+        "contagem": {
+          "esticou": 0,
+          "rasgou": 2,
+          "atravessou": 0
+        }
+      }
+    },
+    {
+      "entrada": {
+        "aberta": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        ],
+        "dobrada": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0.5,
+              0,
+              -0.5
+            ],
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              0.5,
+              1,
+              0.5
+            ],
+            [
+              0.5,
+              1,
+              -0.5
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "aprovada": false,
+        "contagem": {
+          "esticou": 0,
+          "rasgou": 0,
+          "atravessou": 1
+        }
+      }
+    }
+  ],
+  "serve_pra": [
+    "ORIGAMI",
+    "Artezão",
+    "PLAYER",
+    "Studio Games"
+  ],
+  "vem_de": "M12 (camadas) e M15 (juiz do movimento), regras reescritas em Python",
+  "licenca": "própria do autor",
+  "nota_versao": "motor novo da 0.4.0",
+  "embarcado": true,
+  "como_funciona": "Mede as distâncias dentro de cada face aberta e dobrada: se mudou, esticou. Pontos que eram o mesmo no papel aberto precisam continuar juntos: se separaram, rasgou. Para cada par de faces, calcula o trecho em que as duas se cruzam com papel dos dois lados: se existe, atravessou.",
+  "limites_honestos": [
+    "As faces precisam ser planas e convexas.",
+    "Duas faces deitadas no mesmo plano não contam como atravessadas. Para ordem de camadas, use o DOBRAS.",
+    "Limite de 600 faces."
+  ],
+  "como_ligar": "Rodar em alguns instantes de cada animação de dobra antes de publicar."
+}

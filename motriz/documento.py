@@ -172,10 +172,10 @@ def gerar(fab, sl, versao=None, destino=None, executar_exemplo=True):
     d = fab.detalhe(sl); m = d["motor"]
     if versao is None:  # versão em uso sem código (só ficha)? documenta a versão mais nova que tem código de verdade
         _, pa = fab.versao_pasta(sl)
-        if not (os.path.exists(os.path.join(pa, "motor.py")) or os.path.isdir(os.path.join(pa, "fonte"))):
+        if not (C.arquivo_motor(pa) or os.path.isdir(os.path.join(pa, "fonte"))):
             for v in reversed(d["versoes"]):
                 _, pv_ = fab.versao_pasta(sl, v["versao"])
-                if os.path.exists(os.path.join(pv_, "motor.py")) or os.path.isdir(os.path.join(pv_, "fonte")): versao = v["versao"]; break
+                if C.arquivo_motor(pv_) or os.path.isdir(os.path.join(pv_, "fonte")): versao = v["versao"]; break
     versao, pasta = fab.versao_pasta(sl, versao); c = C.ler(pasta)
     imp = [k for k in d.get("codigo_importado", []) if k["versao"] == versao]
     doc = Doc(); hoje = time.strftime("%d/%m/%Y %H:%M")
@@ -195,7 +195,7 @@ def gerar(fab, sl, versao=None, destino=None, executar_exemplo=True):
     ident = [("Nome", m["nome"]), ("Identificador (slug)", sl), ("Versão documentada", versao), ("Versão em uso", m.get("versao_ativa") or "nenhuma ativa"),
              ("Categoria / conceito", m.get("categoria")), ("Origem", {"extraido": "extraído de um programa", "codigo_importado": "código real importado", "registrado": "registro (ficha)", "automatico": "criado no modo automático", "fundido": "fusão de motores"}.get(c.get("origem"), c.get("origem") or m.get("origem"))),
              ("Programa de origem", c.get("programa") or m.get("programa") or "—"), ("Fonte", c.get("fonte") or c.get("arquivo_original") or "—"), ("Linguagem", c.get("linguagem") or ("Python" if d["codigo"] else "—")),
-             ("Executável na fábrica", "sim (tem motor.py)" if os.path.exists(os.path.join(pasta, "motor.py")) else "não (só fonte/registro)"),
+             ("Executável na fábrica", f"sim (tem {os.path.basename(C.arquivo_motor(pasta))})" if C.arquivo_motor(pasta) else "não (só fonte/registro)"),
              ("Impressão digital do arquivo (SHA-1)", c.get("hash_fonte") or "—"), ("Licença", c.get("licenca") or "própria do autor"), ("Pasta na fábrica", os.path.relpath(pasta, fab.raiz).replace("\\", "/"))]
     doc.tabela([[a, b] for a, b in ident], ["Campo", "Valor"], [3000, 6360])
     # 2 objetivo
@@ -203,6 +203,9 @@ def gerar(fab, sl, versao=None, destino=None, executar_exemplo=True):
     doc.p(c.get("objetivo") or m.get("descricao") or c.get("descricao") or "Sem descrição registrada.")
     if c.get("descricao") and c.get("descricao") != (c.get("objetivo") or m.get("descricao")): doc.p(c["descricao"])
     if c.get("nota"): doc.p(doc._run("Observação: ", b=True), doc._run(c["nota"]))
+    if c.get("como_funciona"): doc.h("Como funciona", 2); doc.p(c["como_funciona"])
+    if c.get("como_ligar"): doc.h("Como ligar num programa", 2); doc.p(c["como_ligar"])
+    if c.get("serve_pra"): doc.p(doc._run("Serve para: ", b=True), doc._run(", ".join(c["serve_pra"]) + "."))
     # 3 funcionalidades
     doc.h("3. Funcionalidades")
     caps = c.get("capacidades") or []
@@ -235,7 +238,7 @@ def gerar(fab, sl, versao=None, destino=None, executar_exemplo=True):
     doc.h("5. Referência técnica das funções")
     arqs = []
     fonte = os.path.join(pasta, "fonte")
-    if os.path.exists(os.path.join(pasta, "motor.py")): arqs.append(os.path.join(pasta, "motor.py"))
+    if C.arquivo_motor(pasta): arqs.append(C.arquivo_motor(pasta))
     for r, ds, fs in os.walk(fonte):
         ds[:] = sorted(x for x in ds if x not in ("tests", "test", "testes", "__pycache__", "node_modules"))
         for f in sorted(fs):
@@ -270,7 +273,7 @@ def gerar(fab, sl, versao=None, destino=None, executar_exemplo=True):
     ent_ex, saida_ex, autoral = exemplo_entrada(c)
     doc.h("Entrada de exemplo", 2); doc.codigo(_json(ent_ex), 40)
     executou = None
-    pode = os.path.exists(os.path.join(pasta, "motor.py")) and (autoral or c.get("origem") not in ("extraido", "codigo_importado"))
+    pode = bool(C.arquivo_motor(pasta)) and (autoral or c.get("origem") not in ("extraido", "codigo_importado"))
     if executar_exemplo and pode:
         r = C.rodar(pasta, [{"entrada": ent_ex, "parametros": C.parametros_padrao(c)}], limite_s=20)
         if r.get("resultados"): executou = r["resultados"][0]
@@ -282,7 +285,7 @@ def gerar(fab, sl, versao=None, destino=None, executar_exemplo=True):
     elif saida_ex is not None:
         doc.p(doc._run("Saída esperada (exemplo do contrato):", i=True)); doc.codigo(_json(saida_ex), 60)
     else:
-        doc.p("Este motor não foi executado na geração do documento: " + ("ele não tem motor.py dentro da fábrica." if not os.path.exists(os.path.join(pasta, "motor.py")) else "é código extraído/importado e a fábrica só roda com exemplos de verdade, para não executar código de terceiros com dados inventados.") +
+        doc.p("Este motor não foi executado na geração do documento: " + ("ele não tem motor.py dentro da fábrica." if not C.arquivo_motor(pasta) else "é código extraído/importado e a fábrica só roda com exemplos de verdade, para não executar código de terceiros com dados inventados.") +
               " Para ativar: Bancada → Gerar adaptador → preencher um exemplo real → Provar.")
     doc.h("Passo a passo no Studio", 2)
     for i, s in enumerate(["Abra o MOTRIZ (ABRIR-MOTRIZ.bat) e procure o motor no Galpão.", "Na Bancada confira o contrato e os parâmetros.", "Rode o Banco de Provas; só versão aprovada pode ser ativada.",
@@ -334,7 +337,8 @@ print(resultado["resultados"][0]["saida"])''')
     doc.h("12. Limites e riscos conhecidos")
     riscos = []
     if c.get("origem") in ("extraido", "codigo_importado"): riscos.append("O contrato foi deduzido do código (nome e argumentos da função principal). Revise na Bancada antes de usar em produção.")
-    if not os.path.exists(os.path.join(pasta, "motor.py")): riscos.append("Não tem motor.py: a fábrica guarda o código, mas ainda não executa este motor.")
+    riscos += c.get("limites_honestos", [])
+    if not C.arquivo_motor(pasta): riscos.append("Não tem motor.py: a fábrica guarda o código, mas ainda não executa este motor.")
     if "alto" in str(c.get("acoplamento", "")): riscos.append("Acoplamento alto: o módulo depende de interface gráfica e pode não rodar isolado.")
     if c.get("linguagem") == "JavaScript": riscos.append("Módulo JavaScript: roda no navegador ou Node, não pelo executor Python da fábrica.")
     if not pv or not any(p["aprovado"] for p in pv): riscos.append("Ainda sem prova aprovada.")
@@ -343,7 +347,7 @@ print(resultado["resultados"][0]["saida"])''')
     for x in riscos or ["Nenhum risco extra além dos limites do contrato."]: doc.b(x)
     # 13 código
     if d["codigo"] and len(d["codigo"].splitlines()) <= 220:
-        doc.h("13. Código do motor (motor.py)"); doc.codigo(d["codigo"], 220)
+        doc.h(f"13. Código do motor ({os.path.basename(C.arquivo_motor(pasta) or 'motor.py')})"); doc.codigo(d["codigo"], 220)
     destino = destino or os.path.join(fab.dir_dados, "exportados", "documentos", f"{sl}-{versao}.docx")
     doc.salvar(destino, f"{m['nome']} — documento técnico", f"MOTRIZ · {m['nome']} v{versao}")
     fab.b.log(sl, f"documento técnico Word gerado (v{versao})")

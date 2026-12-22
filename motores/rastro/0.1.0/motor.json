@@ -1,0 +1,563 @@
+{
+  "nome": "RASTRO",
+  "versao": "0.1.0",
+  "categoria": "movimento",
+  "origem": "proprio",
+  "descricao": "Grava um efeito quadro a quadro e devolve a mesma animação com poucos pontos, só com transform e opacity, dentro da tolerância escolhida.",
+  "entradas": [
+    {
+      "nome": "quadros",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "lista de {t, x, y, escala, giro, opacidade}, com t em ms"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "keyframes",
+      "tipo": "lista",
+      "descricao": "pontos prontos para element.animate()"
+    },
+    {
+      "nome": "duracao_ms",
+      "tipo": "numero",
+      "descricao": "duração total"
+    },
+    {
+      "nome": "pontos",
+      "tipo": "inteiro",
+      "descricao": "pontos que ficaram"
+    },
+    {
+      "nome": "quadros_lidos",
+      "tipo": "inteiro",
+      "descricao": "quadros recebidos"
+    },
+    {
+      "nome": "erro_da_tolerancia",
+      "tipo": "numero",
+      "descricao": "maior desvio; 1 = no limite"
+    },
+    {
+      "nome": "ritmo",
+      "tipo": "texto",
+      "descricao": "easing a usar"
+    },
+    {
+      "nome": "css",
+      "tipo": "texto",
+      "descricao": "o mesmo em @keyframes"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "tolerancia_px",
+      "padrao": 0.5,
+      "faixa": [
+        0.05,
+        20
+      ],
+      "efeito": "desvio aceito na posição"
+    },
+    {
+      "nome": "tolerancia_graus",
+      "padrao": 0.5,
+      "faixa": [
+        0.05,
+        20
+      ],
+      "efeito": "desvio aceito no giro"
+    },
+    {
+      "nome": "tolerancia_opacidade",
+      "padrao": 0.01,
+      "faixa": [
+        0.001,
+        0.5
+      ],
+      "efeito": "desvio aceito na opacidade"
+    },
+    {
+      "nome": "tamanho_px",
+      "padrao": 100,
+      "faixa": [
+        1,
+        5000
+      ],
+      "efeito": "tamanho do objeto, para medir o erro da escala em px"
+    }
+  ],
+  "capacidades": [
+    "reduzir quadros",
+    "gerar keyframes",
+    "gerar CSS"
+  ],
+  "pais": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "quadros": [
+          {
+            "t": 0,
+            "x": 0
+          },
+          {
+            "t": 10,
+            "x": 2
+          },
+          {
+            "t": 20,
+            "x": 4
+          },
+          {
+            "t": 30,
+            "x": 6
+          },
+          {
+            "t": 40,
+            "x": 8
+          },
+          {
+            "t": 50,
+            "x": 10
+          },
+          {
+            "t": 60,
+            "x": 12
+          },
+          {
+            "t": 70,
+            "x": 14
+          },
+          {
+            "t": 80,
+            "x": 16
+          },
+          {
+            "t": 90,
+            "x": 18
+          },
+          {
+            "t": 100,
+            "x": 20
+          },
+          {
+            "t": 110,
+            "x": 22
+          },
+          {
+            "t": 120,
+            "x": 24
+          },
+          {
+            "t": 130,
+            "x": 26
+          },
+          {
+            "t": 140,
+            "x": 28
+          },
+          {
+            "t": 150,
+            "x": 30
+          },
+          {
+            "t": 160,
+            "x": 32
+          },
+          {
+            "t": 170,
+            "x": 34
+          },
+          {
+            "t": 180,
+            "x": 36
+          },
+          {
+            "t": 190,
+            "x": 38
+          },
+          {
+            "t": 200,
+            "x": 40
+          },
+          {
+            "t": 210,
+            "x": 42
+          },
+          {
+            "t": 220,
+            "x": 44
+          },
+          {
+            "t": 230,
+            "x": 46
+          },
+          {
+            "t": 240,
+            "x": 48
+          },
+          {
+            "t": 250,
+            "x": 50
+          },
+          {
+            "t": 260,
+            "x": 52
+          },
+          {
+            "t": 270,
+            "x": 54
+          },
+          {
+            "t": 280,
+            "x": 56
+          },
+          {
+            "t": 290,
+            "x": 58
+          },
+          {
+            "t": 300,
+            "x": 60
+          },
+          {
+            "t": 310,
+            "x": 62
+          },
+          {
+            "t": 320,
+            "x": 64
+          },
+          {
+            "t": 330,
+            "x": 66
+          },
+          {
+            "t": 340,
+            "x": 68
+          },
+          {
+            "t": 350,
+            "x": 70
+          },
+          {
+            "t": 360,
+            "x": 72
+          },
+          {
+            "t": 370,
+            "x": 74
+          },
+          {
+            "t": 380,
+            "x": 76
+          },
+          {
+            "t": 390,
+            "x": 78
+          },
+          {
+            "t": 400,
+            "x": 80
+          },
+          {
+            "t": 410,
+            "x": 82
+          },
+          {
+            "t": 420,
+            "x": 84
+          },
+          {
+            "t": 430,
+            "x": 86
+          },
+          {
+            "t": 440,
+            "x": 88
+          },
+          {
+            "t": 450,
+            "x": 90
+          },
+          {
+            "t": 460,
+            "x": 92
+          },
+          {
+            "t": 470,
+            "x": 94
+          },
+          {
+            "t": 480,
+            "x": 96
+          },
+          {
+            "t": 490,
+            "x": 98
+          },
+          {
+            "t": 500,
+            "x": 100
+          }
+        ]
+      },
+      "esperado": {
+        "pontos": 2,
+        "duracao_ms": 500.0,
+        "erro_da_tolerancia": 0.0
+      }
+    },
+    {
+      "entrada": {
+        "quadros": [
+          {
+            "t": 0,
+            "y": 0
+          },
+          {
+            "t": 10,
+            "y": 4
+          },
+          {
+            "t": 20,
+            "y": 8
+          },
+          {
+            "t": 30,
+            "y": 12
+          },
+          {
+            "t": 40,
+            "y": 16
+          },
+          {
+            "t": 50,
+            "y": 20
+          },
+          {
+            "t": 60,
+            "y": 24
+          },
+          {
+            "t": 70,
+            "y": 28
+          },
+          {
+            "t": 80,
+            "y": 32
+          },
+          {
+            "t": 90,
+            "y": 36
+          },
+          {
+            "t": 100,
+            "y": 40
+          },
+          {
+            "t": 110,
+            "y": 44
+          },
+          {
+            "t": 120,
+            "y": 48
+          },
+          {
+            "t": 130,
+            "y": 52
+          },
+          {
+            "t": 140,
+            "y": 56
+          },
+          {
+            "t": 150,
+            "y": 60
+          },
+          {
+            "t": 160,
+            "y": 64
+          },
+          {
+            "t": 170,
+            "y": 68
+          },
+          {
+            "t": 180,
+            "y": 72
+          },
+          {
+            "t": 190,
+            "y": 76
+          },
+          {
+            "t": 200,
+            "y": 80
+          },
+          {
+            "t": 210,
+            "y": 84
+          },
+          {
+            "t": 220,
+            "y": 88
+          },
+          {
+            "t": 230,
+            "y": 92
+          },
+          {
+            "t": 240,
+            "y": 96
+          },
+          {
+            "t": 250,
+            "y": 100
+          },
+          {
+            "t": 260,
+            "y": 96
+          },
+          {
+            "t": 270,
+            "y": 92
+          },
+          {
+            "t": 280,
+            "y": 88
+          },
+          {
+            "t": 290,
+            "y": 84
+          },
+          {
+            "t": 300,
+            "y": 80
+          },
+          {
+            "t": 310,
+            "y": 76
+          },
+          {
+            "t": 320,
+            "y": 72
+          },
+          {
+            "t": 330,
+            "y": 68
+          },
+          {
+            "t": 340,
+            "y": 64
+          },
+          {
+            "t": 350,
+            "y": 60
+          },
+          {
+            "t": 360,
+            "y": 56
+          },
+          {
+            "t": 370,
+            "y": 52
+          },
+          {
+            "t": 380,
+            "y": 48
+          },
+          {
+            "t": 390,
+            "y": 44
+          },
+          {
+            "t": 400,
+            "y": 40
+          },
+          {
+            "t": 410,
+            "y": 36
+          },
+          {
+            "t": 420,
+            "y": 32
+          },
+          {
+            "t": 430,
+            "y": 28
+          },
+          {
+            "t": 440,
+            "y": 24
+          },
+          {
+            "t": 450,
+            "y": 20
+          },
+          {
+            "t": 460,
+            "y": 16
+          },
+          {
+            "t": 470,
+            "y": 12
+          },
+          {
+            "t": 480,
+            "y": 8
+          },
+          {
+            "t": 490,
+            "y": 4
+          },
+          {
+            "t": 500,
+            "y": 0
+          }
+        ]
+      },
+      "esperado": {
+        "pontos": 3,
+        "keyframes": [
+          {
+            "offset": 0.0
+          },
+          {
+            "offset": 0.5
+          },
+          {
+            "offset": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "CIS",
+    "Nerael (Jogo das Esferas)",
+    "PLAYER",
+    "VID&A"
+  ],
+  "vem_de": "peça própria",
+  "licenca": "própria do autor",
+  "nota_versao": "motor novo da 0.4.0",
+  "embarcado": true,
+  "como_funciona": "Guarda o primeiro e o último quadro e traça uma linha entre eles. Onde o original mais se afasta da linha, põe um ponto, e repete até tudo ficar dentro da tolerância. O resultado usa só transform e opacity.",
+  "limites_honestos": [
+    "Movimento sem parar de mudar de direção precisa de muitos pontos.",
+    "Não grava cor, sombra nem forma.",
+    "Giro e escala precisam vir como número contínuo (359 para 361, não 359 para 1)."
+  ],
+  "como_ligar": "Gravar x, y, escala, giro e opacidade a cada requestAnimationFrame e tocar com element.animate()."
+}

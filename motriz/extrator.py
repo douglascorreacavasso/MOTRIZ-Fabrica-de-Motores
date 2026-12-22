@@ -8,6 +8,12 @@ PULAR = {"node_modules", ".git", "venv", ".venv", "site-packages", "MATERIAL_BAS
 UI = re.compile(r"^(tkinter|PyQt\d|PySide\d|customtkinter|flask|fastapi|kivy|pygame|webview|streamlit|gradio|wx)")
 DICA = re.compile(r"(motor|engine|nucleo|core|analis|calcul|gerador|gera|simul|otimiz|padr|grafo|modelo|rede|treino|aprend|predi|previs|detect|segment|classif|cerebro|memoria|regras|formula|receita|estrateg|risco|fisica)", re.I)
 MAX_BYTES = 400_000
+# código de terceiros e utilitários que não são motor do autor
+TERCEIROS = re.compile(r"(^|/)(numpy|scipy|sklearn|scikit[-_]learn|networkx|pandas|matplotlib|torch|torchvision|cv2|PIL|requests|jinja2|argparse|bootstrap|jquery|three|chart\.?js|d3|lodash|react|vue|site-packages|dist-packages|extensions?|chrome[-_]?extension|lib/python[\d.]*)(/|[.-](min\.)?(js|mjs|py)$|[-.]\d)", re.I)
+UTILITARIO = re.compile(r"^(DETECTAR|GERAR[-_ ]?ISS|LANCADOR|LANÇADOR)", re.I)
+def de_terceiro(rel):
+    """Caminho relativo ao programa que é biblioteca de fora, extensão de navegador ou script de instalação."""
+    rel = rel.replace("\\", "/"); return bool(TERCEIROS.search(rel) or UTILITARIO.match(rel.rsplit("/", 1)[-1]))
 def _py(fp):
     src = open(fp, encoding="utf-8", errors="ignore").read()
     try:
@@ -57,7 +63,9 @@ def varrer_programa(raiz, limite_s=90, max_arquivos=4000, ignorar=()):
             ext = f.rsplit(".", 1)[-1].lower()
             if ext not in ("py", "js", "mjs") or f.endswith(".min.js"): continue
             if time.time() - t0 > limite_s: cortado = f"tempo ({limite_s}s)"; break
-            fp = os.path.join(r, f); vistos += 1
+            fp = os.path.join(r, f)
+            if de_terceiro(os.path.relpath(fp, raiz)): continue
+            vistos += 1
             try:
                 if os.path.getsize(fp) > MAX_BYTES: continue
                 info = _py(fp) if ext == "py" else _js(fp)

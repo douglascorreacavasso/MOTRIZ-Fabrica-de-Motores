@@ -55,6 +55,54 @@ class TJanela(unittest.TestCase):
         from unittest import mock
         with mock.patch.object(S, "ja_no_ar", return_value=True), mock.patch.object(S, "_mostrar_aberta", return_value=True), mock.patch.object(J, "abrir") as ab:
             S.iniciar(tempfile.mkdtemp(), 1); ab.assert_not_called()
+class TEmbarcados(unittest.TestCase):
+    """Motores que vêm dentro do programa: aparecem em instalação nova e em atualização, sem apagar o que já existe."""
+    NOVOS = {"veredito", "kairos", "esfinge", "logos", "ariadne", "garimpo", "aprendiz", "metis", "proteu", "quimera", "metron", "janus", "vinco", "fiscal", "folha", "charneira", "fluido", "rastro", "cadencia", "dobras"}
+    def _pasta(self):
+        tmp = tempfile.mkdtemp(); shutil.copytree(os.path.join(RAIZ, "motores"), os.path.join(tmp, "motores")); os.makedirs(os.path.join(tmp, "dados"))
+        shutil.copy(os.path.join(RAIZ, "dados", "base_aprendida.json"), os.path.join(tmp, "dados")); return tmp
+    def test_nova_e_atualizacao(self):
+        tmp = self._pasta(); f = Fabrica(tmp, tmp); ms = {m["slug"]: m for m in f.motores()}; n = len(ms)
+        self.assertLessEqual(self.NOVOS, set(ms)); self.assertEqual({ms[s]["saude"] for s in self.NOVOS}, {"saudável"}); self.assertEqual({ms[s]["versao_ativa"] for s in self.NOVOS}, {"0.1.0"})
+        self.assertEqual(f.registrar_embarcados(), [])  # abrir de novo não duplica
+        # banco de quem já usava a versão antiga: tem os motores antigos, com escolhas próprias, e não tem os novos
+        for t in ("motores", "versoes", "provas"): f.b.x(f"DELETE FROM {t} WHERE slug IN ({','.join('?' * len(self.NOVOS))})", tuple(self.NOVOS))
+        f.b.x("UPDATE motores SET descricao='mexi aqui' WHERE slug='eco'"); f2 = Fabrica(tmp, tmp); ms2 = {m["slug"]: m for m in f2.motores()}
+        self.assertEqual(len(ms2), n); self.assertLessEqual(self.NOVOS, set(ms2)); self.assertEqual(ms2["eco"]["descricao"], "mexi aqui")
+        d = f2.detalhe("dobras"); self.assertTrue(d["executavel"]); self.assertIn("export function executar", d["codigo"])
+class TJavaScript(unittest.TestCase):
+    """Motor JavaScript roda no Node com a guarda ligada."""
+    def setUp(self):
+        from motriz import contrato as C
+        if C._comando_js(RAIZ)[0] is None: self.skipTest(C._comando_js(RAIZ)[1])
+    def _roda(self, cod):
+        from motriz import contrato as C
+        d = tempfile.mkdtemp(); open(os.path.join(d, "motor.mjs"), "w", encoding="utf-8").write(cod); return C.rodar(d, [{"entrada": {"x": 4}}], 10), d
+    def test_roda_e_bloqueia(self):
+        self.assertEqual(self._roda("export const executar = e => ({ d: e.x * 2, t: 'ação' });")[0]["resultados"][0]["saida"], {"d": 8, "t": "ação"})
+        r, d = self._roda("import fs from 'node:fs'; import u from 'node:url'; export const executar = () => { fs.writeFileSync(new URL('x.txt', import.meta.url), 'x'); return {}; };")
+        self.assertFalse(r["resultados"][0]["ok"]); self.assertFalse(os.path.exists(os.path.join(d, "x.txt")))
+        self.assertIn("bloqueado", self._roda("export const executar = async () => { await fetch('http://127.0.0.1:1'); return {}; };")[0]["resultados"][0]["erro"])
+        for m in ("net", "node:https", "child_process", "worker_threads"): self.assertIn("bloqueado", self._roda(f"import * as m from '{m}'; export const executar = () => ({{}});")[0]["erro_carga"])
+class TRegrasDaProva(unittest.TestCase):
+    def test_nota_vazia_e_100(self):
+        from motriz import provas as P
+        self.assertEqual((P.nota({}, {}), P.nota({"a": 1}, {}), P.nota({"r": {}}, {"r": {}})), (1.0, 0.0, 1.0))
+        d = tempfile.mkdtemp(); open(os.path.join(d, "motor.py"), "w").write("def executar(e, p=None):\n    if not isinstance(e.get('x'), int): return {'erro': 'x'}\n    return {'y': e['x']}\n")
+        ex = [{"entrada": {"x": i}, "esperado": {"y": i}} for i in range(11)] + [{"entrada": {"x": 11}, "esperado": {"y": "errado"}}]
+        json.dump({"nome": "T", "versao": "0.1.0", "categoria": "geral", "descricao": "d", "entradas": [{"nome": "x", "tipo": "inteiro"}], "saidas": [{"nome": "y"}], "exemplos": ex}, open(os.path.join(d, "motor.json"), "w"))
+        self.assertFalse(P.rodar_provas(d)["aprovado"])  # 11 de 12 certos não basta para motor sem treino
+        json.dump(ex[:1], open(os.path.join(d, "dados_treino.json"), "w")); self.assertTrue(P.rodar_provas(d)["aprovado"])
+class TExtratorFiltros(unittest.TestCase):
+    def test_terceiros(self):
+        from motriz import extrator as X
+        for r in ("lib/numpy/core.py", "sklearn/tree.py", "js/bootstrap.min.js", "web/bootstrap.js", "chrome-extension/fundo.js", "argparse.py", "GERAR-ISS.py", "ferr/LANCADOR.py", "DETECTAR_tudo.py"): self.assertTrue(X.de_terceiro(r), r)
+        for r in ("motor_numeros.py", "src/engine3d.js", "nucleo/analise.py", "core/three_way_merge.py", "extensao_regras.py", "src/d3form.py"): self.assertFalse(X.de_terceiro(r), r)
+    def test_entradas_do_codigo(self):
+        from motriz import lote as L
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "tests")); open(os.path.join(d, "a.py"), "w").write("from m import f\nf([9], 1)\nf(x, 2)\n")
+        open(os.path.join(d, "tests", "test_m.py"), "w").write("assert m.f([1, 2], k=3) == 9\n")
+        self.assertEqual(L.entradas_do_codigo(d, "f", ["v", "k"]), [{"v": [1, 2], "k": 3}, {"v": [9], "k": 1}])
 if __name__ == "__main__": unittest.main()
 class TImportarCodigo(unittest.TestCase):
     """Código real de um motor registrado entra como versão CANDIDATA, com a suíte do autor rodada numa cópia; a versão ativa não muda."""

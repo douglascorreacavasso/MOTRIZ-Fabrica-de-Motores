@@ -1,0 +1,201 @@
+{
+  "nome": "APRENDIZ",
+  "versao": "0.1.0",
+  "categoria": "evolucao",
+  "origem": "fundido",
+  "descricao": "Vê exemplos de antes e depois, descobre o que cada ação exige e muda, e monta sozinho o passo a passo pra um objetivo novo.",
+  "entradas": [
+    {
+      "nome": "fatos",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "todos os fatos possíveis"
+    },
+    {
+      "nome": "exemplos",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "lista de {acao, antes, depois, deu_certo}"
+    },
+    {
+      "nome": "conferencia",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "exemplos guardados para testar o que aprendeu"
+    },
+    {
+      "nome": "atual",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "fatos verdadeiros agora"
+    },
+    {
+      "nome": "objetivo",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "fatos desejados"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "aprender_acoes",
+    "digest",
+    "nomes",
+    "replanejar"
+  ],
+  "pais": [
+    "mnemosmotor-de-ap-core",
+    "fabricade-receita-receitas-v31",
+    "fabricade-receita-receitas-v32"
+  ],
+  "pecas": [
+    "mnemosmotor-de-ap-core:digest",
+    "fabricade-receita-receitas-v31:aprender_acoes",
+    "fabricade-receita-receitas-v31:nomes",
+    "fabricade-receita-receitas-v32:replanejar"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "fatos": [
+          "papel",
+          "vinco",
+          "dobrado",
+          "colado",
+          "pintado"
+        ],
+        "exemplos": [
+          {
+            "acao": "vincar",
+            "antes": [
+              "papel"
+            ],
+            "depois": [
+              "papel",
+              "vinco"
+            ]
+          },
+          {
+            "acao": "vincar",
+            "antes": [
+              "papel",
+              "pintado"
+            ],
+            "depois": [
+              "papel",
+              "vinco",
+              "pintado"
+            ]
+          },
+          {
+            "acao": "vincar",
+            "antes": [],
+            "deu_certo": false
+          },
+          {
+            "acao": "dobrar",
+            "antes": [
+              "papel",
+              "vinco"
+            ],
+            "depois": [
+              "papel",
+              "vinco",
+              "dobrado"
+            ]
+          },
+          {
+            "acao": "dobrar",
+            "antes": [
+              "papel",
+              "vinco",
+              "pintado"
+            ],
+            "depois": [
+              "papel",
+              "vinco",
+              "dobrado",
+              "pintado"
+            ]
+          },
+          {
+            "acao": "colar",
+            "antes": [
+              "papel",
+              "vinco",
+              "dobrado"
+            ],
+            "depois": [
+              "papel",
+              "vinco",
+              "dobrado",
+              "colado"
+            ]
+          }
+        ],
+        "conferencia": [
+          {
+            "acao": "colar",
+            "antes": [
+              "papel",
+              "dobrado",
+              "pintado"
+            ],
+            "deu_certo": false
+          }
+        ],
+        "atual": [
+          "papel"
+        ],
+        "objetivo": [
+          "colado"
+        ]
+      },
+      "esperado": {
+        "aprendeu": [
+          "colar",
+          "dobrar",
+          "vincar"
+        ],
+        "contraexemplos": 0,
+        "passos": [
+          "vincar",
+          "dobrar",
+          "colar"
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "RIP",
+    "Artezão",
+    "ORIGAMI",
+    "ROBOFICINA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Compara o antes e o depois de cada demonstração. O que sempre esteve presente vira exigência e o que mudou vira efeito. Casos que deram errado e a lista de conferência derrubam regra falsa. Com as ações aprendidas, monta o caminho do estado atual ao objetivo.",
+  "limites_honestos": [
+    "Precisa de fatos escritos ('papel', 'vinco'); não aprende direto do vídeo.",
+    "Poucos exemplos geram exigências a mais.",
+    "Só monta passos com ações que viu."
+  ],
+  "como_ligar": "Registrar o estado antes e depois de cada ação do usuário."
+}

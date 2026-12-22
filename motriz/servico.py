@@ -24,6 +24,30 @@ class Fabrica:
         if not self.b.q("SELECT 1 FROM motores LIMIT 1"):
             if os.path.exists(base): self.importar_base(base)
             else: self._semear_motores()
+        self.registrar_embarcados()
+    def registrar_embarcados(self):
+        """Motores novos que vieram dentro do programa entram no banco sem apagar nada do que já existe. Quem atualiza o MOTRIZ
+        mantém o banco antigo, então a base aprendida não é lida de novo: é aqui que os motores da versão nova aparecem."""
+        tem = {(r["slug"], r["versao"]) for r in self.b.q("SELECT slug,versao FROM versoes")}; novos = []
+        for sl in sorted(os.listdir(self.dir_motores)):
+            d = os.path.join(self.dir_motores, sl)
+            if not os.path.isdir(d): continue
+            for v in sorted(os.listdir(d)):
+                pasta = os.path.join(d, v)
+                if (sl, v) in tem or not os.path.exists(os.path.join(pasta, "prova_de_fabrica.json")): continue
+                try:
+                    c = C.ler(pasta)
+                    with open(os.path.join(pasta, "prova_de_fabrica.json"), encoding="utf-8") as h: pr = json.load(h)
+                    ja = self.b.q("SELECT versao_ativa FROM motores WHERE slug=?", (sl,))
+                    self.registrar(sl, c, v, pasta, estado="candidata" if ja else "ativa")
+                    self.b.x("INSERT INTO provas(slug,versao,quando,resultado,aprovado) VALUES(?,?,?,?,?)", (sl, v, pr.get("quando", time.time()), json.dumps(pr, ensure_ascii=False), int(pr["aprovado"])))
+                    mm = self.b.no("motor", c["nome"], {"slug": sl}); self.b.liga(mm, self.b.no("conceito", c.get("categoria", "geral")), "é_do_conceito")
+                    for pai in c.get("pais", []):
+                        q = self.b.q("SELECT nome FROM motores WHERE slug=?", (pai,))
+                        if q: self.b.liga(mm, self.b.no("motor", q[0]["nome"]), "fundido_de")
+                    novos.append(sl)
+                except Exception: traceback.print_exc()
+        return novos
     def _salvar_cfg(self):
         json.dump(self.cfg, open(self.cfg_arq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # ------------------------------------------------------------- registro
@@ -82,7 +106,7 @@ class Fabrica:
             cons = self.b.q("SELECT COUNT(*) n FROM consumo WHERE slug=?", (m["slug"],))[0]["n"]
             treinando = any(t["slug"] == m["slug"] and t["estado"] == "rodando" and t["tipo"] == "treino" for t in self.trabalhos.values())
             vv = self.b.q("SELECT pasta FROM versoes WHERE slug=? AND versao=?", (m["slug"], m["versao_ativa"]))
-            exe = bool(vv) and os.path.exists(os.path.join(self.raiz, vv[0]["pasta"] or "", "motor.py"))
+            exe = bool(vv) and bool(C.arquivo_motor(os.path.join(self.raiz, vv[0]["pasta"] or "")))
             saude = "treinando" if treinando else ("sem prova" if not pr else ("saudável" if pr[0]["aprovado"] else "falhando"))
             if not exe: saude = "só registro"
             out.append({**{k: m[k] for k in ("slug", "nome", "categoria", "descricao", "origem", "versao_ativa", "programa")},
@@ -101,7 +125,7 @@ class Fabrica:
         c = C.ler(pasta); arquivos = []
         for r, ds, fs in os.walk(pasta):
             for f in fs: arquivos.append(os.path.relpath(os.path.join(r, f), pasta).replace("\\", "/"))
-        codigo = open(os.path.join(pasta, "motor.py"), encoding="utf-8").read() if os.path.exists(os.path.join(pasta, "motor.py")) else ""
+        arq = C.arquivo_motor(pasta); codigo = open(arq, encoding="utf-8").read() if arq else ""
         return {"motor": {k: m[k] for k in ("slug", "nome", "categoria", "descricao", "origem", "versao_ativa", "programa", "estado")} | {"icone": m["icone_svg"], "paleta": json.loads(m["paleta"] or "{}")},
                 "versao": versao, "contrato": c, "problemas": C.validar(c), "arquivos": sorted(arquivos), "codigo": codigo,
                 "versoes": self.b.q("SELECT versao,estado,nota,criado FROM versoes WHERE slug=? ORDER BY criado", (sl,)),
@@ -142,7 +166,7 @@ class Fabrica:
         return {"versao": self.nova_versao(sl, versao, m, "parâmetros ajustados na Bancada")}
     def salvar_codigo(self, sl, codigo):
         versao, _ = self.versao_pasta(sl)
-        def m(c, p): open(os.path.join(p, "motor.py"), "w", encoding="utf-8").write(codigo)
+        def m(c, p): open(C.arquivo_motor(p) or os.path.join(p, "motor.py"), "w", encoding="utf-8").write(codigo)
         return {"versao": self.nova_versao(sl, versao, m, "código editado na Bancada")}
     def ativar(self, sl, versao):
         pr = self.b.q("SELECT aprovado FROM provas WHERE slug=? AND versao=? ORDER BY id DESC LIMIT 1", (sl, versao))

@@ -227,6 +227,30 @@ def _valores_por_nome(nome):
     if re.search(r"(dict|config|cfg|params|opcoes|options|estado|state|obj|item)$", n): return [{"a": 1, "b": 2}]
     if re.search(r"(flag|ativo|enabled|bool|usar|use)$", n): return [True]
     return [3, 0.5, [3, 1, 4, 1, 5], "abc"]
+def entradas_do_codigo(raiz_prog, funcao, args, maximo=6, max_arquivos=1500):
+    """Entradas de verdade: chamadas a `funcao` com valores escritos no código, nos testes primeiro. Só lê, nunca executa."""
+    if not raiz_prog or not os.path.isdir(raiz_prog): return []
+    achados = []; vistos = 0; t0 = time.time()
+    for r, ds, fs in os.walk(raiz_prog):
+        ds[:] = [d for d in ds if not d.startswith((".", "bak", "_bak")) and d not in ("node_modules", "venv", "site-packages", "__pycache__", "dist", "build")]
+        for f in fs:
+            if not f.endswith(".py"): continue
+            vistos += 1
+            if vistos > max_arquivos or time.time() - t0 > 10: ds[:] = []; break
+            cam = os.path.join(r, f)
+            try:
+                if os.path.getsize(cam) > X.MAX_BYTES or X.de_terceiro(os.path.relpath(cam, raiz_prog)): continue
+                src = open(cam, encoding="utf-8", errors="ignore").read()
+                if funcao + "(" not in src: continue
+                with warnings.catch_warnings(): warnings.simplefilter("ignore"); t = ast.parse(src)
+            except (OSError, SyntaxError, ValueError): continue
+            teste = bool(re.search(r"(^|[\\/_])tests?([\\/_.]|$)|testes", os.path.relpath(cam, raiz_prog), re.I))
+            for n in ast.walk(t):
+                if not isinstance(n, ast.Call) or getattr(n.func, "id", getattr(n.func, "attr", None)) != funcao or len(n.args) > len(args) or any(k.arg not in args for k in n.keywords): continue
+                try: e = {a: ast.literal_eval(v) for a, v in zip(args, n.args)} | {k.arg: ast.literal_eval(k.value) for k in n.keywords}; json.dumps(e)
+                except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError): continue
+                if e and e not in [x for _, x in achados]: achados.append((not teste, json.loads(json.dumps(e))))
+    return [e for _, e in sorted(achados, key=lambda x: x[0])][:maximo]
 def gerar_entradas(c, info=None, maximo=10):
     """Combinações de entradas: primeiro as que o código indica, depois as pelo nome do argumento."""
     obrig = [e["nome"] for e in c.get("entradas", []) if e.get("obrigatorio", True)]
@@ -264,7 +288,10 @@ def _tentar(fab, c0, p0, nome_arq, saneia):
         info = inferir(fonte, c0["funcao_principal"])
         okA, msg = X.gerar_adaptador(t, guarda=True)
         if not okA: return {"etapa": "adaptador", "motivo": msg}
-        ents = gerar_entradas(c0, info)
+        prog = fab.b.q("SELECT caminho FROM programas WHERE nome=?", (c0.get("programa") or "",)); nomes = [e["nome"] for e in c0.get("entradas", [])]
+        obrig = {e["nome"] for e in c0.get("entradas", []) if e.get("obrigatorio", True)}
+        reais = [e for e in entradas_do_codigo(prog[0]["caminho"] if prog else None, c0["funcao_principal"], nomes) if obrig <= set(e)]
+        ents = reais + [e for e in gerar_entradas(c0, info) if e not in reais]
         res = C.rodar(t, [{"entrada": e, "parametros": {}} for e in ents], limite_s=25)
         if "erro_carga" in res: return {"etapa": "carga", "motivo": res["erro_carga"][-160:]}
         exs = []; erros = []
@@ -274,7 +301,7 @@ def _tentar(fab, c0, p0, nome_arq, saneia):
             elif isinstance(s, dict) and "erro" in s: erros.append(str(s["erro"])[:80])
         if not exs: return {"etapa": "sem_saida", "motivo": "nenhuma entrada produziu saída válida" + (f" (ex.: {erros[0]})" if erros else ""), "tentativas": len(ents), "tipos_lidos": {k: v.get("tipo") for k, v in info.items()}}
         arquivos = {os.path.relpath(os.path.join(fonte_dir, f), t).replace("\\", "/"): open(os.path.join(fonte_dir, f), "rb").read() for f in os.listdir(fonte_dir) if os.path.isfile(os.path.join(fonte_dir, f))}
-        return {"exs": exs, "info": info, "removidas": removidas, "vizinhos": vizinhos, "arquivos": arquivos}
+        return {"exs": exs, "entradas_reais": sum(e in reais for e in (x["entrada"] for x in exs)), "info": info, "removidas": removidas, "vizinhos": vizinhos, "arquivos": arquivos}
 def ativar_um(fab, sl, ativar=True, refazer=False):
     r = {"slug": sl}
     v0, p0 = fab.versao_pasta(sl); c0 = C.ler(p0)

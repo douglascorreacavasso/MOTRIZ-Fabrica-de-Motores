@@ -1,0 +1,246 @@
+{
+  "nome": "VEREDITO",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "fundido",
+  "descricao": "Recebe vários testes de uma vez e diz quais passam do acaso, já descontando quantos testes foram olhados. Diz também quantas tentativas faltam pra poder concluir.",
+  "entradas": [
+    {
+      "nome": "testes",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "lista de testes: {nome, n, acertos, acaso} ou {nome, a:[total,acertos], b:[total,acertos]}"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "nivel",
+      "padrao": 0.05,
+      "faixa": [
+        0.001,
+        0.2
+      ],
+      "efeito": "risco aceito de achado falso"
+    }
+  ],
+  "capacidades": [
+    "p_ajustado_bh",
+    "p_ao_menos_binomial",
+    "tentativas_para_ver_taxa",
+    "teste_ab"
+  ],
+  "pais": [
+    "laboratorioesoter-estatistica",
+    "marketronutil"
+  ],
+  "pecas": [
+    "laboratorioesoter-estatistica:p_ajustado_bh",
+    "laboratorioesoter-estatistica:p_ao_menos_binomial",
+    "laboratorioesoter-estatistica:tentativas_para_ver_taxa",
+    "marketronutil:teste_ab"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "testes": [
+          {
+            "nome": "forte",
+            "n": 200,
+            "acertos": 80,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido0",
+            "n": 200,
+            "acertos": 40,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido1",
+            "n": 200,
+            "acertos": 41,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido2",
+            "n": 200,
+            "acertos": 42,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido3",
+            "n": 200,
+            "acertos": 43,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido4",
+            "n": 200,
+            "acertos": 44,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido5",
+            "n": 200,
+            "acertos": 45,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido6",
+            "n": 200,
+            "acertos": 46,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido7",
+            "n": 200,
+            "acertos": 47,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido8",
+            "n": 200,
+            "acertos": 48,
+            "acaso": 0.2
+          },
+          {
+            "nome": "ruido9",
+            "n": 200,
+            "acertos": 49,
+            "acaso": 0.2
+          }
+        ]
+      },
+      "esperado": {
+        "aprovados": [
+          "forte"
+        ],
+        "olhados": 11
+      }
+    },
+    {
+      "entrada": {
+        "testes": [
+          {
+            "nome": "sorte",
+            "n": 25,
+            "acertos": 9,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r0",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r1",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r2",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r3",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r4",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r5",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r6",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r7",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          },
+          {
+            "nome": "r8",
+            "n": 25,
+            "acertos": 5,
+            "acaso": 0.2
+          }
+        ]
+      },
+      "esperado": {
+        "aprovados": []
+      }
+    },
+    {
+      "entrada": {
+        "testes": [
+          {
+            "nome": "botao",
+            "a": [
+              1000,
+              50
+            ],
+            "b": [
+              1000,
+              90
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "aprovados": [
+          "botao"
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "MRC",
+    "MRCF",
+    "Marketron",
+    "Tarô",
+    "VA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Cada teste vira uma probabilidade: contra o acaso, pela conta exata da binomial; A contra B, pela comparação de duas taxas. Depois todas passam juntas pela correção de Benjamini-Hochberg, que cobra mais de quem olhou muitos testes. Só recebe 'passa do acaso' quem continua abaixo do nível depois da correção e tem ganho positivo. Para teste contra o acaso, também calcula quantas tentativas seriam necessárias para confirmar a taxa vista.",
+  "limites_honestos": [
+    "A correção controla a proporção de achados falsos, não zera o risco.",
+    "Só vale se você mandar TODOS os testes que olhou, inclusive os que deram errado.",
+    "Passar do acaso no passado não garante o futuro."
+  ],
+  "como_ligar": "Mandar a lista inteira de hipóteses de uma rodada e mostrar só 'aprovados'."
+}

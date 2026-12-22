@@ -1,0 +1,14 @@
+// M12 - Verificador de camadas de dobra plana. Prova que um estado e' fisicamente possivel: nenhum papel passa por dentro de outro.
+// Regras de Justin/Bern-Hayes: num vinco ou numa emenda plana, nada que cubra aquela linha pode ficar ENTRE os dois lados.
+import { det2, ap2, lado, sobrepoem } from './m11-estados.js';
+export function conferirCamadas(P, s) {
+  const F = P.faces, I = F.map((_, i) => P.img(i, s)), pos = []; P.ordem[s].forEach((f, k) => pos[f] = k); const erros = [], entre = (c, a, b) => (pos[c]-pos[a])*(pos[c]-pos[b]) < 0;
+  const V = P.vizinhos.map(v => { const p = ap2(F[v.a].iso[s], v.p), q = ap2(F[v.a].iso[s], v.q), r = ap2(F[v.b].iso[s], v.p), t = ap2(F[v.b].iso[s], v.q), rasgo = Math.max(Math.hypot(p[0]-r[0], p[1]-r[1]), Math.hypot(q[0]-t[0], q[1]-t[1])); if (rasgo > 1e-9) erros.push(`rasgo ${rasgo.toExponential(1)} entre ${v.a} e ${v.b}`); return { ...v, p, q, dob: det2(F[v.a].iso[s])*det2(F[v.b].iso[s]) < 0 }; });
+  const ld = (i, p, q) => { let m = 0; for (const r of I[i]) { const d = lado(p, q, r); if (Math.abs(d) > Math.abs(m)) m = d; } return Math.sign(m); };
+  // face c cobrindo o interior da linha
+  for (const v of V) { const L = Math.hypot(v.q[0]-v.p[0], v.q[1]-v.p[1]); if (L < 1e-6) continue; const n = [-(v.q[1]-v.p[1])/L*1e-5, (v.q[0]-v.p[0])/L*1e-5], fita = [[v.p[0]-n[0], v.p[1]-n[1]], [v.q[0]-n[0], v.q[1]-n[1]], [v.q[0]+n[0], v.q[1]+n[1]], [v.p[0]+n[0], v.p[1]+n[1]]]; for (let c = 0; c < F.length; c++) { if (c === v.a || c === v.b || !entre(c, v.a, v.b)) continue; let a = false, b = false; for (const r of I[c]) { const d = lado(v.p, v.q, r)/L; if (d > 1e-7) a = true; if (d < -1e-7) b = true; } if (a && b && sobrepoem(I[c], fita, L*2e-5*1e-3)) erros.push(`face ${c} atravessa a linha ${v.a}|${v.b}`); } }
+  // duas linhas coincidentes
+  for (let x = 0; x < V.length; x++) for (let y = x+1; y < V.length; y++) { const u = V[x], w = V[y], L = Math.hypot(u.q[0]-u.p[0], u.q[1]-u.p[1]); if (L < 1e-6 || Math.abs(lado(u.p, u.q, w.p))/L > 1e-7 || Math.abs(lado(u.p, u.q, w.q))/L > 1e-7) continue; const pr = r => ((r[0]-u.p[0])*(u.q[0]-u.p[0])+(r[1]-u.p[1])*(u.q[1]-u.p[1]))/L, a = pr(w.p), b = pr(w.q); if (Math.min(L, Math.max(a, b))-Math.max(0, Math.min(a, b)) < 1e-6) continue; if (new Set([u.a, u.b, w.a, w.b]).size < 4) continue;
+    const S = i => ld(i, u.p, u.q); if (u.dob && w.dob) { if (S(u.a) === S(w.a) && entre(w.a, u.a, u.b) !== entre(w.b, u.a, u.b)) erros.push(`vincos cruzados ${u.a}|${u.b} x ${w.a}|${w.b}`); } else if (!u.dob && !w.dob) { const m = S(u.a) === S(w.a) ? [w.a, w.b] : [w.b, w.a]; if ((pos[m[0]]-pos[u.a])*(pos[m[1]]-pos[u.b]) < 0) erros.push(`emendas trocadas ${u.a}|${u.b} x ${w.a}|${w.b}`); } else { const d = u.dob ? u : w, l = u.dob ? w : u, c = S(l.a) === S(d.a) ? l.a : l.b; if (entre(c, d.a, d.b)) erros.push(`face ${c} dentro do vinco ${d.a}|${d.b}`); } }
+  return erros;
+}

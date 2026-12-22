@@ -1,0 +1,145 @@
+{
+  "nome": "MÉTRON",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "fundido",
+  "descricao": "Transforma número, texto ou grafo na mesma ficha de medidas, pra o MRC e o MRCF lerem tudo igual. Foto, som e 3D ainda não.",
+  "entradas": [
+    {
+      "nome": "tipo",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "numeros, texto ou grafo"
+    },
+    {
+      "nome": "dado",
+      "tipo": "qualquer",
+      "obrigatorio": true,
+      "descricao": "o conteúdo a medir"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "desvio_padrao",
+    "graph_profile",
+    "inclinacao",
+    "media",
+    "mediana",
+    "tf_idf",
+    "tokens"
+  ],
+  "pais": [
+    "marketronutil",
+    "fabricametacognic-fabrica"
+  ],
+  "pecas": [
+    "marketronutil:media",
+    "marketronutil:mediana",
+    "marketronutil:desvio_padrao",
+    "marketronutil:inclinacao",
+    "marketronutil:tokens",
+    "marketronutil:tf_idf",
+    "fabricametacognic-fabrica:graph_profile"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "tipo": "numeros",
+        "dado": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "esperado": {
+        "medidas": {
+          "media": 3.0,
+          "mediana": 3.0,
+          "inclinacao": 1.0,
+          "n": 5.0
+        }
+      }
+    },
+    {
+      "entrada": {
+        "tipo": "texto",
+        "dado": "casa azul casa verde"
+      },
+      "esperado": {
+        "medidas": {
+          "n": 4.0,
+          "vocabulario": 3.0,
+          "entropia": 1.5
+        }
+      }
+    },
+    {
+      "entrada": {
+        "tipo": "grafo",
+        "dado": {
+          "nodes": [
+            {
+              "id": "a"
+            },
+            {
+              "id": "b"
+            },
+            {
+              "id": "c"
+            }
+          ],
+          "edges": [
+            {
+              "source": "a",
+              "target": "b"
+            },
+            {
+              "source": "a",
+              "target": "z"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "medidas": {
+          "nos": 3.0,
+          "arestas": 2.0,
+          "arestas_orfas": 1.0
+        }
+      }
+    }
+  ],
+  "serve_pra": [
+    "MRC",
+    "MRCF",
+    "Fábrica de Regras"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Transforma número, texto ou grafo numa ficha com nomes fixos: média, mediana, inclinação, vocabulário, entropia, nós, arestas e outros. O mesmo leitor de padrões serve para os três.",
+  "limites_honestos": [
+    "Foto, som e 3D ainda não entram.",
+    "A ficha resume: não dá para voltar ao dado original.",
+    "Precisa do numpy."
+  ],
+  "como_ligar": "Passar tudo pelo MÉTRON antes de mandar ao MRC."
+}

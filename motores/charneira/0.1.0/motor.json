@@ -1,0 +1,194 @@
+{
+  "nome": "CHARNEIRA",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "proprio",
+  "descricao": "Contas de dobra para material com espessura: raio mínimo sem romper, material gasto na curva, número de cortes para dobrar chapa rígida e folga entre camadas.",
+  "entradas": [
+    {
+      "nome": "espessura_mm",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "espessura do material"
+    },
+    {
+      "nome": "angulo_graus",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "quanto dobrar"
+    },
+    {
+      "nome": "alongamento_max",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "quanto o material estica sem romper (0,02 = 2%)"
+    },
+    {
+      "nome": "raio_mm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "raio desejado; vazio usa o mínimo"
+    },
+    {
+      "nome": "camadas_dentro",
+      "tipo": "inteiro",
+      "obrigatorio": false,
+      "descricao": "camadas que ficam presas dentro da dobra"
+    },
+    {
+      "nome": "corte_mm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "largura do corte da serra ou do laser"
+    },
+    {
+      "nome": "fundo_mm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "profundidade do corte"
+    },
+    {
+      "nome": "raio_corte_mm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "raio da curva com cortes"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "raio_minimo_mm",
+      "tipo": "numero",
+      "descricao": "menor raio sem romper"
+    },
+    {
+      "nome": "raio_usado_mm",
+      "tipo": "numero",
+      "descricao": "raio da conta"
+    },
+    {
+      "nome": "alongamento",
+      "tipo": "numero",
+      "descricao": "quanto a face de fora estica"
+    },
+    {
+      "nome": "aguenta",
+      "tipo": "booleano",
+      "descricao": "se fica dentro do limite"
+    },
+    {
+      "nome": "material_na_curva_mm",
+      "tipo": "numero",
+      "descricao": "comprimento gasto na curva"
+    },
+    {
+      "nome": "folga_dobra_plana_mm",
+      "tipo": "numero",
+      "descricao": "espaço para as camadas de dentro"
+    },
+    {
+      "nome": "cortes",
+      "tipo": "objeto",
+      "descricao": "quantidade, ângulo por corte e distância"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "linha_neutra",
+      "padrao": 0.5,
+      "faixa": [
+        0.3,
+        0.5
+      ],
+      "efeito": "posição da linha que não estica nem encolhe (0,5 = no meio)"
+    },
+    {
+      "nome": "seguranca",
+      "padrao": 1.5,
+      "faixa": [
+        1,
+        5
+      ],
+      "efeito": "divide o alongamento da ficha do material"
+    }
+  ],
+  "capacidades": [
+    "raio mínimo",
+    "material na curva",
+    "cortes para dobrar chapa",
+    "folga entre camadas"
+  ],
+  "pais": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "espessura_mm": 2,
+        "angulo_graus": 90,
+        "alongamento_max": 0.15
+      },
+      "esperado": {
+        "raio_minimo_mm": 9.0,
+        "alongamento": 0.1,
+        "aguenta": true,
+        "material_na_curva_mm": 15.708
+      }
+    },
+    {
+      "entrada": {
+        "espessura_mm": 2,
+        "angulo_graus": 180,
+        "alongamento_max": 0.15,
+        "raio_mm": 1
+      },
+      "esperado": {
+        "aguenta": false,
+        "alongamento": 0.5,
+        "material_na_curva_mm": 6.2832
+      }
+    },
+    {
+      "entrada": {
+        "espessura_mm": 6,
+        "angulo_graus": 90,
+        "alongamento_max": 0.15,
+        "corte_mm": 2,
+        "fundo_mm": 5,
+        "raio_corte_mm": 60
+      },
+      "esperado": {
+        "cortes": {
+          "quantidade": 4,
+          "graus_por_corte": 22.6199,
+          "resta_mm": 1.0,
+          "distancia_entre_centros_mm": 23.5619,
+          "cabe": true
+        }
+      }
+    }
+  ],
+  "serve_pra": [
+    "Mesa 3D",
+    "ROBOFICINA",
+    "Artezão",
+    "ORIGAMI"
+  ],
+  "vem_de": "V5 (espessura para fabricação), contas reescritas em Python",
+  "licenca": "própria do autor",
+  "nota_versao": "motor novo da 0.4.0",
+  "embarcado": true,
+  "como_funciona": "Na dobra, a face de fora estica e a de dentro aperta. A conta parte da linha que não muda de tamanho e acha o menor raio em que a face de fora fica dentro do alongamento do material, já dividido pela segurança. Para chapa rígida, cada corte fecha um ângulo que depende da largura e da profundidade; a conta diz quantos cortes somam o ângulo pedido.",
+  "limites_honestos": [
+    "O alongamento máximo vem da ficha do material. O motor não traz valores prontos.",
+    "Não considera fibra, direção das camadas de impressão, temperatura nem cansaço por dobrar muitas vezes.",
+    "Faça uma peça de teste antes de produzir."
+  ],
+  "como_ligar": "Preencher espessura, ângulo e alongamento na tela da peça e usar 'material_na_curva_mm' no molde."
+}

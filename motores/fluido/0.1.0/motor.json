@@ -1,0 +1,133 @@
+{
+  "nome": "FLUIDO",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "origem": "proprio",
+  "descricao": "Lê o CSS e acha as animações que travam o aparelho. Explica o que trocar e, quando a troca é segura, já entrega o CSS convertido para animação leve.",
+  "entradas": [
+    {
+      "nome": "css",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "texto do CSS"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "pesadas",
+      "tipo": "inteiro",
+      "descricao": "animações que repintam ou recalculam"
+    },
+    {
+      "nome": "leves",
+      "tipo": "inteiro",
+      "descricao": "só transform e opacity"
+    },
+    {
+      "nome": "sem_parar_pesadas",
+      "tipo": "inteiro",
+      "descricao": "pesadas que nunca param"
+    },
+    {
+      "nome": "achados",
+      "tipo": "lista",
+      "descricao": "cada problema, onde está e o que fazer"
+    },
+    {
+      "nome": "css_novo",
+      "tipo": "texto",
+      "descricao": "CSS convertido"
+    },
+    {
+      "nome": "aviso",
+      "tipo": "texto",
+      "descricao": "o que o motor não vê"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "achar animação pesada",
+    "converter posição em translate",
+    "converter brilho em opacity"
+  ],
+  "pais": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "css": "@keyframes gira { to { transform: rotate(360deg); } } .a { animation: gira 1s infinite; }"
+      },
+      "esperado": {
+        "pesadas": 0,
+        "leves": 1,
+        "css_novo": ""
+      }
+    },
+    {
+      "entrada": {
+        "css": "@keyframes anda { from { left: 10px; } to { left: 110px; } } .a { position: absolute; left: 10px; animation: anda 1s; }"
+      },
+      "esperado": {
+        "pesadas": 1,
+        "sem_parar_pesadas": 0,
+        "css_novo": "@keyframes anda { 0% { transform: translate(0px, 0px); } 100% { transform: translate(100px, 0px); } }"
+      }
+    },
+    {
+      "entrada": {
+        "css": "@keyframes brilho { from { box-shadow: none; } 50% { box-shadow: 0 0 20px red; } to { box-shadow: none; } } .b { position: relative; animation: brilho 2s infinite; }"
+      },
+      "esperado": {
+        "pesadas": 1,
+        "leves": 0,
+        "sem_parar_pesadas": 1
+      }
+    },
+    {
+      "entrada": {
+        "css": "@keyframes borra { to { filter: blur(9px); } } .a { animation: borra 2s infinite; } .b { transition: all .2s; }"
+      },
+      "esperado": {
+        "pesadas": 1,
+        "css_novo": ""
+      }
+    },
+    {
+      "entrada": {
+        "css": "@keyframes matiz { to { filter: hue-rotate(360deg) brightness(1.2); } } .a { animation: matiz 3s infinite; }"
+      },
+      "esperado": {
+        "pesadas": 0,
+        "leves": 1,
+        "achados": []
+      }
+    }
+  ],
+  "serve_pra": [
+    "CIS",
+    "Nerael (Jogo das Esferas)",
+    "MYSITE",
+    "PLAYER",
+    "Neuróbica"
+  ],
+  "vem_de": "peça própria, nascida da medição do Jogo das Esferas",
+  "licenca": "própria do autor",
+  "nota_versao": "motor novo da 0.4.0",
+  "embarcado": true,
+  "como_funciona": "Separa as animações do CSS e olha o que cada uma muda. Transform, opacity e filtro de cor são baratos. Sombra e cor repintam. Desfoque animado não repinta, mas pesa na placa de vídeo. Tamanho e posição recalculam a página. Quando a troca é segura (posição em px, ou sombra que pulsa a partir de nenhuma), escreve o CSS novo. Quando não é, explica o que fazer.",
+  "limites_honestos": [
+    "Não vê canvas nem animação feita por JavaScript. No Jogo das Esferas a maior causa era o canvas, e quem mostra isso é o CADÊNCIA.",
+    "Os pesos foram conferidos no Chromium, que é a base do Edge e do WebView do Android. Outros navegadores podem diferir.",
+    "Lê o CSS, não a página: confira o convertido na tela.",
+    "No meio do pulso, o brilho convertido cresce um pouco diferente do original."
+  ],
+  "como_ligar": "Rodar sobre o CSS antes de gerar o APK."
+}

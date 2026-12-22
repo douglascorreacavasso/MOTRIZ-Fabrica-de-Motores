@@ -1,0 +1,207 @@
+{
+  "nome": "MÉTIS",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "fundido",
+  "descricao": "Faz o plano, executa em simulação, percebe a falha no meio, bloqueia o que quebrou e replaneja de onde parou.",
+  "entradas": [
+    {
+      "nome": "fatos",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "todos os fatos possíveis"
+    },
+    {
+      "nome": "atual",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "fatos verdadeiros agora"
+    },
+    {
+      "nome": "objetivo",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "fatos desejados"
+    },
+    {
+      "nome": "acoes",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "lista de {nome, requer, acrescenta, remove, custo}"
+    },
+    {
+      "nome": "falhas",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "ações que vão falhar na simulação"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "conformidade",
+    "digest",
+    "estado",
+    "grupos",
+    "nomes",
+    "obj",
+    "replanejar",
+    "universo"
+  ],
+  "pais": [
+    "mnemosmotor-de-ap-core",
+    "fabricade-receita-receitas-v31",
+    "fabricade-receita-receitas-v32"
+  ],
+  "pecas": [
+    "mnemosmotor-de-ap-core:digest",
+    "fabricade-receita-receitas-v31:conformidade",
+    "fabricade-receita-receitas-v31:obj",
+    "fabricade-receita-receitas-v31:nomes",
+    "fabricade-receita-receitas-v31:grupos",
+    "fabricade-receita-receitas-v31:universo",
+    "fabricade-receita-receitas-v31:estado",
+    "fabricade-receita-receitas-v32:replanejar"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "fatos": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        "atual": [],
+        "objetivo": [
+          "e"
+        ],
+        "falhas": [
+          "p3"
+        ],
+        "acoes": [
+          {
+            "nome": "p1",
+            "acrescenta": [
+              "a"
+            ]
+          },
+          {
+            "nome": "p2",
+            "requer": [
+              "a"
+            ],
+            "acrescenta": [
+              "b"
+            ]
+          },
+          {
+            "nome": "p3",
+            "requer": [
+              "b"
+            ],
+            "acrescenta": [
+              "c"
+            ]
+          },
+          {
+            "nome": "p3reserva",
+            "requer": [
+              "b"
+            ],
+            "acrescenta": [
+              "c"
+            ],
+            "custo": 5
+          },
+          {
+            "nome": "p4",
+            "requer": [
+              "c"
+            ],
+            "acrescenta": [
+              "d"
+            ]
+          },
+          {
+            "nome": "p5",
+            "requer": [
+              "d"
+            ],
+            "acrescenta": [
+              "e"
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "cumpriu": true,
+        "feito": [
+          "p1",
+          "p2",
+          "p3reserva",
+          "p4",
+          "p5"
+        ],
+        "replanejou": 1,
+        "desvio_do_plano": 1
+      }
+    },
+    {
+      "entrada": {
+        "fatos": [
+          "a"
+        ],
+        "atual": [],
+        "objetivo": [
+          "a"
+        ],
+        "falhas": [
+          "p1"
+        ],
+        "acoes": [
+          {
+            "nome": "p1",
+            "acrescenta": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "cumpriu": false,
+        "replanejou": 1
+      }
+    }
+  ],
+  "serve_pra": [
+    "BIM",
+    "RIP Studio",
+    "ROBOFICINA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Faz o plano, executa em simulação passo a passo e, quando um passo falha, bloqueia esse passo e refaz o plano de onde parou. No fim, mede quanto o caminho feito se afastou do plano original.",
+  "limites_honestos": [
+    "Executa em simulação: quem faz a ação de verdade é o programa.",
+    "As falhas são informadas na entrada."
+  ],
+  "como_ligar": "Usar as ações reais do programa como 'acoes' e devolver o que falhou."
+}

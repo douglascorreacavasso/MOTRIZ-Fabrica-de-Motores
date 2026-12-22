@@ -1,0 +1,136 @@
+{
+  "nome": "ESFINGE",
+  "versao": "0.1.0",
+  "categoria": "ciencia",
+  "origem": "fundido",
+  "descricao": "Ajusta várias fórmulas concorrentes aos dados e escolhe o próximo ponto a testar: aquele onde elas mais discordam.",
+  "entradas": [
+    {
+      "nome": "x",
+      "tipo": "lista_numeros",
+      "obrigatorio": true,
+      "descricao": "valores já testados"
+    },
+    {
+      "nome": "y",
+      "tipo": "lista_numeros",
+      "obrigatorio": true,
+      "descricao": "resultado de cada x"
+    },
+    {
+      "nome": "candidatos",
+      "tipo": "lista_numeros",
+      "obrigatorio": true,
+      "descricao": "valores de x que ainda dá para testar"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "_fit",
+    "evaluate",
+    "metrics"
+  ],
+  "pais": [
+    "fabricade-formula-engine"
+  ],
+  "pecas": [
+    "fabricade-formula-engine:_fit",
+    "fabricade-formula-engine:evaluate",
+    "fabricade-formula-engine:metrics"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y": [
+          1,
+          3,
+          9,
+          19,
+          33,
+          51,
+          73,
+          99
+        ],
+        "candidatos": [
+          1.5,
+          3.5,
+          12
+        ]
+      },
+      "esperado": {
+        "melhor": "parabola",
+        "encaixe_exato": true
+      }
+    },
+    {
+      "entrada": {
+        "x": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "y": [
+          0,
+          0.19867,
+          0.38942,
+          0.56464,
+          0.71736,
+          0.84147
+        ],
+        "candidatos": [
+          0.5,
+          0.9,
+          3.0
+        ]
+      },
+      "esperado": {
+        "melhor": "seno",
+        "proximo_teste": 3.0
+      }
+    }
+  ],
+  "serve_pra": [
+    "CAIN",
+    "MRC",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Ajusta sete famílias de fórmula (reta, parábola, cúbica, seno, raiz, exponencial e inverso) aos dados. Fica com as que erram pouco e olha onde elas mais discordam entre os pontos que você ainda pode testar. Esse é o próximo teste, porque é o que mais separa as rivais.",
+  "limites_honestos": [
+    "Trabalha com uma variável só (x e y).",
+    "Se a lei verdadeira não estiver nas sete famílias, devolve a mais parecida.",
+    "Precisa do numpy."
+  ],
+  "como_ligar": "Mandar o que já mediu e a lista de medições possíveis; fazer a medição indicada e repetir."
+}

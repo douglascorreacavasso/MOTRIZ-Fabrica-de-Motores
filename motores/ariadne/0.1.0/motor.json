@@ -1,0 +1,145 @@
+{
+  "nome": "ARIADNE",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "fundido",
+  "descricao": "Pega uma peça pronta e volta até todas as fontes, apontando qual está sem licença ou com endereço ruim.",
+  "entradas": [
+    {
+      "nome": "peca",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "id da peça pronta"
+    },
+    {
+      "nome": "itens",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "lista de {id, url, licenca}"
+    },
+    {
+      "nome": "feito_de",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "pares [origem, resultado]"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "canonical_url",
+    "digest",
+    "grafo_receita",
+    "nomes",
+    "obj"
+  ],
+  "pais": [
+    "mnemosmotor-de-ap-core",
+    "fabricade-receita-receitas-v31",
+    "fabricade-receita-receitas-v32",
+    "pesquisadorde-mar-receitas"
+  ],
+  "pecas": [
+    "mnemosmotor-de-ap-core:digest",
+    "fabricade-receita-receitas-v31:obj",
+    "fabricade-receita-receitas-v31:nomes",
+    "fabricade-receita-receitas-v32:grafo_receita",
+    "pesquisadorde-mar-receitas:canonical_url"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "peca": "anuncio",
+        "itens": [
+          {
+            "id": "foto",
+            "url": "https://a.com/f.png?utm_source=x",
+            "licenca": "CC0"
+          },
+          {
+            "id": "copia",
+            "url": "https://a.com/f.png",
+            "licenca": "CC0"
+          },
+          {
+            "id": "dado",
+            "url": "https://b.com/d",
+            "licenca": ""
+          },
+          {
+            "id": "arte"
+          },
+          {
+            "id": "anuncio"
+          },
+          {
+            "id": "solto",
+            "url": "https://c.com"
+          }
+        ],
+        "feito_de": [
+          [
+            "foto",
+            "arte"
+          ],
+          [
+            "copia",
+            "arte"
+          ],
+          [
+            "arte",
+            "anuncio"
+          ],
+          [
+            "dado",
+            "anuncio"
+          ]
+        ]
+      },
+      "esperado": {
+        "fontes": {
+          "https://a.com/f.png": [
+            "copia",
+            "foto"
+          ],
+          "https://b.com/d": [
+            "dado"
+          ]
+        },
+        "problemas": [
+          "dado: sem licença"
+        ],
+        "pode_publicar": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "Atalaia",
+    "Pesquisador",
+    "Marketron"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Monta o grafo 'feito de', parte da peça pronta e volta até tudo que não tem origem. Endereços iguais com rastreadores diferentes viram um só. Cada fonte sem licença ou com endereço inválido entra em 'problemas'.",
+  "limites_honestos": [
+    "Confia na licença que foi digitada: não vai ao site conferir.",
+    "Só enxerga ligações que foram registradas."
+  ],
+  "como_ligar": "Registrar cada etapa ao criar a peça e consultar antes de publicar."
+}

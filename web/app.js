@@ -362,7 +362,7 @@ TELAS.config = async () => {
     $("#expmsg").innerHTML = `<span class="ok">● ${r.motores} motores · ${r.nos} nós · ${r.arestas} ligações · ${r.programas} programas</span><br>De fora (privados): ${r.deixados_de_fora.motores || 0} motores, ${r.deixados_de_fora.programas || 0} programas, ${r.deixados_de_fora.nos || 0} nós.`; };
   $("#salvar").onclick = async () => { const r = await api("config", { raizes: $("#rz").value, raizes_publicas: $("#rpub").value, max_por_programa: $("#mpp").value, limite_s: $("#lim").value, max_arquivos: $("#maq").value });
     $("#cfgmsg").innerHTML = r.faltando && r.faltando.length ? `<span class="er">⚠ não encontrei: ${esc(r.faltando.join(", "))}</span>` : `<span class="ok">● ${r.raizes.length} pasta(s) salvas.</span>`; toast("Salvo."); };
-  $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.2.0 · Douglas Corrêa Cavasso · local, sem rede, sem dependências além do Python.</div>
+  $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.4.0 · Douglas Corrêa Cavasso · local, sem rede, sem dependências além do Python.</div>
     <h3>Dicas</h3><div class="mu" style="line-height:1.7">A própria pasta do MOTRIZ é sempre pulada. Pastas de mídia, cache, lixeira e ambientes virtuais também. Arquivo igual em dois programas vira um motor só (o segundo programa fica ligado a ele no grafo).</div>`;
 };
 async function rodape() {

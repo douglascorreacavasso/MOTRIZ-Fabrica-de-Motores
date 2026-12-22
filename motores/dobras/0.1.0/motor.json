@@ -1,0 +1,155 @@
+{
+  "nome": "DOBRAS",
+  "versao": "0.1.0",
+  "categoria": "movimento",
+  "origem": "proprio",
+  "descricao": "O barco de papel (12 passos) e o tsuru (19 passos) com geometria exata: devolve as faces em 3D em qualquer instante de qualquer passo e confere se o papel se atravessou.",
+  "entradas": [
+    {
+      "nome": "modelo",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "barco ou tsuru"
+    },
+    {
+      "nome": "passo",
+      "tipo": "inteiro",
+      "obrigatorio": true,
+      "descricao": "de 1 a 12 no barco e de 1 a 19 no tsuru"
+    },
+    {
+      "nome": "progresso",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "0 = começo do passo, 1 = fim"
+    },
+    {
+      "nome": "espessura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "distância entre camadas, de 0 a 0,01 da folha"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "titulo",
+      "tipo": "texto",
+      "descricao": "nome do passo"
+    },
+    {
+      "nome": "texto",
+      "tipo": "texto",
+      "descricao": "explicação do passo"
+    },
+    {
+      "nome": "total_passos",
+      "tipo": "inteiro",
+      "descricao": "passos do modelo"
+    },
+    {
+      "nome": "total_faces",
+      "tipo": "inteiro",
+      "descricao": "faces do modelo"
+    },
+    {
+      "nome": "faces",
+      "tipo": "lista",
+      "descricao": "faces em 3D neste instante"
+    },
+    {
+      "nome": "aberta",
+      "tipo": "lista",
+      "descricao": "as mesmas faces na folha aberta"
+    },
+    {
+      "nome": "atravessando",
+      "tipo": "inteiro",
+      "descricao": "pares de faces que se cruzam"
+    },
+    {
+      "nome": "erros_de_camada",
+      "tipo": "inteiro",
+      "descricao": "erros na pilha; vazio no meio do movimento"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "M11 estados",
+    "M12 camadas",
+    "M13 dobras compostas",
+    "M15 juiz do movimento",
+    "M16 abertura da vela"
+  ],
+  "pais": [],
+  "linguagem": "JavaScript",
+  "dependencias": [
+    "Node.js 22.15 ou mais novo"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "modelo": "barco",
+        "passo": 1,
+        "progresso": 0
+      },
+      "esperado": {
+        "titulo": "Dobre a folha ao meio, de cima para baixo",
+        "total_passos": 12,
+        "atravessando": 0
+      }
+    },
+    {
+      "entrada": {
+        "modelo": "barco",
+        "passo": 12,
+        "progresso": 0.5
+      },
+      "esperado": {
+        "total_passos": 12,
+        "atravessando": 0
+      }
+    },
+    {
+      "entrada": {
+        "modelo": "barco",
+        "passo": 6
+      },
+      "esperado": {
+        "atravessando": 0,
+        "erros_de_camada": 0
+      }
+    },
+    {
+      "entrada": {
+        "modelo": "tsuru",
+        "passo": 19
+      },
+      "esperado": {
+        "total_passos": 19,
+        "atravessando": 0
+      }
+    }
+  ],
+  "serve_pra": [
+    "ORIGAMI",
+    "Neuróbica",
+    "PLAYER",
+    "CIS"
+  ],
+  "vem_de": "motores de dobra M11, M12, M13, M15 e M16, código original",
+  "licenca": "própria do autor",
+  "nota_versao": "motor novo da 0.4.0",
+  "embarcado": true,
+  "como_funciona": "Junta os motores M11 (estados), M12 (camadas), M13 (dobras compostas), M15 (juiz do movimento) e M16 (abertura da vela). Cada passo guarda para onde vai cada face. O motor calcula a posição das faces em qualquer instante e o juiz conta quantas se atravessam, dando a cada camada uma espessura mínima.",
+  "limites_honestos": [
+    "Precisa do Node.js 22.15 ou mais novo no PC. No site funciona direto.",
+    "Por enquanto só barco e tsuru.",
+    "Papel rígido entre os vincos: não mostra a folha curvando."
+  ],
+  "como_ligar": "Pedir o passo e o progresso e desenhar 'faces' em 3D."
+}

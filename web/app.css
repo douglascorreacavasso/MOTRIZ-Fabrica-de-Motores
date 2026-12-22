@@ -6,7 +6,7 @@
 .chip.hot{border-color:#ff8a3d;color:#ffb27a}.side{position:absolute;top:56px;left:0;bottom:30px;width:214px;background:#15110e;border-right:1px solid #2d221b;padding:12px 10px}
 .nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:#cdb8a6;margin-bottom:2px}.nav i{width:20px;text-align:center;font-style:normal;color:#ff9d5c}
 .nav.on{background:linear-gradient(90deg,#3a2213,#241912);color:#fff;border:1px solid #5a3218}.side .sep{height:1px;background:#2d221b;margin:10px 4px}
-.aula{position:absolute;bottom:12px;left:10px;right:10px;padding:10px;border-radius:10px;background:#1e1712;border:1px dashed #5a3a26;color:#d9bfa8;font-size:12px}
+.aula{margin-top:auto;flex:none;padding:10px;border-radius:10px;background:#1e1712;border:1px dashed #5a3a26;color:#d9bfa8;font-size:12px}
 .main{position:absolute;top:56px;left:214px;right:300px;bottom:30px;padding:18px 20px;overflow:auto}.insp{position:absolute;top:56px;right:0;width:300px;bottom:30px;overflow:auto;background:#15110e;border-left:1px solid #2d221b;padding:16px}
 .foot{position:absolute;bottom:0;left:0;right:0;height:30px;background:#0c0a08;border-top:1px solid #2d221b;display:flex;align-items:center;gap:22px;padding:0 16px;color:#a08670;font-size:11.5px}
 h1{font-size:21px;font-weight:700}h1 small{font-size:13px;color:#b89c86;font-weight:400;margin-left:8px}.sub{color:#b89c86;margin:4px 0 14px}
@@ -36,3 +36,6 @@ textarea{width:100%;resize:vertical}label{color:#b89c86;font-size:12px;display:b
 .chip2{display:inline-block;padding:4px 9px;border-radius:999px;background:#221a15;border:1px solid #43311f;margin:2px;cursor:pointer;font-size:12px}
 .chip2:hover{border-color:#ff8a3d}.sw{display:inline-block;width:46px;height:34px;border-radius:7px;border:1px solid #333;vertical-align:middle}
 pre.code{max-height:340px;overflow:auto}.grafo{width:100%;height:560px;background:#0d0b09;border:1px solid #2b211a;border-radius:10px}
+/* menu lateral em coluna: a caixa do Modo Aula fica depois dos botões e nunca por cima deles; janela baixa aperta e, se precisar, rola */
+.side{display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#5a3a26 transparent}.side .nav,.side .sep{flex:none}
+@media (max-height:800px){.side{padding:8px 10px}.nav{padding:6px 10px;margin-bottom:0}.side .sep{margin:5px 4px}.aula{padding:7px 9px;font-size:11.5px}}

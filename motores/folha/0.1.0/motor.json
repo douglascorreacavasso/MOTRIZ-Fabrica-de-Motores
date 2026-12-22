@@ -1,0 +1,161 @@
+{
+  "nome": "FOLHA",
+  "versao": "0.1.0",
+  "categoria": "movimento",
+  "origem": "proprio",
+  "descricao": "Vira a página dobrando de verdade: a folha curva sem esticar e sem entrar na mesa. Sai pronta para animação leve, só com transform.",
+  "entradas": [
+    {
+      "nome": "largura",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "largura da página em px"
+    },
+    {
+      "nome": "tiras",
+      "tipo": "inteiro",
+      "obrigatorio": true,
+      "descricao": "em quantas tiras dividir, de 1 a 60"
+    },
+    {
+      "nome": "quadros",
+      "tipo": "inteiro",
+      "obrigatorio": true,
+      "descricao": "quantos quadros gerar, de 2 a 240"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "quadros",
+      "tipo": "lista",
+      "descricao": "curva da página em cada quadro"
+    },
+    {
+      "nome": "tiras",
+      "tipo": "lista",
+      "descricao": "keyframes prontos de cada tira"
+    },
+    {
+      "nome": "largura_da_tira",
+      "tipo": "numero",
+      "descricao": "em px"
+    },
+    {
+      "nome": "ponto_mais_baixo",
+      "tipo": "numero",
+      "descricao": "zero = não entrou na mesa"
+    },
+    {
+      "nome": "erro_comprimento",
+      "tipo": "numero",
+      "descricao": "zero = não esticou"
+    },
+    {
+      "nome": "como_usar",
+      "tipo": "texto",
+      "descricao": "montagem no HTML"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "maciez",
+      "padrao": 0.6,
+      "faixa": [
+        0,
+        2
+      ],
+      "efeito": "0 = capa dura; maior = papel mais mole, a ponta sai mais tarde"
+    }
+  ],
+  "capacidades": [
+    "curva da página",
+    "keyframes de transform"
+  ],
+  "pais": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "largura": 10,
+        "tiras": 2,
+        "quadros": 2
+      },
+      "esperado": {
+        "quadros": [
+          {
+            "t": 0.0,
+            "curva": [
+              [
+                0,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                10,
+                0
+              ]
+            ]
+          },
+          {
+            "t": 1.0,
+            "curva": [
+              [
+                0,
+                0
+              ],
+              [
+                -5,
+                0
+              ],
+              [
+                -10,
+                0
+              ]
+            ]
+          }
+        ],
+        "ponto_mais_baixo": 0.0,
+        "erro_comprimento": 0.0
+      }
+    },
+    {
+      "entrada": {
+        "largura": 300,
+        "tiras": 12,
+        "quadros": 31
+      },
+      "esperado": {
+        "largura_da_tira": 25.0,
+        "ponto_mais_baixo": 0.0,
+        "erro_comprimento": 0.0
+      }
+    }
+  ],
+  "serve_pra": [
+    "CIS",
+    "ORIGAMI",
+    "Neuróbica",
+    "MYSITE"
+  ],
+  "vem_de": "M05 (movimento da dobra) aplicado a folha curva",
+  "licenca": "própria do autor",
+  "nota_versao": "motor novo da 0.4.0",
+  "embarcado": true,
+  "como_funciona": "A página é dividida em tiras rígidas do mesmo tamanho, ligadas uma na outra. O ângulo de cada tira vai de 0 a 180 graus, com atraso maior na ponta. Como as tiras não mudam de tamanho, a página não estica. Como o ângulo nunca passa de 180 graus, ela não entra na mesa.",
+  "limites_honestos": [
+    "A dobra corre paralela à lombada. Puxar pelo canto na diagonal não entra.",
+    "Sombra e verso da página ficam por conta do site."
+  ],
+  "como_ligar": "Criar uma div por tira, uma dentro da outra, e passar 'keyframes' para element.animate()."
+}

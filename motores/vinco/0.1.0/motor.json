@@ -1,0 +1,237 @@
+{
+  "nome": "VINCO",
+  "versao": "0.1.0",
+  "categoria": "movimento",
+  "origem": "proprio",
+  "descricao": "Dobra a folha por passos do tipo leva este ponto até aquele. Devolve as camadas, os vincos (monte ou vale) e o quadro 3D do meio da dobra, sem esticar o papel.",
+  "entradas": [
+    {
+      "nome": "folha",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "[largura, altura] ou os pontos da folha"
+    },
+    {
+      "nome": "passos",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "lista de {de:[x,y], para:[x,y]}"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "camadas",
+      "tipo": "lista",
+      "descricao": "pares [forma dobrada, mesma face na folha aberta], de baixo para cima"
+    },
+    {
+      "nome": "viradas",
+      "tipo": "lista",
+      "descricao": "se cada camada mostra o verso"
+    },
+    {
+      "nome": "total_camadas",
+      "tipo": "inteiro",
+      "descricao": "número de camadas"
+    },
+    {
+      "nome": "vincos",
+      "tipo": "lista",
+      "descricao": "linhas na folha aberta, com passo e tipo (vale ou monte)"
+    },
+    {
+      "nome": "tamanho",
+      "tipo": "lista_numeros",
+      "descricao": "largura e altura depois de dobrar"
+    },
+    {
+      "nome": "erro_area",
+      "tipo": "numero",
+      "descricao": "diferença de área; precisa ser zero"
+    },
+    {
+      "nome": "quadro",
+      "tipo": "lista",
+      "descricao": "faces em 3D no meio do último passo"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "progresso",
+      "padrao": 1.0,
+      "faixa": [
+        0,
+        1
+      ],
+      "efeito": "quanto do último passo já foi dobrado no quadro 3D"
+    }
+  ],
+  "capacidades": [
+    "vinco pelo ponto puxado",
+    "camadas",
+    "mapa de vincos",
+    "quadro 3D"
+  ],
+  "pais": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "folha": [
+          1,
+          1
+        ],
+        "passos": [
+          {
+            "de": [
+              0,
+              0
+            ],
+            "para": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "total_camadas": 2,
+        "viradas": [
+          false,
+          true
+        ],
+        "tamanho": [
+          1.0,
+          1.0
+        ],
+        "erro_area": 0.0,
+        "vincos": [
+          {
+            "passo": 1,
+            "linha": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "tipo": "vale"
+          }
+        ]
+      }
+    },
+    {
+      "entrada": {
+        "folha": [
+          4,
+          2
+        ],
+        "passos": [
+          {
+            "de": [
+              4,
+              0
+            ],
+            "para": [
+              0,
+              0
+            ]
+          },
+          {
+            "de": [
+              0,
+              2
+            ],
+            "para": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "total_camadas": 4,
+        "tamanho": [
+          2.0,
+          1.0
+        ],
+        "erro_area": 0.0
+      }
+    },
+    {
+      "entrada": {
+        "folha": [
+          8,
+          8
+        ],
+        "passos": [
+          {
+            "de": [
+              8,
+              0
+            ],
+            "para": [
+              0,
+              0
+            ]
+          },
+          {
+            "de": [
+              0,
+              8
+            ],
+            "para": [
+              0,
+              0
+            ]
+          },
+          {
+            "de": [
+              4,
+              0
+            ],
+            "para": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "total_camadas": 8,
+        "tamanho": [
+          2.0,
+          4.0
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "ORIGAMI",
+    "Artezão",
+    "XODÓ",
+    "PLAYER"
+  ],
+  "vem_de": "M05 (puxar o canto) e M11 (estados da dobra), regras reescritas em Python",
+  "licenca": "própria do autor",
+  "nota_versao": "motor novo da 0.4.0",
+  "embarcado": true,
+  "como_funciona": "Cada passo diz 'leve este ponto até aquele'. O vinco é a linha que fica à mesma distância dos dois pontos. As camadas que passam por cima da linha são cortadas ali e o lado que anda é espelhado, invertido e posto em cima da pilha. Como cada pedaço só é espelhado, o papel não estica. O quadro 3D gira esse lado em volta do vinco.",
+  "limites_honestos": [
+    "Dobra todas as camadas juntas. Dobra só de cima, reversa e pétala não entram.",
+    "A folha precisa ser convexa.",
+    "Não simula papel mole nem colisão durante o movimento."
+  ],
+  "como_ligar": "No clique, 'de' é o canto que a pessoa pegou e 'para' é onde ela soltou. Desenhar 'quadro' enquanto arrasta."
+}

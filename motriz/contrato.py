@@ -29,12 +29,29 @@ def gravar(pasta, c):
 def parametros_padrao(c):
     return {p["nome"]: p["padrao"] for p in c.get("parametros", [])}
 EXEC = os.path.join(os.path.dirname(__file__), "executor.py")
+EXEC_JS = os.path.join(os.path.dirname(__file__), "executor.mjs")
+def arquivo_motor(pasta):
+    """Arquivo executável do motor: motor.py (Python) ou motor.mjs (JavaScript, precisa do Node). None = só registro."""
+    return next((f for f in (os.path.join(pasta, n) for n in ("motor.py", "motor.mjs")) if os.path.exists(f)), None)
+def _comando_js(pasta):
+    """Node com a guarda ligada: só lê a pasta do motor; não grava, não abre processo. A rede é desligada no executor.mjs."""
+    import shutil
+    no = shutil.which("node")
+    if not no: return None, "este motor é JavaScript e o Node.js não está instalado neste PC (nodejs.org, versão 22.13 ou mais nova)"
+    v = subprocess.run([no, "--version"], capture_output=True, text=True, timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip()
+    n = tuple(int(x) for x in re.findall(r"\d+", v)[:2])
+    if n < (22, 13): return None, f"o Node.js deste PC é {v}; a guarda de segurança precisa da versão 22.13 ou mais nova"
+    ler_ = [f"--allow-fs-read={os.path.realpath(p)}" for p in (pasta, EXEC_JS)]
+    return [no, "--permission", *ler_, os.path.realpath(EXEC_JS), os.path.realpath(pasta)], None
 def rodar(pasta, lote, limite_s=20):
     """Executa um lote de chamadas num processo isolado (python -I) com tempo limite."""
-    if not os.path.exists(os.path.join(pasta, "motor.py")):
-        return {"erro_carga": "este motor não tem motor.py executável (só registro/fonte extraída)"}
+    arq = arquivo_motor(pasta)
+    if not arq: return {"erro_carga": "este motor não tem motor.py nem motor.mjs executável (só registro/fonte extraída)"}
     try:
-        cmd = [sys.executable, "--motriz-executor", pasta] if getattr(sys, "frozen", False) else [sys.executable, "-I", "-B", EXEC, pasta]
+        if arq.endswith(".mjs"):
+            cmd, falta = _comando_js(pasta)
+            if falta: return {"erro_carga": falta}
+        else: cmd = [sys.executable, "--motriz-executor", pasta] if getattr(sys, "frozen", False) else [sys.executable, "-I", "-B", EXEC, pasta]
         r = subprocess.run(cmd, input=json.dumps({"lote": lote}), creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                            capture_output=True, text=True, timeout=limite_s, encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired:

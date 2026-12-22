@@ -1,0 +1,124 @@
+{
+  "nome": "QUIMERA",
+  "versao": "0.1.0",
+  "categoria": "fisica",
+  "origem": "fundido",
+  "descricao": "Simula o braço levando a carga, calcula quanto a garra e o motor gastam por viagem e compara com o que foi medido de verdade.",
+  "entradas": [
+    {
+      "nome": "massa_kg",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "peso da carga"
+    },
+    {
+      "nome": "atrito",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "atrito entre garra e peça"
+    },
+    {
+      "nome": "tempo_real_s",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "tempo medido na máquina"
+    },
+    {
+      "nome": "desvio_real_m",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "desvio medido na máquina"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "capacidade_kg",
+      "padrao": 1.0,
+      "faixa": [
+        0.1,
+        50
+      ],
+      "efeito": "carga máxima do braço"
+    }
+  ],
+  "capacidades": [
+    "PECAS",
+    "Scenario",
+    "TERRENOS",
+    "dano_por_minuto",
+    "simulate"
+  ],
+  "pais": [
+    "praxismotor-de-ma-physics3d",
+    "xododesgaste-modelo"
+  ],
+  "pecas": [
+    "praxismotor-de-ma-physics3d:simulate",
+    "praxismotor-de-ma-physics3d:Scenario",
+    "xododesgaste-modelo:dano_por_minuto",
+    "xododesgaste-modelo:PECAS",
+    "xododesgaste-modelo:TERRENOS"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "massa_kg": 0.25,
+        "atrito": 0.6,
+        "tempo_real_s": 12.0
+      },
+      "esperado": {
+        "levou": true,
+        "troca_primeiro": "garra",
+        "precisa_calibrar": true
+      }
+    },
+    {
+      "entrada": {
+        "massa_kg": 0.25,
+        "atrito": 0.06
+      },
+      "esperado": {
+        "levou": false
+      }
+    },
+    {
+      "entrada": {
+        "massa_kg": 2.0,
+        "atrito": 0.6
+      },
+      "esperado": {
+        "levou": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "Mesa 3D"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Simula o braço levando a carga, com massa e atrito. Do tempo simulado e do esforço, calcula o desgaste de garra, motor e braço por viagem. Se você informar o tempo e o desvio reais, devolve o fator de correção.",
+  "limites_honestos": [
+    "Os números de desgaste vêm do modelo do XODÓ e não foram calibrados com peça real.",
+    "Uma viagem padrão, um tipo de braço.",
+    "Precisa do numpy."
+  ],
+  "como_ligar": "Medir uma viagem real, comparar e usar 'fator_tempo' para corrigir a simulação."
+}

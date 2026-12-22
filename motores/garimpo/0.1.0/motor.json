@@ -1,0 +1,102 @@
+{
+  "nome": "GARIMPO",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "fundido",
+  "descricao": "Lê o HTML de uma página, separa os vídeos, tira os endereços perigosos e ordena pelo que tem a ver com o alvo.",
+  "entradas": [
+    {
+      "nome": "html",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "HTML da página já baixada"
+    },
+    {
+      "nome": "url",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "endereço da página"
+    },
+    {
+      "nome": "alvo",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "palavras do que você procura"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "analisar_html",
+    "ip_sensivel",
+    "separar",
+    "tokens"
+  ],
+  "pais": [
+    "baixarvideos-detector",
+    "pesquisadorregras-rede",
+    "marketronutil"
+  ],
+  "pecas": [
+    "baixarvideos-detector:analisar_html",
+    "pesquisadorregras-rede:separar",
+    "pesquisadorregras-rede:ip_sensivel",
+    "marketronutil:tokens"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (só biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "html": "<html><title>Origami barco</title><video src='/v/barco-dobra.mp4'></video><p>outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa outra coisa </p><video src='https://x.com/propaganda.mp4'></video><video src='http://127.0.0.1/a.mp4'></video></html>",
+        "url": "https://site.com/p",
+        "alvo": "barco dobra"
+      },
+      "esperado": {
+        "titulo": "Origami barco",
+        "do_alvo": true,
+        "videos": [
+          {
+            "url": "https://site.com/v/barco-dobra.mp4",
+            "liga_com_alvo": 1.0
+          },
+          {
+            "url": "https://x.com/propaganda.mp4",
+            "liga_com_alvo": 0.0
+          }
+        ],
+        "barrados": [
+          "http://127.0.0.1/a.mp4"
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "Pesquisador",
+    "BAIXAR VIDEOS",
+    "Lente"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Frankenstein montado de peças reais",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Lê o HTML já baixado, junta os vídeos, descarta endereços de rede interna e dá nota pela presença das palavras do alvo no endereço e no texto em volta.",
+  "limites_honestos": [
+    "Não baixa a página nem o vídeo.",
+    "Vídeo montado por JavaScript depois do carregamento não aparece no HTML.",
+    "A nota compara palavras; não entende o conteúdo do vídeo."
+  ],
+  "como_ligar": "Baixar a página no programa e entregar o HTML ao motor."
+}
