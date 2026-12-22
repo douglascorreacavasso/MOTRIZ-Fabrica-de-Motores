@@ -1,0 +1,67 @@
+{
+  "nome": "NERAEL·JOGO-ESFERA-GERAR-CATALOGO",
+  "versao": "0.1.1",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "nerael-jogo-esferas",
+  "arquivo_original": "ferramentas/gerar_catalogo.py",
+  "linguagem": "Python",
+  "descricao": "Gera dados/catalogo.json a partir do catálogo REAL do Nerael (só lê; não altera nada do Nerael).\n\nFontes (pasta ARCH-NEURAL 3D-MNLS v3\\catalogo):\n  - NERAEL_CATALOGO_MESTRE_CONSOLIDADO_2026-09-29.json  -> taxonomia oficial de 30 níveis, 1.0",
+  "entradas": [
+    {
+      "nome": "t",
+      "tipo": "numero",
+      "obrigatorio": true
+    },
+    {
+      "nome": "n",
+      "tipo": "numero",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "sha",
+    "curto",
+    "bonito",
+    "proporcao",
+    "main"
+  ],
+  "funcao_principal": "curto",
+  "dependencias": [
+    "hashlib",
+    "json",
+    "openpyxl",
+    "os",
+    "re",
+    "sys"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [
+    {
+      "entrada": {
+        "t": 3,
+        "n": 3
+      },
+      "esperado": {
+        "resultado": "3"
+      }
+    }
+  ],
+  "nota_versao": "adaptador com guarda + exemplos de regressão gerados pela ativação em lote",
+  "exemplos_tipo": "regressão (caracterização automática do MOTRIZ: o que o código faz hoje, não prova de correção)",
+  "sandbox": true
+}

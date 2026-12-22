@@ -1,0 +1,65 @@
+{
+  "nome": "ORFEU·GITHUB-DETECTAR",
+  "versao": "0.1.1",
+  "categoria": "padroes",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "ferramentas_instalador\\detectar.py",
+  "linguagem": "Python",
+  "descricao": "Cria o instalador.json de um projeto olhando a própria pasta (só quando ainda não existe).\n\n  python detectar.py <pasta do projeto>\n\nRegras, na ordem:\n  1. Programa Python com tela: desktop.py, main.py, app.py, iniciar*.py, run_*.py, servid",
+  "entradas": [
+    {
+      "nome": "pasta",
+      "tipo": "texto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "slug",
+    "achar_versao",
+    "achar_icone",
+    "achar_entrada",
+    "detectar",
+    "main"
+  ],
+  "funcao_principal": "detectar",
+  "dependencias": [
+    "json",
+    "pathlib",
+    "re",
+    "sys",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [
+    {
+      "entrada": {
+        "pasta": "abc"
+      },
+      "esperado": {
+        "resultado": [
+          null,
+          "Não achei entrada Python nem index.html."
+        ]
+      }
+    }
+  ],
+  "hash_fonte": "03e1abebb74ff5026ae4bc94e70ed7c89c5456af",
+  "nota_versao": "adaptador com guarda + exemplos de regressão gerados pela ativação em lote",
+  "exemplos_tipo": "regressão (caracterização automática do MOTRIZ: o que o código faz hoje, não prova de correção)",
+  "sandbox": true
+}

@@ -1,0 +1,98 @@
+{
+  "nome": "PESQUISADOR·REGRAS-REDE",
+  "versao": "0.1.1",
+  "categoria": "classificacao",
+  "origem": "extraido",
+  "programa": "Pesquisador",
+  "arquivo_original": "V3_AMPLIACAO/regras_rede.py",
+  "linguagem": "Python",
+  "descricao": "Validações puras para a camada de transporte.",
+  "entradas": [
+    {
+      "nome": "url",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "prefixos",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "separar",
+    "host_ascii",
+    "origem",
+    "dispensa",
+    "alvo_http",
+    "ip_sensivel"
+  ],
+  "funcao_principal": "dispensa",
+  "dependencias": [
+    "ipaddress",
+    "re",
+    "urllib"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [
+    {
+      "entrada": {
+        "url": 3,
+        "prefixos": "Motor de teste do MOTRIZ com dez palavras e números 3 7 11."
+      },
+      "esperado": {
+        "resultado": false
+      }
+    },
+    {
+      "entrada": {
+        "url": 0.5,
+        "prefixos": "abc"
+      },
+      "esperado": {
+        "resultado": false
+      }
+    },
+    {
+      "entrada": {
+        "url": [
+          3,
+          1,
+          4,
+          1,
+          5
+        ],
+        "prefixos": "abc"
+      },
+      "esperado": {
+        "resultado": false
+      }
+    },
+    {
+      "entrada": {
+        "url": "abc",
+        "prefixos": "abc"
+      },
+      "esperado": {
+        "resultado": false
+      }
+    }
+  ],
+  "nota_versao": "adaptador com guarda + exemplos de regressão gerados pela ativação em lote",
+  "exemplos_tipo": "regressão (caracterização automática do MOTRIZ: o que o código faz hoje, não prova de correção)",
+  "sandbox": true
+}

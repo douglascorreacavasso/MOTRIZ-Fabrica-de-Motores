@@ -1,0 +1,64 @@
+{
+  "nome": "NERAEL·JOGO-ESFERA-GERAR-ICONES",
+  "versao": "0.1.1",
+  "categoria": "design",
+  "origem": "extraido",
+  "programa": "nerael-jogo-esferas",
+  "arquivo_original": "android-app\\gerar_icones.py",
+  "linguagem": "Python",
+  "descricao": "Gera o ícone do Jogo das Esferas (APK e web) — 21/12/2026.\n\nArte: recorte da tela de carregamento do NERAEL (img/portal_exato.webp) focado nas 3 esferas\nprimárias (amarela, azul, rosa) em volta da esfera roxa central, com a órbita — sobre u",
+  "entradas": [
+    {
+      "nome": "sz",
+      "tipo": "numero",
+      "obrigatorio": true
+    },
+    {
+      "nome": "redondo",
+      "tipo": "numero",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "arte",
+    "mascara",
+    "salvar",
+    "main"
+  ],
+  "funcao_principal": "mascara",
+  "dependencias": [
+    "PIL",
+    "math",
+    "os"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [
+    {
+      "entrada": {
+        "sz": 3,
+        "redondo": 3
+      },
+      "esperado": {
+        "resultado": "<PIL.Image.Image image mode=L size=3x3 at 0x223254D1A90>"
+      }
+    }
+  ],
+  "hash_fonte": "b196181bf5e6614e485c44d1569fb79ae1dfa784",
+  "nota_versao": "adaptador com guarda + exemplos de regressão gerados pela ativação em lote",
+  "exemplos_tipo": "regressão (caracterização automática do MOTRIZ: o que o código faz hoje, não prova de correção)",
+  "sandbox": true
+}

@@ -1,0 +1,77 @@
+{
+  "nome": "MARKETRON·UTIL",
+  "versao": "0.1.1",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "Marketron",
+  "arquivo_original": "marketron\\core\\util.py",
+  "linguagem": "Python",
+  "descricao": "Utilidades matemáticas e de texto usadas pelos motores.\n\nTudo em biblioteca padrão: nada de numpy, nada de modelo de linguagem.",
+  "entradas": [
+    {
+      "nome": "valores",
+      "tipo": "lista_numeros",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "normalizar",
+    "tokens",
+    "similaridade",
+    "slug",
+    "media",
+    "mediana",
+    "desvio_padrao",
+    "inclinacao",
+    "variacao_percentual",
+    "p_valor_bilateral",
+    "teste_ab",
+    "tf_idf",
+    "quebrar_texto",
+    "reais"
+  ],
+  "funcao_principal": "desvio_padrao",
+  "dependencias": [
+    "__future__",
+    "collections",
+    "math",
+    "re",
+    "typing",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 3.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [
+    {
+      "entrada": {
+        "valores": [
+          3,
+          1,
+          4,
+          1,
+          5
+        ]
+      },
+      "esperado": {
+        "resultado": 1.7888543819998317
+      }
+    }
+  ],
+  "hash_fonte": "c1662aa0377a8051ffe700fc659295f59c879013",
+  "nota_versao": "adaptador com guarda + exemplos de regressão gerados pela ativação em lote",
+  "exemplos_tipo": "regressão (caracterização automática do MOTRIZ: o que o código faz hoje, não prova de correção)",
+  "sandbox": true
+}

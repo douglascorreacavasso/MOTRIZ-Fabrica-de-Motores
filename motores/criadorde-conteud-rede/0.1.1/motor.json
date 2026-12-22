@@ -1,0 +1,94 @@
+{
+  "nome": "CRIADOR·DE-CONTEUD-REDE",
+  "versao": "0.1.1",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "Criador de Conteúdo de Marketing",
+  "arquivo_original": "app/rede.py",
+  "linguagem": "Python",
+  "descricao": "Grafo especializado V0.2: observação, avaliação e exportação local.\nInspirado nos nós/arestas ponderados do LAB Arch-Neural de Douglas Corrêa Cavasso.\nNão executa código aprendido e não afirma treinamento de rede profunda.",
+  "entradas": [
+    {
+      "nome": "x",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "agora",
+    "serial",
+    "digest",
+    "Rede"
+  ],
+  "funcao_principal": "serial",
+  "dependencias": [
+    "contextlib",
+    "datetime",
+    "hashlib",
+    "hmac",
+    "json",
+    "math",
+    "os",
+    "pathlib",
+    "sqlite3",
+    "uuid"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.0,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [
+    {
+      "entrada": {
+        "x": 3
+      },
+      "esperado": {
+        "resultado": "3"
+      }
+    },
+    {
+      "entrada": {
+        "x": 0.5
+      },
+      "esperado": {
+        "resultado": "0.5"
+      }
+    },
+    {
+      "entrada": {
+        "x": [
+          3,
+          1,
+          4,
+          1,
+          5
+        ]
+      },
+      "esperado": {
+        "resultado": "[3,1,4,1,5]"
+      }
+    },
+    {
+      "entrada": {
+        "x": "abc"
+      },
+      "esperado": {
+        "resultado": "\"abc\""
+      }
+    }
+  ],
+  "nota_versao": "adaptador com guarda + exemplos de regressão gerados pela ativação em lote",
+  "exemplos_tipo": "regressão (caracterização automática do MOTRIZ: o que o código faz hoje, não prova de correção)",
+  "sandbox": true
+}
