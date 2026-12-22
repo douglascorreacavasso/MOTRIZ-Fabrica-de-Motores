@@ -84,6 +84,25 @@ class TJavaScript(unittest.TestCase):
         self.assertFalse(r["resultados"][0]["ok"]); self.assertFalse(os.path.exists(os.path.join(d, "x.txt")))
         self.assertIn("bloqueado", self._roda("export const executar = async () => { await fetch('http://127.0.0.1:1'); return {}; };")[0]["resultados"][0]["erro"])
         for m in ("net", "node:https", "child_process", "worker_threads"): self.assertIn("bloqueado", self._roda(f"import * as m from '{m}'; export const executar = () => ({{}});")[0]["erro_carga"])
+class TFaltaNode(unittest.TestCase):
+    """Sem o Node, a prova do motor JavaScript não roda e não reprova: vale a última prova, e a tela diz o que falta."""
+    def test_sem_node(self):
+        from unittest import mock
+        tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados")); shutil.copytree(os.path.join(RAIZ, "motores", "dobras"), os.path.join(tmp, "motores", "dobras"))
+        shutil.copytree(os.path.join(RAIZ, "motores", "vinco"), os.path.join(tmp, "motores", "vinco")); shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
+        f = Fabrica(tmp, tmp); n = lambda: f.b.q("SELECT COUNT(*) n FROM provas WHERE slug='dobras'")[0]["n"]; antes = n()
+        def provar(sl):
+            j = f.provar(sl)["trabalho"]
+            while f.trabalhos[j]["estado"] == "rodando": time.sleep(0.05)
+            return f.trabalhos[j]["resultado"]
+        with mock.patch("shutil.which", return_value=None):
+            r = provar("dobras"); self.assertIn("Node.js não está instalado", r["nao_rodou"]); self.assertEqual(n(), antes)
+            ms = {m["slug"]: m for m in f.motores()}; self.assertEqual(ms["dobras"]["saude"], "saudável"); self.assertIn("Node.js", ms["dobras"]["falta"]); self.assertIsNone(ms["vinco"]["falta"])
+            self.assertIn("Node.js", f.detalhe("dobras")["falta"]); self.assertTrue(provar("vinco")["aprovado"])  # motor Python segue normal
+        # defeito de verdade continua reprovando
+        if C.falta_para_rodar(os.path.join(tmp, "motores", "dobras", "0.1.0")) is None:
+            open(os.path.join(tmp, "motores", "dobras", "0.1.0", "motor.mjs"), "w").write("export const executar = () => ({});"); self.assertFalse(provar("dobras")["aprovado"])
+            self.assertEqual({m["slug"]: m["saude"] for m in f.motores()}["dobras"], "falhando")
 class TRegrasDaProva(unittest.TestCase):
     def test_nota_vazia_e_100(self):
         from motriz import provas as P

@@ -149,4 +149,4 @@ A função escolhida para o adaptador é um **palpite** (nome de motor/análise,
 
 ## Testes
 
-`python -m unittest discover -s testes -v` roda 22 testes, entre eles: semente, provas, treino achando o limiar, modo automático, extração com adaptador, clone, fusão, bloqueio de versão sem prova, paleta, crescimento do grafo e importação de código real (candidata, suíte do autor, adaptador de pacote, versão ativa intacta).
+`python -m unittest discover -s testes -v` roda 23 testes, entre eles: semente, provas, treino achando o limiar, modo automático, extração com adaptador, clone, fusão, bloqueio de versão sem prova, paleta, crescimento do grafo e importação de código real (candidata, suíte do autor, adaptador de pacote, versão ativa intacta).

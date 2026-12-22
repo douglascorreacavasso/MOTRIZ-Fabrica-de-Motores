@@ -33,14 +33,26 @@ EXEC_JS = os.path.join(os.path.dirname(__file__), "executor.mjs")
 def arquivo_motor(pasta):
     """Arquivo executável do motor: motor.py (Python) ou motor.mjs (JavaScript, precisa do Node). None = só registro."""
     return next((f for f in (os.path.join(pasta, n) for n in ("motor.py", "motor.mjs")) if os.path.exists(f)), None)
-def _comando_js(pasta):
-    """Node com a guarda ligada: só lê a pasta do motor; não grava, não abre processo. A rede é desligada no executor.mjs."""
+_versao_node = {}
+def _node():
+    """(caminho do Node, None) quando ele serve para a guarda; senão (None, o que falta). Guarda a resposta por executável encontrado."""
     import shutil
     no = shutil.which("node")
-    if not no: return None, "este motor é JavaScript e o Node.js não está instalado neste PC (nodejs.org, versão 22.13 ou mais nova)"
-    v = subprocess.run([no, "--version"], capture_output=True, text=True, timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip()
-    n = tuple(int(x) for x in re.findall(r"\d+", v)[:2])
-    if n < (22, 13): return None, f"o Node.js deste PC é {v}; a guarda de segurança precisa da versão 22.13 ou mais nova"
+    if not no: return None, "este motor é JavaScript e o Node.js não está instalado neste PC (nodejs.org, versão 22.15 ou mais nova)"
+    chave = (no, os.path.getmtime(no))
+    if chave not in _versao_node:
+        try: _versao_node[chave] = subprocess.run([no, "--version"], capture_output=True, text=True, timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip()
+        except (OSError, subprocess.SubprocessError) as e: return None, f"o Node.js deste PC não respondeu ({type(e).__name__})"
+    v = _versao_node[chave]; n = tuple(int(x) for x in re.findall(r"\d+", v)[:2])
+    if n < (22, 15) or (23, 0) <= n < (23, 5): return None, f"o Node.js deste PC é {v or 'desconhecido'}; a guarda de segurança precisa da versão 22.15 ou mais nova (na linha 23, da 23.5)"
+    return no, None
+def falta_para_rodar(pasta):
+    """O que falta NESTE PC para o motor rodar (ex.: Node.js), ou None. Não é defeito do motor: não conta como prova reprovada."""
+    return _node()[1] if (arquivo_motor(pasta) or "").endswith(".mjs") else None
+def _comando_js(pasta):
+    """Node com a guarda ligada: só lê a pasta do motor; não grava, não abre processo. A rede é desligada no executor.mjs."""
+    no, falta = _node()
+    if falta: return None, falta
     ler_ = [f"--allow-fs-read={os.path.realpath(p)}" for p in (pasta, EXEC_JS)]
     return [no, "--permission", *ler_, os.path.realpath(EXEC_JS), os.path.realpath(pasta)], None
 def rodar(pasta, lote, limite_s=20):

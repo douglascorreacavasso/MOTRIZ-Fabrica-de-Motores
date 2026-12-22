@@ -110,7 +110,7 @@ class Fabrica:
             saude = "treinando" if treinando else ("sem prova" if not pr else ("saudável" if pr[0]["aprovado"] else "falhando"))
             if not exe: saude = "só registro"
             out.append({**{k: m[k] for k in ("slug", "nome", "categoria", "descricao", "origem", "versao_ativa", "programa")},
-                        "icone": m["icone_svg"], "paleta": json.loads(m["paleta"] or "{}"), "saude": saude, "consumidores": cons, "executavel": exe, "local": bool(vv) and str(vv[0]["pasta"] or "").startswith("motores_locais/")})
+                        "icone": m["icone_svg"], "paleta": json.loads(m["paleta"] or "{}"), "saude": saude, "falta": C.falta_para_rodar(os.path.join(self.raiz, vv[0]["pasta"] or "")) if exe else None, "consumidores": cons, "executavel": exe, "local": bool(vv) and str(vv[0]["pasta"] or "").startswith("motores_locais/")})
         return out
     def versao_pasta(self, sl, versao=None):
         if not versao: versao = self.b.q("SELECT versao_ativa FROM motores WHERE slug=?", (sl,))[0]["versao_ativa"]
@@ -133,7 +133,7 @@ class Fabrica:
                 "treinos": [dict(r, curva=json.loads(r["curva"] or "[]"), resultado=json.loads(r["resultado"] or "{}")) for r in self.b.q("SELECT * FROM treinos WHERE slug=? ORDER BY id DESC LIMIT 5", (sl,))],
                 "diario": self.b.q("SELECT quando,texto FROM diario WHERE slug=? ORDER BY id DESC LIMIT 15", (sl,)),
                 "consumidores": self.b.q("SELECT programa,versao FROM consumo WHERE slug=?", (sl,)),
-                "executavel": bool(codigo), "pode_adaptar": c.get("origem") in ("extraido", "codigo_importado") and not codigo and c.get("linguagem") == "Python" and bool(c.get("funcao_principal")),
+                "executavel": bool(codigo), "falta": C.falta_para_rodar(pasta), "pode_adaptar": c.get("origem") in ("extraido", "codigo_importado") and not codigo and c.get("linguagem") == "Python" and bool(c.get("funcao_principal")),
                 "codigo_importado": self._importados(sl)}
     def _importados(self, sl):
         out = []
@@ -205,6 +205,9 @@ class Fabrica:
     def provar(self, sl, versao=None):
         versao, pasta = self.versao_pasta(sl, versao)
         def fn(j):
+            falta = C.falta_para_rodar(pasta)
+            if falta:  # falta um programa neste PC: a última prova continua valendo
+                self.b.log(sl, f"provas da {versao} não rodaram: {falta}"); return {"nao_rodou": falta}
             r = P.rodar_provas(pasta); self.b.x("INSERT INTO provas(slug,versao,quando,resultado,aprovado) VALUES(?,?,?,?,?)", (sl, versao, time.time(), json.dumps(r, ensure_ascii=False), int(r["aprovado"])))
             self.b.log(sl, f"provas da {versao}: {'aprovada' if r['aprovado'] else 'reprovada'}")
             mm = self.b.no("motor", C.ler(pasta)["nome"]); self.b.liga(mm, self.b.no("evento", "prova aprovada" if r["aprovado"] else "prova reprovada"), "teve", 1)
