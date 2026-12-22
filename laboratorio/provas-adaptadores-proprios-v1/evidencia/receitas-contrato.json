@@ -1,0 +1,291 @@
+{
+  "categoria": "prova-adaptador",
+  "descricao": "Valida apenas a entrada sintética do adaptador; não homologa o produto.",
+  "entradas": [
+    {
+      "nome": "cenario",
+      "tipo": "objeto"
+    }
+  ],
+  "entrypoint": "receitas_v32.replanejar",
+  "exemplos": [
+    {
+      "entrada": {
+        "cenario": {
+          "acoes": [
+            {
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2,
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ]
+            },
+            {
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3,
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ]
+            },
+            {
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9,
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ]
+            }
+          ],
+          "atual": {
+            "conferido": false,
+            "feito": false,
+            "pronto": true
+          },
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "max_expansoes": 12,
+          "objetivo": {
+            "feito": true
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "custo": 5,
+          "estado": "plano_encontrado",
+          "passos": [
+            "conferir",
+            "acabar"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "cenario": {
+          "acoes": [
+            {
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2,
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ]
+            },
+            {
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3,
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ]
+            },
+            {
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9,
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ]
+            }
+          ],
+          "atual": {
+            "conferido": false,
+            "feito": false,
+            "pronto": true
+          },
+          "bloqueadas": [
+            "acabar"
+          ],
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "max_expansoes": 12,
+          "objetivo": {
+            "feito": true
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "custo": 9,
+          "estado": "plano_encontrado",
+          "passos": [
+            "atalho"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "cenario": {
+          "acoes": [
+            {
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2,
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ]
+            },
+            {
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3,
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ]
+            },
+            {
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9,
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ]
+            }
+          ],
+          "atual": {
+            "conferido": false,
+            "feito": false,
+            "pronto": true
+          },
+          "bloqueadas": [
+            "acabar",
+            "atalho"
+          ],
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "max_expansoes": 12,
+          "objetivo": {
+            "feito": true
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "custo": null,
+          "estado": "sem_plano_no_modelo",
+          "passos": null
+        }
+      }
+    },
+    {
+      "entrada": {
+        "cenario": {
+          "acoes": [
+            {
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2,
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ]
+            },
+            {
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3,
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ]
+            },
+            {
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9,
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ]
+            }
+          ],
+          "atual": {
+            "conferido": false,
+            "feito": false,
+            "pronto": true
+          },
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "max_expansoes": 0,
+          "objetivo": {
+            "feito": true
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "custo": null,
+          "estado": "busca_incompleta",
+          "passos": null
+        }
+      }
+    }
+  ],
+  "limites": {
+    "memoria_mb": 128,
+    "ms_por_chamada": 500,
+    "rede": false
+  },
+  "nome": "Piloto receitas",
+  "origem": "adaptacao-candidata",
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "erro",
+      "obrigatorio": false,
+      "tipo": "texto"
+    }
+  ],
+  "upstream": {
+    "commit": "7623bfaa9abfa37ceed9bf4019ea8cdf3ba078ef",
+    "repo": "F-brica-de-Receitas",
+    "sha256": {
+      "src/fabrica.py": "e308a7c86ccba3d489d02c5dca09ec651ea33c0e1c4f620bdd900c76404ff9f3",
+      "src/mrc.py": "e016ca5116dfc24a4fe328058577047995b610a55d482b01fa47a4d3c1162f82",
+      "src/receitas_aprendizado.py": "45d70c6ed7fd7fc15886d6ed858e7ecce80cb0c174e0b980ef9b9bddb3377e89",
+      "src/receitas_v31.py": "5ef278e21940576bdc4030a0a4eb40200be517527125f88699158ef4653e70ba",
+      "src/receitas_v32.py": "44d93695971688bc9f0024053b7989ec5548454a75830597d544dbed9cd92af5"
+    }
+  },
+  "versao": "0.1.0"
+}

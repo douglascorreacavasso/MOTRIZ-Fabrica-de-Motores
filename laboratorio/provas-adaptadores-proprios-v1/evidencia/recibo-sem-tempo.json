@@ -1,0 +1,459 @@
+{
+  "adaptadores": {
+    "argos": {
+      "adaptador": "lab/argos/0.1.0",
+      "banco_adicional_ok": true,
+      "banco_motriz": {
+        "aprovado": true,
+        "provas": [
+          {
+            "ok": true,
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 2 saídas"
+          },
+          {
+            "ok": true,
+            "prova": "Exemplos do contrato",
+            "volume": "3 casos"
+          },
+          {
+            "ok": true,
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "3 × 2"
+          },
+          {
+            "ok": true,
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos"
+          },
+          {
+            "ok": true,
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 500 ms · 128 MB"
+          },
+          {
+            "ok": true,
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300"
+          }
+        ]
+      },
+      "casos": [
+        {
+          "entrada_sha256": "aba02b4a5ec1d590c57b5bcbb5db7528c391d9c54711d17fe94ecfd2d0332ecb",
+          "estado": "valido_equivalente",
+          "id": "parede-semeada",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "estado": "failed",
+              "primeiro": 1,
+              "replay": [
+                "unexpected_transition",
+                "wall_penetration"
+              ]
+            }
+          }
+        },
+        {
+          "entrada_sha256": "e5e8abe827b45709534e65c1f236e6bfe5ffb391b9537c27de8be03789577775",
+          "estado": "valido_equivalente",
+          "id": "placar-semeado",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "estado": "failed",
+              "primeiro": 1,
+              "replay": [
+                "negative_score"
+              ]
+            }
+          }
+        },
+        {
+          "entrada_sha256": "3d2c3a20a9c93fb40dae7d4b035ddf1e55f3468bef8bbbd63521a195cd0bd83a",
+          "estado": "valido_equivalente",
+          "id": "limpo-orcamento-zero",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "estado": "inconclusive",
+              "primeiro": null,
+              "replay": []
+            }
+          }
+        },
+        {
+          "entrada_sha256": "e5042ef4fb1be17bea9a430ae2921b0e10f693e2888266b7d0e9da401e904ab9",
+          "estado": "rejeitado_com_explicacao",
+          "id": "variante-inexistente",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "adaptador",
+            "classe": "entrada_rejeitada",
+            "erro": "variante sintética não suportada"
+          }
+        },
+        {
+          "entrada_sha256": "5e5464070af00b6be2a32ededfe7d182f750504b21ba053d0e597537e4431f4b",
+          "estado": "rejeitado_com_explicacao",
+          "id": "orcamento-negativo",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "adaptador",
+            "classe": "entrada_rejeitada",
+            "erro": "semente e orçamento inteiro de 0 a 110 exigidos"
+          }
+        },
+        {
+          "entrada_sha256": "20424d798d6dd6d4a4482408769af2a59342c8a9cef175f94731be7cdca3d552",
+          "estado": "rejeitado_com_explicacao",
+          "id": "sem-inicio",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "upstream",
+            "classe": "entrada_rejeitada",
+            "erro": "Exatamente um S"
+          }
+        },
+        {
+          "entrada_sha256": "ed76049e357a535d400e23ae9dd70b9d0666c60f167bf62e105a452a74b3f8f0",
+          "estado": "rejeitado_com_explicacao",
+          "id": "grade-nao-retangular",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "upstream",
+            "classe": "entrada_rejeitada",
+            "erro": "Mundo não retangular ou caracteres inválidos"
+          }
+        }
+      ],
+      "escopo": "argos.adaptive.investigate",
+      "evidencia_sha256": "dad46ef67b9432e78392058b33a96907c9af47e8514d83c6a8881496bc968a6a",
+      "executor_motriz": "f2ac9790b64de4c32e5712169dcfe8aac0235d6f",
+      "fonte_arquivos": {
+        "argos/__init__.py": "75f8d0a0ffbee16eff92dcd34b43142f95500820df3d4a7d1951224a7e859f08",
+        "argos/adaptive.py": "36070065ec3d3efa24baa328529a54d6ef45835de401d25521cc5d0a0337cfde",
+        "argos/engine.py": "705b4f56eed6e72125e9918743cf60afb18b766d49bc0c623a47e9feba2814af",
+        "argos/world.py": "69e1af026ab3fe50fd2bfffe2444557170b69c59029c5bcd706ac740b5a8716c"
+      },
+      "fonte_commit": "31b4b7d887a62e1fca76e37792d44e144926ac46",
+      "implementacao": {
+        "motor.json": "8f7d5cb22c2225c3a27d13f66b78cae21b53a3ca46e8cbebe29d0e75c05006da",
+        "motor.py": "7a67aae18b71cc8f5547566b30b873020e33b3d7ffce6e0d3b55918947b84576",
+        "tipo.txt": "03983b1af0bd12639da3e9fe0bc8ae205d754f2690cdff6a8e0c800ec0fd5ef8"
+      },
+      "schema": "motriz.prova-adaptador/1",
+      "vinculo_catalogo_legado": "nao_verificado"
+    },
+    "origami": {
+      "adaptador": "lab/origami/0.1.0",
+      "banco_adicional_ok": true,
+      "banco_motriz": {
+        "aprovado": true,
+        "provas": [
+          {
+            "ok": true,
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 2 saídas"
+          },
+          {
+            "ok": true,
+            "prova": "Exemplos do contrato",
+            "volume": "3 casos"
+          },
+          {
+            "ok": true,
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "3 × 2"
+          },
+          {
+            "ok": true,
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos"
+          },
+          {
+            "ok": true,
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 500 ms · 128 MB"
+          },
+          {
+            "ok": true,
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300"
+          }
+        ]
+      },
+      "casos": [
+        {
+          "entrada_sha256": "4463f808e6a21d6a9edcf6267c65d3648917d390fd9aa93c7c77c451136c2cb1",
+          "estado": "valido_equivalente",
+          "id": "painel-unico",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "erros": [],
+              "pares": [],
+              "poligonos": 2
+            }
+          }
+        },
+        {
+          "entrada_sha256": "ae94f9c7e863db6e7cef0613c9269a88f0dd215a78f8cee562c2b774f8e24dcc",
+          "estado": "valido_equivalente",
+          "id": "painel-separado",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "erros": [],
+              "pares": [],
+              "poligonos": 4
+            }
+          }
+        },
+        {
+          "entrada_sha256": "e6f9263b0e867fdc384894e3dbe27e82c1fb11d747c63a36eb3b29a727ab86d3",
+          "estado": "valido_equivalente",
+          "id": "painel-cruza",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "erros": [],
+              "pares": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "poligonos": 4
+            }
+          }
+        },
+        {
+          "entrada_sha256": "4017adcbcce013089a6b6faa51a01d5213d8baad2e08cf1acb5a58f912b2f9b7",
+          "estado": "rejeitado_com_explicacao",
+          "id": "angulo-181",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "adaptador",
+            "classe": "entrada_rejeitada",
+            "erro": "ângulo numérico de 0 a 180 exigido"
+          }
+        },
+        {
+          "entrada_sha256": "b5d89e352118d8dc8e5ade284515829d5cca3315f6ae83a2e8231a7adeac9c37",
+          "estado": "rejeitado_com_explicacao",
+          "id": "angulo-texto",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "adaptador",
+            "classe": "entrada_rejeitada",
+            "erro": "ângulo numérico de 0 a 180 exigido"
+          }
+        },
+        {
+          "entrada_sha256": "623070a831a8aae57228cf3f22959cb5c959bbddc9a129245514d5e35c0fa62d",
+          "estado": "rejeitado_com_explicacao",
+          "id": "contorno-sem-area",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "upstream",
+            "classe": "entrada_rejeitada",
+            "erro": "contorno sem área material"
+          }
+        },
+        {
+          "entrada_sha256": "ce502c2eb3574e247ea42773158ebf61d0312908fd39dfad8164d8eff16099bb",
+          "estado": "rejeitado_com_explicacao",
+          "id": "id-repetido",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "upstream",
+            "classe": "entrada_rejeitada",
+            "erro": "identificador duplicado"
+          }
+        }
+      ],
+      "escopo": "popup180.poligonos3D / cruzamentos",
+      "evidencia_sha256": "38a2ba64f606dfe5596bad7681e6ea727d015c66b438416c177783dac091929d",
+      "executor_motriz": "f2ac9790b64de4c32e5712169dcfe8aac0235d6f",
+      "fonte_arquivos": {
+        "js/popup180.js": "6437a0c8001bc3bf9f239b7eafe6b53efeec01e5e3343e41ef34c1043bc0a548"
+      },
+      "fonte_commit": "e1252657c9a3e1ef83e77daaef6df2cab065c735",
+      "implementacao": {
+        "motor.json": "f054e01efc931e7c615b05831b9606474ca225e12a4781ddd92a9e70f6d8eda9",
+        "motor.py": "7a67aae18b71cc8f5547566b30b873020e33b3d7ffce6e0d3b55918947b84576",
+        "origami.cjs": "1bbb92f216133bdde769ab8cfaaca36c2d072458b3a8a549f1e118108a7dc422",
+        "tipo.txt": "54fb7f6e0735b34f6de7b9372d6da6c33b22050ae073d581e22e92b3c52cbd21"
+      },
+      "schema": "motriz.prova-adaptador/1",
+      "vinculo_catalogo_legado": "nao_verificado"
+    },
+    "receitas": {
+      "adaptador": "lab/receitas/0.1.0",
+      "banco_adicional_ok": true,
+      "banco_motriz": {
+        "aprovado": true,
+        "provas": [
+          {
+            "ok": true,
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 2 saídas"
+          },
+          {
+            "ok": true,
+            "prova": "Exemplos do contrato",
+            "volume": "4 casos"
+          },
+          {
+            "ok": true,
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "4 × 2"
+          },
+          {
+            "ok": true,
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos"
+          },
+          {
+            "ok": true,
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 500 ms · 128 MB"
+          },
+          {
+            "ok": true,
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300"
+          }
+        ]
+      },
+      "casos": [
+        {
+          "entrada_sha256": "e148205dad8da67085103a15b711c7bc3ebb7f44dac727514b9c0837a743e162",
+          "estado": "valido_equivalente",
+          "id": "custo-otimo",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "custo": 5,
+              "estado": "plano_encontrado",
+              "passos": [
+                "conferir",
+                "acabar"
+              ]
+            }
+          }
+        },
+        {
+          "entrada_sha256": "33c4887a9c1fe9232fb02bdd186551b40aecdfbb05e51bdbc412b222a0598230",
+          "estado": "valido_equivalente",
+          "id": "bloqueado-escolhe-outro",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "custo": 9,
+              "estado": "plano_encontrado",
+              "passos": [
+                "atalho"
+              ]
+            }
+          }
+        },
+        {
+          "entrada_sha256": "7b11c03ada90a968ac001a9d11a4cef691b86d2695a5a3f43975992267900fb5",
+          "estado": "valido_equivalente",
+          "id": "sem-plano",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "custo": null,
+              "estado": "sem_plano_no_modelo",
+              "passos": null
+            }
+          }
+        },
+        {
+          "entrada_sha256": "2b98209e50f7a5e27455fefc1dc829bd5929a56cd4d35febcacf184864b63164",
+          "estado": "valido_equivalente",
+          "id": "orcamento-zero",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "resultado": {
+              "custo": null,
+              "estado": "busca_incompleta",
+              "passos": null
+            }
+          }
+        },
+        {
+          "entrada_sha256": "8acf1e11a1fe9f7db6b3d4f0a5108dafecc54810cb60300206a82986c6d4adb3",
+          "estado": "rejeitado_com_explicacao",
+          "id": "custo-zero",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "upstream",
+            "classe": "entrada_rejeitada",
+            "erro": "Nome duplicado ou custo inválido"
+          }
+        },
+        {
+          "entrada_sha256": "392fd718989b454298db191ee64e8e2167606345380d3efcdb2e6b8f25280185",
+          "estado": "rejeitado_com_explicacao",
+          "id": "acao-duplicada",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "upstream",
+            "classe": "entrada_rejeitada",
+            "erro": "Nome duplicado ou custo inválido"
+          }
+        },
+        {
+          "entrada_sha256": "ed83bc5d84912c0f289be2cfece3d1c6248fddf68a3aaaeb863ec2cc238a1a14",
+          "estado": "rejeitado_com_explicacao",
+          "id": "fato-desconhecido",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "upstream",
+            "classe": "entrada_rejeitada",
+            "erro": "Objetivo inválido"
+          }
+        },
+        {
+          "entrada_sha256": "a224f682f13599cd4c0f256d69af03593b429deb04b6a1d2ffc60cce16ba221b",
+          "estado": "rejeitado_com_explicacao",
+          "id": "orcamento-texto",
+          "replay_ordem_inversa_identico": true,
+          "saida": {
+            "camada": "adaptador",
+            "classe": "entrada_rejeitada",
+            "erro": "orçamento inteiro explícito entre 0 e 128"
+          }
+        }
+      ],
+      "escopo": "receitas_v32.replanejar",
+      "evidencia_sha256": "fcbe31740b32c447d936cfc1fc9a4b9a871901dd784571912fa736aca7c4d8ce",
+      "executor_motriz": "f2ac9790b64de4c32e5712169dcfe8aac0235d6f",
+      "fonte_arquivos": {
+        "src/fabrica.py": "e308a7c86ccba3d489d02c5dca09ec651ea33c0e1c4f620bdd900c76404ff9f3",
+        "src/mrc.py": "e016ca5116dfc24a4fe328058577047995b610a55d482b01fa47a4d3c1162f82",
+        "src/receitas_aprendizado.py": "45d70c6ed7fd7fc15886d6ed858e7ecce80cb0c174e0b980ef9b9bddb3377e89",
+        "src/receitas_v31.py": "5ef278e21940576bdc4030a0a4eb40200be517527125f88699158ef4653e70ba",
+        "src/receitas_v32.py": "44d93695971688bc9f0024053b7989ec5548454a75830597d544dbed9cd92af5"
+      },
+      "fonte_commit": "7623bfaa9abfa37ceed9bf4019ea8cdf3ba078ef",
+      "implementacao": {
+        "motor.json": "6841c0467b5cd6b84758d0db556faa3f0f54a6da0e097572deb099955fe654d7",
+        "motor.py": "7a67aae18b71cc8f5547566b30b873020e33b3d7ffce6e0d3b55918947b84576",
+        "tipo.txt": "7c4fe08f4102ef17f4ea8807069d5f28b5898853f9af8923b83cf645f71d0d47"
+      },
+      "schema": "motriz.prova-adaptador/1",
+      "vinculo_catalogo_legado": "nao_verificado"
+    }
+  },
+  "node": "v24.24.0",
+  "promovidos": 0,
+  "python": "3.12.16",
+  "schema": "motriz.piloto-provas/1",
+  "vinculo_catalogo_legado": "não verificado; IDs inéditos de bancada"
+}

@@ -1,0 +1,40 @@
+{
+  "motriz": {
+    "repo": "MOTRIZ-Fabrica-de-Motores",
+    "commit": "f2ac9790b64de4c32e5712169dcfe8aac0235d6f",
+    "sha256": {
+      "motriz/__init__.py": "9db4c7a8cdbff5352ccd15a8f9caf7a3d8dbdf7d37adb62b1ad1cf8b655c719e",
+      "motriz/contrato.py": "15bfb9b398cf0c288b954c76b08397901f66c75bbc2ae8aaed70bd3d62ad5465",
+      "motriz/provas.py": "d310d356592cc97be144259fbbcc005bdb1f9cd16c7c662140ca3470db8b375b",
+      "motriz/executor.py": "7d7ba58599218509af5d62f2fe282110d0f5d3ac2a8ac9c595411827b96f270d"
+    }
+  },
+  "origami": {
+    "repo": "ORIGAMI",
+    "commit": "e1252657c9a3e1ef83e77daaef6df2cab065c735",
+    "sha256": {
+      "js/popup180.js": "6437a0c8001bc3bf9f239b7eafe6b53efeec01e5e3343e41ef34c1043bc0a548"
+    }
+  },
+  "receitas": {
+    "repo": "F-brica-de-Receitas",
+    "commit": "7623bfaa9abfa37ceed9bf4019ea8cdf3ba078ef",
+    "sha256": {
+      "src/fabrica.py": "e308a7c86ccba3d489d02c5dca09ec651ea33c0e1c4f620bdd900c76404ff9f3",
+      "src/mrc.py": "e016ca5116dfc24a4fe328058577047995b610a55d482b01fa47a4d3c1162f82",
+      "src/receitas_v31.py": "5ef278e21940576bdc4030a0a4eb40200be517527125f88699158ef4653e70ba",
+      "src/receitas_v32.py": "44d93695971688bc9f0024053b7989ec5548454a75830597d544dbed9cd92af5",
+      "src/receitas_aprendizado.py": "45d70c6ed7fd7fc15886d6ed858e7ecce80cb0c174e0b980ef9b9bddb3377e89"
+    }
+  },
+  "argos": {
+    "repo": "ARGOS-Investigador-e-Testador-de-Mundos-Virtuais",
+    "commit": "31b4b7d887a62e1fca76e37792d44e144926ac46",
+    "sha256": {
+      "argos/__init__.py": "75f8d0a0ffbee16eff92dcd34b43142f95500820df3d4a7d1951224a7e859f08",
+      "argos/engine.py": "705b4f56eed6e72125e9918743cf60afb18b766d49bc0c623a47e9feba2814af",
+      "argos/adaptive.py": "36070065ec3d3efa24baa328529a54d6ef45835de401d25521cc5d0a0337cfde",
+      "argos/world.py": "69e1af026ab3fe50fd2bfffe2444557170b69c59029c5bcd706ac740b5a8716c"
+    }
+  }
+}

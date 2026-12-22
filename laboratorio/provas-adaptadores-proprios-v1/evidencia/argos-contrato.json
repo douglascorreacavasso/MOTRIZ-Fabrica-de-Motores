@@ -1,0 +1,110 @@
+{
+  "categoria": "prova-adaptador",
+  "descricao": "Valida apenas a entrada sintética do adaptador; não homologa o produto.",
+  "entradas": [
+    {
+      "nome": "campanha",
+      "tipo": "objeto"
+    }
+  ],
+  "entrypoint": "argos.adaptive.investigate",
+  "exemplos": [
+    {
+      "entrada": {
+        "campanha": {
+          "defeito": "collision",
+          "linhas": [
+            "....",
+            ".S#.",
+            "...G"
+          ],
+          "orcamento": 35,
+          "semente": 12
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "failed",
+          "primeiro": 1,
+          "replay": [
+            "unexpected_transition",
+            "wall_penetration"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "campanha": {
+          "defeito": "score",
+          "linhas": [
+            "....",
+            ".S#.",
+            "...G"
+          ],
+          "orcamento": 35,
+          "semente": 12
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "failed",
+          "primeiro": 1,
+          "replay": [
+            "negative_score"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "campanha": {
+          "defeito": "none",
+          "linhas": [
+            "....",
+            ".S#.",
+            "...G"
+          ],
+          "orcamento": 0,
+          "semente": 12
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "inconclusive",
+          "primeiro": null,
+          "replay": []
+        }
+      }
+    }
+  ],
+  "limites": {
+    "memoria_mb": 128,
+    "ms_por_chamada": 500,
+    "rede": false
+  },
+  "nome": "Piloto argos",
+  "origem": "adaptacao-candidata",
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "erro",
+      "obrigatorio": false,
+      "tipo": "texto"
+    }
+  ],
+  "upstream": {
+    "commit": "31b4b7d887a62e1fca76e37792d44e144926ac46",
+    "repo": "ARGOS-Investigador-e-Testador-de-Mundos-Virtuais",
+    "sha256": {
+      "argos/__init__.py": "75f8d0a0ffbee16eff92dcd34b43142f95500820df3d4a7d1951224a7e859f08",
+      "argos/adaptive.py": "36070065ec3d3efa24baa328529a54d6ef45835de401d25521cc5d0a0337cfde",
+      "argos/engine.py": "705b4f56eed6e72125e9918743cf60afb18b766d49bc0c623a47e9feba2814af",
+      "argos/world.py": "69e1af026ab3fe50fd2bfffe2444557170b69c59029c5bcd706ac740b5a8716c"
+    }
+  },
+  "versao": "0.1.0"
+}

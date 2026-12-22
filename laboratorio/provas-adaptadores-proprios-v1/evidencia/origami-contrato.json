@@ -1,0 +1,232 @@
+{
+  "categoria": "prova-adaptador",
+  "descricao": "Valida apenas a entrada sintética do adaptador; não homologa o produto.",
+  "entradas": [
+    {
+      "nome": "cena",
+      "tipo": "objeto"
+    }
+  ],
+  "entrypoint": "popup180.poligonos3D / cruzamentos",
+  "exemplos": [
+    {
+      "entrada": {
+        "cena": {
+          "angulo": 172,
+          "pecas": [
+            {
+              "a": 45,
+              "cor": 16711935,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "phi": 80,
+              "y0": 0
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "erros": [],
+          "pares": [],
+          "poligonos": 2
+        }
+      }
+    },
+    {
+      "entrada": {
+        "cena": {
+          "angulo": 172,
+          "pecas": [
+            {
+              "a": 45,
+              "cor": 16711935,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "phi": 80,
+              "y0": 0
+            },
+            {
+              "a": 45,
+              "cor": 16711935,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "id": 2,
+              "nome": "V2",
+              "pai": null,
+              "phi": 80,
+              "y0": 5
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "erros": [],
+          "pares": [],
+          "poligonos": 4
+        }
+      }
+    },
+    {
+      "entrada": {
+        "cena": {
+          "angulo": 172,
+          "pecas": [
+            {
+              "a": 45,
+              "cor": 16711935,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "phi": 80,
+              "y0": 0
+            },
+            {
+              "a": 70,
+              "cor": 16711935,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "id": 2,
+              "nome": "V2",
+              "pai": null,
+              "phi": 80,
+              "y0": -0.3
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "erros": [],
+          "pares": [
+            [
+              1,
+              2
+            ]
+          ],
+          "poligonos": 4
+        }
+      }
+    }
+  ],
+  "limites": {
+    "memoria_mb": 128,
+    "ms_por_chamada": 500,
+    "rede": false
+  },
+  "nome": "Piloto origami",
+  "origem": "adaptacao-candidata",
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "erro",
+      "obrigatorio": false,
+      "tipo": "texto"
+    }
+  ],
+  "upstream": {
+    "commit": "e1252657c9a3e1ef83e77daaef6df2cab065c735",
+    "repo": "ORIGAMI",
+    "sha256": {
+      "js/popup180.js": "6437a0c8001bc3bf9f239b7eafe6b53efeec01e5e3343e41ef34c1043bc0a548"
+    }
+  },
+  "versao": "0.1.0"
+}

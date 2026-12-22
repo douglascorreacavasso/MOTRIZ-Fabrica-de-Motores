@@ -1,0 +1,53 @@
+{
+  "diagnosticos": [],
+  "resultados": {
+    "aprovado": true,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    },
+    "provas": [
+      {
+        "detalhe": "motor.json completo",
+        "ok": true,
+        "prova": "Contrato válido",
+        "volume": "1 entradas · 2 saídas"
+      },
+      {
+        "detalhe": "acerto médio 100.0%",
+        "ok": true,
+        "prova": "Exemplos do contrato",
+        "valor": 1.0,
+        "volume": "4 casos"
+      },
+      {
+        "detalhe": "idêntica nas duas rodadas",
+        "ok": true,
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "4 × 2"
+      },
+      {
+        "detalhe": "respondeu com erro explicado",
+        "ok": true,
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos"
+      },
+      {
+        "alerta": false,
+        "detalhe": "1.06 ms por chamada · pico 3.4 MB",
+        "ok": true,
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 500 ms · 128 MB"
+      },
+      {
+        "detalhe": "sem falha",
+        "ok": true,
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300"
+      }
+    ],
+    "segundos": 1.05
+  }
+}

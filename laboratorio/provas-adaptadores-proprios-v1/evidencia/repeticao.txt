@@ -1,0 +1,6 @@
+Ambiente Linux Python 3.12.16, Node v24.24.0
+Rodada A: 18/18 portões, 10 saídas equivalentes, 12 inválidos rejeitados, 900 chamadas de estresse.
+Rodada B em destino novo: os mesmos resultados, recibo sem tempos byte a byte igual (cmp saiu 0).
+Recibo SHA-256 a2a45066fb4b0e16b913374feefdfd0d27620f42369b49eb142a14c87d3ac8ac
+Controle sintético de fonte com hash divergente: recusado antes de criar saída ou executar.
+Não se gravou ou abriu catálogo de produção.

@@ -1,0 +1,897 @@
+{
+  "origami": {
+    "method": "popup180.poligonos3D / cruzamentos",
+    "field": "cena",
+    "valid": [
+      [
+        "painel-unico",
+        {
+          "angulo": 172,
+          "pecas": [
+            {
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "y0": 0,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            }
+          ]
+        },
+        {
+          "poligonos": 2,
+          "pares": [],
+          "erros": []
+        }
+      ],
+      [
+        "painel-separado",
+        {
+          "angulo": 172,
+          "pecas": [
+            {
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "y0": 0,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            },
+            {
+              "id": 2,
+              "nome": "V2",
+              "pai": null,
+              "y0": 5,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            }
+          ]
+        },
+        {
+          "poligonos": 4,
+          "pares": [],
+          "erros": []
+        }
+      ],
+      [
+        "painel-cruza",
+        {
+          "angulo": 172,
+          "pecas": [
+            {
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "y0": 0,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            },
+            {
+              "id": 2,
+              "nome": "V2",
+              "pai": null,
+              "y0": -0.3,
+              "a": 70,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            }
+          ]
+        },
+        {
+          "poligonos": 4,
+          "pares": [
+            [
+              1,
+              2
+            ]
+          ],
+          "erros": []
+        }
+      ]
+    ],
+    "invalid": [
+      [
+        "angulo-181",
+        {
+          "angulo": 181,
+          "pecas": [
+            {
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "y0": 0,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            }
+          ]
+        }
+      ],
+      [
+        "angulo-texto",
+        {
+          "angulo": "90",
+          "pecas": [
+            {
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "y0": 0,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            }
+          ]
+        }
+      ],
+      [
+        "contorno-sem-area",
+        {
+          "angulo": 172,
+          "pecas": [
+            {
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "y0": 0,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "cor": 16711935
+            }
+          ]
+        }
+      ],
+      [
+        "id-repetido",
+        {
+          "angulo": 172,
+          "pecas": [
+            {
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "y0": 0,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            },
+            {
+              "id": 1,
+              "nome": "V1",
+              "pai": null,
+              "y0": 2,
+              "a": 45,
+              "phi": 80,
+              "dir": 1,
+              "forma": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "cor": 16711935
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "receitas": {
+    "method": "receitas_v32.replanejar",
+    "field": "cenario",
+    "valid": [
+      [
+        "custo-otimo",
+        {
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "atual": {
+            "pronto": true,
+            "conferido": false,
+            "feito": false
+          },
+          "objetivo": {
+            "feito": true
+          },
+          "acoes": [
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2
+            },
+            {
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3
+            },
+            {
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9
+            }
+          ],
+          "max_expansoes": 12
+        },
+        {
+          "estado": "plano_encontrado",
+          "passos": [
+            "conferir",
+            "acabar"
+          ],
+          "custo": 5
+        }
+      ],
+      [
+        "bloqueado-escolhe-outro",
+        {
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "atual": {
+            "pronto": true,
+            "conferido": false,
+            "feito": false
+          },
+          "objetivo": {
+            "feito": true
+          },
+          "acoes": [
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2
+            },
+            {
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3
+            },
+            {
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9
+            }
+          ],
+          "max_expansoes": 12,
+          "bloqueadas": [
+            "acabar"
+          ]
+        },
+        {
+          "estado": "plano_encontrado",
+          "passos": [
+            "atalho"
+          ],
+          "custo": 9
+        }
+      ],
+      [
+        "sem-plano",
+        {
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "atual": {
+            "pronto": true,
+            "conferido": false,
+            "feito": false
+          },
+          "objetivo": {
+            "feito": true
+          },
+          "acoes": [
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2
+            },
+            {
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3
+            },
+            {
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9
+            }
+          ],
+          "max_expansoes": 12,
+          "bloqueadas": [
+            "acabar",
+            "atalho"
+          ]
+        },
+        {
+          "estado": "sem_plano_no_modelo",
+          "passos": null,
+          "custo": null
+        }
+      ],
+      [
+        "orcamento-zero",
+        {
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "atual": {
+            "pronto": true,
+            "conferido": false,
+            "feito": false
+          },
+          "objetivo": {
+            "feito": true
+          },
+          "acoes": [
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2
+            },
+            {
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3
+            },
+            {
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9
+            }
+          ],
+          "max_expansoes": 0
+        },
+        {
+          "estado": "busca_incompleta",
+          "passos": null,
+          "custo": null
+        }
+      ]
+    ],
+    "invalid": [
+      [
+        "custo-zero",
+        {
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "atual": {
+            "pronto": true,
+            "conferido": false,
+            "feito": false
+          },
+          "objetivo": {
+            "feito": true
+          },
+          "acoes": [
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 0
+            }
+          ],
+          "max_expansoes": 12
+        }
+      ],
+      [
+        "acao-duplicada",
+        {
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "atual": {
+            "pronto": true,
+            "conferido": false,
+            "feito": false
+          },
+          "objetivo": {
+            "feito": true
+          },
+          "acoes": [
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2
+            },
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2
+            }
+          ],
+          "max_expansoes": 12
+        }
+      ],
+      [
+        "fato-desconhecido",
+        {
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "atual": {
+            "pronto": true,
+            "conferido": false,
+            "feito": false
+          },
+          "objetivo": {
+            "surpresa": true
+          },
+          "acoes": [
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2
+            },
+            {
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3
+            },
+            {
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9
+            }
+          ],
+          "max_expansoes": 12
+        }
+      ],
+      [
+        "orcamento-texto",
+        {
+          "fatos": [
+            "pronto",
+            "conferido",
+            "feito"
+          ],
+          "atual": {
+            "pronto": true,
+            "conferido": false,
+            "feito": false
+          },
+          "objetivo": {
+            "feito": true
+          },
+          "acoes": [
+            {
+              "nome": "conferir",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "conferido"
+              ],
+              "custo": 2
+            },
+            {
+              "nome": "acabar",
+              "requer": [
+                "conferido"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 3
+            },
+            {
+              "nome": "atalho",
+              "requer": [
+                "pronto"
+              ],
+              "acrescenta": [
+                "feito"
+              ],
+              "custo": 9
+            }
+          ],
+          "max_expansoes": "2"
+        }
+      ]
+    ]
+  },
+  "argos": {
+    "method": "argos.adaptive.investigate",
+    "field": "campanha",
+    "valid": [
+      [
+        "parede-semeada",
+        {
+          "linhas": [
+            "....",
+            ".S#.",
+            "...G"
+          ],
+          "semente": 12,
+          "orcamento": 35,
+          "defeito": "collision"
+        },
+        {
+          "estado": "failed",
+          "primeiro": 1,
+          "replay": [
+            "unexpected_transition",
+            "wall_penetration"
+          ]
+        }
+      ],
+      [
+        "placar-semeado",
+        {
+          "linhas": [
+            "....",
+            ".S#.",
+            "...G"
+          ],
+          "semente": 12,
+          "orcamento": 35,
+          "defeito": "score"
+        },
+        {
+          "estado": "failed",
+          "primeiro": 1,
+          "replay": [
+            "negative_score"
+          ]
+        }
+      ],
+      [
+        "limpo-orcamento-zero",
+        {
+          "linhas": [
+            "....",
+            ".S#.",
+            "...G"
+          ],
+          "semente": 12,
+          "orcamento": 0,
+          "defeito": "none"
+        },
+        {
+          "estado": "inconclusive",
+          "primeiro": null,
+          "replay": []
+        }
+      ]
+    ],
+    "invalid": [
+      [
+        "variante-inexistente",
+        {
+          "linhas": [
+            "....",
+            ".S#.",
+            "...G"
+          ],
+          "semente": 12,
+          "orcamento": 35,
+          "defeito": "nao-existe"
+        }
+      ],
+      [
+        "orcamento-negativo",
+        {
+          "linhas": [
+            "....",
+            ".S#.",
+            "...G"
+          ],
+          "semente": 12,
+          "orcamento": -1,
+          "defeito": "none"
+        }
+      ],
+      [
+        "sem-inicio",
+        {
+          "linhas": [
+            "...",
+            "..G"
+          ],
+          "semente": 12,
+          "orcamento": 35,
+          "defeito": "none"
+        }
+      ],
+      [
+        "grade-nao-retangular",
+        {
+          "linhas": [
+            "S...",
+            "..G"
+          ],
+          "semente": 12,
+          "orcamento": 35,
+          "defeito": "none"
+        }
+      ]
+    ]
+  }
+}
