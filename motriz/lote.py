@@ -63,6 +63,8 @@ def ativar_um(fab, sl, ativar=True):
     v0, p0 = fab.versao_pasta(sl); c0 = C.ler(p0)
     if c0.get("origem") != "extraido" or c0.get("linguagem") != "Python" or not c0.get("funcao_principal"): return r | {"etapa": "fora", "motivo": "não é extraído Python com função principal"}
     if os.path.exists(os.path.join(p0, "motor.py")): return r | {"etapa": "fora", "motivo": "já executável"}
+    if any(json.loads(v["contrato"] or "{}").get("sandbox") for v in fab.b.q("SELECT contrato FROM versoes WHERE slug=?", (sl,))):
+        return r | {"etapa": "fora", "motivo": "já tem versão da ativação em lote (candidata)"}
     arq_o = c0["arquivo_original"].replace("\\", "/")  # contrato gravado no Windows usa "\\"
     fonte = os.path.join(p0, "fonte", arq_o.rsplit("/", 1)[-1])
     if not os.path.exists(fonte): fonte = os.path.join(p0, "fonte", *arq_o.split("/"))

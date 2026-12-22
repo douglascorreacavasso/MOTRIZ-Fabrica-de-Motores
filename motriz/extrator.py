@@ -154,7 +154,8 @@ def gerar_adaptador(pasta, guarda=False):
         return False, "adaptador automático só para módulo Python com função pública"
     raiz_rel, mod = _alvo_import(pasta, c["arquivo_original"])
     tipos = {e["nome"]: e["tipo"] for e in c.get("entradas", []) if e.get("tipo") in ("numero", "texto", "lista", "lista_numeros", "objeto", "booleano")}
-    code = f'''"""Adaptador gerado pelo MOTRIZ: expõe {c["funcao_principal"]}() de {c["arquivo_original"]} ({c.get("programa") or c["nome"]}) como motor."""
+    rotulo = f"{c['arquivo_original']} ({c.get('programa') or c['nome']})".replace("\\", "/").replace('"', "'")
+    code = f'''"""Adaptador gerado pelo MOTRIZ: expõe {c["funcao_principal"]}() de {rotulo} como motor."""
 {GUARDA if guarda or c.get("sandbox") else ""}import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *{raiz_rel.split("/")!r}))
 def executar(entrada, parametros=None):

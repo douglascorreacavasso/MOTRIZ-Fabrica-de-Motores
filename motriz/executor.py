@@ -3,14 +3,14 @@ stdin: {"lote":[{"entrada":{...},"parametros":{...}}, ...]}  ->  stdout: {"resul
 import sys, json, time, tracemalloc, importlib.util, os, traceback
 def main():
     pasta = sys.argv[1]
-    dados = json.loads(sys.stdin.read() or "{}")
+    dados = json.loads(sys.stdin.buffer.read().decode("utf-8") or "{}")  # sempre UTF-8 (no Windows o padrão é cp1252)
     sys.path.insert(0, pasta)
     tracemalloc.start()
     try:
         spec = importlib.util.spec_from_file_location("motor_alvo", os.path.join(pasta, "motor.py"))
         mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     except Exception as e:
-        print(json.dumps({"erro_carga": f"{type(e).__name__}: {e}"})); return
+        _sai({"erro_carga": f"{type(e).__name__}: {e}"}); return
     res = []
     for item in dados.get("lote", []):
         t = time.perf_counter()
@@ -20,6 +20,8 @@ def main():
         except Exception as e:
             res.append({"ok": False, "erro": f"{type(e).__name__}: {e}", "ms": (time.perf_counter() - t) * 1000})
     pico = tracemalloc.get_traced_memory()[1] // 1024
-    print(json.dumps({"resultados": res, "memoria_kb": pico}, ensure_ascii=False, default=str))
+    _sai({"resultados": res, "memoria_kb": pico})
+def _sai(obj):
+    sys.stdout.flush(); sys.stdout.buffer.write(("\n" + json.dumps(obj, ensure_ascii=False, default=str) + "\n").encode("utf-8")); sys.stdout.buffer.flush()
 if __name__ == "__main__":
     main()
