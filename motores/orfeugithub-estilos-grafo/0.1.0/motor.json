@@ -1,0 +1,58 @@
+{
+  "nome": "ORFEU·GITHUB-ESTILOS-GRAFO",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "programa\\estilos_grafo.py",
+  "linguagem": "Python",
+  "descricao": "estilos_grafo.py - os ESTILOS musicais e suas regras DENTRO do grafo do Orfeu (16/11/2026).\n\n1) instalar(): leva o catalogo (conhecimento/catalogo_estilos.py) para o grafo\n   E:\\NERAEL_GEP\\orfeu.gep.sqlite. Origem 'claude_infraestrutura' e ",
+  "entradas": [
+    {
+      "nome": "estilo",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "arq",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "instalar",
+    "lista",
+    "achar",
+    "regras",
+    "para_pedido",
+    "evidencia"
+  ],
+  "funcao_principal": "regras",
+  "dependencias": [
+    "catalogo_estilos",
+    "gep",
+    "json",
+    "os",
+    "re",
+    "sqlite3",
+    "sys",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "0cc98fab9fec2dc4c58dbdd5d6d8c48d74e56a6f"
+}

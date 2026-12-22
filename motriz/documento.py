@@ -163,7 +163,8 @@ def exemplo_entrada(c):
     e = {}
     for x in c.get("entradas", []):
         v = _exemplo_valor(x.get("nome"), x.get("tipo"))
-        if v is not None or x.get("obrigatorio", True): e[x["nome"]] = v
+        if v is None and x.get("obrigatorio", True): v = f"<preencher: {x.get('tipo') or 'valor'}>"
+        if v is not None: e[x["nome"]] = v
     return e, None, False
 
 # ----------------------------------------------------------------------------- o documento
@@ -249,15 +250,22 @@ def gerar(fab, sl, versao=None, destino=None, executar_exemplo=True):
         for it in info["itens"]:
             if total >= 120: break
             total += 1
-            doc.p(doc._run(("class " if it["tipo"] == "classe" else "def ") + it["assinatura"], mono=True, b=True, tam=18), doc._run(f"   linha {it['linha']}", cor="808080", tam=16), depois=40)
+            pre = ("class " if it["tipo"] == "classe" else ("def " if a.endswith(".py") else "function "))
+            doc.p(doc._run(pre + it["assinatura"], mono=True, b=True, tam=18), doc._run(f"   linha {it['linha']}", cor="808080", tam=16), depois=40)
             if it["doc"]: doc.p(it["doc"][:500], depois=60)
             for mt in it.get("metodos", [])[:15]: doc.b((" — " + mt["doc"][:140]) if mt["doc"] else "", mt["assinatura"])
     if total >= 120: doc.p(doc._run("(Lista cortada em 120 itens; o restante está na pasta fonte/.)", i=True))
     # 6 caso de uso
     doc.h("6. Exemplo de caso de uso")
     cat = (m.get("categoria") or "").lower(); cons = [x["programa"] for x in d["consumidores"]]
+    proprio = (c.get("objetivo") or "").strip() or next((t for t in [(c.get("descricao") or "").strip()] if t and not t.startswith(("Módulo ", "Motor registrado"))), "")
     cen = CENARIOS.get(cat, "usar esta função isolada dentro de outro programa, sem copiar o código do programa de origem")
-    doc.p(doc._run("Cenário: ", b=True), doc._run(f"um programa precisa {cen}. Em vez de reescrever essa lógica, ele chama o motor {m['nome']} pela fábrica, que valida a entrada, roda o motor isolado e devolve a saída no formato do contrato."))
+    alvo = (cons[0] if cons else "um programa")
+    if proprio:
+        doc.p(doc._run("Cenário: ", b=True), doc._run(f"{alvo} precisa do que este motor faz: {proprio.rstrip('.')}. Em vez de reescrever essa lógica, ele chama o motor {m['nome']} pela fábrica, que valida a entrada, roda o motor isolado e devolve a saída no formato do contrato."))
+    else:
+        doc.p(doc._run("Cenário: ", b=True), doc._run(f"{alvo} precisa {cen}. Em vez de reescrever essa lógica, ele chama o motor {m['nome']} pela fábrica, que valida a entrada, roda o motor isolado e devolve a saída no formato do contrato."))
+        doc.p(doc._run("Atenção: o código não traz documentação própria; este cenário vem da categoria do motor (" + (cat or "geral") + ") e deve ser confirmado lendo a referência das funções acima.", i=True, cor="8A5A00"))
     if cons: doc.p(doc._run("Quem já usa: ", b=True), doc._run(", ".join(cons[:12])))
     ent_ex, saida_ex, autoral = exemplo_entrada(c)
     doc.h("Entrada de exemplo", 2); doc.codigo(_json(ent_ex), 40)

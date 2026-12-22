@@ -27,7 +27,7 @@ def criar(fab):
                 if p == "/api/conexoes": return self._env(fab.conexoes())
                 if p == "/api/design": return self._env({"cores": D.CORES, "conceitos": D.CONCEITOS, "regras": D.REGRAS})
                 if p == "/api/retornos": return self._env(fab.b.q("SELECT * FROM retorno ORDER BY id DESC LIMIT 20"))
-                if p == "/api/config": return self._env(fab.cfg | {"raizes": fab.raizes()})
+                if p == "/api/config": return self._env(fab.cfg | {"raizes": fab.raizes(), "raizes_publicas": fab.raizes_publicas(), "privados": len(fab.privados())})
                 if p == "/api/ultima_extracao": return self._env(fab.ultima_extracao())
                 if p == "/api/baixar":  # só arquivos gerados pela fábrica em dados/exportados
                     from urllib.parse import parse_qs
@@ -74,6 +74,8 @@ def criar(fab):
                  "/api/importar_codigo": lambda: fab.importar_codigo(d["slug"], d["pasta"], d.get("fonte") or d["pasta"], d.get("versao"), d.get("nome"), d.get("categoria"), d.get("descricao"), d.get("rodar_suite", True)),
                  "/api/exportar": lambda: fab.exportar(d["slug"]),
                  "/api/documentar": lambda: fab.documentar(d["slug"], d.get("versao")),
+                 "/api/exportar_base": lambda: fab.exportar_base(os.path.join(fab.dir_dados, "base_aprendida.json"), d.get("so_publico", True)),
+                 "/api/separar_privados": lambda: fab.separar_privados(),
                  "/api/documentar_todos": lambda: fab.documentar_todos(bool(d.get("so_com_codigo", False))),
                  "/api/config": lambda: fab.salvar_config(d)}
             if p not in R: return self._env({"erro": "rota desconhecida"}, 404)

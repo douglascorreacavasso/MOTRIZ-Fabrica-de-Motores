@@ -60,7 +60,7 @@ TELAS.galpao = async () => {
   $("#main").innerHTML = cabeca(`Galpão <small>${motores.length} motores no registro</small>`, "Cada cartão é um motor com contrato próprio. Clique para abrir na Bancada.") +
     `<div class="row" style="margin-bottom:12px"><span class="btn pri" data-go="automatico">✦ Novo motor (modo automático)</span><span class="btn" data-go="prancheta">＋ Do zero (Prancheta)</span><span class="btn" data-go="extrator">⇲ Extrair de um programa</span><span class="btn" data-go="clonar">⧉ Clonar</span><span class="btn" data-go="fusao">⊕ Fundir dois</span><span class="btn" id="docall">📄 Documentar todos (Word)</span></div>
     <div class="grid" style="grid-template-columns:repeat(4,1fr)">${lista.map(m => { const [c, t] = SAUDE[m.saude] || ["#888", m.saude]; return `
-    <div class="card click" data-slug="${m.slug}" style="padding:10px"><div style="display:flex;gap:9px;align-items:center">${icone(m)}<div style="min-width:0"><b>${esc(m.nome)}</b> <span class="mu">v${esc(m.versao_ativa || "—")}</span>
+    <div class="card click" data-slug="${m.slug}" style="padding:10px"><div style="display:flex;gap:9px;align-items:center">${icone(m)}<div style="min-width:0"><b>${esc(m.nome)}</b>${m.local ? ' <span title="motor de pasta privada: fica só neste PC" class="tag">🔒 local</span>' : ""} <span class="mu">v${esc(m.versao_ativa || "—")}</span>
     <div class="mu" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.categoria)} · ${esc(m.origem)}${m.programa ? " · " + esc(m.programa) : ""}</div></div></div>
     <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:11.5px"><span><span class="dot" style="background:${c}"></span>${t}</span><span class="mu">${m.consumidores} programa(s)</span></div></div>`; }).join("") || '<div class="vazio">Nenhum motor com esse filtro.</div>'}</div>`;
   document.querySelectorAll("[data-slug]").forEach(e => e.onclick = () => ir("bancada", e.dataset.slug));
@@ -348,8 +348,15 @@ TELAS.config = async () => {
       <div><label>Motores por programa (máx.)</label><input id="mpp" type="number" value="${c.max_por_programa || 8}" style="width:100%"></div>
       <div><label>Tempo por programa (s)</label><input id="lim" type="number" value="${c.limite_s || 90}" style="width:100%"></div>
       <div><label>Arquivos de código por programa (máx.)</label><input id="maq" type="number" value="${c.max_arquivos || 4000}" style="width:100%"></div></div>
-    <div style="margin-top:10px"><span class="btn pri" id="salvar">Salvar</span></div><div id="cfgmsg" class="mu" style="margin-top:6px"></div></div>`;
-  $("#salvar").onclick = async () => { const r = await api("config", { raizes: $("#rz").value, max_por_programa: $("#mpp").value, limite_s: $("#lim").value, max_arquivos: $("#maq").value });
+    <label style="margin-top:12px;display:block">Pastas PÚBLICAS (uma por linha): só os motores tirados destas vão para o repositório/GitHub. O resto fica em <code>motores_locais</code>, só neste PC.</label>
+    <textarea id="rpub" rows="3" style="width:100%;font-family:monospace">${esc((c.raizes_publicas || []).join("\n"))}</textarea>
+    <div style="margin-top:10px"><span class="btn pri" id="salvar">Salvar</span></div><div id="cfgmsg" class="mu" style="margin-top:6px"></div></div>
+    <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Base aprendida (para subir no GitHub)</h3>
+    <div class="mu">Grava <code>dados/base_aprendida.json</code> com motores, versões, programas e grafo. Motores e programas de pastas privadas ficam de fora. Hoje há ${c.privados || 0} motor(es) privados.</div>
+    <div style="margin-top:8px"><span class="btn pri" id="expbase">Exportar base para o repositório</span></div><div id="expmsg" class="mu" style="margin-top:6px"></div></div>`;
+  $("#expbase").onclick = async () => { $("#expmsg").textContent = "Exportando…"; const r = await api("exportar_base", { so_publico: true }); if (r.erro) return $("#expmsg").innerHTML = `<span class="er">${esc(r.erro)}</span>`;
+    $("#expmsg").innerHTML = `<span class="ok">● ${r.motores} motores · ${r.nos} nós · ${r.arestas} ligações · ${r.programas} programas</span><br>De fora (privados): ${r.deixados_de_fora.motores || 0} motores, ${r.deixados_de_fora.programas || 0} programas, ${r.deixados_de_fora.nos || 0} nós.`; };
+  $("#salvar").onclick = async () => { const r = await api("config", { raizes: $("#rz").value, raizes_publicas: $("#rpub").value, max_por_programa: $("#mpp").value, limite_s: $("#lim").value, max_arquivos: $("#maq").value });
     $("#cfgmsg").innerHTML = r.faltando && r.faltando.length ? `<span class="er">⚠ não encontrei: ${esc(r.faltando.join(", "))}</span>` : `<span class="ok">● ${r.raizes.length} pasta(s) salvas.</span>`; toast("Salvo."); };
   $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.2.0 · Douglas Corrêa Cavasso · local, sem rede, sem dependências além do Python.</div>
     <h3>Dicas</h3><div class="mu" style="line-height:1.7">A própria pasta do MOTRIZ é sempre pulada. Pastas de mídia, cache, lixeira e ambientes virtuais também. Arquivo igual em dois programas vira um motor só (o segundo programa fica ligado a ele no grafo).</div>`;

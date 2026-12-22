@@ -1,0 +1,66 @@
+{
+  "nome": "ORFEU·GITHUB-MOTOR-ISOLADO",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "programa\\motor_isolado.py",
+  "linguagem": "Python",
+  "descricao": "motor_isolado.py — motores que EXIGEM versoes de PyTorch/Python conflitantes\nrodam cada um na SUA PROPRIA venv (isolada), sem encostar na venv do ORFEU.\n\nPor que existe: MusicGen quer torch==2.1.0, Stable Audio quer torch==2.7.1, e\no ORFEU ",
+  "entradas": [
+    {
+      "nome": "mid",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "args",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "timeout",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "log",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "env_dir",
+    "env_python",
+    "disponivel",
+    "instalar",
+    "rodar",
+    "remover"
+  ],
+  "funcao_principal": "rodar",
+  "dependencias": [
+    "json",
+    "os",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "edba374dd2db637a99f009595a03634eb58fba3a"
+}

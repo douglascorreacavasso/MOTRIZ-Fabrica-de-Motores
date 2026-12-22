@@ -1,0 +1,80 @@
+{
+  "nome": "ORFEU·GITHUB-ANALISE-MUSICA",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "programa\\analise_musica.py",
+  "linguagem": "Python",
+  "descricao": "analise_musica.py - o ORFEU entende a CONSTRUCAO de uma musica (30/11/2026, pedido do doug).\n\nestrutura(musica_inteira)  -> a musica INTEIRA:\n  - palavras cantadas com o tempo e a NOTA de cada uma;\n  - LINHAS da letra (pela pausa do canto) ",
+  "entradas": [
+    {
+      "nome": "cam",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "idioma",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "secoes",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "dispositivo",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    },
+    {
+      "nome": "professor",
+      "tipo": "qualquer",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "parecida",
+    "estrutura",
+    "resumo",
+    "janela",
+    "analisar_versao",
+    "letra_com_tags"
+  ],
+  "funcao_principal": "analisar_versao",
+  "dependencias": [
+    "aud_base",
+    "demucs",
+    "difflib",
+    "librosa",
+    "numpy",
+    "os",
+    "pathlib",
+    "portabilidade",
+    "professor_karaoke",
+    "re",
+    "soundfile",
+    "sys",
+    "tempfile",
+    "torch",
+    "unicodedata"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 5.2,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "024c19584194415bb8a7e6e79ad98739d808fb5e"
+}

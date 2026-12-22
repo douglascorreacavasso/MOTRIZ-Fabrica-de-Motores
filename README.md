@@ -63,6 +63,14 @@ Em **Configurações** você põe uma pasta por linha, por exemplo `Documents\Gi
 - O grafo aprende mais em cada extração: as bibliotecas que cada motor usa, a linguagem e as palavras da documentação do módulo ligadas ao conceito.
 - O Extrator mostra a **última extração geral** (novos, cópias, cortados, erros), continua mostrando o progresso se você sair e voltar, e tem o botão **Parar**.
 
+## Pastas públicas e privadas (o que vai para o GitHub)
+
+Em **Configurações → Pastas PÚBLICAS** você diz quais pastas podem ir para o repositório. O padrão é só a primeira pasta, `Documents\GitHub`.
+
+- Motores tirados de qualquer outra pasta (Downloads, Desktop, discos D: e E:…) ficam em `motores_locais/`. Essa pasta está no `.gitignore`, então o código fica só neste PC. No Galpão eles aparecem com 🔒.
+- **Exportar base para o repositório** grava `dados/base_aprendida.json` sem os motores privados e sem o nome e o caminho dos programas privados. O vocabulário e as capacidades aprendidas continuam no grafo.
+- Motores privados de rodadas antigas que ficaram em `motores/` são movidos para `motores_locais/` automaticamente na exportação.
+
 ## Documento técnico em Word de cada motor
 
 Na Bancada, o botão **📄 Documento Word** gera e baixa o `.docx` do motor. No Galpão, **Documentar todos (Word)** gera um por motor em `dados/exportados/documentos/`. Pela linha de comando: `python abrir_motriz.py --documentar ECO` ou `--documentar todos`. Só usa a biblioteca padrão do Python.

@@ -95,3 +95,24 @@ class TDocumento(unittest.TestCase):
         t = z.read("word/document.xml").decode("utf-8")
         for trecho in ("Identificação", "Interface (contrato)", "Referência técnica das funções", "Exemplo de caso de uso", "Saída real", "APROVADA", "def executar("): self.assertIn(trecho, t)
         self.assertTrue(f.documentar("iris")["arquivo"].endswith(".docx"))  # motor só com ficha também gera
+class TPrivacidade(unittest.TestCase):
+    """Motores de pastas privadas ficam em motores_locais e não entram na base exportada (nem o nome/caminho do programa)."""
+    def test_privado_fica_local(self):
+        tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados"))
+        shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
+        cod = lambda n: f'"""Motor de cálculo {n}."""\ndef calcular_{n}(valores, fator):\n    return sum(valores)*fator\ndef media(v):\n    return sum(v)/len(v)\ndef maximo(v):\n    return max(v)\n' + "\n" * 40
+        for raiz, prog, n in (("PUB", "APP1", "a"), ("PRIV", "FAMILIA-SEGREDO", "b")):
+            os.makedirs(os.path.join(tmp, raiz, prog)); open(os.path.join(tmp, raiz, prog, f"motor_{n}.py"), "w").write(cod(n))
+        f = Fabrica(tmp, os.path.join(tmp, "PUB")); f.salvar_config({"raizes": os.path.join(tmp, "PUB") + "\n" + os.path.join(tmp, "PRIV")})
+        self.assertEqual(f.raizes_publicas(), [os.path.join(tmp, "PUB")])
+        pub = f.extrair("APP1")["extraidos"]; priv = f.extrair("FAMILIA-SEGREDO")["extraidos"]
+        self.assertTrue(os.path.isdir(os.path.join(tmp, "motores", pub[0]))); self.assertTrue(os.path.isdir(os.path.join(tmp, "motores_locais", priv[0])))
+        self.assertFalse(os.path.exists(os.path.join(tmp, "motores", priv[0])))
+        self.assertEqual({m["slug"]: m["local"] for m in f.motores() if m["slug"] in pub + priv}, {pub[0]: False, priv[0]: True})
+        r = f.exportar_base(os.path.join(tmp, "base.json")); txt = open(os.path.join(tmp, "base.json"), encoding="utf-8").read()
+        self.assertNotIn("FAMILIA-SEGREDO", txt); self.assertNotIn(priv[0], txt); self.assertIn(pub[0], txt); self.assertGreaterEqual(r["deixados_de_fora"]["motores"], 1)
+        # motor antigo de pasta privada que ficou em motores/ é movido para motores_locais
+        f.b.x("UPDATE versoes SET pasta=? WHERE slug=?", (f"motores/{priv[0]}/0.1.0", priv[0])); shutil.move(os.path.join(tmp, "motores_locais", priv[0]), os.path.join(tmp, "motores", priv[0]))
+        self.assertIn(priv[0], f.separar_privados()["movidos"]); self.assertTrue(os.path.isdir(os.path.join(tmp, "motores_locais", priv[0], "0.1.0")))
+        # clone de motor local continua local
+        self.assertEqual(f._base(priv[0]), f.dir_locais)

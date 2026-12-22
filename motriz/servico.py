@@ -10,6 +10,7 @@ SISTEMA = {"del", "System Volume Information", "Recovery", "Boot", "Config.Msi",
 class Fabrica:
     def __init__(self, raiz, raiz_programas=None):
         self.raiz = raiz; self.dir_motores = os.path.join(raiz, "motores"); self.dir_dados = os.path.join(raiz, "dados")
+        self.dir_locais = os.path.join(raiz, "motores_locais")  # motores de pastas PRIVADAS: ficam só neste PC (fora do git e da base exportada)
         os.makedirs(self.dir_motores, exist_ok=True)
         self.b = Banco(os.path.join(self.dir_dados, "motriz.db"))
         self.cfg_arq = os.path.join(self.dir_dados, "config.json")
@@ -85,7 +86,7 @@ class Fabrica:
             saude = "treinando" if treinando else ("sem prova" if not pr else ("saudável" if pr[0]["aprovado"] else "falhando"))
             if not exe: saude = "só registro"
             out.append({**{k: m[k] for k in ("slug", "nome", "categoria", "descricao", "origem", "versao_ativa", "programa")},
-                        "icone": m["icone_svg"], "paleta": json.loads(m["paleta"] or "{}"), "saude": saude, "consumidores": cons, "executavel": exe})
+                        "icone": m["icone_svg"], "paleta": json.loads(m["paleta"] or "{}"), "saude": saude, "consumidores": cons, "executavel": exe, "local": bool(vv) and str(vv[0]["pasta"] or "").startswith("motores_locais/")})
         return out
     def versao_pasta(self, sl, versao=None):
         if not versao: versao = self.b.q("SELECT versao_ativa FROM motores WHERE slug=?", (sl,))[0]["versao_ativa"]
@@ -130,7 +131,7 @@ class Fabrica:
             else: c_ += 1
     def nova_versao(self, sl, base, mudar, nota, tipo="patch"):
         _, pasta = self.versao_pasta(sl, base); nv = self._bump(sl, base, tipo)
-        np_ = os.path.join(self.dir_motores, sl, nv); shutil.copytree(pasta, np_)
+        np_ = os.path.join(self._base(sl), sl, nv); shutil.copytree(pasta, np_)
         c = C.ler(np_); c["versao"] = nv; c["nota_versao"] = nota; mudar(c, np_); C.gravar(np_, c)
         self.registrar(sl, c, nv, np_, estado="candidata"); return nv
     def salvar_parametros(self, sl, valores):
@@ -227,7 +228,7 @@ class Fabrica:
         sl, v, pasta, c, plano, svg = A.construir(self.dir_motores, descricao, fluxograma, nome, self.b)
         self.registrar(sl, c, v, pasta, svg=svg); self.provar(sl); return {"slug": sl, "versao": v, "contrato": c}
     def clonar(self, sl, novo_nome, foco="", levar_dados=False):
-        versao, pasta = self.versao_pasta(sl); ns = C.slug(novo_nome); dest = os.path.join(self.dir_motores, ns, "0.1.0")
+        versao, pasta = self.versao_pasta(sl); ns = C.slug(novo_nome); dest = os.path.join(self._base(sl), ns, "0.1.0")
         if os.path.exists(dest): raise ValueError("já existe motor com esse nome")
         shutil.copytree(pasta, dest, ignore=None if levar_dados else shutil.ignore_patterns("dados_treino.json"))
         c = C.ler(dest); orig = c["nome"]; c.update(nome=novo_nome.upper(), versao="0.1.0", origem="clone", pais=[f"{orig} {versao}"],
@@ -250,7 +251,7 @@ class Fabrica:
     def fundir(self, a, b, nome):
         va, pa = self.versao_pasta(a); vb, pb = self.versao_pasta(b); ca, cb = C.ler(pa), C.ler(pb)
         if not (os.path.exists(os.path.join(pa, "motor.py")) and os.path.exists(os.path.join(pb, "motor.py"))): raise ValueError("os dois motores precisam ser executáveis para fundir")
-        ns = C.slug(nome); dest = os.path.join(self.dir_motores, ns, "0.1.0")
+        ns = C.slug(nome); dest = os.path.join(self.dir_locais if self.dir_locais in (self._base(a), self._base(b)) else self.dir_motores, ns, "0.1.0")
         if os.path.exists(dest): raise ValueError("já existe motor com esse nome")
         os.makedirs(dest); shutil.copy(os.path.join(pa, "motor.py"), os.path.join(dest, "pai_a.py")); shutil.copy(os.path.join(pb, "motor.py"), os.path.join(dest, "pai_b.py"))
         pas = [dict(p, nome="a_" + p["nome"]) for p in ca.get("parametros", [])] + [dict(p, nome="b_" + p["nome"]) for p in cb.get("parametros", [])]
@@ -280,6 +281,36 @@ def executar(entrada, parametros=None):
         self.provar(ns); return {"slug": ns}
     # ------------------------------------------------------------- extrator
     # várias pastas de programas: cfg["raizes"] (a primeira também fica em raiz_programas, por compatibilidade)
+    def raizes_publicas(self):
+        rs = self.cfg.get("raizes_publicas")
+        return [os.path.normpath(r) for r in (rs if rs is not None else self.raizes()[:1]) if r]
+    def publica(self, caminho):
+        """Pasta pública = os motores tirados dela podem ir para o repositório (GitHub). Padrão: só a primeira pasta (Documents\\GitHub)."""
+        cp = os.path.normcase(os.path.abspath(caminho))
+        return any(cp == os.path.normcase(os.path.abspath(r)) or cp.startswith(os.path.normcase(os.path.abspath(r)) + os.sep) for r in self.raizes_publicas())
+    def _base(self, sl):
+        r = self.b.q("SELECT pasta FROM versoes WHERE slug=? AND pasta LIKE 'motores_locais/%' LIMIT 1", (sl,))
+        return self.dir_locais if r else self.dir_motores
+    def privados(self):
+        """Motores guardados em motores_locais (vieram de pastas privadas)."""
+        return sorted({r["slug"] for r in self.b.q("SELECT slug FROM versoes WHERE pasta LIKE 'motores_locais/%'")})
+    def separar_privados(self):
+        """Move para motores_locais os motores extraídos de pastas privadas que ainda estão em motores/ (de rodadas antigas)."""
+        movidos = []
+        caminhos = {r["nome"]: r["caminho"] for r in self.b.q("SELECT nome, caminho FROM programas")}
+        for v in self.b.q("SELECT slug, versao, pasta, contrato FROM versoes WHERE pasta LIKE 'motores/%'"):
+            c = json.loads(v["contrato"] or "{}")
+            if c.get("origem") != "extraido": continue
+            cam = caminhos.get(c.get("programa") or "")
+            if not cam or self.publica(cam): continue
+            orig = os.path.join(self.raiz, v["pasta"]); dest = os.path.join(self.dir_locais, os.path.relpath(orig, self.dir_motores))
+            if os.path.isdir(orig) and not os.path.exists(dest):
+                os.makedirs(os.path.dirname(dest), exist_ok=True); shutil.move(orig, dest)
+                pai = os.path.dirname(orig)
+                if os.path.isdir(pai) and not os.listdir(pai): os.rmdir(pai)
+            if os.path.isdir(dest):
+                self.b.x("UPDATE versoes SET pasta=? WHERE slug=? AND versao=?", (os.path.relpath(dest, self.raiz).replace("\\", "/"), v["slug"], v["versao"])); movidos.append(v["slug"])
+        return {"movidos": sorted(set(movidos)), "total_privados": len(self.privados())}
     def raizes(self):
         rs = self.cfg.get("raizes") or [self.cfg["raiz_programas"]]
         return [r for r in dict.fromkeys(os.path.normpath(x) for x in rs if x and str(x).strip())]
@@ -330,11 +361,12 @@ def executar(entrada, parametros=None):
     def _extrair_de(self, programa, raiz, mods):
         feitos = []; copias = []
         for m in mods:
-            sl, c = X.extrair(programa, raiz, m, self.dir_motores, self.b)
+            destino = self.dir_motores if self.publica(raiz) else self.dir_locais
+            sl, c = X.extrair(programa, raiz, m, destino, self.b)
             if c and c.get("copia_de"):
                 self.b.x("INSERT OR IGNORE INTO consumo VALUES(?,?,?)", (programa, sl, "0.1.0")); copias.append(sl)
             elif c:
-                self.registrar(sl, c, "0.1.0", os.path.join(self.dir_motores, sl, "0.1.0"), programa=programa)
+                self.registrar(sl, c, "0.1.0", os.path.join(destino, sl, "0.1.0"), programa=programa)
                 self.b.x("INSERT OR REPLACE INTO consumo VALUES(?,?,?)", (programa, sl, "0.1.0")); feitos.append(sl)
         return feitos, copias
     def extrair(self, programa, arquivos=None):
@@ -365,9 +397,12 @@ def executar(entrada, parametros=None):
             if rs: self.cfg["raizes"] = rs; self.cfg["raiz_programas"] = rs[0]
         elif d.get("raiz_programas"):
             self.cfg["raiz_programas"] = d["raiz_programas"]; self.cfg["raizes"] = [d["raiz_programas"]] + [r for r in self.cfg.get("raizes", []) if r != d["raiz_programas"]]
+        if "raizes_publicas" in d:
+            rp = d["raizes_publicas"].splitlines() if isinstance(d["raizes_publicas"], str) else list(d["raizes_publicas"])
+            self.cfg["raizes_publicas"] = [r.strip().strip('"') for r in rp if r.strip()]
         for k, lo, hi in (("max_por_programa", 1, 50), ("limite_s", 10, 900), ("max_arquivos", 100, 50000)):
             if d.get(k) not in (None, ""): self.cfg[k] = max(lo, min(hi, int(d[k])))
-        self._salvar_cfg(); return self.cfg | {"raizes": self.raizes(), "faltando": [r for r in self.raizes() if not os.path.isdir(r)]}
+        self._salvar_cfg(); return self.cfg | {"raizes": self.raizes(), "raizes_publicas": self.raizes_publicas(), "faltando": [r for r in self.raizes() if not os.path.isdir(r)]}
     # ------------------------------------------------------------- documento técnico (Word)
     def documentar(self, sl, versao=None):
         from . import documento as DOC
@@ -470,10 +505,34 @@ def executar(entrada, parametros=None):
             for r, ds, fs in os.walk(pasta):
                 for x in fs: f.write(os.path.join(r, x), os.path.relpath(os.path.join(r, x), pasta))
         return {"arquivo": z}
-    def exportar_base(self, arq):
-        """Exporta o que a fábrica aprendeu (motores, versões, grafo, programas) em JSON — para levar a base junto no repositório."""
+    def exportar_base(self, arq, so_publico=True):
+        """Exporta o que a fábrica aprendeu (motores, versões, grafo, programas) em JSON para levar a base no repositório.
+        so_publico: deixa de fora os motores de pastas privadas, os programas privados (nome e caminho) e os nós/ligações deles."""
         dados = {t: self.b.q(f"SELECT * FROM {t}") for t in ("motores", "versoes", "nos", "arestas", "programas", "consumo", "provas", "treinos")}
-        json.dump(dados, open(arq, "w", encoding="utf-8"), ensure_ascii=False); return arq
+        omit = {}
+        if so_publico:
+            self.separar_privados(); priv = set(self.privados())
+            prog_priv = {p["nome"] for p in dados["programas"] if p["caminho"] and not self.publica(p["caminho"])}
+            nomes_priv = {m["nome"] for m in dados["motores"] if m["slug"] in priv}
+            fora = set()
+            for n in dados["nos"]:
+                dd = {}
+                try: dd = json.loads(n["dados"] or "{}")
+                except Exception: pass
+                if (n["tipo"] == "motor" and (n["nome"] in nomes_priv or dd.get("slug") in priv)) or (n["tipo"] == "programa" and (n["nome"] in prog_priv or (dd.get("caminho") and not self.publica(dd["caminho"])))) \
+                   or (n["tipo"] == "arquivo" and (dd.get("slug") in priv or dd.get("programa") in prog_priv)):
+                    fora.add(n["id"])
+            omit = {"motores": len(priv), "programas": len(prog_priv), "nos": len(fora)}
+            dados["motores"] = [m for m in dados["motores"] if m["slug"] not in priv]
+            for t in ("versoes", "provas", "treinos"): dados[t] = [r for r in dados[t] if r["slug"] not in priv]
+            dados["consumo"] = [r for r in dados["consumo"] if r["slug"] not in priv and r["programa"] not in prog_priv]
+            dados["programas"] = [p for p in dados["programas"] if p["nome"] not in prog_priv]
+            dados["nos"] = [n for n in dados["nos"] if n["id"] not in fora]
+            dados["arestas"] = [a for a in dados["arestas"] if a["origem"] not in fora and a["destino"] not in fora]
+            for m in dados["motores"]:  # o "programa" de um motor público nunca aponta para pasta privada
+                if m.get("programa") in prog_priv: m["programa"] = None
+        json.dump(dados, open(arq, "w", encoding="utf-8"), ensure_ascii=False)
+        return {"arquivo": arq, "motores": len(dados["motores"]), "nos": len(dados["nos"]), "arestas": len(dados["arestas"]), "programas": len(dados["programas"]), "deixados_de_fora": omit}
     def importar_base(self, arq):
         dados = json.load(open(arq, encoding="utf-8"))
         for t in ("nos", "arestas", "motores", "versoes", "programas", "consumo", "provas", "treinos"):

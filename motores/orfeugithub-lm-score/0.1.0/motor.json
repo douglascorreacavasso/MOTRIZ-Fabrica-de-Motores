@@ -1,0 +1,57 @@
+{
+  "nome": "ORFEU·GITHUB-LM-SCORE",
+  "versao": "0.1.0",
+  "categoria": "audio",
+  "origem": "extraido",
+  "programa": "ORFEU [GitHub]",
+  "arquivo_original": "programa\\motores\\ACE-Step-1.5\\acestep\\core\\scoring\\lm_score.py",
+  "linguagem": "Python",
+  "descricao": "LM Perplexity / PMI Scoring Module\n\nImplements perplexity-based scoring for generated audio codes using a\nlanguage model.  Provides PMI, top-k recall, metadata recall, and a\ncomposite reward score.",
+  "entradas": [
+    {
+      "nome": "log_prob_conditional",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    },
+    {
+      "nome": "log_prob_unconditional",
+      "tipo": "qualquer",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "pmi_score",
+    "pmi_to_normalized_score",
+    "calculate_reward_score",
+    "calculate_pmi_score_per_condition"
+  ],
+  "funcao_principal": "pmi_score",
+  "dependencias": [
+    "contextlib",
+    "gc",
+    "loguru",
+    "math",
+    "re",
+    "torch",
+    "traceback",
+    "typing",
+    "yaml"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "acoplamento": "baixo",
+  "nota_extracao": 4.8,
+  "licenca": "própria do autor (código do programa de origem)",
+  "exemplos": [],
+  "hash_fonte": "e3365edf1ec71e0eee2e00a4f92a730c57681d5b"
+}
