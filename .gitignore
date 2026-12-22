@@ -7,3 +7,8 @@ dados/exportados/
 dados/ultima_extracao.json
 motores_locais/
 dados/ultima_ativacao.json
+
+# gerados pelo empacotamento
+dist_executavel/
+instalador_gerado/
+_build_instalador/

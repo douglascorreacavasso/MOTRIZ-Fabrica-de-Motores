@@ -4,15 +4,19 @@
 É um programa só para **construir, manter, testar, treinar, clonar, extrair, fundir, alternar e melhorar** todos os motores do portfólio.
 O desenho completo está no DOCUMENTA-O-BASE, em `61 - MOTRIZ-Fabrica-de-Motores.docx`.
 
-## Como abrir
+## Como abrir (programa local)
 
-- **Windows:** dois cliques em `ABRIR-MOTRIZ.bat`. O Studio abre no navegador, em `http://127.0.0.1:8765`.
-- **Linha de comando:** `python abrir_motriz.py`.
-  - `--programas "C:\Users\Douglas\Documents\GitHub"` diz onde estão os seus repositórios.
-  - `--extrair-todos` varre e extrai os motores de todos os programas, sem abrir a tela.
-  - `--exportar-base` grava `dados/base_aprendida.json`.
+O MOTRIZ é um **programa local**: abre numa **janela própria**, não numa página do navegador. O servidor interno só atende em 127.0.0.1 e fecha junto com a janela.
 
-Precisa só do Python 3.10 ou mais novo, sem nenhuma biblioteca externa. Roda local, sem rede, e o servidor só aceita `127.0.0.1`.
+- **Instalado (Windows):** rode o `MOTRIZ-Setup-<versão>.exe` gerado pelo **GERAR_INSTALADOR.bat**. Ele instala em `%LOCALAPPDATA%\Programs\MOTRIZ`, sem administrador, com atalho e atualização automática pelo instalador universal. Já vai com o Python embutido.
+- **Executável para o sistema atual (Windows, Linux ou macOS):** `python ferramentas/gerar_executavel.py`, ou `./GERAR-EXECUTAVEL.sh`. Gera `dist_executavel/MOTRIZ/` e roda o teste de fumaça.
+- **Pelo código:** `ABRIR-MOTRIZ.bat` ou `python abrir_motriz.py`.
+
+**Janela:** a primeira opção é a nativa (pywebview: WebView2 no Windows, WebKit no macOS, GTK/Qt no Linux). Se não houver, abre o Edge/Chrome em **modo app**, uma janela sem a barra do navegador com perfil separado. O navegador padrão só entra como último recurso. Se o MOTRIZ já estiver aberto, abre outra janela para ele.
+
+`MOTRIZ --teste` sobe, confere a tela e a API e sai (0 = ok). É o teste de fumaça do instalador. Dentro do executável, os motores rodam isolados por `MOTRIZ --motriz-executor <pasta>`, que substitui o `python -I executor.py`.
+
+O executável leva só a parte pública: `web/`, `motores/` e as sementes de `dados/` (base aprendida, fichas e ícones). **Nunca** leva o seu `motriz.db`, a `config.json` nem `motores_locais/`.
 
 ## Telas (14)
 
@@ -81,7 +85,12 @@ Para cada motor:
 3. **Caracterização.** O motor é chamado com entradas plausíveis pelo nome de cada argumento. O que funciona vira **exemplo de regressão** e define o tipo de cada entrada (lista, número, texto…), que o adaptador passa a exigir.
 4. **Nova versão candidata e Banco de Provas.** Se for aprovada, vira a versão em uso. Se for reprovada, fica como candidata.
 
-Na sua base: **48 ativados**, 9 reprovados, 238 barrados pelo filtro e 53 sem saída com as entradas geradas.
+**v2:**
+- As entradas são lidas do código: anotações, valores padrão, docstring e como cada argumento é usado (`x["chave"]`, `for it in x: it["preco"]`, `.split()`, `.shape`…).
+- O código solto no nível do módulo roda primeiro **sob a guarda**. Se falhar, vai numa cópia saneada, e o original fica como `<nome>.original.py`.
+- Arquivos e pacotes vizinhos do programa que o módulo importa são trazidos junto, e também verificados.
+- Argumento numpy (`.shape`) recebe array.
+- `cv2` entra quando não usa janela, câmera ou gravação.
 
 Atenção: exemplo de regressão registra o que o código faz **hoje**. Não prova que está certo.
 

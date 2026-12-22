@@ -137,7 +137,7 @@ _s.dont_write_bytecode = True
 _BLOQ = ("os.remove", "os.rmdir", "os.rename", "os.replace", "os.mkdir", "os.makedirs", "os.chmod", "os.chown", "os.link", "os.symlink",
          "os.truncate", "os.utime", "os.system", "os.exec", "os.posix_spawn", "os.spawn", "os.startfile", "os.kill", "os.fork",
          "shutil.rmtree", "shutil.move", "shutil.copyfile", "shutil.make_archive", "subprocess.Popen", "_winapi.CreateProcess",
-         "socket.connect", "socket.bind", "socket.sendto", "socket.getaddrinfo", "urllib.Request", "ctypes.dlopen", "winreg.", "webbrowser.open")
+         "socket.connect", "socket.bind", "socket.sendto", "socket.getaddrinfo", "urllib.Request", "winreg.", "webbrowser.open")
 def _guarda(ev, args):
     if ev == "open":
         modo = args[1] if len(args) > 1 else "r"; flags = args[2] if len(args) > 2 else 0
@@ -153,11 +153,19 @@ def gerar_adaptador(pasta, guarda=False):
     if c.get("linguagem") != "Python" or not c.get("funcao_principal"):
         return False, "adaptador automático só para módulo Python com função pública"
     raiz_rel, mod = _alvo_import(pasta, c["arquivo_original"])
-    tipos = {e["nome"]: e["tipo"] for e in c.get("entradas", []) if e.get("tipo") in ("numero", "texto", "lista", "lista_numeros", "objeto", "booleano")}
+    tipos = {e["nome"]: e["tipo"] for e in c.get("entradas", []) if e.get("tipo") in ("numero", "texto", "lista", "lista_numeros", "objeto", "booleano", "array")}
     rotulo = f"{c['arquivo_original']} ({c.get('programa') or c['nome']})".replace("\\", "/").replace('"', "'")
     code = f'''"""Adaptador gerado pelo MOTRIZ: expõe {c["funcao_principal"]}() de {rotulo} como motor."""
 {GUARDA if guarda or c.get("sandbox") else ""}import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *{raiz_rel.split("/")!r}))
+def _json(o):
+    if hasattr(o, "tolist"): return o.tolist()
+    if isinstance(o, dict): return {{str(k): _json(v) for k, v in o.items()}}
+    if isinstance(o, (list, tuple, set)): return [_json(x) for x in o]
+    if hasattr(o, "item") and callable(getattr(o, "item")):
+        try: return o.item()
+        except Exception: pass
+    return o
 def executar(entrada, parametros=None):
     if not isinstance(entrada, dict): return {{"erro": "entrada precisa ser um objeto"}}
     faltam = [k for k in {[e["nome"] for e in c["entradas"] if e.get("obrigatorio", True)]!r} if entrada.get(k) is None]
@@ -167,12 +175,16 @@ def executar(entrada, parametros=None):
         if v is None: continue
         ok = {{"numero": isinstance(v, (int, float)) and not isinstance(v, bool), "texto": isinstance(v, str), "lista": isinstance(v, list),
               "lista_numeros": isinstance(v, list) and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v),
-              "objeto": isinstance(v, dict), "booleano": isinstance(v, bool)}}.get(t, True)
+              "objeto": isinstance(v, dict), "booleano": isinstance(v, bool), "array": isinstance(v, list)}}.get(t, True)
         if not ok: return {{"erro": f"entrada '{{k}}' precisa ser {{t}}"}}
+        if t == "array":
+            try:
+                import numpy as _np; entrada = dict(entrada); entrada[k] = _np.asarray(v, dtype=float)
+            except Exception as x: return {{"erro": f"entrada '{{k}}' não vira array numérico: {{x}}"}}
     try:
         import importlib
         alvo = importlib.import_module({mod!r})
-        return {{"resultado": alvo.{c["funcao_principal"]}(**entrada)}}
+        return {{"resultado": _json(alvo.{c["funcao_principal"]}(**entrada))}}
     except Exception as x:
         return {{"erro": f"{{type(x).__name__}}: {{x}}"}}
 '''

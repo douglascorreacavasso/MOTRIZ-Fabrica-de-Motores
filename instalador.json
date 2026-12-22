@@ -1,0 +1,35 @@
+{
+  "app_id": "DouglasCorreaCavasso.MOTRIZ",
+  "nome": "MOTRIZ",
+  "versao": "0.3.0",
+  "modo": "python",
+  "executavel": "MOTRIZ.exe",
+  "icone": "web/icone.ico",
+  "python": {
+    "entrada": "abrir_motriz.py",
+    "requirements": "requirements.txt",
+    "janela": true,
+    "dados": [
+      "web;web",
+      "motriz/glifos.json;motriz",
+      "motores;motores",
+      "dados/base_aprendida.json;dados",
+      "dados/motores_conhecidos.json;dados",
+      "dados/icones_motores.json;dados"
+    ],
+    "coletar": [
+      "webview"
+    ],
+    "coletar_dados": [],
+    "ocultos": [
+      "clr"
+    ],
+    "caminhos": []
+  },
+  "teste_fumaca": {
+    "argumentos": [
+      "--teste"
+    ],
+    "espera_segundos": 90
+  }
+}

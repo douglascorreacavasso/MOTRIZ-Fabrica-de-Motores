@@ -135,3 +135,20 @@ class TAtivacaoLote(unittest.TestCase):
         open(os.path.join(pasta, "fonte", "motor_estatistica.py"), "a").write(f"\ndef calcular_media(valores):\n    open({alvo!r}, 'w').write('x'); return 1\n")
         out = C.rodar(pasta, [{"entrada": {"valores": [1, 2]}, "parametros": {}}])["resultados"][0]["saida"]
         self.assertIn("bloqueado pelo MOTRIZ", out["erro"]); self.assertFalse(os.path.exists(alvo))
+class TLoteV2(unittest.TestCase):
+    """Lote v2: entradas lidas do código (chaves de dicionário, lista de objetos), vizinho importado é trazido, código solto saneado se preciso."""
+    def test_inferencia_vizinho_saneamento(self):
+        from motriz import lote as L
+        tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados")); prog = os.path.join(tmp, "progs", "LOJA"); os.makedirs(prog)
+        shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
+        open(os.path.join(prog, "util_precos.py"), "w").write("def arredonda(v):\n    return round(v, 2)\n")
+        open(os.path.join(prog, "motor_pedidos.py"), "w").write('"""Motor de pedidos."""\nfrom util_precos import arredonda\nTABELA = carregar_tabela()\ndef total_pedido(pedido, itens):\n    t = 0\n    for it in itens:\n        t += it["preco"] * it["qtd"]\n    return {"cliente": pedido["cliente"], "total": arredonda(t)}\ndef a(x):\n    return x\ndef b(x):\n    return x\n' + "\n" * 40)
+        f = Fabrica(tmp, os.path.join(tmp, "progs")); sl = f.extrair("LOJA", ["motor_pedidos.py"])["extraidos"][0]
+        _, p0 = f.versao_pasta(sl); info = L.inferir(os.path.join(p0, "fonte", "motor_pedidos.py"), "total_pedido")
+        self.assertEqual(info["pedido"]["tipo"], "objeto"); self.assertEqual(info["pedido"]["chaves"], ["cliente"])
+        self.assertEqual(info["itens"]["tipo"], "lista"); self.assertEqual(info["itens"]["elem_chaves"], ["preco", "qtd"])
+        r = L.ativar_um(f, sl); self.assertEqual(r["etapa"], "ativado", r); self.assertTrue(r["saneado"]); self.assertEqual(r["vizinhos"], 1)
+        _, pn = f.versao_pasta(sl); c = C.ler(pn)
+        self.assertTrue(os.path.exists(os.path.join(pn, "fonte", "util_precos.py"))); self.assertTrue(os.path.exists(os.path.join(pn, "fonte", "motor_pedidos.original.py")))
+        out = C.rodar(pn, [{"entrada": {"pedido": {"cliente": "Ana"}, "itens": [{"preco": 2.5, "qtd": 2}]}, "parametros": {}}])["resultados"][0]["saida"]
+        self.assertEqual(out["resultado"], {"cliente": "Ana", "total": 5.0})

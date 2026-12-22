@@ -86,11 +86,34 @@ def criar(fab):
             except Exception as e:
                 traceback.print_exc(); return self._env({"erro": f"{e}"}, 400)
     return H
-def iniciar(raiz, porta=8765, abrir=True, raiz_programas=None):
-    fab = Fabrica(raiz, raiz_programas); srv = ThreadingHTTPServer(("127.0.0.1", porta), criar(fab))
-    url = f"http://127.0.0.1:{porta}/"
-    print(f"MOTRIZ · Fábrica de Motores rodando em {url}  (Ctrl+C para fechar)")
-    if abrir:
-        import webbrowser, threading; threading.Timer(0.8, lambda: webbrowser.open(url)).start()
-    try: srv.serve_forever()
+def subir(raiz, porta=8765, raiz_programas=None):
+    """Sobe o servidor local (só 127.0.0.1) numa thread e devolve (servidor, url, fabrica)."""
+    import threading
+    fab = Fabrica(raiz, raiz_programas); srv = ThreadingHTTPServer(("127.0.0.1", porta), criar(fab)); srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{porta}/", fab
+def ja_no_ar(porta):
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{porta}/api/config", timeout=1.5) as r: return r.status == 200
+    except Exception: return False
+def iniciar(raiz, porta=8765, abrir=True, raiz_programas=None, so_servidor=False):
+    """Abre o MOTRIZ como programa local: servidor interno + janela própria. Fechou a janela, o programa termina.
+    Se já houver um MOTRIZ aberto nesta porta, só abre outra janela para ele."""
+    from . import janela
+    if ja_no_ar(porta):
+        print("MOTRIZ já está aberto: abrindo outra janela."); janela.abrir(f"http://127.0.0.1:{porta}/", pasta_dados=os.path.join(raiz, "dados")); return
+    srv, url, fab = subir(raiz, porta, raiz_programas)
+    print(f"MOTRIZ · Fábrica de Motores rodando em {url}")
+    try:
+        if so_servidor or not abrir:
+            print("(modo só servidor: Ctrl+C para fechar)")
+            import time
+            while True: time.sleep(3600)
+        modo = janela.abrir(url, pasta_dados=os.path.join(raiz, "dados"), icone=os.path.join(WEB, "icone.png"))
+        if modo == "navegador":
+            print("Janela no navegador: feche ESTA janela preta para encerrar o MOTRIZ.")
+            import time
+            while True: time.sleep(3600)
     except KeyboardInterrupt: pass
+    finally: srv.shutdown()

@@ -494,6 +494,7 @@ def executar(entrada, parametros=None):
     def _rodar_suite(self, raiz):
         """Roda a suíte de testes do próprio autor (pytest), numa pasta temporária, e guarda o placar. Nunca roda na pasta do motor."""
         import subprocess, sys, tempfile
+        if getattr(sys, "frozen", False): return {"resumo": "suíte do autor não roda no MOTRIZ instalado (use a versão em Python)"}
         if not any(os.path.isdir(os.path.join(r, d)) for r, ds, fs in os.walk(raiz) for d in ds if d in ("tests", "testes", "test")): return {"resumo": "sem suíte de testes", "aprovados": 0, "falhas": 0}
         with tempfile.TemporaryDirectory() as tmp:
             cp = os.path.join(tmp, "m"); shutil.copytree(raiz, cp, ignore=shutil.ignore_patterns("__pycache__", ".git", "node_modules"))
