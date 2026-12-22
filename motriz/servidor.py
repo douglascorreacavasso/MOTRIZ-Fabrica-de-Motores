@@ -69,6 +69,7 @@ def criar(fab):
                  "/api/clonar": lambda: fab.clonar(d["slug"], d["nome"], d.get("foco", ""), bool(d.get("levar_dados"))),
                  "/api/casar": lambda: fab.casar(d["a"], d["b"]),
                  "/api/fundir": lambda: fab.fundir(d["a"], d["b"], d["nome"]),
+                 "/api/varrer_incremental": lambda: fab.varrer_incremental(d["programa"]),
                  "/api/varrer": lambda: fab.varrer(d["programa"]),
                  "/api/extrair": lambda: fab.extrair(d["programa"], d.get("arquivos")),
                  "/api/extrair_todos": lambda: fab.extrair_todos(),

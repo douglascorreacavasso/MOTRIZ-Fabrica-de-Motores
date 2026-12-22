@@ -1,0 +1,165 @@
+{
+  "baseline_seed_sha256": "df36564443efcb55bb2ea0a098bd1bfaadc804e99b55ca51de294270375e1eb9",
+  "legado_inalterado": {
+    "motores": 344,
+    "versoes": 409,
+    "nos": 3834,
+    "arestas": 5122,
+    "programas": 77,
+    "consumo": 466,
+    "provas": 57,
+    "treinos": 1
+  },
+  "repos": {
+    "NexSQL": {
+      "primeira": {
+        "fonte": "https://github.com/douglascorreacavasso/nexsql",
+        "revisao": "1157f24d1a9b94b33dd9535d2e6086a39079ab7a",
+        "vistos": 4,
+        "reanalisados": 4,
+        "reusados": 0,
+        "alterados": [
+          "APP/grafo_relacional.py",
+          "APP/memoria_investigativa.py",
+          "APP/receitas.py",
+          "ferramentas_instalador/detectar.py"
+        ],
+        "total_alterados": 4,
+        "ausentes_ou_inelegiveis": [],
+        "estados": {
+          "catalogado": 4
+        },
+        "omitidos": {},
+        "locais": 0,
+        "legado_preservado": true,
+        "provado_significa": "prova histórica da versão registrada com a mesma fonte arquivada; sem nova execução",
+        "escopo": "índice + conteúdo local de arquivos rastreados, sem executar, registrar ou ativar motor"
+      },
+      "repetida": {
+        "fonte": "https://github.com/douglascorreacavasso/nexsql",
+        "revisao": "1157f24d1a9b94b33dd9535d2e6086a39079ab7a",
+        "vistos": 4,
+        "reanalisados": 0,
+        "reusados": 4,
+        "alterados": [],
+        "total_alterados": 0,
+        "ausentes_ou_inelegiveis": [],
+        "estados": {
+          "catalogado": 4
+        },
+        "omitidos": {},
+        "locais": 0,
+        "legado_preservado": true,
+        "provado_significa": "prova histórica da versão registrada com a mesma fonte arquivada; sem nova execução",
+        "escopo": "índice + conteúdo local de arquivos rastreados, sem executar, registrar ou ativar motor"
+      }
+    },
+    "-Arquiteto-Infinity": {
+      "primeira": {
+        "fonte": "https://github.com/douglascorreacavasso/-arquiteto-infinity",
+        "revisao": "708d6abf2fdf9e40744c70a193221498e617c295",
+        "vistos": 2,
+        "reanalisados": 2,
+        "reusados": 0,
+        "alterados": [
+          "app.py",
+          "ui/app.js"
+        ],
+        "total_alterados": 2,
+        "ausentes_ou_inelegiveis": [],
+        "estados": {
+          "fonte": 2
+        },
+        "omitidos": {},
+        "locais": 0,
+        "legado_preservado": true,
+        "provado_significa": "prova histórica da versão registrada com a mesma fonte arquivada; sem nova execução",
+        "escopo": "índice + conteúdo local de arquivos rastreados, sem executar, registrar ou ativar motor"
+      },
+      "repetida": {
+        "fonte": "https://github.com/douglascorreacavasso/-arquiteto-infinity",
+        "revisao": "708d6abf2fdf9e40744c70a193221498e617c295",
+        "vistos": 2,
+        "reanalisados": 0,
+        "reusados": 2,
+        "alterados": [],
+        "total_alterados": 0,
+        "ausentes_ou_inelegiveis": [],
+        "estados": {
+          "fonte": 2
+        },
+        "omitidos": {},
+        "locais": 0,
+        "legado_preservado": true,
+        "provado_significa": "prova histórica da versão registrada com a mesma fonte arquivada; sem nova execução",
+        "escopo": "índice + conteúdo local de arquivos rastreados, sem executar, registrar ou ativar motor"
+      }
+    }
+  },
+  "alterada": {
+    "fonte": "https://github.com/douglascorreacavasso/nexsql",
+    "revisao": "1157f24d1a9b94b33dd9535d2e6086a39079ab7a",
+    "vistos": 4,
+    "reanalisados": 1,
+    "reusados": 3,
+    "alterados": [
+      "APP/grafo_relacional.py"
+    ],
+    "total_alterados": 1,
+    "ausentes_ou_inelegiveis": [],
+    "estados": {
+      "catalogado": 4
+    },
+    "omitidos": {},
+    "locais": 1,
+    "legado_preservado": true,
+    "provado_significa": "prova histórica da versão registrada com a mesma fonte arquivada; sem nova execução",
+    "escopo": "índice + conteúdo local de arquivos rastreados, sem executar, registrar ou ativar motor"
+  },
+  "ausente": {
+    "fonte": "https://github.com/douglascorreacavasso/nexsql",
+    "revisao": "1157f24d1a9b94b33dd9535d2e6086a39079ab7a",
+    "vistos": 3,
+    "reanalisados": 0,
+    "reusados": 3,
+    "alterados": [],
+    "total_alterados": 0,
+    "ausentes_ou_inelegiveis": [
+      "APP/grafo_relacional.py"
+    ],
+    "estados": {
+      "catalogado": 3
+    },
+    "omitidos": {
+      "ausente": 1
+    },
+    "locais": 0,
+    "legado_preservado": true,
+    "provado_significa": "prova histórica da versão registrada com a mesma fonte arquivada; sem nova execução",
+    "escopo": "índice + conteúdo local de arquivos rastreados, sem executar, registrar ou ativar motor"
+  },
+  "restaurada": {
+    "fonte": "https://github.com/douglascorreacavasso/nexsql",
+    "revisao": "1157f24d1a9b94b33dd9535d2e6086a39079ab7a",
+    "vistos": 4,
+    "reanalisados": 0,
+    "reusados": 4,
+    "alterados": [
+      "APP/grafo_relacional.py"
+    ],
+    "total_alterados": 1,
+    "ausentes_ou_inelegiveis": [],
+    "estados": {
+      "catalogado": 4
+    },
+    "omitidos": {},
+    "locais": 0,
+    "legado_preservado": true,
+    "provado_significa": "prova histórica da versão registrada com a mesma fonte arquivada; sem nova execução",
+    "escopo": "índice + conteúdo local de arquivos rastreados, sem executar, registrar ou ativar motor"
+  },
+  "fora_da_raiz_rejeitado": true,
+  "prova_historica_divergente_nao_transferida": true,
+  "sem_execucao_da_fonte": true,
+  "escopo": "Linux, dois snapshots parciais de fontes reais; Windows não acessado"
+}

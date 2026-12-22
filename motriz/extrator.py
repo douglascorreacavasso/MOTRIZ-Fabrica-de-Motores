@@ -9,7 +9,8 @@ UI = re.compile(r"^(tkinter|PyQt\d|PySide\d|customtkinter|flask|fastapi|kivy|pyg
 DICA = re.compile(r"(motor|engine|nucleo|core|analis|calcul|gerador|gera|simul|otimiz|padr|grafo|modelo|rede|treino|aprend|predi|previs|detect|segment|classif|cerebro|memoria|regras|formula|receita|estrateg|risco|fisica)", re.I)
 MAX_BYTES = 400_000
 def _py(fp):
-    src = open(fp, encoding="utf-8", errors="ignore").read()
+    with open(fp, encoding="utf-8", errors="ignore") as f: return _py_texto(f.read())
+def _py_texto(src):
     try:
         with warnings.catch_warnings():  # código de terceiros com "\s" e afins não deve inundar o console
             warnings.simplefilter("ignore"); t = ast.parse(src)
@@ -28,12 +29,18 @@ def _py(fp):
     return {"linhas": src.count("\n") + 1, "imports": sorted(imps), "funcoes": funcs, "classes": classes, "doc": (ast.get_docstring(t) or "")[:240],
             "ui": any(UI.match(i) for i in imps), "texto": src[:4000]}
 def _js(fp):
-    src = open(fp, encoding="utf-8", errors="ignore").read()
+    with open(fp, encoding="utf-8", errors="ignore") as f: return _js_texto(f.read())
+def _js_texto(src):
     funcs = [{"nome": m.group(1), "args": [a.strip() for a in m.group(2).split(",") if a.strip()], "doc": ""}
              for m in re.finditer(r"(?:export\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)", src)]
     classes = [{"nome": m.group(1), "metodos": [], "doc": ""} for m in re.finditer(r"class\s+([A-Za-z_$][\w$]*)", src)]
     ui = len(re.findall(r"document\.|querySelector|innerHTML|addEventListener", src))
     return {"linhas": src.count("\n") + 1, "imports": [], "funcoes": funcs[:60], "classes": classes[:20], "doc": "", "ui": ui > 25, "ui_refs": ui, "texto": src[:4000]}
+def analisar_bytes(nome, dados):
+    """A análise incremental trabalha sobre os mesmos bytes que originam a impressão digital."""
+    texto = dados.decode("utf-8", errors="ignore")
+    return _py_texto(texto) if nome.lower().endswith(".py") else _js_texto(texto)
+
 def nota_modulo(nome, info):
     s = 0.0; n = len(info["funcoes"]) + 2 * len(info["classes"])
     if DICA.search(nome): s += 3

@@ -354,6 +354,10 @@ def executar(entrada, parametros=None):
         pn = self.b.no("programa", programa, {"modulos": v["total"], "caminho": raiz})
         for lg in {m["lingua"] for m in v["modulos"]}: self.b.liga(pn, self.b.no("linguagem", lg, None, 0.05), "escrito_em", 0.1)
         return raiz, v, cand, res
+    def varrer_incremental(self, programa):
+        from .inventario_incremental import varrer
+        return self._job("varredura_incremental", programa, lambda _: varrer(self, programa))
+
     def varrer(self, programa):
         return self._job("varredura", programa, lambda j: self._varredura(programa)[3])
     def varrer_sync(self, programa):
