@@ -34,7 +34,7 @@ def rodar(pasta, lote, limite_s=20):
     if not os.path.exists(os.path.join(pasta, "motor.py")):
         return {"erro_carga": "este motor não tem motor.py executável (só registro/fonte extraída)"}
     try:
-        r = subprocess.run([sys.executable, "-I", EXEC, pasta], input=json.dumps({"lote": lote}),
+        r = subprocess.run([sys.executable, "-I", "-B", EXEC, pasta], input=json.dumps({"lote": lote}),
                            capture_output=True, text=True, timeout=limite_s, encoding="utf-8")
     except subprocess.TimeoutExpired:
         return {"erro_carga": f"passou do limite de {limite_s}s"}

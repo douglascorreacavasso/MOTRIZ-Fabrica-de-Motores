@@ -420,6 +420,25 @@ def executar(entrada, parametros=None):
                 except Exception as e: erros.append({"slug": m["slug"], "erro": f"{type(e).__name__}: {e}"})
             return {"documentos": len(feitos), "erros": erros, "pasta": os.path.join(self.dir_dados, "exportados", "documentos")}
         return self._job("documentar_todos", "*", fn)
+    # ------------------------------------------------------------- ativação em lote (Python puro)
+    def ativar_lote(self, ativar=True):
+        def fn(j):
+            from . import lote as L
+            ms = [r["slug"] for r in self.b.q("SELECT slug FROM motores WHERE origem='extraido' ORDER BY nome")]; out = []
+            for i, sl in enumerate(ms):
+                if j.get("parar"): break
+                j["progresso"] = i / max(1, len(ms)); j["dados"]["atual"] = sl
+                try: out.append(L.ativar_um(self, sl, ativar))
+                except Exception as e: out.append({"slug": sl, "etapa": "erro", "motivo": f"{type(e).__name__}: {e}"})
+                j["dados"]["ativados"] = sum(1 for x in out if x["etapa"] == "ativado")
+            cont = {}
+            for x in out: cont[x["etapa"]] = cont.get(x["etapa"], 0) + 1
+            motivos = {}
+            for x in out:
+                if x["etapa"] in ("impuro", "carga", "sem_saida"): k = re.sub(r"\(linha \d+\)", "", x.get("motivo", ""))[:40]; motivos[k] = motivos.get(k, 0) + 1
+            r = {"total": len(out), "por_etapa": cont, "principais_motivos": sorted(motivos.items(), key=lambda kv: -kv[1])[:12], "itens": out, "quando": time.strftime("%Y-%m-%d %H:%M")}
+            json.dump(r, open(os.path.join(self.dir_dados, "ultima_ativacao.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); return r
+        return self._job("ativar_lote", "*", fn)
     def ultima_extracao(self):
         f = os.path.join(self.dir_dados, "ultima_extracao.json")
         return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None

@@ -116,3 +116,22 @@ class TPrivacidade(unittest.TestCase):
         self.assertIn(priv[0], f.separar_privados()["movidos"]); self.assertTrue(os.path.isdir(os.path.join(tmp, "motores_locais", priv[0], "0.1.0")))
         # clone de motor local continua local
         self.assertEqual(f._base(priv[0]), f.dir_locais)
+class TAtivacaoLote(unittest.TestCase):
+    """Ativação em lote: módulo puro vira executável e é ativado; módulo com janela é barrado; a guarda bloqueia gravar arquivo."""
+    def test_lote_e_guarda(self):
+        tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados")); os.makedirs(os.path.join(tmp, "progs", "P"))
+        shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
+        open(os.path.join(tmp, "progs", "P", "motor_estatistica.py"), "w").write('"""Motor de estatística."""\nimport os\ndef calcular_media(valores):\n    return {"media": sum(valores) / len(valores)}\ndef maximo(valores):\n    return max(valores)\ndef minimo(valores):\n    return min(valores)\n' + "\n" * 40)
+        open(os.path.join(tmp, "progs", "P", "motor_tela.py"), "w").write('"""Motor com janela."""\nimport tkinter\ndef desenhar_grafico(valores):\n    return 1\ndef a(x):\n    return x\ndef b(x):\n    return x\n' + "\n" * 40)
+        f = Fabrica(tmp, os.path.join(tmp, "progs")); ex = f.extrair("P", ["motor_estatistica.py", "motor_tela.py"])["extraidos"]; self.assertEqual(len(ex), 2)
+        from motriz import lote as L
+        rs = {sl: L.ativar_um(f, sl) for sl in ex}
+        etapas = sorted(r["etapa"] for r in rs.values()); self.assertEqual(etapas, ["ativado", "impuro"])
+        sl = [s for s, r in rs.items() if r["etapa"] == "ativado"][0]; v, pasta = f.versao_pasta(sl)
+        self.assertEqual(v, "0.1.1"); c = C.ler(pasta); self.assertTrue(c["sandbox"]); self.assertEqual(c["entradas"][0]["tipo"], "lista_numeros")
+        self.assertEqual(C.rodar(pasta, [{"entrada": {"valores": "???"}, "parametros": {}}])["resultados"][0]["saida"]["erro"], "entrada 'valores' precisa ser lista_numeros")
+        # a guarda bloqueia gravação mesmo se o código tentar
+        alvo = os.path.join(tmp, "nao_pode.txt")
+        open(os.path.join(pasta, "fonte", "motor_estatistica.py"), "a").write(f"\ndef calcular_media(valores):\n    open({alvo!r}, 'w').write('x'); return 1\n")
+        out = C.rodar(pasta, [{"entrada": {"valores": [1, 2]}, "parametros": {}}])["resultados"][0]["saida"]
+        self.assertIn("bloqueado pelo MOTRIZ", out["erro"]); self.assertFalse(os.path.exists(alvo))

@@ -29,6 +29,8 @@ def criar(fab):
                 if p == "/api/retornos": return self._env(fab.b.q("SELECT * FROM retorno ORDER BY id DESC LIMIT 20"))
                 if p == "/api/config": return self._env(fab.cfg | {"raizes": fab.raizes(), "raizes_publicas": fab.raizes_publicas(), "privados": len(fab.privados())})
                 if p == "/api/ultima_extracao": return self._env(fab.ultima_extracao())
+                if p == "/api/ultima_ativacao":
+                    f_ = os.path.join(fab.dir_dados, "ultima_ativacao.json"); return self._env(json.load(open(f_, encoding="utf-8")) if os.path.exists(f_) else None)
                 if p == "/api/baixar":  # só arquivos gerados pela fábrica em dados/exportados
                     from urllib.parse import parse_qs
                     nome = (parse_qs(u.query).get("arquivo") or [""])[0]; base = os.path.join(fab.dir_dados, "exportados")
@@ -76,6 +78,7 @@ def criar(fab):
                  "/api/documentar": lambda: fab.documentar(d["slug"], d.get("versao")),
                  "/api/exportar_base": lambda: fab.exportar_base(os.path.join(fab.dir_dados, "base_aprendida.json"), d.get("so_publico", True)),
                  "/api/separar_privados": lambda: fab.separar_privados(),
+                 "/api/ativar_lote": lambda: fab.ativar_lote(bool(d.get("ativar", True))),
                  "/api/documentar_todos": lambda: fab.documentar_todos(bool(d.get("so_com_codigo", False))),
                  "/api/config": lambda: fab.salvar_config(d)}
             if p not in R: return self._env({"erro": "rota desconhecida"}, 404)

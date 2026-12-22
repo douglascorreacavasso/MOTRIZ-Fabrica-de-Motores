@@ -159,7 +159,7 @@ def _exemplo_valor(nome, tipo):
     return None
 def exemplo_entrada(c):
     ex = c.get("exemplos") or []
-    if ex and isinstance(ex[0], dict) and "entrada" in ex[0]: return ex[0]["entrada"], ex[0].get("saida"), True
+    if ex and isinstance(ex[0], dict) and "entrada" in ex[0]: return ex[0]["entrada"], ex[0].get("esperado", ex[0].get("saida")), True
     e = {}
     for x in c.get("entradas", []):
         v = _exemplo_valor(x.get("nome"), x.get("tipo"))

@@ -123,25 +123,51 @@ def extrair(programa, raiz_programa, modulo, raiz_motores, banco=None):
     return sl, c
 def _alvo_import(pasta, arquivo_original):
     """Acha o arquivo dentro de fonte/ e devolve (pasta para o sys.path, nome do módulo com pontos) respeitando pacotes."""
-    fonte = os.path.join(pasta, "fonte"); fp = os.path.join(fonte, arquivo_original)
-    if not os.path.exists(fp): fp = os.path.join(fonte, os.path.basename(arquivo_original))
+    fonte = os.path.join(pasta, "fonte"); arquivo_original = arquivo_original.replace("\\", "/")
+    fp = os.path.join(fonte, *arquivo_original.split("/"))
+    if not os.path.exists(fp): fp = os.path.join(fonte, arquivo_original.rsplit("/", 1)[-1])
     partes = [os.path.splitext(os.path.basename(fp))[0]]; d = os.path.dirname(fp)
     while os.path.exists(os.path.join(d, "__init__.py")) and os.path.normpath(d) != os.path.normpath(fonte):
         partes.insert(0, os.path.basename(d)); d = os.path.dirname(d)
     return os.path.relpath(d, pasta).replace("\\", "/"), ".".join(partes)
-def gerar_adaptador(pasta):
+GUARDA = r'''
+# --- guarda do MOTRIZ: este motor roda sem poder gravar/apagar arquivos, abrir processos ou usar a rede ---
+import sys as _s
+_s.dont_write_bytecode = True
+_BLOQ = ("os.remove", "os.rmdir", "os.rename", "os.replace", "os.mkdir", "os.makedirs", "os.chmod", "os.chown", "os.link", "os.symlink",
+         "os.truncate", "os.utime", "os.system", "os.exec", "os.posix_spawn", "os.spawn", "os.startfile", "os.kill", "os.fork",
+         "shutil.rmtree", "shutil.move", "shutil.copyfile", "shutil.make_archive", "subprocess.Popen", "_winapi.CreateProcess",
+         "socket.connect", "socket.bind", "socket.sendto", "socket.getaddrinfo", "urllib.Request", "ctypes.dlopen", "winreg.", "webbrowser.open")
+def _guarda(ev, args):
+    if ev == "open":
+        modo = args[1] if len(args) > 1 else "r"; flags = args[2] if len(args) > 2 else 0
+        if (isinstance(modo, str) and any(c in modo for c in "wax+")) or (isinstance(flags, int) and flags & 0o3 or (isinstance(flags, int) and flags & 0o100)):
+            raise PermissionError("bloqueado pelo MOTRIZ: gravar arquivo")
+    elif ev.startswith(_BLOQ): raise PermissionError("bloqueado pelo MOTRIZ: " + ev)
+_s.addaudithook(_guarda)
+# --- fim da guarda ---
+'''
+def gerar_adaptador(pasta, guarda=False):
     """Cria motor.py que chama a função principal do módulo (extraído ou código real importado; só Python). Roda isolado nas provas."""
     c = C.ler(pasta)
     if c.get("linguagem") != "Python" or not c.get("funcao_principal"):
         return False, "adaptador automático só para módulo Python com função pública"
     raiz_rel, mod = _alvo_import(pasta, c["arquivo_original"])
+    tipos = {e["nome"]: e["tipo"] for e in c.get("entradas", []) if e.get("tipo") in ("numero", "texto", "lista", "lista_numeros", "objeto", "booleano")}
     code = f'''"""Adaptador gerado pelo MOTRIZ: expõe {c["funcao_principal"]}() de {c["arquivo_original"]} ({c.get("programa") or c["nome"]}) como motor."""
-import os, sys
+{GUARDA if guarda or c.get("sandbox") else ""}import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *{raiz_rel.split("/")!r}))
 def executar(entrada, parametros=None):
     if not isinstance(entrada, dict): return {{"erro": "entrada precisa ser um objeto"}}
     faltam = [k for k in {[e["nome"] for e in c["entradas"] if e.get("obrigatorio", True)]!r} if entrada.get(k) is None]
     if faltam: return {{"erro": "faltam entradas: " + ", ".join(faltam)}}
+    for k, t in {tipos!r}.items():
+        v = entrada.get(k)
+        if v is None: continue
+        ok = {{"numero": isinstance(v, (int, float)) and not isinstance(v, bool), "texto": isinstance(v, str), "lista": isinstance(v, list),
+              "lista_numeros": isinstance(v, list) and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v),
+              "objeto": isinstance(v, dict), "booleano": isinstance(v, bool)}}.get(t, True)
+        if not ok: return {{"erro": f"entrada '{{k}}' precisa ser {{t}}"}}
     try:
         import importlib
         alvo = importlib.import_module({mod!r})

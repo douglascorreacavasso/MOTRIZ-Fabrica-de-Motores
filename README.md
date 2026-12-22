@@ -71,6 +71,20 @@ Em **Configurações → Pastas PÚBLICAS** você diz quais pastas podem ir para
 - **Exportar base para o repositório** grava `dados/base_aprendida.json` sem os motores privados e sem o nome e o caminho dos programas privados. O vocabulário e as capacidades aprendidas continuam no grafo.
 - Motores privados de rodadas antigas que ficaram em `motores/` são movidos para `motores_locais/` automaticamente na exportação.
 
+## Ativar extraídos em lote (⚡ no Galpão)
+
+Torna executáveis os motores extraídos que são Python. Também dá para rodar com `python abrir_motriz.py --ativar-lote`.
+
+Para cada motor:
+1. **Filtro pelo código.** Fica de fora o módulo que importa janela, servidor, processo ou rede (tkinter, PyQt, http, subprocess, threading…), que chama exec/eval/input, que roda código ao ser importado ou que depende de outros arquivos do programa.
+2. **Adaptador com guarda.** É um *audit hook* do Python que **bloqueia gravar ou apagar arquivo, abrir processo e usar a rede** enquanto o motor roda. Ler arquivo continua permitido.
+3. **Caracterização.** O motor é chamado com entradas plausíveis pelo nome de cada argumento. O que funciona vira **exemplo de regressão** e define o tipo de cada entrada (lista, número, texto…), que o adaptador passa a exigir.
+4. **Nova versão candidata e Banco de Provas.** Se for aprovada, vira a versão em uso. Se for reprovada, fica como candidata.
+
+Na sua base: **48 ativados**, 9 reprovados, 238 barrados pelo filtro e 53 sem saída com as entradas geradas.
+
+Atenção: exemplo de regressão registra o que o código faz **hoje**. Não prova que está certo.
+
 ## Documento técnico em Word de cada motor
 
 Na Bancada, o botão **📄 Documento Word** gera e baixa o `.docx` do motor. No Galpão, **Documentar todos (Word)** gera um por motor em `dados/exportados/documentos/`. Pela linha de comando: `python abrir_motriz.py --documentar ECO` ou `--documentar todos`. Só usa a biblioteca padrão do Python.
