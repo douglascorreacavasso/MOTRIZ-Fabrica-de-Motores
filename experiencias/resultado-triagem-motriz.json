@@ -1,0 +1,213 @@
+{
+  "seed_sha256": "df36564443efcb55bb2ea0a098bd1bfaadc804e99b55ca51de294270375e1eb9",
+  "linhas": 16,
+  "avaliadas": 16,
+  "projetos": 12,
+  "com_no_grafo": 16,
+  "avaliacao": "um projeto fora, removendo também cópias com o mesmo caminho original e função",
+  "objetivo": "Dados inválidos e vazios",
+  "origem": "resultado gravado no Banco de Provas, revisão histórica; não generaliza a contratos não ensaiados",
+  "baseline": {
+    "tp": 0,
+    "tn": 5,
+    "fp": 4,
+    "fn": 7,
+    "acuracia": 0.3125,
+    "brier": 0.3337068540433925
+  },
+  "heuristica_qualquer_entrada_unica": {
+    "tp": 6,
+    "tn": 9,
+    "fp": 0,
+    "fn": 1,
+    "acuracia": 0.9375,
+    "brier": 0.0625
+  },
+  "aprendizado": {
+    "tp": 7,
+    "tn": 9,
+    "fp": 0,
+    "fn": 0,
+    "acuracia": 1.0,
+    "brier": 0.08872882786702081
+  },
+  "manter_em_laboratorio": true,
+  "por_caso": [
+    {
+      "slug": "analistade-market-rede",
+      "versao": "0.1.1",
+      "prova": 6,
+      "no_grafo": 254,
+      "treino_n": 12,
+      "falha": true,
+      "modelo": 0.6527624804373301,
+      "base": 0.25,
+      "heuristica": 1.0
+    },
+    {
+      "slug": "ccscria-chat-stud-analisador",
+      "versao": "0.1.1",
+      "prova": 32,
+      "no_grafo": 1930,
+      "treino_n": 15,
+      "falha": false,
+      "modelo": 0.36851816826500094,
+      "base": 0.4666666666666667,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "criadorde-conteud-rede",
+      "versao": "0.1.1",
+      "prova": 8,
+      "no_grafo": 488,
+      "treino_n": 12,
+      "falha": true,
+      "modelo": 0.6527624804373301,
+      "base": 0.25,
+      "heuristica": 1.0
+    },
+    {
+      "slug": "escribamemoria",
+      "versao": "0.1.1",
+      "prova": 10,
+      "no_grafo": 521,
+      "treino_n": 15,
+      "falha": true,
+      "modelo": 0.765883592312305,
+      "base": 0.4,
+      "heuristica": 1.0
+    },
+    {
+      "slug": "marketronutil",
+      "versao": "0.1.1",
+      "prova": 45,
+      "no_grafo": 2315,
+      "treino_n": 15,
+      "falha": false,
+      "modelo": 0.05413072179235173,
+      "base": 0.4666666666666667,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "mnemosmotor-de-ap-core",
+      "versao": "0.1.1",
+      "prova": 11,
+      "no_grafo": 800,
+      "treino_n": 15,
+      "falha": true,
+      "modelo": 0.765883592312305,
+      "base": 0.4,
+      "heuristica": 1.0
+    },
+    {
+      "slug": "neraeljogo-esfera-gerar-catalogo",
+      "versao": "0.1.1",
+      "prova": 12,
+      "no_grafo": 1460,
+      "treino_n": 14,
+      "falha": false,
+      "modelo": 0.3923794156605519,
+      "base": 0.5,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "neraeljogo-esfera-gerar-icones",
+      "versao": "0.1.1",
+      "prova": 13,
+      "no_grafo": 2808,
+      "treino_n": 14,
+      "falha": false,
+      "modelo": 0.3923794156605519,
+      "base": 0.5,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "pesquisadorde-mar-rede",
+      "versao": "0.1.1",
+      "prova": 14,
+      "no_grafo": 1149,
+      "treino_n": 12,
+      "falha": true,
+      "modelo": 0.6527624804373301,
+      "base": 0.25,
+      "heuristica": 1.0
+    },
+    {
+      "slug": "pesquisadormotor-pesquisa",
+      "versao": "0.1.1",
+      "prova": 15,
+      "no_grafo": 2554,
+      "treino_n": 13,
+      "falha": false,
+      "modelo": 0.35025062525181117,
+      "base": 0.46153846153846156,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "pesquisadorpolitica-rede",
+      "versao": "0.1.1",
+      "prova": 16,
+      "no_grafo": 2541,
+      "treino_n": 13,
+      "falha": false,
+      "modelo": 0.35025062525181117,
+      "base": 0.46153846153846156,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "pesquisadorregras-rede",
+      "versao": "0.1.1",
+      "prova": 17,
+      "no_grafo": 1142,
+      "treino_n": 13,
+      "falha": true,
+      "modelo": 0.7635929476865334,
+      "base": 0.46153846153846156,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "praxismotor-de-ma-core",
+      "versao": "0.1.1",
+      "prova": 18,
+      "no_grafo": 1659,
+      "treino_n": 14,
+      "falha": false,
+      "modelo": 0.028589556316951422,
+      "base": 0.5,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "praxismotor-de-ma-physics3d",
+      "versao": "0.1.1",
+      "prova": 19,
+      "no_grafo": 1663,
+      "treino_n": 14,
+      "falha": false,
+      "modelo": 0.028589556316951422,
+      "base": 0.5,
+      "heuristica": 0.0
+    },
+    {
+      "slug": "publicadorde-mark-rede",
+      "versao": "0.1.1",
+      "prova": 20,
+      "no_grafo": 1155,
+      "treino_n": 12,
+      "falha": true,
+      "modelo": 0.6527624804373301,
+      "base": 0.25,
+      "heuristica": 1.0
+    },
+    {
+      "slug": "s3dsimula-3d-s3d-pecas",
+      "versao": "0.1.1",
+      "prova": 22,
+      "no_grafo": 2591,
+      "treino_n": 15,
+      "falha": false,
+      "modelo": 0.27966350017961233,
+      "base": 0.4666666666666667,
+      "heuristica": 0.0
+    }
+  ]
+}
