@@ -1,4 +1,4 @@
-*{box-sizing:border-box;margin:0;padding:0}body{min-width:1100px;height:100vh;font-family:Inter,system-ui,sans-serif;background:#100d0b;color:#f3ece4;font-size:13px;overflow:hidden}
+*{box-sizing:border-box;margin:0;padding:0}body{min-width:1080px;height:100vh;font-family:Inter,system-ui,sans-serif;background:#100d0b;color:#f3ece4;font-size:13px;overflow:hidden}
 .top{height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(90deg,#1d1511,#15110e);border-bottom:1px solid #3a2a20}
 .top img{width:34px;height:34px}.brand b{font-size:17px;letter-spacing:.5px}.brand span{color:#c9a98f;font-size:12px;display:block}
 .search{margin-left:24px;flex:0 0 380px;height:34px;border-radius:9px;background:#221a15;border:1px solid #3a2a20;color:#a08670;display:flex;align-items:center;padding:0 12px}
@@ -12,6 +12,8 @@
 h1{font-size:21px;font-weight:700}h1 small{font-size:13px;color:#b89c86;font-weight:400;margin-left:8px}.sub{color:#b89c86;margin:4px 0 14px}
 h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#ff9d5c;margin:14px 0 8px}
 .card{background:#1b1512;border:1px solid #33271f;border-radius:12px;padding:12px}.grid{display:grid;gap:10px}
+.cartoes{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.cartoes>*{min-width:0;overflow-wrap:anywhere}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:#15110e}::-webkit-scrollbar-thumb{background:#4a3627;border:3px solid #15110e;border-radius:9px}::-webkit-scrollbar-thumb:hover{background:#6b4c35}
 .btn{display:inline-block;white-space:nowrap;padding:8px 14px;border-radius:9px;background:#2a1f18;border:1px solid #4a3627;color:#f3e3d4;font-weight:600;font-size:12.5px}
 .btn.pri{background:linear-gradient(180deg,#ff8a3d,#d4581a);border-color:#ff9d5c;color:#1a0d05}.btn.ok{background:#12362f;border-color:#2f8f7c;color:#9ff0dd}
 .tag{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:11px;background:#2a1f18;color:#e2c8b2;border:1px solid #43311f}

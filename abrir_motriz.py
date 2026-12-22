@@ -1,7 +1,7 @@
 """MOTRIZ — Fábrica de Motores. Programa LOCAL: abre numa janela própria (não é site).
 Rode:  python abrir_motriz.py      (ou MOTRIZ.exe, depois de instalado)
 Opções: --porta 8765  --so-servidor  --programas "C:\\Users\\Douglas\\Documents\\GitHub"  (as outras pastas ficam em Configurações)
-        --teste           sobe, confere a tela e a API e sai (0 = ok) — usado no teste de fumaça do instalador
+        --teste           sobe, confere a tela, a API, um motor rodando e (no Windows) a janela própria; sai com 0 = ok
         --extrair-todos   varre todos os programas e extrai os motores sem abrir a janela
         --exportar-base   grava dados/base_aprendida.json (só a parte pública)
         --ativar-lote     torna executáveis e prova os motores extraídos que são Python, com guarda de segurança
@@ -20,12 +20,16 @@ def _teste(porta):
     try:
         with urllib.request.urlopen(url, timeout=15) as r: ok_tela = r.status == 200 and b"MOTRIZ" in r.read()
         with urllib.request.urlopen(url + "api/motores", timeout=60) as r: n = len(json.loads(r.read()))
-        print(f"tela: {'ok' if ok_tela else 'FALHA'} · motores: {n}")
-        return 0 if ok_tela and n > 0 else 1
+        from motriz import contrato, janela
+        _, pasta = fab.versao_pasta("eco"); r = contrato.rodar(pasta, []); ok_motor = "erro_carga" not in r
+        ok_janela, det = janela.testar(url) if janela.WIN else (True, "não testada fora do Windows")
+        print(f"tela: {'ok' if ok_tela else 'FALHA'} · motores: {n} · motor isolado: {'ok' if ok_motor else r['erro_carga']} · janela: {'ok' if ok_janela else 'FALHA'} ({det})")
+        return 0 if ok_tela and n > 0 and ok_motor and ok_janela else 1
     finally: srv.shutdown()
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--motriz-executor": _executor(); sys.exit(0)
     import argparse, time
+    from motriz.janela import preparar_registro; preparar_registro(os.path.join(RAIZ, "dados"))
     from motriz.servidor import iniciar
     from motriz.servico import Fabrica
     a = argparse.ArgumentParser(description="MOTRIZ — Fábrica de Motores"); a.add_argument("--porta", type=int, default=8765)

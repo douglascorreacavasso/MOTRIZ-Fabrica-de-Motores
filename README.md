@@ -12,9 +12,9 @@ O MOTRIZ é um **programa local**: abre numa **janela própria**, não numa pág
 - **Executável para o sistema atual (Windows, Linux ou macOS):** `python ferramentas/gerar_executavel.py`, ou `./GERAR-EXECUTAVEL.sh`. Gera `dist_executavel/MOTRIZ/` e roda o teste de fumaça.
 - **Pelo código:** `ABRIR-MOTRIZ.bat` ou `python abrir_motriz.py`.
 
-**Janela:** a primeira opção é a nativa (pywebview: WebView2 no Windows, WebKit no macOS, GTK/Qt no Linux). Se não houver, abre o Edge/Chrome em **modo app**, uma janela sem a barra do navegador com perfil separado. O navegador padrão só entra como último recurso. Se o MOTRIZ já estiver aberto, abre outra janela para ele.
+**Janela:** a primeira opção é a nativa (pywebview: WebView2 no Windows, WebKit no macOS, GTK/Qt no Linux). No Windows ela é a única: não abre navegador nem janela preta. Se falhar, aparece um aviso com o motivo, que também fica em `dados/motriz.log`. No Linux e no macOS, sem a janela nativa, usa o Chrome/Edge em modo app. Se o MOTRIZ já estiver aberto, a janela dele vem para a frente.
 
-`MOTRIZ --teste` sobe, confere a tela e a API e sai (0 = ok). É o teste de fumaça do instalador. Dentro do executável, os motores rodam isolados por `MOTRIZ --motriz-executor <pasta>`, que substitui o `python -I executor.py`.
+`MOTRIZ --teste` sobe, confere a tela, a API, um motor isolado e, no Windows, a janela própria, e sai (0 = ok). É o teste de fumaça do instalador. Dentro do executável, os motores rodam isolados por `MOTRIZ --motriz-executor <pasta>`, que substitui o `python -I executor.py`.
 
 O executável leva só a parte pública: `web/`, `motores/` e as sementes de `dados/` (base aprendida, fichas e ícones). **Nunca** leva o seu `motriz.db`, a `config.json` nem `motores_locais/`.
 

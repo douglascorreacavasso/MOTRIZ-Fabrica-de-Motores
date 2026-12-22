@@ -1,7 +1,7 @@
 {
   "app_id": "DouglasCorreaCavasso.MOTRIZ",
   "nome": "MOTRIZ",
-  "versao": "0.3.0",
+  "versao": "0.3.1",
   "modo": "python",
   "executavel": "MOTRIZ.exe",
   "icone": "web/icone.ico",

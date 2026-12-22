@@ -3,7 +3,7 @@ import json, os, mimetypes, traceback
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, unquote
 from .servico import Fabrica
-from . import design as D
+from . import design as D, janela
 WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
 def criar(fab):
     class H(BaseHTTPRequestHandler):
@@ -80,6 +80,7 @@ def criar(fab):
                  "/api/separar_privados": lambda: fab.separar_privados(),
                  "/api/ativar_lote": lambda: fab.ativar_lote(bool(d.get("ativar", True))),
                  "/api/documentar_todos": lambda: fab.documentar_todos(bool(d.get("so_com_codigo", False))),
+                 "/api/mostrar_janela": lambda: {"mesma": True, "ok": janela.trazer_para_frente()} if _mesma(d.get("raiz"), fab.raiz) else {"mesma": False},
                  "/api/config": lambda: fab.salvar_config(d)}
             if p not in R: return self._env({"erro": "rota desconhecida"}, 404)
             try: return self._env(R[p]())
@@ -92,28 +93,47 @@ def subir(raiz, porta=8765, raiz_programas=None):
     fab = Fabrica(raiz, raiz_programas); srv = ThreadingHTTPServer(("127.0.0.1", porta), criar(fab)); srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{porta}/", fab
+def _ocupada(porta):
+    import socket
+    with socket.socket() as c:
+        c.settimeout(.3); return c.connect_ex(("127.0.0.1", porta)) == 0
 def ja_no_ar(porta):
     import urllib.request
+    if not _ocupada(porta): return False
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{porta}/api/config", timeout=1.5) as r: return r.status == 200
     except Exception: return False
+def _mesma(a, b): return os.path.normcase(os.path.abspath(a or "")) == os.path.normcase(os.path.abspath(b or ""))
+def _mostrar_aberta(porta, raiz):
+    """Pede ao MOTRIZ desta porta para mostrar a janela dele. True = mostrou; False = é este MOTRIZ, mas sem janela; None = é outro (outra pasta ou versão antiga)."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{porta}/api/mostrar_janela", data=json.dumps({"raiz": raiz}).encode("utf-8")), timeout=12) as r: d = json.loads(r.read())
+        return bool(d.get("ok")) if d.get("mesma") else None
+    except Exception: return None
 def iniciar(raiz, porta=8765, abrir=True, raiz_programas=None, so_servidor=False):
     """Abre o MOTRIZ como programa local: servidor interno + janela própria. Fechou a janela, o programa termina.
-    Se já houver um MOTRIZ aberto nesta porta, só abre outra janela para ele."""
-    from . import janela
-    if ja_no_ar(porta):
-        print("MOTRIZ já está aberto: abrindo outra janela."); janela.abrir(f"http://127.0.0.1:{porta}/", pasta_dados=os.path.join(raiz, "dados")); return
-    srv, url, fab = subir(raiz, porta, raiz_programas)
+    Se ESTE MOTRIZ (mesma pasta) já estiver aberto, só traz a janela dele para a frente. Porta ocupada por outro: usa a próxima livre."""
+    import time
+    dados = os.path.join(raiz, "dados"); portas = range(porta, porta + 10); primeiro = janela.unico(raiz)
+    fim = time.time() + (30 if primeiro is False else 0)  # a outra abertura pode ainda estar subindo
+    while True:
+        for p in ([porta] if primeiro else portas):
+            if not ja_no_ar(p): continue
+            r = _mostrar_aberta(p, raiz)
+            if r is False: janela.abrir(f"http://127.0.0.1:{p}/", pasta_dados=dados)
+            if r is not None: return
+        if time.time() >= fim: break
+        time.sleep(.5)
+    porta = next((p for p in portas if not _ocupada(p)), porta)
+    try: srv, url, fab = subir(raiz, porta, raiz_programas)
+    except OSError as e: return janela.avisar(f"Não consegui iniciar o MOTRIZ: a porta {porta} está em uso por outro programa.\n\n{e}")
     print(f"MOTRIZ · Fábrica de Motores rodando em {url}")
     try:
         if so_servidor or not abrir:
             print("(modo só servidor: Ctrl+C para fechar)")
             import time
             while True: time.sleep(3600)
-        modo = janela.abrir(url, pasta_dados=os.path.join(raiz, "dados"), icone=os.path.join(WEB, "icone.png"))
-        if modo == "navegador":
-            print("Janela no navegador: feche ESTA janela preta para encerrar o MOTRIZ.")
-            import time
-            while True: time.sleep(3600)
+        janela.abrir(url, pasta_dados=dados)
     except KeyboardInterrupt: pass
     finally: srv.shutdown()

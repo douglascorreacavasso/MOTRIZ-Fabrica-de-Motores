@@ -11,7 +11,7 @@ class T(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(cls.tmp, "dados")); os.makedirs(os.path.join(cls.tmp, "progs", "P1"))
         shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(cls.tmp, "dados"))
-        open(os.path.join(cls.tmp, "progs", "P1", "motor_calculo.py"), "w").write('"""Motor de cálculo."""\ndef somar_lista(valores):\n    return sum(valores)\ndef media(valores):\n    return sum(valores)/len(valores)\ndef maximo(valores):\n    return max(valores)\n' + "\n" * 40)
+        open(os.path.join(cls.tmp, "progs", "P1", "motor_calculo.py"), "w", encoding="utf-8").write('"""Motor de cálculo."""\ndef somar_lista(valores):\n    return sum(valores)\ndef media(valores):\n    return sum(valores)/len(valores)\ndef maximo(valores):\n    return max(valores)\n' + "\n" * 40)
         cls.f = Fabrica(cls.tmp, os.path.join(cls.tmp, "progs"))
     def test_1_semente(self):
         nomes = {m["nome"] for m in self.f.motores()}
@@ -35,6 +35,26 @@ class T(unittest.TestCase):
         p = D.paleta("padroes", [186, 190]); self.assertGreaterEqual(p["contraste_traco"], 4.5); self.assertGreaterEqual(min(abs(p["matiz"] - 186), 360 - abs(p["matiz"] - 186)), 25)
     def test_8_grafo_cresce(self):
         n0 = self.f.grafo()["total_arestas"]; self.f.construir("classificar sentimento de comentários de clientes", None, "CRESCE"); self.assertGreater(self.f.grafo()["total_arestas"], n0)
+class TJanela(unittest.TestCase):
+    """Janela própria: no Windows o ícone é .ico (com .png o .NET derruba o programa) e nunca se abre navegador."""
+    def test_windows_sem_navegador(self):
+        from motriz import janela as J
+        from unittest import mock
+        with mock.patch.object(J, "WIN", True), mock.patch.object(J, "_nativa", side_effect=RuntimeError("sem WebView2")), mock.patch.object(J, "avisar") as av, mock.patch.object(J.subprocess, "Popen") as pop:
+            self.assertTrue(J.icone().endswith(".ico") and os.path.isfile(J.icone()))
+            self.assertIsNone(J.abrir("http://127.0.0.1:1/")); pop.assert_not_called(); self.assertIn("sem WebView2", av.call_args[0][0])
+    def test_registro_sem_console(self):
+        from motriz import janela as J
+        tmp = tempfile.mkdtemp(); o, e = sys.stdout, sys.stderr
+        try:
+            sys.stdout = sys.stderr = None; arq = J.preparar_registro(tmp); print("olá"); f = sys.stdout
+        finally: sys.stdout, sys.stderr = o, e
+        f.close(); self.assertIn("olá", open(arq, encoding="utf-8").read())
+    def test_segunda_abertura_mostra_a_mesma_janela(self):
+        from motriz import janela as J, servidor as S
+        from unittest import mock
+        with mock.patch.object(S, "ja_no_ar", return_value=True), mock.patch.object(S, "_mostrar_aberta", return_value=True), mock.patch.object(J, "abrir") as ab:
+            S.iniciar(tempfile.mkdtemp(), 1); ab.assert_not_called()
 if __name__ == "__main__": unittest.main()
 class TImportarCodigo(unittest.TestCase):
     """Código real de um motor registrado entra como versão CANDIDATA, com a suíte do autor rodada numa cópia; a versão ativa não muda."""
@@ -42,10 +62,10 @@ class TImportarCodigo(unittest.TestCase):
         tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados"))
         shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados")); f = Fabrica(tmp, tmp)
         src = os.path.join(tmp, "fonte_iris"); os.makedirs(os.path.join(src, "iris")); os.makedirs(os.path.join(src, "tests"))
-        open(os.path.join(src, "iris", "__init__.py"), "w").write("")
-        open(os.path.join(src, "iris", "core.py"), "w").write('"""Núcleo de análise."""\nfrom . import util\ndef install(destino):\n    raise RuntimeError("não deveria ser chamado")\ndef analisar_brilho(valores, fator=1):\n    return util.media(valores) * fator\n' + "\n" * 40)
-        open(os.path.join(src, "iris", "util.py"), "w").write("def media(v):\n    return sum(v) / len(v)\n")
-        open(os.path.join(src, "tests", "test_core.py"), "w").write("from iris.core import analisar_brilho\ndef test_ok():\n    assert analisar_brilho([1, 3]) == 2\n")
+        open(os.path.join(src, "iris", "__init__.py"), "w", encoding="utf-8").write("")
+        open(os.path.join(src, "iris", "core.py"), "w", encoding="utf-8").write('"""Núcleo de análise."""\nfrom . import util\ndef install(destino):\n    raise RuntimeError("não deveria ser chamado")\ndef analisar_brilho(valores, fator=1):\n    return util.media(valores) * fator\n' + "\n" * 40)
+        open(os.path.join(src, "iris", "util.py"), "w", encoding="utf-8").write("def media(v):\n    return sum(v) / len(v)\n")
+        open(os.path.join(src, "tests", "test_core.py"), "w", encoding="utf-8").write("from iris.core import analisar_brilho\ndef test_ok():\n    assert analisar_brilho([1, 3]) == 2\n")
         antes = f.b.q("SELECT versao_ativa FROM motores WHERE slug='iris'")[0]["versao_ativa"]
         r = f.importar_codigo("iris", src, "teste@local", "0.6.0", observacao="teste")
         self.assertEqual(r["versao"], "0.6.0"); self.assertEqual(r["funcao_principal"], "analisar_brilho")
@@ -64,8 +84,8 @@ class TVariasPastas(unittest.TestCase):
         shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
         codigo = '"""Motor de previsão."""\ndef prever_serie(valores, passos):\n    return valores[-1]\ndef media(valores):\n    return sum(valores)/len(valores)\ndef maximo(v):\n    return max(v)\n' + "\n" * 40
         for raiz in ("A", "B"):
-            os.makedirs(os.path.join(tmp, raiz, "APP")); open(os.path.join(tmp, raiz, "APP", "motor_previsao.py"), "w").write(codigo)
-        os.makedirs(os.path.join(tmp, "A", "Videos", "x")); open(os.path.join(tmp, "A", "Videos", "x", "motor_lixo.py"), "w").write(codigo + "\n#2")
+            os.makedirs(os.path.join(tmp, raiz, "APP")); open(os.path.join(tmp, raiz, "APP", "motor_previsao.py"), "w", encoding="utf-8").write(codigo)
+        os.makedirs(os.path.join(tmp, "A", "Videos", "x")); open(os.path.join(tmp, "A", "Videos", "x", "motor_lixo.py"), "w", encoding="utf-8").write(codigo + "\n#2")
         f = Fabrica(tmp, os.path.join(tmp, "A"))
         cfg = f.salvar_config({"raizes": os.path.join(tmp, "A") + "\n" + os.path.join(tmp, "B") + "\n" + os.path.join(tmp, "NAO-EXISTE"), "max_por_programa": "3"})
         self.assertEqual(len(cfg["faltando"]), 1); self.assertEqual(f.cfg["max_por_programa"], 3)
@@ -102,7 +122,7 @@ class TPrivacidade(unittest.TestCase):
         shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
         cod = lambda n: f'"""Motor de cálculo {n}."""\ndef calcular_{n}(valores, fator):\n    return sum(valores)*fator\ndef media(v):\n    return sum(v)/len(v)\ndef maximo(v):\n    return max(v)\n' + "\n" * 40
         for raiz, prog, n in (("PUB", "APP1", "a"), ("PRIV", "FAMILIA-SEGREDO", "b")):
-            os.makedirs(os.path.join(tmp, raiz, prog)); open(os.path.join(tmp, raiz, prog, f"motor_{n}.py"), "w").write(cod(n))
+            os.makedirs(os.path.join(tmp, raiz, prog)); open(os.path.join(tmp, raiz, prog, f"motor_{n}.py"), "w", encoding="utf-8").write(cod(n))
         f = Fabrica(tmp, os.path.join(tmp, "PUB")); f.salvar_config({"raizes": os.path.join(tmp, "PUB") + "\n" + os.path.join(tmp, "PRIV")})
         self.assertEqual(f.raizes_publicas(), [os.path.join(tmp, "PUB")])
         pub = f.extrair("APP1")["extraidos"]; priv = f.extrair("FAMILIA-SEGREDO")["extraidos"]
@@ -121,8 +141,8 @@ class TAtivacaoLote(unittest.TestCase):
     def test_lote_e_guarda(self):
         tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados")); os.makedirs(os.path.join(tmp, "progs", "P"))
         shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
-        open(os.path.join(tmp, "progs", "P", "motor_estatistica.py"), "w").write('"""Motor de estatística."""\nimport os\ndef calcular_media(valores):\n    return {"media": sum(valores) / len(valores)}\ndef maximo(valores):\n    return max(valores)\ndef minimo(valores):\n    return min(valores)\n' + "\n" * 40)
-        open(os.path.join(tmp, "progs", "P", "motor_tela.py"), "w").write('"""Motor com janela."""\nimport tkinter\ndef desenhar_grafico(valores):\n    return 1\ndef a(x):\n    return x\ndef b(x):\n    return x\n' + "\n" * 40)
+        open(os.path.join(tmp, "progs", "P", "motor_estatistica.py"), "w", encoding="utf-8").write('"""Motor de estatística."""\nimport os\ndef calcular_media(valores):\n    return {"media": sum(valores) / len(valores)}\ndef maximo(valores):\n    return max(valores)\ndef minimo(valores):\n    return min(valores)\n' + "\n" * 40)
+        open(os.path.join(tmp, "progs", "P", "motor_tela.py"), "w", encoding="utf-8").write('"""Motor com janela."""\nimport tkinter\ndef desenhar_grafico(valores):\n    return 1\ndef a(x):\n    return x\ndef b(x):\n    return x\n' + "\n" * 40)
         f = Fabrica(tmp, os.path.join(tmp, "progs")); ex = f.extrair("P", ["motor_estatistica.py", "motor_tela.py"])["extraidos"]; self.assertEqual(len(ex), 2)
         from motriz import lote as L
         rs = {sl: L.ativar_um(f, sl) for sl in ex}
@@ -132,7 +152,7 @@ class TAtivacaoLote(unittest.TestCase):
         self.assertEqual(C.rodar(pasta, [{"entrada": {"valores": "???"}, "parametros": {}}])["resultados"][0]["saida"]["erro"], "entrada 'valores' precisa ser lista_numeros")
         # a guarda bloqueia gravação mesmo se o código tentar
         alvo = os.path.join(tmp, "nao_pode.txt")
-        open(os.path.join(pasta, "fonte", "motor_estatistica.py"), "a").write(f"\ndef calcular_media(valores):\n    open({alvo!r}, 'w').write('x'); return 1\n")
+        open(os.path.join(pasta, "fonte", "motor_estatistica.py"), "a", encoding="utf-8").write(f"\ndef calcular_media(valores):\n    open({alvo!r}, 'w').write('x'); return 1\n")
         out = C.rodar(pasta, [{"entrada": {"valores": [1, 2]}, "parametros": {}}])["resultados"][0]["saida"]
         self.assertIn("bloqueado pelo MOTRIZ", out["erro"]); self.assertFalse(os.path.exists(alvo))
 class TLoteV2(unittest.TestCase):
@@ -141,8 +161,8 @@ class TLoteV2(unittest.TestCase):
         from motriz import lote as L
         tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "dados")); prog = os.path.join(tmp, "progs", "LOJA"); os.makedirs(prog)
         shutil.copy(os.path.join(RAIZ, "dados", "motores_conhecidos.json"), os.path.join(tmp, "dados"))
-        open(os.path.join(prog, "util_precos.py"), "w").write("def arredonda(v):\n    return round(v, 2)\n")
-        open(os.path.join(prog, "motor_pedidos.py"), "w").write('"""Motor de pedidos."""\nfrom util_precos import arredonda\nTABELA = carregar_tabela()\ndef total_pedido(pedido, itens):\n    t = 0\n    for it in itens:\n        t += it["preco"] * it["qtd"]\n    return {"cliente": pedido["cliente"], "total": arredonda(t)}\ndef a(x):\n    return x\ndef b(x):\n    return x\n' + "\n" * 40)
+        open(os.path.join(prog, "util_precos.py"), "w", encoding="utf-8").write("def arredonda(v):\n    return round(v, 2)\n")
+        open(os.path.join(prog, "motor_pedidos.py"), "w", encoding="utf-8").write('"""Motor de pedidos."""\nfrom util_precos import arredonda\nTABELA = carregar_tabela()\ndef total_pedido(pedido, itens):\n    t = 0\n    for it in itens:\n        t += it["preco"] * it["qtd"]\n    return {"cliente": pedido["cliente"], "total": arredonda(t)}\ndef a(x):\n    return x\ndef b(x):\n    return x\n' + "\n" * 40)
         f = Fabrica(tmp, os.path.join(tmp, "progs")); sl = f.extrair("LOJA", ["motor_pedidos.py"])["extraidos"][0]
         _, p0 = f.versao_pasta(sl); info = L.inferir(os.path.join(p0, "fonte", "motor_pedidos.py"), "total_pedido")
         self.assertEqual(info["pedido"]["tipo"], "objeto"); self.assertEqual(info["pedido"]["chaves"], ["cliente"])

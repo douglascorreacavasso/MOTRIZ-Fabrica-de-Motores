@@ -499,7 +499,7 @@ def executar(entrada, parametros=None):
         with tempfile.TemporaryDirectory() as tmp:
             cp = os.path.join(tmp, "m"); shutil.copytree(raiz, cp, ignore=shutil.ignore_patterns("__pycache__", ".git", "node_modules"))
             try:
-                r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=cp, capture_output=True, text=True, timeout=240)
+                r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=cp, capture_output=True, text=True, timeout=240, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
                 fim = [l for l in (r.stdout + r.stderr).strip().splitlines() if l.strip()][-1:] or [""]
             except FileNotFoundError: return {"resumo": "pytest ausente"}
             except subprocess.TimeoutExpired: return {"resumo": "tempo esgotado (240 s)"}

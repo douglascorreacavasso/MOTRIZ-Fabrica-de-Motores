@@ -12,3 +12,7 @@ dados/ultima_ativacao.json
 dist_executavel/
 instalador_gerado/
 _build_instalador/
+
+# criados pelo programa em uso
+dados/motriz.log*
+dados/perfil-janela*/
