@@ -1,0 +1,224 @@
+{
+  "nome": "Integrador das 4 Fabricas (review-only)",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "fundido",
+  "descricao": "Regras, Formulas, Receitas, Metacognicao e DIAFRAGMA N0 em revisao de equacoes sinteticas com validacao/teste independentes. Sem criar ou rodar codigo gerado.",
+  "entradas": [
+    {
+      "nome": "schema",
+      "tipo": "texto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nodes",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "edges",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "names",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "rows",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cuts",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "expression",
+      "tipo": "texto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "expected_steps",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "observed_steps",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "label",
+      "tipo": "texto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "schema": "motriz.review.synthetic/1",
+        "nodes": [
+          {
+            "id": "input"
+          },
+          {
+            "id": "formula"
+          },
+          {
+            "id": "review"
+          }
+        ],
+        "edges": [
+          {
+            "source": "input",
+            "target": "formula",
+            "type": "declared"
+          },
+          {
+            "source": "formula",
+            "target": "review",
+            "type": "declared"
+          }
+        ],
+        "names": [
+          "x"
+        ],
+        "rows": [
+          {
+            "id": "r0-0",
+            "grupo": "g0-0",
+            "tempo": 1,
+            "particao": "treino",
+            "x": [
+              -3
+            ],
+            "target": 10
+          },
+          {
+            "id": "r0-1",
+            "grupo": "g0-1",
+            "tempo": 2,
+            "particao": "treino",
+            "x": [
+              -2
+            ],
+            "target": 3
+          },
+          {
+            "id": "r0-2",
+            "grupo": "g0-2",
+            "tempo": 3,
+            "particao": "treino",
+            "x": [
+              -1
+            ],
+            "target": 0
+          },
+          {
+            "id": "r1-0",
+            "grupo": "g1-0",
+            "tempo": 11,
+            "particao": "validacao",
+            "x": [
+              0
+            ],
+            "target": 1
+          },
+          {
+            "id": "r1-1",
+            "grupo": "g1-1",
+            "tempo": 12,
+            "particao": "validacao",
+            "x": [
+              1
+            ],
+            "target": 6
+          },
+          {
+            "id": "r1-2",
+            "grupo": "g1-2",
+            "tempo": 13,
+            "particao": "validacao",
+            "x": [
+              2
+            ],
+            "target": 15
+          },
+          {
+            "id": "r2-0",
+            "grupo": "g2-0",
+            "tempo": 21,
+            "particao": "teste",
+            "x": [
+              3
+            ],
+            "target": 28
+          },
+          {
+            "id": "r2-1",
+            "grupo": "g2-1",
+            "tempo": 22,
+            "particao": "teste",
+            "x": [
+              4
+            ],
+            "target": 45
+          },
+          {
+            "id": "r2-2",
+            "grupo": "g2-2",
+            "tempo": 23,
+            "particao": "teste",
+            "x": [
+              5
+            ],
+            "target": 66
+          }
+        ],
+        "cuts": [
+          5,
+          15
+        ],
+        "expression": "2*x*x+3*x+1",
+        "expected_steps": [
+          "read",
+          "formula",
+          "review"
+        ],
+        "observed_steps": [
+          "read",
+          "formula",
+          "review"
+        ],
+        "label": "synthetic formula review"
+      },
+      "esperado": {
+        "state": "review_candidate",
+        "activated": false,
+        "homologated": false,
+        "code_generated": false
+      }
+    }
+  ],
+  "licenca": "propria do autor",
+  "nota_versao": "Candidato L5-01, revisao numerica limitada, nao megazord completo."
+}
