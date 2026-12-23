@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "closed_tetra": true,
+    "volume_unitless": true,
+    "missing_face_detected": true,
+    "supplied_unit": true
+  },
+  "pass_fixture": true,
+  "closed": true,
+  "unitless_volume": 0.16666666666666666,
+  "open_edges": 3,
+  "datasheet_value_mm": 100,
+  "scale_unknown": true,
+  "source_sha": "d436687a2fdb328dd1256ec5e492a38a5a6f395429a2e9d236bbf764c238d51b",
+  "scope": "S3D pure unitless synthetic tetrahedron mesh topology, separate L2-24 supplied artificial OCR unit; no relationship inferred, ROBOFICINA visual project untouched, no hardware/material/manufacturing/print/control; actual VOLTA integration blocked"
+}
