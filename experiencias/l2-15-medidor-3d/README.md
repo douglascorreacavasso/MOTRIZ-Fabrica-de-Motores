@@ -1,0 +1,3 @@
+# L2-15 – Medidor de 3D
+
+Provas sintéticas virtuais e contraprova preservada. SCAN3D render.py (SHA no recibo), Mesa3D collision-core.js/cjs (SHA no recibo), fornecidos separadamente; não foram republicados. Candidato união de triângulos demonstrou 7/7 checks, Mesa3D 5/5. Original falha 2/8 devido preenchimento de polígonos sobrepostos por paridade. Não homologado pelo guard MOTRIZ por dependência OpenCV, não promovido; colisões são de segmento virtual, não hardware ou mesh-mesh. Scripts requerem cópias autorizadas das fontes pinadas e ambiente Python/OpenCV/NumPy e Node; ajuste caminhos da dependência isolada para máquina de teste. ROBOFICINA possui solução de união separada, sem alterar seu programa.
