@@ -1,0 +1,10 @@
+{
+  "id": "L5-31",
+  "checks": {
+    "contract": true,
+    "native_candidate": true
+  },
+  "pass_fixture": true,
+  "scope": "actual MOTRIZ native pure candidate contract; no promotion, no autoconserto/creativity integration",
+  "consumer_modified": false
+}
