@@ -1,0 +1,10 @@
+{
+  "id": "L4-30",
+  "checks": {
+    "forward_back": true,
+    "no_action": true,
+    "unchanged_steps": true
+  },
+  "pass_fixture": true,
+  "scope": "actual Tour candidate static state transitions, MINERVA synthetic advice prior partial, no recording or UI automation"
+}
