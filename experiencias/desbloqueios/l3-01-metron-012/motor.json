@@ -1,0 +1,165 @@
+{
+  "nome": "M�TRON",
+  "versao": "0.1.2",
+  "categoria": "padroes",
+  "origem": "fundido",
+  "descricao": "METRON anterior e composicao real de quatro medidores CPU de fixtures sinteticas declaradas, sem captura ou homologacao.",
+  "entradas": [
+    {
+      "nome": "tipo",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "numeros, texto, grafo ou multimodal_recibos"
+    },
+    {
+      "nome": "dado",
+      "tipo": "qualquer",
+      "obrigatorio": true,
+      "descricao": "o conte�do a medir"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "desvio_padrao",
+    "graph_profile",
+    "inclinacao",
+    "media",
+    "mediana",
+    "tf_idf",
+    "tokens"
+  ],
+  "pais": [
+    "marketronutil",
+    "fabricametacognic-fabrica"
+  ],
+  "pecas": [
+    "marketronutil:media",
+    "marketronutil:mediana",
+    "marketronutil:desvio_padrao",
+    "marketronutil:inclinacao",
+    "marketronutil:tokens",
+    "marketronutil:tf_idf",
+    "fabricametacognic-fabrica:graph_profile"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 5000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "tipo": "numeros",
+        "dado": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "esperado": {
+        "medidas": {
+          "media": 3.0,
+          "mediana": 3.0,
+          "inclinacao": 1.0,
+          "n": 5.0
+        }
+      }
+    },
+    {
+      "entrada": {
+        "tipo": "texto",
+        "dado": "casa azul casa verde"
+      },
+      "esperado": {
+        "medidas": {
+          "n": 4.0,
+          "vocabulario": 3.0,
+          "entropia": 1.5
+        }
+      }
+    },
+    {
+      "entrada": {
+        "tipo": "grafo",
+        "dado": {
+          "nodes": [
+            {
+              "id": "a"
+            },
+            {
+              "id": "b"
+            },
+            {
+              "id": "c"
+            }
+          ],
+          "edges": [
+            {
+              "source": "a",
+              "target": "b"
+            },
+            {
+              "source": "a",
+              "target": "z"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "medidas": {
+          "nos": 3.0,
+          "arestas": 2.0,
+          "arestas_orfas": 1.0
+        }
+      }
+    },
+    {
+      "esperado": {
+        "estado": "incompleto",
+        "homologado": false
+      },
+      "entrada": {
+        "tipo": "multimodal_recibos",
+        "dado": []
+      }
+    },
+    {
+      "entrada": {
+        "tipo": "multimodal_sintetico",
+        "dado": {}
+      },
+      "esperado": {
+        "estado": "incompleto",
+        "homologado": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "MRC",
+    "MRCF",
+    "F�brica de Regras"
+  ],
+  "licenca": "pr�pria do autor",
+  "nota_versao": "Nucleo de execucao multimodal de escopo restrito; nao OCR/voz/colisao/metric registration.",
+  "sentinela": "FRANKENSTEIN_MOTRIZ_V1",
+  "embarcado": true,
+  "como_funciona": "Transforma n�mero, texto ou grafo numa ficha com nomes fixos: m�dia, mediana, inclina��o, vocabul�rio, entropia, n�s, arestas e outros. O mesmo leitor de padr�es serve para os tr�s.",
+  "limites_honestos": [
+    "Somente matrizes e sinais sinteticos declarados; sem reconhecimento, dispositivos ou arquivos.",
+    "Silhueta ortografica, nao metrologia nem colisao.",
+    "Video sem rastreamento nesta interface."
+  ],
+  "como_ligar": "Passar tudo pelo M�TRON antes de mandar ao MRC."
+}
