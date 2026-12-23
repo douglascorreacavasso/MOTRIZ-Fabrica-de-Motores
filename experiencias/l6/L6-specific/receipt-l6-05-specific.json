@@ -1,0 +1,11 @@
+{
+  "id": "L6-05",
+  "checks": {
+    "sphere_bbox": true,
+    "template_roundtrip": true
+  },
+  "pass_fixture": true,
+  "scope": "PLAYER primitive sphere → XODO bbox and standalone Studio Games template; no interoperable runtime/gameplay or consumer changes",
+  "whole_system_tested": false,
+  "activated": false
+}
