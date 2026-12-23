@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "actual_40_attempts": true,
+    "all_success_and_failure": true,
+    "duplicate_replay_no_inflation": true,
+    "retrospective": true,
+    "two_families": true
+  },
+  "pass_fixture": true,
+  "success": 20,
+  "failure": 20,
+  "event_count": 40,
+  "source_receipt_sha": "8a89a383593464c72513aa1162a6c2a095c24945c68a7cbf1def932cce55bf7f",
+  "scope": "CAIN Autotelic actual graph ledger over 40 prior real synthetic HEUREKA fallback attempts; no new training, no autonomous scientific inference, retrospective MRC preserved, no promotion"
+}
