@@ -1,0 +1,34 @@
+{
+  "scope": "LAPIDADOR N0 fixture, not MIMESIS photogrammetry; source partial dense_colmap.py lacks motor.py and COLMAP not available",
+  "tests": [
+    {
+      "faces_before": 48,
+      "faces_after": 12,
+      "target": 12,
+      "native_max_deviation": 0.0,
+      "independent": {
+        "volume": 0.9999999999999999,
+        "closed": true,
+        "euler": 2
+      },
+      "pass": true
+    },
+    {
+      "faces_before": 192,
+      "faces_after": 24,
+      "target": 24,
+      "native_max_deviation": 0.0,
+      "independent": {
+        "volume": 1.0,
+        "closed": true,
+        "euler": 2
+      },
+      "pass": true
+    },
+    {
+      "case": "invalid_face_index",
+      "pass": true
+    }
+  ],
+  "gate": true
+}
