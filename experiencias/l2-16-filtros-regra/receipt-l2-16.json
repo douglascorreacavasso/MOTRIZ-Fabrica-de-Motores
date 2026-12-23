@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "identity": true,
+    "brightness": true,
+    "saturation_zero_gray": true,
+    "unknown_reject": true,
+    "verniz_n0_actual": true
+  },
+  "pass_fixture": true,
+  "imagine_gate": "blocked: exact IMAGINE source not located in searched own repos, no 37 rules contract",
+  "scope": "own array-only three-rule fixture + independent VERNIZ material contract, not IMAGINE integration or texture/brush filters",
+  "verniz_contract_sha": "d7f9457937cbff1b7e5cd93fee666c51b095d694a546769940c552ff45b8a12c"
+}
