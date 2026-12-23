@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "pulse_one": true,
+    "pulse_time": true,
+    "visual_edges": true,
+    "audio_origin_reject": true
+  },
+  "pass_fixture": true,
+  "audio_burst": [
+    [
+      0.18,
+      0.6
+    ]
+  ],
+  "visual_edge_peaks": [
+    0.0,
+    848.5281372070312,
+    0.0
+  ],
+  "scope": "OTA visual artificial marker and ORFEU/HEM non-speech synthetic pulse on independent declared clock; not phoneme recognition/audio-visual synchronization inference; separation model blocked L2-09, no voice or data, no native CV2"
+}
