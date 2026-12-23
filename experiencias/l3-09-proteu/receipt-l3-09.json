@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "four_cases": true,
+    "observations_immutable": true,
+    "no_activation_or_retrain": true,
+    "stationary_no_alert": true,
+    "degradation_alert": true,
+    "recipe_distinct": true
+  },
+  "pass_fixture": true,
+  "advisory": [
+    {
+      "mode": "stationary",
+      "alert_review": false,
+      "recipe_distance": 1,
+      "retrain": false,
+      "activate": false,
+      "no_previous_retrain": true
+    },
+    {
+      "mode": "abrupt",
+      "alert_review": true,
+      "recipe_distance": 0,
+      "retrain": false,
+      "activate": false,
+      "no_previous_retrain": true
+    },
+    {
+      "mode": "gradual",
+      "alert_review": true,
+      "recipe_distance": 0,
+      "retrain": false,
+      "activate": false,
+      "no_previous_retrain": true
+    },
+    {
+      "mode": "recovery",
+      "alert_review": false,
+      "recipe_distance": 1,
+      "retrain": false,
+      "activate": false,
+      "no_previous_retrain": true
+    }
+  ],
+  "mnemos_receipt_sha": "b8f68b75178238666c10581528c224dc6a88fa3c3c96912597b06c8307031a57",
+  "scope": "MNEMOS actual previous isolated synthetic drift receipt, CERBERUS strict JSON and Fabrica de Receitas sequence conformity, review recommendations only, no retraining or production DB"
+}
