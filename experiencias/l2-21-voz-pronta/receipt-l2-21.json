@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "pcm_length_rate": true,
+    "peak_target": true,
+    "duration": true,
+    "quantization": true,
+    "pulse_bounds": true,
+    "invalid_origin_and_silence": true
+  },
+  "pass_fixture": true,
+  "peak": 0.500015259254738,
+  "bursts_s": [
+    [
+      0.18,
+      0.8
+    ]
+  ],
+  "scope": "synthetic non-speech sine tone only; HEM energy timing and ORFEU real statistics exact AST pinned in L2-11; in-memory WAV; no actual voice, recognition, cloning, persuasion, TTS or model; actual Voz Pronta blocked",
+  "source_hashes": {
+    "sinal_entonacao.py": "55c75f59d220bd82cb26a68bbdf769867daba2eded8b9cf1c8b4c61658684c3f",
+    "orfeu_sinal.py": "21735f9630031bd6f8e9c2c349e5649584d902ac2c6c27e523d9186c1a0c9334"
+  }
+}
