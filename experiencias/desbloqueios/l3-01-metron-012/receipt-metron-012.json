@@ -1,0 +1,79 @@
+{
+  "checks": {
+    "all_four_called": true,
+    "direct_equivalence": true,
+    "audio": true,
+    "video": true,
+    "image": true,
+    "3d": true,
+    "no_promotion": true,
+    "missing_abstains": true,
+    "legacy": true,
+    "source_reject": true
+  },
+  "direct_gate": true,
+  "metrics": {
+    "rms": 0.3535533845424652,
+    "cut_times": [
+      0.5
+    ],
+    "delta_e_media": 2.7236736070323317,
+    "silhouette_iou": 0.8858131487889274
+  },
+  "native_proof": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "2 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "5 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "5 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 5000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "0.10 ms por chamada \u00b7 pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 3.02,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "native_positive": {
+    "ok": true,
+    "error": null
+  },
+  "active": null,
+  "scope": "four child metrics on synthetic arrays only. No real media, semantic OCR, recognition, metric registration or collision."
+}
