@@ -11,6 +11,8 @@ def create(root,manifest,receipts):
     conf=json.loads(cfg.read_text(encoding="utf-8"))
     if conf.get("raizes_publicas")!=[] or conf.get("raizes")!=[] or conf.get("laboratorio_isolado") is not True:
         raise ValueError("dedicated isolated profile required")
+    programas=Path(conf.get("raiz_programas","")).resolve()
+    if not programas.is_relative_to(root) or not programas.is_dir() or any(programas.iterdir()):raise ValueError("empty program root inside dedicated profile required")
     lab=Laboratorio(root/"laboratorio.sqlite",receipts,manifest)
     fab=Fabrica(str(root))
     return fab,lab,ThreadingHTTPServer(("127.0.0.1",0),criar_laboratorio(fab,lab))
