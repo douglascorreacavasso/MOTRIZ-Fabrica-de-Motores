@@ -1,0 +1,10 @@
+{
+  "id": "L5-02",
+  "checks": {
+    "known_12_pixels": true,
+    "different_shape_rejected": true
+  },
+  "pass_fixture": true,
+  "scope": "actual CIS source pure pixel difference; consumer unchanged; automation/image studio blocked",
+  "consumer_modified": false
+}
