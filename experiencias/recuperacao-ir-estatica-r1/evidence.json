@@ -1,0 +1,34 @@
+{
+  "status": "candidate_not_activated",
+  "base_commit": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+  "current_extractor_git_blob": "b455c5d06f2140e5abb7521ff7a6a9e3a37233ed",
+  "legacy_origin": "MOTRIZ 0.1.0, technical legacy documentation attributes authorship to Douglas Corrêa Cavasso / Codex",
+  "legacy_motor_sha256": "951a44718119782d978444c25cfb42db4304c482245206e71ec8b24fc6a66cec",
+  "windows_python": "3.14.6",
+  "command": "python -B cold_ir.py",
+  "test_count": 10,
+  "passed": 10,
+  "seed": 6151,
+  "synthetic_arithmetic_cases": 500,
+  "local_tested_file_sha256": "706b04adb548b5118bfd8f22933f27b3ff2a16f6c465119ca0dbf1019eeab55e",
+  "observed_runtime_seconds": 0.015,
+  "limits": [
+    "No source archives or private data uploaded; new code authored independently.",
+    "Read-only inspection of old source; no import or execution of old scripts.",
+    "No runtime wiring or approval claimed.",
+    "One explicitly supplied function with one numeric return, 1-3 scalars, finite bounded domain, no calls, imports, defaults, annotations or global state.",
+    "Not an equivalence proof for arbitrary Python."
+  ],
+  "test_names": [
+    "arithmetic",
+    "bounded",
+    "calls_and_attributes",
+    "default_annotation_decorator",
+    "domain",
+    "forged_ir",
+    "injected_globals",
+    "overflow",
+    "positional_and_docstring",
+    "reproducibility"
+  ]
+}
