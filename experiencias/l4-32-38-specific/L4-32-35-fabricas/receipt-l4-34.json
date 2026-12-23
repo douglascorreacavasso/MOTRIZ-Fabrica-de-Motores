@@ -1,0 +1,10 @@
+{
+  "id": "L4-34",
+  "checks": {
+    "variant_match": true,
+    "wrong_variant_detected": true,
+    "mrc_equal_expected": true
+  },
+  "pass_fixture": true,
+  "scope": "actual recipe finite sequence matching and MRC descriptive; MRCF not integrated; no automation"
+}
