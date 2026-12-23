@@ -1,0 +1,51 @@
+[
+  {
+    "id": "GAIA-H3",
+    "source": "MOTRIZ@61b5e6bd7cda4c35617ecd5f6326a8c169c4cc0a:experiencias/l3-18-gaia-direct-coverage/evidencias/receipt.json",
+    "blob": "a343df518dd8c67cb4a6599de2f096cf200e0f1e",
+    "sha256": "b78f96341d143f79c3287c11ae39bf1f86335a386b45660ce0220dcea92a068d",
+    "chain_status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "L6-07",
+    "source": "MOTRIZ@c8263b8f3a3d575a554637a8a649d1225e1a534a:experiencias/desbloqueios/l6-07-descoberta-l7-02-review/receipt-l6-07-discovery.json",
+    "blob": "aa75fdc36454b5756758a609aed84997f726a4d3",
+    "sha256": "1f51a5a16788f706634259ce81b7ddbf54ef04d5c768f9c0aa9d59a44171b514",
+    "chain_status": "PACTO: revisão de pins anteriores",
+    "dependencies": [
+      "L5-31-replay",
+      "DIAFRAGMA",
+      "PACTO-HIST"
+    ]
+  },
+  {
+    "id": "L5-31-replay",
+    "source": "reprovação de bytes local, publicação em andamento; não é pin remoto ainda",
+    "blob": "fca663ca6c3d5945bfe1cab5186c40d463b85c52",
+    "sha256": "edf757533b9bfcab45c2c6ec2853c700991cb626b39247d8dda871dfb2bcd11d",
+    "chain_status": "replay local, publicação a confirmar",
+    "dependencies": [
+      "L5-01-replay",
+      "DIAFRAGMA"
+    ]
+  },
+  {
+    "id": "L5-01-replay",
+    "source": "reprovação de bytes local, publicação em andamento; não é pin remoto ainda",
+    "blob": "734646e95aa7deb85207fd5b98aebc8058a58fff",
+    "sha256": "7bcd775ab517ba0dc977d7b48f4c8c3a9a944650bc9d77185f78e4bb717f3cf0",
+    "chain_status": "replay local, publicação a confirmar",
+    "dependencies": [],
+    "gate_field": "direct_gate"
+  },
+  {
+    "sha256": "1c5594ef252e0381acd400f314cef62e9b5ce976cb69ccc26bae9a7677d33683",
+    "chain_status": "verified",
+    "blob": "db45a8e01f4fca1fbeabdaaa2939b9826150965d",
+    "gate_field": "passed",
+    "dependencies": [],
+    "id": "PACTO-HIST",
+    "source": "MOTRIZ@818a0f5960f444ecd2109c8de69b81bbcda14ef0:experiencias/pacto-cadeia-evidencias-r1/diagnostic.json"
+  }
+]
