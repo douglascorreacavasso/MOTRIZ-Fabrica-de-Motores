@@ -1,0 +1,80 @@
+{
+  "checks": {
+    "same": true,
+    "static": true,
+    "wrong_duration": true,
+    "dup_penalized": true,
+    "false_positive_event": true,
+    "256_f1_optima": true,
+    "reject_unsorted": true,
+    "reject_wrong_source": true,
+    "no_action": true
+  },
+  "direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "3 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "2 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 2000 ms \u00b7 256 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "39.46 ms por chamada \u00b7 pico 17.5 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 4.17,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "native_positive": true,
+  "active": null,
+  "max_f1_error": 0.0,
+  "duplicate": {
+    "scores": {
+      "c_cortes": 1.0,
+      "c_duracao": 1.0,
+      "c_movimento_total": 1.0,
+      "c_tempo_trocas": 0.6666666666666666
+    },
+    "refazer": true,
+    "threshold_status": "unvalidated_proposal",
+    "homologado": false,
+    "action_executed": false
+  },
+  "scope": "four VID&A numeric metrics, corrected F1 and static equality only; no video generated, no autonomous action, threshold not calibrated"
+}
