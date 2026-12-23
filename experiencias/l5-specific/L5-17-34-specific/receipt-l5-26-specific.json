@@ -1,0 +1,10 @@
+{
+  "id": "L5-26",
+  "checks": {
+    "chronological": true,
+    "short_reject": true
+  },
+  "pass_fixture": true,
+  "scope": "pure chronological index plan from Pregao, no records/instruments/prices/trades or advice",
+  "consumer_modified": false
+}
