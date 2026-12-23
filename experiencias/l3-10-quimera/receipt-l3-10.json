@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "visual_circle_iou": true,
+    "contour_present": true,
+    "flat_abstains": true,
+    "analytic_radius": true
+  },
+  "pass_fixture": true,
+  "iou": 1.0,
+  "mask_state": "appearance_candidate",
+  "blank_state": "weak_mask_support",
+  "analytic_curvature": 0.06259648203179217,
+  "expected": 0.0625,
+  "source_sha": {
+    "segmentation": "f3ef1fefdb0e472b656f46afb26289148ba3ca61ae3fbd5134453790f4255304",
+    "micro_series": "ea42c5fbef516f955d5e79f46d567c957d6ec8ac741083408d7810d08f1a175a"
+  },
+  "scope": "VOTRA circle appearance segmentation and MRCF analytic planar circle curvature in pixel units independent; CINETICA source missing, no physical trajectory/metric/calibration or hardware, no native CV2"
+}
