@@ -1,0 +1,37 @@
+{
+  "recipe_id": "L7-01",
+  "declared_ids": [
+    "L5-25",
+    "L6-01",
+    "L6-06"
+  ],
+  "gate": {
+    "state": "blocked_main",
+    "missing_or_invalid": [],
+    "blocked_or_rejected": [
+      "L5-25",
+      "L6-01",
+      "L6-06"
+    ],
+    "limited": [],
+    "homologated": false,
+    "child_execution": false
+  },
+  "receipt_sha": {
+    "L5-25": "168f726e77a61b3052faa2714ae918ebd2fe747152ecef631ba6d42f71e3f54d",
+    "L6-01": "47f67332df882bbc4c0855006cde7823606c4d937016ea4a04752d91a3ad4ff8",
+    "L6-06": "476a42a79c3a188a728096b2444c471ce0ee4269d96135f97aec27499d7ed65b"
+  },
+  "specific": {
+    "checks": {
+      "missing_approval": true,
+      "approved_fixture_only_review": true,
+      "nonfixture_abstain": true,
+      "no_external_action": true
+    },
+    "scope": "own fictional order review gate only, no payments/customer contact/marketing/market data; upstream store blocked"
+  },
+  "pass_fixture": true,
+  "whole_system_homologated": false,
+  "activated": false
+}
