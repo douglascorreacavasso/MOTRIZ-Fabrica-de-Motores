@@ -1,0 +1,49 @@
+name: PACTO real L7-02 static chain R1
+on:
+  push:
+    branches: ["candidate/pacto-cadeia-l7-02-r1"]
+    paths: ["experiencias/pacto-cadeia-l7-02-r1/**", ".github/workflows/pacto-l7-chain-r1.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact L5-01 published source
+        uses: actions/checkout@v4
+        with:
+          ref: f9da64e58c730d720daab016abfd3ad53c09bf20
+          path: pinned/l501
+          sparse-checkout: experiencias/desbloqueios/l5-01-quatro-fabricas-native
+      - name: Exact L5-31 published source
+        uses: actions/checkout@v4
+        with:
+          ref: 63d37d7feeafa0742dcb59160bed3ea97f27e2fc
+          path: pinned/l531
+          sparse-checkout: experiencias/desbloqueios/l5-31-planejamento-review
+      - name: Exact L6-07 and historical L7-02 source
+        uses: actions/checkout@v4
+        with:
+          ref: c8263b8f3a3d575a554637a8a649d1225e1a534a
+          path: pinned/l607
+          sparse-checkout: experiencias/desbloqueios/l6-07-descoberta-l7-02-review
+      - name: Exact new L6-03 RIP source-only candidate
+        uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada
+          ref: 904fd9beb650942b97985192655ba1ed650ec3cf
+          path: pinned/l603
+          sparse-checkout: |
+            src
+            experimentos/l6-03-verified-source-replica
+      - name: Audit exact blobs and static chain
+        run: python3 -B experiencias/pacto-cadeia-l7-02-r1/audit_chain.py --checkouts pinned --out "$RUNNER_TEMP/pacto-chain-proof.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PACTO-L7-02-static-chain-proof
+          path: ${{ runner.temp }}/pacto-chain-proof.json
+          retention-days: 14
