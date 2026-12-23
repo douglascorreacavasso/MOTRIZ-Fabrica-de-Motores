@@ -1,0 +1,51 @@
+{
+  "scope": "fixture BIOMA N0, NOT MORFOGENESE integration. Consumer source missing, only manifesto 0.5.0; Lenia/Evolution Gym static study, no third party code executed.",
+  "cases": [
+    {
+      "case": 0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "native_type": "morreu",
+      "steps": 1
+    },
+    {
+      "case": 1,
+      "mae": 0.0004716333721155319,
+      "max_abs_error": 0.0004716333721155319,
+      "native_type": "tomou a tela",
+      "steps": 5
+    },
+    {
+      "case": 2,
+      "mae": 0.0002433616476031908,
+      "max_abs_error": 0.0002433616476031908,
+      "native_type": "tomou a tela",
+      "steps": 5
+    },
+    {
+      "case": 3,
+      "mae": 0.00019198368577292408,
+      "max_abs_error": 0.0004994704500153047,
+      "native_type": "tomou a tela",
+      "steps": 5
+    },
+    {
+      "case": 4,
+      "mae": 0.00019104927251851125,
+      "max_abs_error": 0.0004996919072001171,
+      "native_type": "tomou a tela",
+      "steps": 5
+    },
+    {
+      "case": 5,
+      "mae": 0.0001956104158298654,
+      "max_abs_error": 0.000499973225149275,
+      "native_type": "tomou a tela",
+      "steps": 5
+    }
+  ],
+  "translation_equivariant_periodic": true,
+  "invalid_radius_rejected": true,
+  "cells_compared": 3456,
+  "max_error": 0.000499973225149275
+}
