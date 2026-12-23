@@ -1,0 +1,909 @@
+{
+  "reviewed": 33,
+  "blocked_main": 24,
+  "partial_review": 9,
+  "promoted": 0,
+  "records": [
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-16",
+        "L4-21"
+      ],
+      "limited": [
+        "L4-01",
+        "L3-02"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-02",
+      "declared_ids": [
+        "L4-01",
+        "L4-16",
+        "L4-21",
+        "L3-02"
+      ],
+      "receipt_sha": {
+        "L4-01": "d8d30492befc75114f27e5d291e4364416cc6787f954d0a5844705b6565c8672",
+        "L4-16": "cc0109862937f7ff1b85416a3e72962037082aba08928083243f09a82fcdb28f",
+        "L4-21": "55b7675517d986217538f05bdd7963324893e13ed55c3618a745dcbe59aefa16",
+        "L3-02": "42c1e5ba6f10dc0e3a209a1c83be59a707e9fd06837ad4b000dfccae73bc6ab9"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-16",
+        "L4-10"
+      ],
+      "limited": [
+        "L4-01",
+        "L3-02"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-03",
+      "declared_ids": [
+        "L4-01",
+        "L4-16",
+        "L4-10",
+        "L3-02"
+      ],
+      "receipt_sha": {
+        "L4-01": "d8d30492befc75114f27e5d291e4364416cc6787f954d0a5844705b6565c8672",
+        "L4-16": "cc0109862937f7ff1b85416a3e72962037082aba08928083243f09a82fcdb28f",
+        "L4-10": "9ccffa456782b17797b1f72c9b1d24fd64641a92e549d2e6ffd2fb8c8a251978",
+        "L3-02": "42c1e5ba6f10dc0e3a209a1c83be59a707e9fd06837ad4b000dfccae73bc6ab9"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-16",
+        "L4-08",
+        "L4-28"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-04",
+      "declared_ids": [
+        "L4-16",
+        "L4-08",
+        "L4-28"
+      ],
+      "receipt_sha": {
+        "L4-16": "cc0109862937f7ff1b85416a3e72962037082aba08928083243f09a82fcdb28f",
+        "L4-08": "608e55df2448b45726de95efdc13e7e2ac28e705ea7e5b1accd4a70af02b2516",
+        "L4-28": "e6c6c2cc2b5b1836eb0fbd63d2bb4d4e3e3a22f72fc0afd436e6b2eb91e66ab1"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-15",
+        "L4-14",
+        "L4-12",
+        "L4-17"
+      ],
+      "limited": [
+        "L4-02"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-05",
+      "declared_ids": [
+        "L4-02",
+        "L4-15",
+        "L4-14",
+        "L4-12",
+        "L4-17"
+      ],
+      "receipt_sha": {
+        "L4-02": "dc690852fe03e81b96ef1b9083eb4b0f89d5255741492cd52c202656751db947",
+        "L4-15": "f2f03f0450d69ffb9c937334bda086455ed8310073bd11561a7c664d1d0c34d4",
+        "L4-14": "6b00c90e91b16d3ee3e7f147f508e9383af623ca8c28c7a915a67cd9131bd2b8",
+        "L4-12": "39178421c874d584aac8163f48a0ad052d4d0752770435b5c8d49dd71862fd16",
+        "L4-17": "77ffc3b2debf5a4675ae739d3fd022ad302773fe55f2fe7eeead9258cbd382d0"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-17",
+        "L4-13"
+      ],
+      "limited": [
+        "L4-04"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-06",
+      "declared_ids": [
+        "L4-17",
+        "L4-13",
+        "L4-04"
+      ],
+      "receipt_sha": {
+        "L4-17": "77ffc3b2debf5a4675ae739d3fd022ad302773fe55f2fe7eeead9258cbd382d0",
+        "L4-13": "990728c52cc8e1a63297ce7a1255987b5c5e9fa3425725394cb33fea7321b4f4",
+        "L4-04": "b81af4aad38698913a4390166d7b882d81d03de9131f4c31316602048d65dacf"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-13",
+        "L4-03"
+      ],
+      "limited": [
+        "L4-02",
+        "L3-10"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-07",
+      "declared_ids": [
+        "L4-13",
+        "L4-03",
+        "L4-02",
+        "L3-10"
+      ],
+      "receipt_sha": {
+        "L4-13": "990728c52cc8e1a63297ce7a1255987b5c5e9fa3425725394cb33fea7321b4f4",
+        "L4-03": "ef73af072dd327cefdc89b45685d25459ef3f320cac2f1803dc783615470daf7",
+        "L4-02": "dc690852fe03e81b96ef1b9083eb4b0f89d5255741492cd52c202656751db947",
+        "L3-10": "9af8fd9aed33d01d76c32e806b6da0047dc34f1ee54b44328d9dc39bffa13e4a"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-12",
+        "L4-03",
+        "L4-15"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-08",
+      "declared_ids": [
+        "L4-12",
+        "L4-03",
+        "L4-15"
+      ],
+      "receipt_sha": {
+        "L4-12": "39178421c874d584aac8163f48a0ad052d4d0752770435b5c8d49dd71862fd16",
+        "L4-03": "ef73af072dd327cefdc89b45685d25459ef3f320cac2f1803dc783615470daf7",
+        "L4-15": "f2f03f0450d69ffb9c937334bda086455ed8310073bd11561a7c664d1d0c34d4"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-12",
+        "L4-15"
+      ],
+      "limited": [
+        "L4-34"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-09",
+      "declared_ids": [
+        "L4-12",
+        "L4-15",
+        "L4-34"
+      ],
+      "receipt_sha": {
+        "L4-12": "39178421c874d584aac8163f48a0ad052d4d0752770435b5c8d49dd71862fd16",
+        "L4-15": "f2f03f0450d69ffb9c937334bda086455ed8310073bd11561a7c664d1d0c34d4",
+        "L4-34": "03c289fa8ca080ac5a73e7e4caa3089225e82dfebccc3aa82d6a30b0fd7851b4"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-07",
+        "L4-12"
+      ],
+      "limited": [
+        "L4-18",
+        "L4-19",
+        "L4-26"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-10",
+      "declared_ids": [
+        "L4-07",
+        "L4-18",
+        "L4-19",
+        "L4-12",
+        "L4-26"
+      ],
+      "receipt_sha": {
+        "L4-07": "3981aa32a19dc58fad6f5980b1414b7a8c96a71c248489eb613bbf790d9d0bbb",
+        "L4-18": "9a42e89e6f991d9a23b275f048741e8dc8abe3cd12913db9aee54d0d2b7ccf00",
+        "L4-19": "13ce6c0d64689fb514181f1cf96ea03807042616aef0a526b69b1a0b22fa88dd",
+        "L4-12": "39178421c874d584aac8163f48a0ad052d4d0752770435b5c8d49dd71862fd16",
+        "L4-26": "f30973ed040848aec1a3fd34bf541421cd7e56d95970021fec7375fcdf08dbb4"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-03",
+        "L4-20"
+      ],
+      "limited": [
+        "L4-19",
+        "L4-18"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-11",
+      "declared_ids": [
+        "L4-03",
+        "L4-20",
+        "L4-19",
+        "L4-18"
+      ],
+      "receipt_sha": {
+        "L4-03": "ef73af072dd327cefdc89b45685d25459ef3f320cac2f1803dc783615470daf7",
+        "L4-20": "d1fbe052ba6196e3ac765fb09fac37245ce411bf480a626275d9937ea912fa62",
+        "L4-19": "13ce6c0d64689fb514181f1cf96ea03807042616aef0a526b69b1a0b22fa88dd",
+        "L4-18": "9a42e89e6f991d9a23b275f048741e8dc8abe3cd12913db9aee54d0d2b7ccf00"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-14"
+      ],
+      "limited": [
+        "L4-18",
+        "L4-09"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-12",
+      "declared_ids": [
+        "L4-18",
+        "L4-14",
+        "L4-09"
+      ],
+      "receipt_sha": {
+        "L4-18": "9a42e89e6f991d9a23b275f048741e8dc8abe3cd12913db9aee54d0d2b7ccf00",
+        "L4-14": "6b00c90e91b16d3ee3e7f147f508e9383af623ca8c28c7a915a67cd9131bd2b8",
+        "L4-09": "80c4aee149ecc5adee3fa19bf642ffbe4541e55ca4166a6253d8ee38ae85d3f6"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-21",
+        "L4-22"
+      ],
+      "limited": [
+        "L4-18",
+        "L4-27"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-13",
+      "declared_ids": [
+        "L4-21",
+        "L4-18",
+        "L4-22",
+        "L4-27"
+      ],
+      "receipt_sha": {
+        "L4-21": "55b7675517d986217538f05bdd7963324893e13ed55c3618a745dcbe59aefa16",
+        "L4-18": "9a42e89e6f991d9a23b275f048741e8dc8abe3cd12913db9aee54d0d2b7ccf00",
+        "L4-22": "90aca95c79e5884875388d01084e8ef5433380d14bdf90416fd82d95ed4a2df9",
+        "L4-27": "ef67faad2c6c21968aed2ec609124096ab38d94b2b9f46bac8b0379e458d2daf"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-22",
+        "L4-07"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-14",
+      "declared_ids": [
+        "L4-22",
+        "L4-07"
+      ],
+      "receipt_sha": {
+        "L4-22": "90aca95c79e5884875388d01084e8ef5433380d14bdf90416fd82d95ed4a2df9",
+        "L4-07": "3981aa32a19dc58fad6f5980b1414b7a8c96a71c248489eb613bbf790d9d0bbb"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-23"
+      ],
+      "limited": [
+        "L4-09"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-15",
+      "declared_ids": [
+        "L4-23",
+        "L4-09"
+      ],
+      "receipt_sha": {
+        "L4-23": "9de20fb6a55ba35ca958b268266d9081ae08b07692f2092b66763d5e037ed443",
+        "L4-09": "80c4aee149ecc5adee3fa19bf642ffbe4541e55ca4166a6253d8ee38ae85d3f6"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-05",
+        "L4-36",
+        "L4-33"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-16",
+      "declared_ids": [
+        "L4-05",
+        "L4-36",
+        "L4-33"
+      ],
+      "receipt_sha": {
+        "L4-05": "1b86e916e5250e61f4eb19e8cb1a2a79edecb1b44a3fa7dee4c769148b340dc4",
+        "L4-36": "5e62bd9dda1a05f0f81ce2c70f597a3ec60bdf8975c6efa97065faa0c3f1b37e",
+        "L4-33": "836e7813dd52020673534b7589ffec3f81ffd0aec0ab6b5caea45788898fa8e7"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-37",
+        "L4-05",
+        "L4-04"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-17",
+      "declared_ids": [
+        "L4-37",
+        "L4-05",
+        "L4-04"
+      ],
+      "receipt_sha": {
+        "L4-37": "ce50af5df52355509ebc60b8e5ac7b5dd75dc8d3d444410a42bfcbc10e068047",
+        "L4-05": "1b86e916e5250e61f4eb19e8cb1a2a79edecb1b44a3fa7dee4c769148b340dc4",
+        "L4-04": "b81af4aad38698913a4390166d7b882d81d03de9131f4c31316602048d65dacf"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-36",
+        "L4-05"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-18",
+      "declared_ids": [
+        "L4-36",
+        "L4-05"
+      ],
+      "receipt_sha": {
+        "L4-36": "5e62bd9dda1a05f0f81ce2c70f597a3ec60bdf8975c6efa97065faa0c3f1b37e",
+        "L4-05": "1b86e916e5250e61f4eb19e8cb1a2a79edecb1b44a3fa7dee4c769148b340dc4"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-36",
+        "L4-34"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-19",
+      "declared_ids": [
+        "L4-36",
+        "L4-34"
+      ],
+      "receipt_sha": {
+        "L4-36": "5e62bd9dda1a05f0f81ce2c70f597a3ec60bdf8975c6efa97065faa0c3f1b37e",
+        "L4-34": "03c289fa8ca080ac5a73e7e4caa3089225e82dfebccc3aa82d6a30b0fd7851b4"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-32",
+        "L4-09"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-20",
+      "declared_ids": [
+        "L4-32",
+        "L4-09"
+      ],
+      "receipt_sha": {
+        "L4-32": "a14084d12bba7d23453efd224897a87eccfc1e26f8b363e6fa308d06518db801",
+        "L4-09": "80c4aee149ecc5adee3fa19bf642ffbe4541e55ca4166a6253d8ee38ae85d3f6"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-06"
+      ],
+      "limited": [
+        "L4-01",
+        "L4-05"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-21",
+      "declared_ids": [
+        "L4-06",
+        "L4-01",
+        "L4-05"
+      ],
+      "receipt_sha": {
+        "L4-06": "1fcd17a945781e43599f67438cd81c48b482f09823ef2c871c3d53e45b87165c",
+        "L4-01": "d8d30492befc75114f27e5d291e4364416cc6787f954d0a5844705b6565c8672",
+        "L4-05": "1b86e916e5250e61f4eb19e8cb1a2a79edecb1b44a3fa7dee4c769148b340dc4"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-07",
+        "L4-21"
+      ],
+      "limited": [
+        "L3-15"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-22",
+      "declared_ids": [
+        "L4-07",
+        "L4-21",
+        "L3-15"
+      ],
+      "receipt_sha": {
+        "L4-07": "3981aa32a19dc58fad6f5980b1414b7a8c96a71c248489eb613bbf790d9d0bbb",
+        "L4-21": "55b7675517d986217538f05bdd7963324893e13ed55c3618a745dcbe59aefa16",
+        "L3-15": "8c4d098334d72e29820bf4fe9da935e89e45457efaa35d6a65a8e98bf50cf78e"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-28",
+        "L4-11"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-23",
+      "declared_ids": [
+        "L4-28",
+        "L4-11"
+      ],
+      "receipt_sha": {
+        "L4-28": "e6c6c2cc2b5b1836eb0fbd63d2bb4d4e3e3a22f72fc0afd436e6b2eb91e66ab1",
+        "L4-11": "23aaecf051e753c992f3f7351d03dd7bfbc5f485f852dc426bd331fb890edda1"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-24",
+        "L4-08"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-24",
+      "declared_ids": [
+        "L4-24",
+        "L4-08"
+      ],
+      "receipt_sha": {
+        "L4-24": "ad28d17d9b234ecd7929403d86d7fc5873211eb87d4180640892eb8d316d8f28",
+        "L4-08": "608e55df2448b45726de95efdc13e7e2ac28e705ea7e5b1accd4a70af02b2516"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-06",
+        "L4-11",
+        "L4-23"
+      ],
+      "limited": [
+        "L4-31"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-25",
+      "declared_ids": [
+        "L4-06",
+        "L4-11",
+        "L4-23",
+        "L4-31"
+      ],
+      "receipt_sha": {
+        "L4-06": "1fcd17a945781e43599f67438cd81c48b482f09823ef2c871c3d53e45b87165c",
+        "L4-11": "23aaecf051e753c992f3f7351d03dd7bfbc5f485f852dc426bd331fb890edda1",
+        "L4-23": "9de20fb6a55ba35ca958b268266d9081ae08b07692f2092b66763d5e037ed443",
+        "L4-31": "0096f6a8b8340b6ccdec332f5818773332fdfbcc82165db8ed9fbc2405111caa"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-04",
+        "L4-05"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-26",
+      "declared_ids": [
+        "L4-04",
+        "L4-05"
+      ],
+      "receipt_sha": {
+        "L4-04": "b81af4aad38698913a4390166d7b882d81d03de9131f4c31316602048d65dacf",
+        "L4-05": "1b86e916e5250e61f4eb19e8cb1a2a79edecb1b44a3fa7dee4c769148b340dc4"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-01",
+        "L3-14"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-27",
+      "declared_ids": [
+        "L4-01",
+        "L3-14"
+      ],
+      "receipt_sha": {
+        "L4-01": "d8d30492befc75114f27e5d291e4364416cc6787f954d0a5844705b6565c8672",
+        "L3-14": "3c044041cfe768fd6fa1ff85e510eb63ac3cdfc50063205d36483dbcc14777c3"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-25"
+      ],
+      "limited": [
+        "L4-05",
+        "L2-25"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-28",
+      "declared_ids": [
+        "L4-05",
+        "L4-25",
+        "L2-25"
+      ],
+      "receipt_sha": {
+        "L4-05": "1b86e916e5250e61f4eb19e8cb1a2a79edecb1b44a3fa7dee4c769148b340dc4",
+        "L4-25": "89d2c582a8657bb468b5343c7671953abc844860b6a42e2181fd1d31eacc6c92",
+        "L2-25": "8a89a383593464c72513aa1162a6c2a095c24945c68a7cbf1def932cce55bf7f"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-32",
+        "L1-17"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-29",
+      "declared_ids": [
+        "L4-32",
+        "L1-17"
+      ],
+      "receipt_sha": {
+        "L4-32": "a14084d12bba7d23453efd224897a87eccfc1e26f8b363e6fa308d06518db801",
+        "L1-17": "ff3e026da24578368b0cac98e683ea8f9157285973c66c23afc6dff3fa7b99dc"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-08"
+      ],
+      "limited": [
+        "L4-35"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-30",
+      "declared_ids": [
+        "L4-08",
+        "L4-35"
+      ],
+      "receipt_sha": {
+        "L4-08": "608e55df2448b45726de95efdc13e7e2ac28e705ea7e5b1accd4a70af02b2516",
+        "L4-35": "dbda88d6f2ca11eb26a0425360c77687e8a8ddad0c0aef22feb163463994e040"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-07",
+        "L4-10"
+      ],
+      "limited": [
+        "L4-09"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-31",
+      "declared_ids": [
+        "L4-07",
+        "L4-09",
+        "L4-10"
+      ],
+      "receipt_sha": {
+        "L4-07": "3981aa32a19dc58fad6f5980b1414b7a8c96a71c248489eb613bbf790d9d0bbb",
+        "L4-09": "80c4aee149ecc5adee3fa19bf642ffbe4541e55ca4166a6253d8ee38ae85d3f6",
+        "L4-10": "9ccffa456782b17797b1f72c9b1d24fd64641a92e549d2e6ffd2fb8c8a251978"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-07",
+        "L4-14"
+      ],
+      "limited": [
+        "L4-05"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-32",
+      "declared_ids": [
+        "L4-07",
+        "L4-14",
+        "L4-05"
+      ],
+      "receipt_sha": {
+        "L4-07": "3981aa32a19dc58fad6f5980b1414b7a8c96a71c248489eb613bbf790d9d0bbb",
+        "L4-14": "6b00c90e91b16d3ee3e7f147f508e9383af623ca8c28c7a915a67cd9131bd2b8",
+        "L4-05": "1b86e916e5250e61f4eb19e8cb1a2a79edecb1b44a3fa7dee4c769148b340dc4"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L4-22"
+      ],
+      "limited": [
+        "L4-38"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-33",
+      "declared_ids": [
+        "L4-38",
+        "L4-22"
+      ],
+      "receipt_sha": {
+        "L4-38": "fa5bbc3be2994af93c1fd9a2a2b397371d632185d261eb541424ebc941266332",
+        "L4-22": "90aca95c79e5884875388d01084e8ef5433380d14bdf90416fd82d95ed4a2df9"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L4-30",
+        "L4-09"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L5-34",
+      "declared_ids": [
+        "L4-30",
+        "L4-09"
+      ],
+      "receipt_sha": {
+        "L4-30": "8d9a584717eafbfc4d7414a674c3052fc85fbc677f5ad695ff9148f3631b9b0b",
+        "L4-09": "80c4aee149ecc5adee3fa19bf642ffbe4541e55ca4166a6253d8ee38ae85d3f6"
+      },
+      "receipt_inputs_unchanged": true,
+      "consumer_changes": false,
+      "consumer_runtime_tested": false,
+      "scope": "dependency review only; main consumer program not modified or certified, inherited gates explicit"
+    }
+  ]
+}
