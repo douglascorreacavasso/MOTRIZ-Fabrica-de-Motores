@@ -1,0 +1,33 @@
+{
+  "diafragma": {
+    "motor.json": "f7c344a7bd066c64a2f5c1d5a81b5106d5b864bbc87371967d1cf5358da47a30",
+    "motor.py": "4c9e76f83c5294724263ddc818c827ee348ee41bb6003cb3990b9dc13704bbc9"
+  },
+  "metron": {
+    "audio_cpu.py": "b4ad1265f911ae686bead740948a5a0287910c722d01d749186ad1e22fd2bcd9",
+    "cis_math.py": "b3bcae96c43e74c6090f5e87719735594d9ee8e596fd739d81dd4f786497948d",
+    "criticos_puros.py": "d1b4d5ea3df0cf420e503e729900a7e5512ee6806e3115a1a517edc506a1eed4",
+    "image_cpu.py": "6188d44591d03ae401d77060180356c0b25f522c83d65737be2fb6fc3a35b8b3",
+    "legacy_receipts.py": "0cfec50cdbcde36906270aa408b8d9110e647eafc3f9c57ddd2e16ca27c2c9c1",
+    "metron_base.py": "56818645b86d4941d4d098a00284de442191c15d041b095fea0545d39584375f",
+    "motor.json": "e7578a68f5ddc21eabbdb36d8b8da0c696162a220a076d26877b4a163addf6f0",
+    "motor.py": "b04cef7ced67a03dbe9d6a3741349260d4f896c47db7167fbda783560beb4db1",
+    "numpy_fallback.py": "a81b6f14d9d990d7777db470992c015f2006f2efce8d42ab0d529f93a1a041cd",
+    "orfeu_sinal.py": "21735f9630031bd6f8e9c2c349e5649584d902ac2c6c27e523d9186c1a0c9334",
+    "projection_pure.py": "7d685bc0ad826174ac69c8b2196dc52511c52273ce4712e40aa996acd92f5086",
+    "p_grafo.py": "bad2b757a78e22488f95008137a358282733ecff55325727a916054c6289a8fc",
+    "p_num.py": "bdc9e1558b82b4bbddf2140ded58c7a3eea8ed59daa2efadd11923d2b74be026",
+    "silhouette_cpu.py": "6d0cd5c24a9085ec6d8ed20f09c55edaa27b1c1119597ac6cee9d9e816493abc",
+    "video_cpu.py": "d930f1f896105cbeea6ef68b521535b7c9522e60ff08222af82bf8aad119ad9a"
+  },
+  "integrador-das-quatro-fabricas": {
+    "diafragma.py": "4c9e76f83c5294724263ddc818c827ee348ee41bb6003cb3990b9dc13704bbc9",
+    "formula_pure.py": "06e935739d1c2e71194481808ef4754716834520c5643c64b0896bba26432831",
+    "meta_pure.py": "6b2b1e01b758e5f6c9063ad1f14b958b8ee323b172f965cf2b26cebc303c6462",
+    "motor.json": "9c4fe7b2aa69273040ed91369ebe1392776fbb0aac41aa1a130f65ff3290cf75",
+    "motor.py": "856c62f912720e71243079e3033e54235a243a5769d07c630b6dc1ed938785e8",
+    "p_base.py": "2b80c2bd7d722d62cb783cf8d09909cec95b3473ec4cbef7a28025d5fab8b17f",
+    "p_v31.py": "0bbd9d6ea76f5a149935ee801ef3b2a1f5f2244298ef0c52024dff332215e4dd",
+    "rules_pure.py": "463c3061cb2064f904e63798296a9d300b7f22742456ea810e53bcc8b9609636"
+  }
+}
