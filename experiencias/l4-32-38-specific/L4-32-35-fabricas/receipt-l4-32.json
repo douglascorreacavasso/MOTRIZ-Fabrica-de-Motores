@@ -1,0 +1,18 @@
+{
+  "id": "L4-32",
+  "checks": {
+    "typed_ids_distinct": true,
+    "valid_edge": true,
+    "invalid_missing_typed_edge": true
+  },
+  "pass_fixture": true,
+  "scope": "actual Fabrica de Regras typed graph and MRC descriptive score; MRCF not integrated; no rule activation",
+  "mrc": {
+    "n": 2,
+    "ganhos": 0,
+    "perdas": 0,
+    "saldo": 0,
+    "taxa_candidato": 1.0,
+    "taxa_controle": 1.0
+  }
+}
