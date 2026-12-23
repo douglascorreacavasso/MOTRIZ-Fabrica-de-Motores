@@ -1,0 +1,28 @@
+name: PACTO static compatibility R1
+on:
+  push:
+    branches: ["candidate/pacto-compatibilidade-r1"]
+    paths: ["experiencias/pacto-r1/**", ".github/workflows/pacto-static-r1.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pacto-static-r1
+  cancel-in-progress: true
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run static authored fixtures and original contract regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B experiencias/pacto-r1/test_pacto.py 2>&1 | tee "$RUNNER_TEMP/pacto-proof.txt"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: PACTO-static-compatibility-proof
+          path: ${{ runner.temp }}/pacto-proof.txt
+          retention-days: 14
