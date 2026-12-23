@@ -1,0 +1,1694 @@
+[
+  {
+    "slug": "alavanca",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "2336.35 ms por chamada · pico 18.3 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 14.92,
+    "error": null
+  },
+  {
+    "slug": "arena",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "1650.20 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 12.84,
+    "error": null
+  },
+  {
+    "slug": "atalho",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "2 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "21.50 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 5.02,
+    "error": null
+  },
+  {
+    "slug": "avatar",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "1393.12 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 18.4,
+    "error": null
+  },
+  {
+    "slug": "balcao",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "148.25 ms por chamada · pico 18.1 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 6.61,
+    "error": null
+  },
+  {
+    "slug": "beta",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "1 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "88.02 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 5.54,
+    "error": null
+  },
+  {
+    "slug": "bioma",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "6 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "168.32 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 27.09,
+    "error": null
+  },
+  {
+    "slug": "camada",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "2 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "98.04 ms por chamada · pico 17.5 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 6.31,
+    "error": null
+  },
+  {
+    "slug": "cardume",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "515.92 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 8.12,
+    "error": null
+  },
+  {
+    "slug": "carrasco",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "497.84 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 8.6,
+    "error": null
+  },
+  {
+    "slug": "causa",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "394.58 ms por chamada · pico 18.3 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 8.34,
+    "error": null
+  },
+  {
+    "slug": "cirurgiao",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "6 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "139.27 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 6.68,
+    "error": null
+  },
+  {
+    "slug": "coreografo",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "55.74 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 28.78,
+    "error": null
+  },
+  {
+    "slug": "escada",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "53.49 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 5.75,
+    "error": null
+  },
+  {
+    "slug": "escala",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "470.08 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 7.84,
+    "error": null
+  },
+  {
+    "slug": "esforco",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "7 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "128.48 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 5.62,
+    "error": null
+  },
+  {
+    "slug": "forjamestra",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "6 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "835.03 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 8.68,
+    "error": null
+  },
+  {
+    "slug": "garra",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "6 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "77.43 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 5.72,
+    "error": null
+  },
+  {
+    "slug": "impacto",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "2 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "872.13 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 9.75,
+    "error": null
+  },
+  {
+    "slug": "lapidador",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "301.67 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 7.26,
+    "error": null
+  },
+  {
+    "slug": "lastro",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "1372.78 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 11.27,
+    "error": null
+  },
+  {
+    "slug": "mestre",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 4000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "12.54 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 9.02,
+    "error": null
+  },
+  {
+    "slug": "muralha",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "1 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "31.78 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 6.49,
+    "error": null
+  },
+  {
+    "slug": "olheiro",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 2000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "1.90 ms por chamada · pico 1.0 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 0.92,
+    "error": null
+  },
+  {
+    "slug": "olimpo",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "3824.86 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 18.87,
+    "error": null
+  },
+  {
+    "slug": "pregoeiro",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "2 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "2226.62 ms por chamada · pico 19.1 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 18.54,
+    "error": null
+  },
+  {
+    "slug": "pressagio",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "6 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "317.96 ms por chamada · pico 18.5 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 6.6,
+    "error": null
+  },
+  {
+    "slug": "profeta",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "6 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "320.81 ms por chamada · pico 18.4 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 7.63,
+    "error": null
+  },
+  {
+    "slug": "seguidor",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 15000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "67.31 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 14.28,
+    "error": null
+  },
+  {
+    "slug": "senda",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "4 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "605.84 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 8.27,
+    "error": null
+  },
+  {
+    "slug": "sonda",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "1 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 3000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "1.47 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 5.14,
+    "error": null
+  },
+  {
+    "slug": "sosia",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "2 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "22.05 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 4.72,
+    "error": null
+  },
+  {
+    "slug": "tribunal",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "5 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "339.49 ms por chamada · pico 18.3 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 8.27,
+    "error": null
+  },
+  {
+    "slug": "verniz",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "5 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "163.57 ms por chamada · pico 20.5 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 5.76,
+    "error": null
+  },
+  {
+    "slug": "vigilia",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "1 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 8000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "74.11 ms por chamada · pico 0.9 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 1.38,
+    "error": null
+  },
+  {
+    "slug": "viveiro",
+    "state": "pronto",
+    "approved": true,
+    "proofs": [
+      {
+        "prova": "Contrato válido",
+        "volume": "1 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "2977.95 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "seconds": 29.59,
+    "error": null
+  }
+]
