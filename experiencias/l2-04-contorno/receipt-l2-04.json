@@ -1,0 +1,41 @@
+{
+  "scope": "actual ÍRIS CPU auto segmentation, SCAN3D contour pure function, OCROTA regions synthetic provided depth; no material semantics or camera; L1-20 CPU dependency limited",
+  "checks": {
+    "contour_iou": true,
+    "bbox_exact": true,
+    "area_exact": true,
+    "depth_split": true,
+    "blank_no_object": true,
+    "invalid_depth_rejected": true
+  },
+  "iou": 1.0,
+  "exact_nodes": [
+    [
+      16,
+      20
+    ],
+    [
+      16,
+      39
+    ],
+    [
+      47,
+      39
+    ],
+    [
+      47,
+      20
+    ]
+  ],
+  "shares_count": 2,
+  "gate_direct": true,
+  "native_single_ok": false,
+  "active": null,
+  "source_hashes": {
+    "contorno.py": "987937ca316ff881bfd84ada2b357ba268fc5afb46323f99ef7f45bff1a25d32",
+    "motor.py": "55e079d39042a4aa97fe94d76d3afb91a49d2fc6e63d7a5787361fc526369b85",
+    "regioes3d.py": "2446fd6662a058f58a9245bae9ee60a8f0a9a142457705db06a41c5d6e4e46d8",
+    "iris\\core.py": "ffc570e45f7292ac95a65b0907fd7dc059160d3627799d7cfef5a02a37e7c504",
+    "iris\\__init__.py": "ce6b97017c6ca76fb4db99e324635f1a8ee445087ac115242327a90f651aa14d"
+  }
+}
