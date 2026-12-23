@@ -1,0 +1,181 @@
+{
+  "scope": "ARGOS source actual toy grid and deliberately injected defects, CARRASCO synthetic rule -> exact replay; not external vulnerability testing",
+  "cases": [
+    {
+      "fault": "none",
+      "status": "passed",
+      "coverage": 1.0,
+      "codes": [],
+      "report_hash": "c85e624b3d597a7e2638dc24d65ed182b6d62b72648c5e7b4e12b052f7013846",
+      "pass": true
+    },
+    {
+      "fault": "collision",
+      "status": "failed",
+      "coverage": 1.0,
+      "codes": [
+        "wall_penetration",
+        "unexpected_transition"
+      ],
+      "report_hash": "7ee2618351e638e9656205d7e1b1f16c5634586401d9176f2b55629635efaf4b",
+      "pass": true
+    },
+    {
+      "fault": "bounds",
+      "status": "failed",
+      "coverage": 1.0,
+      "codes": [
+        "out_of_bounds",
+        "unexpected_transition"
+      ],
+      "report_hash": "857590bc6a67a35acb54baaa070809fe6890a50f2973ef0e024701d0a77dfc53",
+      "pass": true
+    },
+    {
+      "fault": "score",
+      "status": "failed",
+      "coverage": 1.0,
+      "codes": [
+        "negative_score"
+      ],
+      "report_hash": "f9f2a121f409306bd7e944c7e81fb8db0eaf5c8d17f227ac98787cdf7b595d93",
+      "pass": true
+    },
+    {
+      "fault": "teleport",
+      "status": "failed",
+      "coverage": 0.375,
+      "codes": [
+        "out_of_bounds",
+        "unexpected_transition"
+      ],
+      "report_hash": "b47f1bc6550da380792fa89e1b0c4ddec1c0af87a0cdc183a62631a230c97795",
+      "pass": true
+    },
+    {
+      "fault": "freeze",
+      "status": "failed",
+      "coverage": 0.125,
+      "codes": [
+        "unexpected_transition"
+      ],
+      "report_hash": "a3a1ad778c02d82eb275c600a1f65fcc982aa22bca1eff67e9e78e373ff4e0b9",
+      "pass": true
+    },
+    {
+      "fault": "nonfinite",
+      "status": "failed",
+      "coverage": 1.0,
+      "codes": [
+        "nonfinite_state"
+      ],
+      "report_hash": "d1f73e4209b5ae341100ae8b1812bca9b2d01ae288ba20acdadf04e8377c48a2",
+      "pass": true
+    },
+    {
+      "fault": "exception",
+      "status": "failed",
+      "coverage": 0.0,
+      "codes": [
+        "adapter_exception"
+      ],
+      "report_hash": "f7fa688c07b03d70de1be10c1c5085dd62997b901b817e73e9aaf2a7d3ae82d5",
+      "pass": true
+    }
+  ],
+  "comparison": {
+    "comparable": true,
+    "new": [],
+    "persistent": [],
+    "not_observed_again": [
+      [
+        "out_of_bounds",
+        []
+      ],
+      [
+        "unexpected_transition",
+        []
+      ]
+    ],
+    "coverage_delta": 0.0,
+    "gate": "passed"
+  },
+  "native_counterexample": {
+    "quebrou": true,
+    "menor_caso": {
+      "dx": -1
+    },
+    "primeiro_caso": {
+      "dx": -1
+    },
+    "motivo": "a regra deu falso",
+    "entradas_testadas": 1,
+    "passos_para_encolher": 1,
+    "conclusao": "a regra está errada: veja o menor caso"
+  },
+  "defective_replay": [
+    {
+      "action": [
+        -1,
+        0,
+        0
+      ],
+      "before": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "score": 0,
+        "health": 100
+      },
+      "after": {
+        "position": [
+          -1,
+          0,
+          0
+        ],
+        "score": 0,
+        "health": 100
+      },
+      "codes": [
+        "out_of_bounds",
+        "unexpected_transition"
+      ]
+    }
+  ],
+  "correct_replay": [
+    {
+      "action": [
+        -1,
+        0,
+        0
+      ],
+      "before": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "score": 0,
+        "health": 100
+      },
+      "after": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "score": 0,
+        "health": 100
+      },
+      "codes": []
+    }
+  ],
+  "gate": true,
+  "source_hashes_lf": {
+    "engine.py": "705b4f56eed6e72125e9918743cf60afb18b766d49bc0c623a47e9feba2814af",
+    "world.py": "69e1af026ab3fe50fd2bfffe2444557170b69c59029c5bcd706ac740b5a8716c",
+    "__init__.py": "d9e896408e797ddfaba03764b781ef97d5b3ad3278c50a37dd5cc5b9de83d375"
+  }
+}
