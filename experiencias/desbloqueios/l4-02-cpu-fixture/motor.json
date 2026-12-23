@@ -1,0 +1,79 @@
+{
+  "nome": "Olho de Camera (fixture sintetica)",
+  "versao": "0.1.0",
+  "categoria": "visao",
+  "origem": "proprio",
+  "descricao": "Composicao CPU de tres filhos, formas artificiais geradas internamente. Nao captura camera, sonar ou pessoas.",
+  "entradas": [
+    {
+      "nome": "sequence",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 4000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "sequence": [
+          [
+            16,
+            16,
+            4
+          ],
+          [
+            18,
+            16,
+            4
+          ],
+          null
+        ]
+      },
+      "esperado": {
+        "ids": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          []
+        ],
+        "camera_used": false,
+        "sonar_state": "unsupported",
+        "homologado": false
+      }
+    },
+    {
+      "entrada": {
+        "sequence": [
+          null
+        ]
+      },
+      "esperado": {
+        "ids": [
+          []
+        ],
+        "camera_used": false,
+        "homologado": false
+      }
+    }
+  ],
+  "licenca": "propria do autor",
+  "nota_versao": "L4-02 candidato CPU do fixture geometrico, nao VOTRA GrabCut ou hardware."
+}
