@@ -1,0 +1,11 @@
+{
+  "id": "L6-03",
+  "checks": {
+    "two_cells": true,
+    "escape": true
+  },
+  "pass_fixture": true,
+  "scope": "RIP pure static schema serialization only, not program cloning or execution; consumer unchanged",
+  "whole_system_tested": false,
+  "activated": false
+}
