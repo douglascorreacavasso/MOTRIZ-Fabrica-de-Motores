@@ -1,0 +1,165 @@
+{
+  "nome": "PREGOEIRO",
+  "versao": "0.1.0",
+  "categoria": "estatistica",
+  "origem": "proprio",
+  "descricao": "Bolsa de mentira com fila de ordens, para ver quanto custa comprar com pressa ou esperar.",
+  "entradas": [
+    {
+      "nome": "preco",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "preço inicial"
+    },
+    {
+      "nome": "ordens",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "lado (compra ou venda), quando, quantidade e preco (vazio = a mercado)"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "mercados",
+      "padrao": 12,
+      "faixa": [
+        1,
+        100
+      ],
+      "efeito": "repetições"
+    },
+    {
+      "nome": "passos",
+      "padrao": 500,
+      "faixa": [
+        10,
+        5000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "atraso_passos",
+      "padrao": 1,
+      "faixa": [
+        0,
+        1000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "agito_centavos",
+      "padrao": 0.6,
+      "faixa": [
+        0,
+        1000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "ordens_por_passo",
+      "padrao": 4,
+      "faixa": [
+        0,
+        50
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "volta_ao_valor",
+      "padrao": 0.01,
+      "faixa": [
+        0,
+        1
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "taxa_pct",
+      "padrao": 0.03,
+      "faixa": [
+        0,
+        5
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 15000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "preco": 20,
+        "ordens": [
+          {
+            "lado": "compra",
+            "quando": 50,
+            "quantidade": 10
+          }
+        ]
+      },
+      "esperado": {
+        "executou_pct": 100.0
+      }
+    },
+    {
+      "entrada": {
+        "preco": 20,
+        "ordens": [
+          {
+            "lado": "compra",
+            "quando": 50,
+            "quantidade": 10,
+            "preco": 10
+          }
+        ]
+      },
+      "esperado": {
+        "executou_pct": 0.0,
+        "execucoes": []
+      }
+    }
+  ],
+  "serve_pra": [
+    "estudo de bolsa",
+    "jogos"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Um livro de ofertas de verdade: melhor preço primeiro, depois quem chegou antes. Compradores e vendedores simulados, com atraso. Repete o mesmo mercado sem a sua ordem para medir o estrago dela.",
+  "limites_honestos": [
+    "Os participantes são inventados; não prevê preço.",
+    "Não é recomendação de investimento e não envia ordem nenhuma."
+  ],
+  "como_ligar": "Compare ordem a mercado com ordem parada. Só estudo.",
+  "referencias": [
+    "Aprendido estudando ABIDES e HftBacktest (BSD-3 e MIT); código escrito do zero, nada copiado.",
+    "100 papéis a mercado custaram 1,5 centavo cada; parados na fila pagaram 0,4 a menos, mas só 83% saíram. 1.000 de uma vez: 5,4 centavos."
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "nome": "ALAVANCA",
+  "versao": "0.1.0",
+  "categoria": "estatistica",
+  "origem": "proprio",
+  "descricao": "Mostra quanto cada canal de anúncio vendeu de verdade e como dividir a verba.",
+  "entradas": [
+    {
+      "nome": "vendas",
+      "tipo": "lista_numeros",
+      "obrigatorio": true,
+      "descricao": "por período"
+    },
+    {
+      "nome": "gastos",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "canal: gasto por período"
+    },
+    {
+      "nome": "outros",
+      "tipo": "objeto",
+      "obrigatorio": false,
+      "descricao": "preço, feriado e o que mais mexe na venda"
+    },
+    {
+      "nome": "orcamento",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "por período"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "ciclo",
+      "padrao": 52,
+      "faixa": [
+        0,
+        400
+      ],
+      "efeito": "períodos de um ano"
+    },
+    {
+      "nome": "repeticoes",
+      "padrao": 30,
+      "faixa": [
+        5,
+        200
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 15000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "vendas": [
+          380.0,
+          403.513,
+          389.993,
+          410.225,
+          398.734,
+          383.959,
+          406.221,
+          393.474,
+          412.455,
+          401.737,
+          387.736,
+          408.746,
+          396.773,
+          381.517,
+          404.558,
+          391.33,
+          411.089,
+          399.89,
+          385.407,
+          407.196,
+          394.742,
+          413.25,
+          402.824,
+          389.115,
+          409.652,
+          397.972,
+          383.008,
+          405.576,
+          392.64,
+          411.927,
+          401.019,
+          386.829,
+          408.146,
+          395.984,
+          380.538,
+          403.885,
+          390.468,
+          410.533,
+          399.145,
+          384.473,
+          406.568,
+          393.925,
+          412.738,
+          402.123,
+          388.225,
+          409.069,
+          397.199,
+          382.046,
+          404.92,
+          391.795,
+          411.387,
+          400.291,
+          385.912,
+          407.534,
+          395.183,
+          413.524,
+          403.201,
+          389.595,
+          409.966,
+          398.389
+        ],
+        "gastos": {
+          "anuncio": [
+            20.0,
+            29.27,
+            23.54,
+            32.81,
+            27.08,
+            21.35,
+            30.62,
+            24.89,
+            34.16,
+            28.43,
+            22.7,
+            31.97,
+            26.24,
+            20.51,
+            29.78,
+            24.05,
+            33.32,
+            27.59,
+            21.86,
+            31.13,
+            25.4,
+            34.67,
+            28.94,
+            23.21,
+            32.48,
+            26.75,
+            21.02,
+            30.29,
+            24.56,
+            33.83,
+            28.1,
+            22.37,
+            31.64,
+            25.91,
+            20.18,
+            29.45,
+            23.72,
+            32.99,
+            27.26,
+            21.53,
+            30.8,
+            25.07,
+            34.34,
+            28.61,
+            22.88,
+            32.15,
+            26.42,
+            20.69,
+            29.96,
+            24.23,
+            33.5,
+            27.77,
+            22.04,
+            31.31,
+            25.58,
+            34.85,
+            29.12,
+            23.39,
+            32.66,
+            26.93
+          ]
+        }
+      },
+      "esperado": {
+        "sobra_sem_uso": 0.0
+      }
+    }
+  ],
+  "serve_pra": [
+    "itens para venda",
+    "CIS"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Separa a venda que viria sozinha, considera que o anúncio de ontem ainda vende hoje e que dobrar a verba não dobra a venda. Repete com sorteios para dar uma faixa.",
+  "limites_honestos": [
+    "Gasto sempre igual não ensina nada.",
+    "Canais que sobem juntos se confundem.",
+    "Precisa de uns 60 períodos para ficar firme."
+  ],
+  "como_ligar": "Olhe 'da_para_confiar' antes de mexer na verba.",
+  "referencias": [
+    "Aprendido estudando Meridian (Apache-2.0); código escrito do zero, nada copiado.",
+    "8 empresas simuladas de 104 semanas: a faixa continha o valor verdadeiro nos 24 canais, erro médio de 21%, e a nova divisão melhorou a venda nas 8."
+  ]
+}

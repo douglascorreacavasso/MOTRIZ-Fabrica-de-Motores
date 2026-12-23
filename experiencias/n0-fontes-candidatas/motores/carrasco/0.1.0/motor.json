@@ -1,0 +1,119 @@
+{
+  "nome": "CARRASCO",
+  "versao": "0.1.0",
+  "categoria": "ia",
+  "origem": "proprio",
+  "descricao": "Tenta quebrar uma regra e mostra o menor caso em que ela falha.",
+  "entradas": [
+    {
+      "nome": "regra",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "conta que deveria dar sempre verdadeiro"
+    },
+    {
+      "nome": "entradas",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "tipo de cada variável"
+    },
+    {
+      "nome": "so_se",
+      "tipo": "texto",
+      "obrigatorio": false,
+      "descricao": "condição"
+    },
+    {
+      "nome": "faixas",
+      "tipo": "objeto",
+      "obrigatorio": false,
+      "descricao": "min, max e tamanho_max"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "tentativas",
+      "padrao": 1500,
+      "faixa": [
+        1,
+        50000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 8000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "regra": "sum(x) < 100",
+        "entradas": {
+          "x": "lista_inteiros"
+        }
+      },
+      "esperado": {
+        "quebrou": true,
+        "menor_caso": {
+          "x": [
+            100
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "regra": "reversed(reversed(x)) == x",
+        "entradas": {
+          "x": "lista_textos"
+        }
+      },
+      "esperado": {
+        "quebrou": false,
+        "menor_caso": null
+      }
+    }
+  ],
+  "serve_pra": [
+    "Fábrica de Regras",
+    "MOTRIZ",
+    "New API"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Inventa entradas, começando pelas simples e pelas beiradas. Quando uma quebra, encolhe até não dar mais.",
+  "limites_honestos": [
+    "Não achar falha não prova que não exista."
+  ],
+  "como_ligar": "Escreva a regra como conta. Rode de novo depois de consertar.",
+  "referencias": [
+    "Aprendido estudando Hypothesis (MPL-2.0); código escrito do zero, nada copiado.",
+    "8 regras erradas de 9: achou as 8 e reduziu a casos como [100] e a=0, b=-1."
+  ]
+}
