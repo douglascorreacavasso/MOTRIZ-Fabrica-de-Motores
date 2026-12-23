@@ -1,0 +1,12 @@
+{
+  "id": "L6-07",
+  "checks": {
+    "four_factories_square": true,
+    "wrong_target_fails": true,
+    "no_activation": true
+  },
+  "pass_fixture": true,
+  "scope": "four actual factory component adapter on new artificial formula, no research/claim/training, CAIN and App Mega paths blocked, no betting",
+  "whole_system_tested": false,
+  "activated": false
+}
