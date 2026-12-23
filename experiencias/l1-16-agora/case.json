@@ -1,0 +1,13 @@
+{
+  "quebrou": true,
+  "menor_caso": {
+    "q": 5
+  },
+  "primeiro_caso": {
+    "q": 5
+  },
+  "motivo": "a regra deu falso",
+  "entradas_testadas": 2,
+  "passos_para_encolher": 3,
+  "conclusao": "a regra está errada: veja o menor caso"
+}
