@@ -1,0 +1,46 @@
+{
+  "recipe_id": "L7-03",
+  "declared_ids": [
+    "L4-29",
+    "L4-01",
+    "L4-16",
+    "L4-23",
+    "L4-18",
+    "L5-01"
+  ],
+  "gate": {
+    "state": "blocked_main",
+    "missing_or_invalid": [],
+    "blocked_or_rejected": [
+      "L4-29",
+      "L4-16",
+      "L4-23"
+    ],
+    "limited": [
+      "L4-01",
+      "L4-18",
+      "L5-01"
+    ],
+    "homologated": false,
+    "child_execution": false
+  },
+  "receipt_sha": {
+    "L4-29": "d51879e2471c5b43f374c2440ecdca444fb444cf786a631f4e23a64c6e786b95",
+    "L4-01": "d8d30492befc75114f27e5d291e4364416cc6787f954d0a5844705b6565c8672",
+    "L4-16": "28ef9441b204f4ca04b2b4cbeb250628d20b0eaad99710a9c4a31e07c1d4007f",
+    "L4-23": "9de20fb6a55ba35ca958b268266d9081ae08b07692f2092b66763d5e037ed443",
+    "L4-18": "9e6960bbb28f2422448342ef830abbc7d4d92bbd17ae5ef50a13d7f32c317147",
+    "L5-01": "fd206d4f836dae7e47ea9ae326d6c35a1b5101bfdc371faff8c188e62789690f"
+  },
+  "specific": {
+    "checks": {
+      "blocked_children_visible": true,
+      "static_review_step": true,
+      "no_external_action": true
+    },
+    "scope": "actual pure BIM summary and static Tour candidate only, no assistant process, camera/screen/voice, automation, model, computer control or user data"
+  },
+  "pass_fixture": true,
+  "whole_system_homologated": false,
+  "activated": false
+}
