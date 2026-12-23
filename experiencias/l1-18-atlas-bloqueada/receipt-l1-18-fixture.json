@@ -1,0 +1,55 @@
+{
+  "scope": "ESCALA N0 independent exhaustive schedule toy fixture; ATLAS kernel unavailable, only connector source. No real equipment or optimization dependency executed.",
+  "cases": [
+    {
+      "durations": [
+        3,
+        7,
+        5,
+        8,
+        4
+      ],
+      "m": 2,
+      "exact": 14,
+      "actual": 14.0,
+      "certificate": false,
+      "lower_bound": 13.5,
+      "valid_plan": true,
+      "pass": true
+    },
+    {
+      "durations": [
+        11,
+        9,
+        7,
+        6,
+        5,
+        4
+      ],
+      "m": 3,
+      "exact": 15,
+      "actual": 15.0,
+      "certificate": false,
+      "lower_bound": 14.0,
+      "valid_plan": true,
+      "pass": true
+    },
+    {
+      "durations": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "m": 2,
+      "exact": 9,
+      "actual": 9.0,
+      "certificate": true,
+      "lower_bound": 9.0,
+      "valid_plan": true,
+      "pass": true
+    }
+  ],
+  "empty_workers_rejected": true,
+  "gate": true
+}
