@@ -1,0 +1,4 @@
+# L1-08 PRÁXIS V0.6 real — contraprova de advisory
+Fonte oficial pinada DOCUMENTA-O-BASE `9edb12ecf7229c0bca9da2b0cad016dfb2acfa9a`, dois módulos locais com SHA no recibo. Código planar exclusivamente virtual, sem controlador físico. GARRA N0 nativo propõe estratégia, verificador original PRÁXIS valida caminho e objeto carregado. MoveIt2/cuRobo/LeRobot/Habitat-Sim não executados.
+
+5/5 cenários e fallback de segurança aprovados: três rotas idênticas em comprimento (2,731/4,550/1,694 rad) e dois casos inviáveis rejeitados. Porém grande regressão temporal: baseline ~9–941ms; candidato ~1,3–3,9s, sem melhoria de rota. Decisão: não promover advisory de runtime; possível estudo offline, não uma evolução operacional comprovada. Sem instalação/hardware/ativação. Apenas código próprio e recibo sintético.
