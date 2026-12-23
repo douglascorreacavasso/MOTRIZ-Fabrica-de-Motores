@@ -1,0 +1,88 @@
+{
+  "nome": "Rastreio geom�trico",
+  "versao": "0.1.1",
+  "categoria": "geometria",
+  "origem": "proprio",
+  "descricao": "Quinas e fronteiras exatas do motor anterior, linhas ortogonais de raster binario sintetico; nao LSD geral nem rastreio temporal.",
+  "entradas": [
+    {
+      "nome": "vertices",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "faces",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "labels",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "imagem",
+      "tipo": "lista",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 10000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "vertices": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "labels": [
+          0
+        ]
+      },
+      "esperado": {
+        "count": 0,
+        "open_edges": 3
+      }
+    }
+  ],
+  "serve_pra": [
+    "OTA",
+    "SCAN3D"
+  ],
+  "licenca": "pr�pria do autor",
+  "nota_versao": "Extracao AST apenas funcoes puras SCAN3D/OTA, sem importar cv2. Alternativa ortogonal limitada."
+}
