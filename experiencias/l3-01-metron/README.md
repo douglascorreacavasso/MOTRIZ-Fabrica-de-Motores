@@ -1,0 +1,3 @@
+# L3-01 – MÉTRON 0.1.1 candidato
+
+Não cria ID duplicado: evolui metron 0.1.0. Preserve base pinada como metron_base.py, p_num.py, p_grafo.py (hashes no recibo, não republicadas). Copie seu contrato 0.1.0 autorizado, altere versão 0.1.1 e descrição de tipo para `multimodal_recibos`; acrescente exemplo `{"tipo":"multimodal_recibos","dado":[]}` esperado `{"estado":"incompleto","homologado":false}`. 8/8 diretas, 4/4 A/B legados idênticos e Fabrica 6/6, stress 300, sem ativo. Quatro recibos reais L2 foram lidos e hash local computado na prova; áudio/vídeo escopo nativo limitado, imagem/3D parcial. Não executa medidores simultaneamente, não verifica digest fornecido externamente, não homologa composição de mídia. Estado parcial obrigatório.
