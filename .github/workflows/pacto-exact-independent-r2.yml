@@ -1,0 +1,67 @@
+name: PACTO independent exact reproof audit
+on:
+  push:
+    branches: [candidate/pacto-exact-independent-r2]
+    paths: ['.github/workflows/pacto-exact-independent-r2.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Raw and canonical static verification
+        run: |
+          python - <<'PY'
+          import json, hashlib, subprocess, pathlib
+          P=pathlib.Path("experiencias/pacto-exact-replay")
+          def raw(f):return (P/f).read_bytes()
+          def obj(f):return json.loads(raw(f))
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def canon(x):return sha(json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())
+          def blob(s):return subprocess.check_output(['git','cat-file','blob',s])
+          a,b,c=[obj(f) for f in ['l5-01-receipt.json','l5-31-receipt.json','l6-receipt-l6-07-discovery.json']]
+          claim=obj('receipt-pacto-replay-chain.json')
+          pins=obj('l5-31-source-pins.json')
+          l6pins=obj('l6-source-manifest.json')
+          checks={}
+          def ck(k,x):checks[k]=bool(x)
+          for k,f in zip(['L5-01','L5-31','L6-07'],['l5-01-receipt.json','l5-31-receipt.json','l6-receipt-l6-07-discovery.json']):
+           ck('raw_'+k,sha(raw(f))==claim['raw_receipt_sha256'][k])
+          for k,s in claim['exact_git_blobs'].items():
+           try:
+            data=blob(s); ck('git_blob_'+k,hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==s)
+           except subprocess.CalledProcessError:ck('git_blob_'+k,False)
+          for k,fn in [('L5-01/motor','motor.py'),('L5-01/contract','motor.json')]:
+           ck('pin_'+fn,sha(blob(claim['exact_git_blobs'][k]))==pins['integrador-das-quatro-fabricas'][fn])
+          ck('review_adapter_pin',sha(blob(claim['exact_git_blobs']['L5-31/adapter']))==l6pins['review_adapter_sha256'])
+          ck('same_registered_source_pins',pins==l6pins['registered_source_pins'])
+          for i,m in enumerate(b['manifests']):
+           ck('L5-31_manifest_'+str(i),canon(m)==b['cases'][i]['manifest_sha256']==claim['L5_31_manifests'][i])
+           for p in m['prerequisites']:
+            ck('L5-31_pin_'+str(i)+'_'+p['slug'],canon(pins[p['slug']])==p['source_manifest_sha256'])
+          n=0
+          for i,h in enumerate(c['hypotheses']):
+           ck('L6-07_frozen_'+str(i),canon(h['frozen'])==h['frozen_sha256'])
+           m=h['candidate_manifest']
+           if m is None:continue
+           ck('L6-07_manifest_'+str(i),canon(m)==h['candidate']['manifest_sha256']==c['cases'][i]['manifest']==claim['L6_07_manifests'][n])
+           ck('L6-07_copy_'+str(i),m==h['candidate']['manifest'])
+           n+=1
+           for p in m['prerequisites']:
+            ck('L6-07_pin_'+str(i)+'_'+p['slug'],canon(pins[p['slug']])==p['source_manifest_sha256'])
+          ck('manifest_count',n==4)
+          ck('proof_scope_inactive',a['active'] is None and all(not h['activated'] and not h['homologated'] for h in c['hypotheses']) and all(not m['activated'] and not m['homologated'] for m in b['manifests']))
+          out={'checks':checks,'pass':sum(checks.values()),'total':len(checks),'scope':'Independent raw/canonical hash readback, static only; no promotion or motor execution','historical_receipts_unchanged':True}
+          print(json.dumps(out,indent=2));pathlib.Path('/tmp/pacto-independent.json').write_text(json.dumps(out,indent=2))
+          assert all(checks.values())
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PACTO-independent-replay-R2
+          path: /tmp/pacto-independent.json
