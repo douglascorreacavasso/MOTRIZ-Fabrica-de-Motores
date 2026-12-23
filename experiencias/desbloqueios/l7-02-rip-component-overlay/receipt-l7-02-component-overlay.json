@@ -1,0 +1,50 @@
+{
+  "id": "L7-02",
+  "checks": {
+    "prior_blocker": true,
+    "new_real_source_clone": true,
+    "rollback_and_cleanup": true,
+    "planner_gate_preserved": true,
+    "discovery_gate_preserved": true,
+    "component_gate_partial": true,
+    "inherited_gate_preserved": true,
+    "whole_system_not_approved": true,
+    "tamper_detected": true
+  },
+  "review_fixture_pass": true,
+  "component_evidence_gate": {
+    "state": "partial_dependency_review",
+    "missing_or_invalid": [],
+    "blocked_or_rejected": [],
+    "limited": [
+      "L5-31",
+      "L6-03",
+      "L6-07"
+    ],
+    "homologated": false,
+    "child_execution": false
+  },
+  "whole_system_gate": {
+    "state": "blocked_main_inherited",
+    "inherited_blockers": [
+      "L5-03",
+      "L5-02",
+      "L5-04"
+    ],
+    "limited": [
+      "L4-26"
+    ],
+    "homologated": false,
+    "program_created": false,
+    "activated": false
+  },
+  "receipt_sha256_local": {
+    "L5-31": "7ef0ec0b38ea61d690d6983014b9483913b747fe3e68baaa3817287eae5fa1fb",
+    "L6-03": "e90dd33613a35d4b83a2ac25158a7dac4ca014d621dc2760d78ad0dbf0261c16",
+    "L6-07": "1f51a5a16788f706634259ce81b7ddbf54ef04d5c768f9c0aa9d59a44171b514"
+  },
+  "rip_commit": "904fd9beb650942b97985192655ba1ed650ec3cf",
+  "rip_receipt_git_blob": "a4cdf609791806d3ef21104d47ec4712095a705c",
+  "whole_system_homologated": false,
+  "scope": "RIP real Node source-only demo proof advances L6-03 from serialization to component partial. L7-02 direct three components have evidence but inherited CIS/RIP/RIP Studio gates still blocked; no commercial clone, installer, GUI or generated program"
+}
