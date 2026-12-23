@@ -3,7 +3,7 @@ from pathlib import Path
 D=Path(__file__).resolve().parent;root=D.parent;sys.path.insert(0,str(root))
 from motriz.laboratorio_cli import create
 from motriz.laboratorio import Laboratorio
-profile=root/"testprofile-pacto"; (profile/"dados").mkdir(parents=True,exist_ok=True)
+profile=root/"testprofile-pacto-guard"; (profile/"dados").mkdir(parents=True,exist_ok=True)
 (profile/"programas-vazio").mkdir(exist_ok=True)
 (profile/"dados"/"config.json").write_text(json.dumps({"laboratorio_isolado":True,"raizes":[],"raizes_publicas":[],"raiz_programas":str(profile/"programas-vazio")}))
 (profile/"dados"/"motores_conhecidos.json").write_text("[]")
@@ -40,6 +40,7 @@ try:
     again=Laboratorio(profile/"laboratorio.sqlite",root/"receipts",manifest).snapshot();checks["persisted"]=again==v
     checks["default_unchanged"]=req("/api/motores")[1]==n0 and fab.b.q("SELECT * FROM motores")==active0
     checks["never_activate"]=not v["activation"]
+    checks["native_write_refused"]=req("/api/ativar",{"slug":"test","versao":"test"})[0]==403 and req("/api/config",{})[0]==403
     # On a separate fixture copy tamper locally, never alter source receipts.
     p=profile/"tamper";p.mkdir(exist_ok=True);raw=(root/"receipts"/"GAIA-H3.json").read_bytes();(p/"GAIA-H3.json").write_bytes(raw)
     tmp=Laboratorio(profile/"tamper.sqlite",p,[idsm for idsm in manifest if idsm["id"]=="GAIA-H3"])
