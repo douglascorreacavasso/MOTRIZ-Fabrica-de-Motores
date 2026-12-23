@@ -1,0 +1,7 @@
+const fs=require('fs'),crypto=require('crypto'),X=require('./xodo.cjs'),P=require('./player.cjs'),S=require('./templates.cjs');
+const cube=P.primitive('cube');const bbox=[...Array.from({length:3},(_,i)=>Math.min(...cube.v.map(v=>v[i]))),...Array.from({length:3},(_,i)=>Math.max(...cube.v.map(v=>v[i])))];
+const template=S.template(S.catalog[0].id);const round=S.validate(JSON.parse(JSON.stringify(template)));
+let bad=false;try{S.validate({...template,dimension:'invalid'})}catch(e){bad=true}
+const checks={cube_vertices_faces:cube.v.length===8&&cube.f.length===12,xodo_valid_bbox:X.validBox(bbox),xodo_invalid_bbox:!X.validBox([0,0,0,0,0,0]),studio_template_roundtrip:JSON.stringify(template)===JSON.stringify(round),studio_invalid_dimension:bad};
+const rec={checks,pass_fixture:Object.values(checks).every(Boolean),bbox,template_schema:template.schema,source_hashes:Object.fromEntries(['xodo.cjs','player.cjs','templates.cjs','engines/solid_guard.js','engines/swept_surface.js'].map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/'+n)).digest('hex')])),scope:'three existing pure game geometry/schema functions, synthetic cube bbox passed to XODO, Studio Games standalone template contract; GÊNESIS candidate rejected, no actual gameplay/editor integration or user game modifications'};
+fs.writeFileSync(__dirname+'/receipt-l3-18.json',JSON.stringify(rec,null,2));console.log(JSON.stringify(rec));
