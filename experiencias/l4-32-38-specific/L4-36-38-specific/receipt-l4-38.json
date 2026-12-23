@@ -1,0 +1,21 @@
+{
+  "id": "L4-38",
+  "checks": {
+    "known_artificial_png": true,
+    "wrong_kind_rejected": true,
+    "truncated_rejected": true,
+    "bytes_preserved": true
+  },
+  "pass_fixture": true,
+  "selected_function_sha": "40336a716407b77a22d5f80f03d77d45e6298d362f7903b0210fc50bd8a5cd39",
+  "remote_blob": "87a2984fe2a5a17e658082ce52be25cf39707e30",
+  "mrc_score": {
+    "n": 4,
+    "ganhos": 0,
+    "perdas": 0,
+    "saldo": 0,
+    "taxa_candidato": 1.0,
+    "taxa_controle": 1.0
+  },
+  "scope": "actual TRAZ O MORTO pure image verification only on 3x3 generated in-memory PNG bytes, no scan/recovery, no disk or user file, no external tools; MRC descriptive, MRCF not integrated"
+}
