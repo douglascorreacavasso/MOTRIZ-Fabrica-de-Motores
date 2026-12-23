@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "novelty": true,
+    "review_virtual": true,
+    "rule_gate_abstains": true,
+    "same_not_novel": true,
+    "invalid_clip": true,
+    "no_execution": true
+  },
+  "pass_fixture": true,
+  "novelty": 1,
+  "p": {
+    "state": "candidate_review",
+    "exec": false,
+    "tip": [
+      0.7071067811865475,
+      0.7071067811865476,
+      0
+    ]
+  },
+  "no": {
+    "state": "abstain",
+    "exec": false
+  },
+  "same": {
+    "state": "same_structure",
+    "exec": false,
+    "tip": [
+      0.7071067811865475,
+      0.7071067811865476,
+      0
+    ]
+  },
+  "bad": {
+    "state": "reject_invalid_clip",
+    "exec": false
+  },
+  "scope": "CAIN Lab novelty and ÂNIMA virtual clip direct; own declarative rule flag fixture (Fabrica graph L3-03 prior partial), no generated animation from learning, no autonomous execution, no runtime integration"
+}
