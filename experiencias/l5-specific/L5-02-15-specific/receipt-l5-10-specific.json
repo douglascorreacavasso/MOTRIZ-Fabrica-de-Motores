@@ -1,0 +1,9 @@
+{
+  "id": "L5-10",
+  "checks": {
+    "cube_geometry": true
+  },
+  "pass_fixture": true,
+  "scope": "PLAYER pure cube primitive, no game launch/update, inherited physics blocked",
+  "consumer_modified": false
+}
