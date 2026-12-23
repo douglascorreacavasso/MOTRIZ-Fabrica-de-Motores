@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "same_sequence": true,
+    "missing_step": true,
+    "end_frame_clamp": true,
+    "bad_time_rejected": true,
+    "no_execution": true
+  },
+  "pass_fixture": true,
+  "good": {
+    "distance": 0,
+    "conforme": true,
+    "time": [
+      0.0,
+      1.0,
+      3.75
+    ],
+    "execute": false
+  },
+  "bad": {
+    "distance": 1,
+    "conforme": false,
+    "time": [
+      0.0,
+      2.0
+    ],
+    "execute": false
+  },
+  "source_sha": "f2b248883890372c3fefcb1ea74e4e675a654d4e296545bd3329b6625dc5e38f",
+  "recipe_piece_sha": "0bbd9d6ea76f5a149935ee801ef3b2a1f5f2244298ef0c52024dff332215e4dd",
+  "scope": "GRAVA TELA pure timestamp function and Fabrica de Receitas sequence conformidade real pieces, synthetic labels only; OTA/PRAXIS previous gates partial and rejected candidate, no recording/replay UI/physical action; full APRENDIZ blocked"
+}
