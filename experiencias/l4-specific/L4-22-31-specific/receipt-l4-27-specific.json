@@ -1,0 +1,9 @@
+{
+  "id": "L4-27",
+  "checks": {
+    "filename_reserved": true,
+    "time_clamp": true
+  },
+  "pass_fixture": true,
+  "scope": "pure filename/preview time arithmetic from GARIMPO/GRAVA TELA, no acquisition, no recording or file creation using generated name, ARIADNE source verification absent"
+}
