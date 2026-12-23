@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "valid_virtual_baseline": true,
+    "fixture_evidence": true,
+    "blank_abstains": true,
+    "calibration_not_inferred": true,
+    "no_actuation": true,
+    "old_cost_rejection_preserved": true
+  },
+  "pass_fixture": true,
+  "baseline_virtual_ms": 7.124499999918044,
+  "image": {
+    "image_evidence": true,
+    "physical_calibration": false,
+    "actuate": false
+  },
+  "blank": {
+    "image_evidence": false,
+    "physical_calibration": false,
+    "actuate": false
+  },
+  "scope": "PRAXIS original virtual toy baseline and OTA/OCROTA visual evidence independent, no mapping to physical coordinates or path from image; prior GARRA variant cost rejected, HERMES integration blocked/partial, no hardware or native guard CV2"
+}
