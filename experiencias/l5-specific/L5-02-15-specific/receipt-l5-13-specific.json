@@ -1,0 +1,10 @@
+{
+  "id": "L5-13",
+  "checks": {
+    "duration_identity": true,
+    "duration_diff": true
+  },
+  "pass_fixture": true,
+  "scope": "actual VID&A pure duration critic, no real media/generation, inherited blockers",
+  "consumer_modified": false
+}
