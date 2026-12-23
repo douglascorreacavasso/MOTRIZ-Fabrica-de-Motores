@@ -1,0 +1,123 @@
+{
+  "nome": "VIVEIRO",
+  "versao": "0.1.0",
+  "categoria": "criatividade",
+  "origem": "fundido",
+  "descricao": "Megazord de vida: caça criaturas vivas e diferentes e entrega cada uma pronta para imprimir ou animar.",
+  "entradas": [
+    {
+      "nome": "quantos",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "criaturas"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "avaliacoes",
+      "padrao": 150,
+      "faixa": [
+        60,
+        20000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "tamanho",
+      "padrao": 64,
+      "faixa": [
+        40,
+        128
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "passos",
+      "padrao": 120,
+      "faixa": [
+        40,
+        1000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "casas",
+      "padrao": 8,
+      "faixa": [
+        2,
+        20
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "altura_mm",
+      "padrao": 0,
+      "faixa": [
+        0,
+        500
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [
+    "bioma",
+    "cardume"
+  ],
+  "pecas": [
+    "bioma",
+    "cardume"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 18000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "quantos": 2
+      },
+      "esperado": {
+        "encontrados": 2
+      }
+    }
+  ],
+  "serve_pra": [
+    "IMAGINE",
+    "S3D",
+    "jogos"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "CARDUME procura receitas; BIOMA dá vida a cada uma; só fica quem continua vivo três vezes mais tempo que no teste.",
+  "limites_honestos": [
+    "Arte, não biologia.",
+    "O mesmo sorteio dá os mesmos bichos."
+  ],
+  "como_ligar": "Peça 'altura_mm' para sair relevo; 'receita' refaz o bicho no BIOMA.",
+  "referencias": [
+    "500 tentativas: 33% vivas, contra 9% no sorteio puro."
+  ]
+}

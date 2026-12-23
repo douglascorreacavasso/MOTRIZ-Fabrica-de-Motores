@@ -1,0 +1,108 @@
+{
+  "nome": "OLIMPO",
+  "versao": "0.1.0",
+  "categoria": "criatividade",
+  "origem": "fundido",
+  "descricao": "Megazord de fases: inventa fases diferentes, joga cada uma e entrega na dificuldade certa para a pessoa.",
+  "entradas": [
+    {
+      "nome": "fases",
+      "tipo": "numero",
+      "obrigatorio": true,
+      "descricao": "quantas"
+    },
+    {
+      "nome": "largura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "8 a 24"
+    },
+    {
+      "nome": "altura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "5 a 16"
+    },
+    {
+      "nome": "historico",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "dificuldade e nota de 0 a 1 de cada partida"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "avaliacoes",
+      "padrao": 120,
+      "faixa": [
+        60,
+        5000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [
+    "cardume",
+    "escada",
+    "beta"
+  ],
+  "pecas": [
+    "cardume",
+    "escada",
+    "beta"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 18000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "fases": 3,
+        "largura": 10,
+        "altura": 6
+      },
+      "esperado": {
+        "modo": "da mais fácil para a mais difícil"
+      }
+    }
+  ],
+  "serve_pra": [
+    "jogos",
+    "Neuróbica"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "CARDUME procura fases diferentes entre si, BETA joga todas e recusa a que não tem saída, ESCADA escolhe pela pessoa.",
+  "limites_honestos": [
+    "Fases em grade.",
+    "A dificuldade vem de jogadores simulados."
+  ],
+  "como_ligar": "Mostre 'mapa'; 'solucao' serve de dica.",
+  "referencias": [
+    "Em 300 tentativas achou 23 fases com saída, de 100% a 4% de acerto para quem joga sem mapa, nenhuma com beco sem saída."
+  ]
+}
