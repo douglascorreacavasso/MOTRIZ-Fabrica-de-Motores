@@ -1,0 +1,11 @@
+{
+  "id": "L6-06",
+  "checks": {
+    "same_duration": true,
+    "mismatch": true
+  },
+  "pass_fixture": true,
+  "scope": "actual ORFEU synthetic sine tone duration compared with VID&A pure critic; image studio blocked, no real media, speech or generation",
+  "whole_system_tested": false,
+  "activated": false
+}
