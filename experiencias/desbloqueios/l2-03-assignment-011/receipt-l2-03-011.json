@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "30_rectangular_optima": true,
+    "tie_deterministic": true,
+    "track_expected": true,
+    "gap_new": true,
+    "no_metric": true,
+    "budget_reject": true,
+    "timestamp_reject": true
+  },
+  "direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "1 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "1 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 10000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "0.17 ms por chamada \u00b7 pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 3.12,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "native_positive": true,
+  "active": null,
+  "max_assignment_cost_error": 0.0,
+  "ids": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1
+    ],
+    [],
+    [
+      1
+    ],
+    [
+      3
+    ]
+  ],
+  "old_sha": "c312db6083fe4f298ba5a0a1dc057d5aa9de784bd674abab44861e3ce718639a",
+  "scope": "only virtual supplied geometric boxes, exact old OTA track code except independent bounded cost solver, SciPy comparison outside guard; no camera/person identity/metric motion/physical control"
+}
