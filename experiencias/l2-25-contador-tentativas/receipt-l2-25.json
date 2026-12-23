@@ -1,0 +1,365 @@
+{
+  "checks": {
+    "40_attempts": true,
+    "all_counted": true,
+    "quadratic_pass": true,
+    "cubic_failure_preserved": true,
+    "retrospective": true,
+    "invalid_hypotheses_rejected": true
+  },
+  "pass_fixture": true,
+  "attempts": [
+    {
+      "id": 500,
+      "candidate_rmse": 1.4193150863289642e-15,
+      "baseline_rmse": 2.2032934429173787,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 501,
+      "candidate_rmse": 1.0111821052402252,
+      "baseline_rmse": 5.331800998624592,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 502,
+      "candidate_rmse": 1.0606843245345185e-15,
+      "baseline_rmse": 2.053973145265877,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 503,
+      "candidate_rmse": 1.127868075198084,
+      "baseline_rmse": 4.793539726144779,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 504,
+      "candidate_rmse": 7.701859664206228e-16,
+      "baseline_rmse": 2.4963106779609574,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 505,
+      "candidate_rmse": 0.9635136138612572,
+      "baseline_rmse": 4.688343144037047,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 506,
+      "candidate_rmse": 1.9150140372604056e-15,
+      "baseline_rmse": 2.0663211860713693,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 507,
+      "candidate_rmse": 1.0708910153043318,
+      "baseline_rmse": 4.463544844331051,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 508,
+      "candidate_rmse": 1.0900735099469378e-15,
+      "baseline_rmse": 2.0902301837328388,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 509,
+      "candidate_rmse": 1.0174093958349706,
+      "baseline_rmse": 4.809311099219424,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 510,
+      "candidate_rmse": 5.501715911509971e-16,
+      "baseline_rmse": 2.2042751117655164,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 511,
+      "candidate_rmse": 0.894819895056799,
+      "baseline_rmse": 5.369119948842838,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 512,
+      "candidate_rmse": 1.1944575768113593e-15,
+      "baseline_rmse": 2.512628326167225,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 513,
+      "candidate_rmse": 1.0485695064249851,
+      "baseline_rmse": 4.997321030145364,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 514,
+      "candidate_rmse": 1.6668372859319612e-15,
+      "baseline_rmse": 2.1055979964744522,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 515,
+      "candidate_rmse": 1.1101870816992552,
+      "baseline_rmse": 5.595668769854008,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 516,
+      "candidate_rmse": 3.005487998073878e-15,
+      "baseline_rmse": 2.6136067321974794,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 517,
+      "candidate_rmse": 1.149319980047043,
+      "baseline_rmse": 5.417185388517225,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 518,
+      "candidate_rmse": 1.7052548828495503e-15,
+      "baseline_rmse": 2.452754369025662,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 519,
+      "candidate_rmse": 1.1492933013118367,
+      "baseline_rmse": 4.107297236293267,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 520,
+      "candidate_rmse": 1.1003125516372274e-15,
+      "baseline_rmse": 2.615477616663443,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 521,
+      "candidate_rmse": 0.9946363144461478,
+      "baseline_rmse": 3.891005091062962,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 522,
+      "candidate_rmse": 1.2262814116578437e-15,
+      "baseline_rmse": 2.1739384036286475,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 523,
+      "candidate_rmse": 0.8386474901813286,
+      "baseline_rmse": 3.9736768279232617,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 524,
+      "candidate_rmse": 1.963439698865499e-15,
+      "baseline_rmse": 2.4299245038667157,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 525,
+      "candidate_rmse": 1.1436654740491432,
+      "baseline_rmse": 5.304985707251645,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 526,
+      "candidate_rmse": 5.280904001893357e-16,
+      "baseline_rmse": 2.8645260448362055,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 527,
+      "candidate_rmse": 0.818752427538224,
+      "baseline_rmse": 5.35151604815773,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 528,
+      "candidate_rmse": 1.5609396180644465e-15,
+      "baseline_rmse": 2.988015037915442,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 529,
+      "candidate_rmse": 1.3487097007807203,
+      "baseline_rmse": 5.353075281475001,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 530,
+      "candidate_rmse": 1.441944894582069e-15,
+      "baseline_rmse": 2.1352258264722384,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 531,
+      "candidate_rmse": 0.9035291575585211,
+      "baseline_rmse": 4.72794505347403,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 532,
+      "candidate_rmse": 8.180128971342086e-16,
+      "baseline_rmse": 2.3481663802496993,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 533,
+      "candidate_rmse": 0.9564689854713379,
+      "baseline_rmse": 4.774767189542243,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 534,
+      "candidate_rmse": 8.506302840284283e-16,
+      "baseline_rmse": 2.025984916950743,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 535,
+      "candidate_rmse": 1.0551873834987702,
+      "baseline_rmse": 5.648773754447324,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 536,
+      "candidate_rmse": 4.2895611300779537e-16,
+      "baseline_rmse": 2.4079773367130333,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 537,
+      "candidate_rmse": 1.2052551388977926,
+      "baseline_rmse": 4.205931367506841,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    },
+    {
+      "id": 538,
+      "candidate_rmse": 1.9037269895520765e-15,
+      "baseline_rmse": 2.636248892806317,
+      "candidate_pass": 1,
+      "baseline_pass": 0,
+      "family": "quadratic"
+    },
+    {
+      "id": 539,
+      "candidate_rmse": 1.0510049769944996,
+      "baseline_rmse": 5.2239889361056475,
+      "candidate_pass": 0,
+      "baseline_pass": 0,
+      "family": "cubic"
+    }
+  ],
+  "audit": {
+    "tipo": "auditoria_temporal_pareada_v1",
+    "exploracao": {
+      "n": 20,
+      "ganhos": 10,
+      "perdas": 0,
+      "saldo": 10,
+      "taxa_candidato": 0.5,
+      "taxa_controle": 0.0
+    },
+    "teste": {
+      "n": 20,
+      "ganhos": 10,
+      "perdas": 0,
+      "saldo": 10,
+      "taxa_candidato": 0.5,
+      "taxa_controle": 0.0
+    },
+    "blocos_positivos": 10,
+    "blocos_negativos": 0,
+    "blocos_neutros": 0,
+    "casos_fora_dos_blocos": 0,
+    "p_sinal_unilateral": 0.0009765625,
+    "p_bonferroni": 0.0009765625,
+    "hipoteses_declaradas": 1,
+    "veredito": "candidato_para_validacao_independente",
+    "status_cientifico": "retrospectivo",
+    "sha256_entrada": "5100d932729d616096de2d9868ee96119352220c75b022d9d9b736ab25e047ed",
+    "limitacao": "Teste de sinal pressup\u00f5e blocos aproximadamente independentes e simetria sob o nulo. Corte, blocos e hip\u00f3teses devem ser fixados antes do teste; n\u00e3o verifica a proveni\u00eancia das previs\u00f5es."
+  },
+  "mrc_source_sha": "4650c8c8d66d7e149b600d958be00c8c22c98002712c403fa634c9c8fb67ed63",
+  "scope": "HEUREKA v1.0 real fallback only and MRC temporal audit pure functions, artificial fixed laws, no scientific promotion, retrospective only"
+}
