@@ -1,0 +1,113 @@
+--- a/motor.py
++++ b/motor.py
+@@ -70,0 +71,39 @@
++def apoio_inicial(e, p, r, bico):
++    """Only a declared horizontal reference in the interpreted G-code coordinates.
++    No assertion about a physical machine, adhesion, hidden support or firmware offsets.
++    """
++    plano = None if e.get("apoio_z_mm") is None else num(e, "apoio_z_mm", -1e6, 1e6)
++    offset = None if e.get("offset_z_mm") is None else num(e, "offset_z_mm", -1e6, 1e6)
++    tol = .8 * bico if p.get("tolerancia_apoio_mm") is None else num(p, "tolerancia_apoio_mm", .001, 10)
++    I = np.flatnonzero(r["ex"])
++    A = r["A"]
++    z = float(A[I[0], 5])
++    out = {"status": "desconhecido", "apoio_z_mm": plano, "offset_z_mm": offset,
++           "z_inicial_gcode_mm": round(z, 6), "tolerancia_mm": round(tol, 6),
++           "delta_mm": None, "comprimento_avaliado_mm": 0.}
++    if plano is None or offset is None:
++        out["motivo"] = "plano ou offset nao declarado"
++        return out
++    zround = np.round(A[I, 5], 3)
++    if abs(float(zround[0])-float(r["zs"][0])) > 1e-6:
++        out["motivo"] = "ordem das camadas nao monotona"
++        return out
++    primeiros = I[zround == zround[0]]
++    if np.any(np.abs(A[primeiros, 2] - A[primeiros, 5]) > .001):
++        out["motivo"] = "deposicao inicial nao planar"
++        return out
++    delta = z + offset - plano
++    comprimento = float(np.linalg.norm(A[primeiros, 3:6] - A[primeiros, :3], axis=1).sum())
++    out["delta_mm"] = round(delta, 6)
++    out["comprimento_avaliado_mm"] = round(comprimento, 2)
++    if delta > tol + 1e-9:
++        out["status"] = "no_ar_relativo_ao_plano"
++        r["onde"].insert(0, {"altura_mm": round(z, 3), "no_ar_mm": round(comprimento, 2), "no_ar_pct": 100.0})
++        r["soltos"] += comprimento
++    elif delta < -tol - 1e-9:
++        out["status"] = "abaixo_do_plano"
++        out["motivo"] = "inconsistencia entre plano, offset e coordenadas"
++    else:
++        out["status"] = "proximo_do_plano"
++    return out
++
+@@ -72,0 +112,3 @@
++    apoio = apoio_inicial(e, p, r, bico)
++    if apoio["status"] == "desconhecido": P.append("apoio inicial indeterminado: declare plano Z e offset ou revise coordenadas")
++    if apoio["status"] == "abaixo_do_plano": P.append("deposicao inicial abaixo do plano declarado: revise referencia e offset")
+@@ -77 +119 @@
+-    c = num(e, "custo_kg", 0, 1e6, 0); T = float(r["t"].sum()); return {"tempo_min": round(T / 60, 2), "filamento_m": round(r["filamento"] / 1000, 4), "gramas": round(r["gramas"], 3), "custo_material": round(r["gramas"] / 1000 * c, 2), "volume_mm3": round(r["volume"], 2), "camadas": len(r["info"]), "tamanho_mm": [round(float(x), 3) for x in np.r_[r["hi"] - r["lo"], r["zs"][-1]]], "vazao_pico_mm3_s": round(r["vazao"], 2), "recuos": r["recuos"], "no_ar_mm": round(r["soltos"], 2), "camadas_no_ar": r["onde"][:50], "problemas": P, "avisos": av, "temperaturas": sorted(set(temp))}
++    c = num(e, "custo_kg", 0, 1e6, 0); T = float(r["t"].sum()); return {"tempo_min": round(T / 60, 2), "filamento_m": round(r["filamento"] / 1000, 4), "gramas": round(r["gramas"], 3), "custo_material": round(r["gramas"] / 1000 * c, 2), "volume_mm3": round(r["volume"], 2), "camadas": len(r["info"]), "tamanho_mm": [round(float(x), 3) for x in np.r_[r["hi"] - r["lo"], r["zs"][-1]]], "vazao_pico_mm3_s": round(r["vazao"], 2), "recuos": r["recuos"], "no_ar_mm": round(r["soltos"], 2), "camadas_no_ar": r["onde"][:50], "problemas": P, "avisos": av, "temperaturas": sorted(set(temp)), "apoio_inicial": apoio}
+--- a/motor.json
++++ b/motor.json
+@@ -3 +3 @@
+-  "versao": "0.1.0",
++  "versao": "0.1.1",
+@@ -18,0 +19,12 @@
++    },
++    {
++      "nome": "apoio_z_mm",
++      "tipo": "numero",
++      "obrigatorio": false,
++      "descricao": "plano horizontal de apoio em mm no referencial externo declarado; omitir se desconhecido"
++    },
++    {
++      "nome": "offset_z_mm",
++      "tipo": "numero",
++      "obrigatorio": false,
++      "descricao": "deslocamento em mm somado ao Z interpretado do G-code para o referencial do plano (zero deve ser declarado; G92/G28 internos ja interpretados)"
+@@ -90,0 +103,9 @@
++    },
++    {
++      "nome": "tolerancia_apoio_mm",
++      "padrao": null,
++      "faixa": [
++        0.001,
++        10
++      ],
++      "efeito": "distancia conservadora; se nula, 0.8*bico_mm"
+@@ -122,0 +144,22 @@
++    },
++    {
++      "entrada": {
++        "gcode": "G21\nG90\nM83\nG0 Z5 F600\nG0 X0 Y0 F6000\nG1 X10 Y0 E0.5 F1200\n",
++        "apoio_z_mm": 0,
++        "offset_z_mm": 0
++      },
++      "esperado": {
++        "camadas": 1,
++        "no_ar_mm": 10.0
++      }
++    },
++    {
++      "entrada": {
++        "gcode": "G21\nG90\nM83\nG0 Z5 F600\nG0 X0 Y0 F6000\nG1 X10 Y0 E0.5 F1200\n",
++        "apoio_z_mm": 0,
++        "offset_z_mm": -4.8
++      },
++      "esperado": {
++        "camadas": 1,
++        "no_ar_mm": 0.0
++      }
+@@ -131,2 +174,2 @@
+-  "nota_versao": "Primeira versão",
+-  "embarcado": true,
++  "nota_versao": "Candidata: referencia inicial Z explicita; sem promocao ou controle fisico.",
++  "embarcado": false,
+@@ -137 +180,4 @@
+-    "Tempo não conferido em impressora real."
++    "Tempo não conferido em impressora real.",
++    "Apoio inicial e distancia ao plano sao diagnosticos geometricos, nao certificacao de fabricacao, aderencia ou calibracao.",
++    "Sem plano e offset declarados, ou deposicao inicial nao planar/ordem inconsistente, o diagnostico inicial se abstem.",
++    "Nao conhece os offsets externos do firmware, topografia, suportes intermediarios ou compensacao de malha."
+@@ -144 +190 @@
+-}+}
