@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "valid_graph": true,
+    "invalid_reference": true,
+    "duplicate_node": true,
+    "never_homologated": true,
+    "duplicate_key": true,
+    "nan": true,
+    "wrong_schema": true
+  },
+  "pass_fixture": true,
+  "good": {
+    "structural_candidate": true,
+    "stats": {
+      "ids_unicos": 2,
+      "nos_invalidos": 0,
+      "ids_ambiguos": 0,
+      "arestas_invalidas": 0,
+      "tipos_arestas": {
+        "reads": 1
+      }
+    },
+    "new_api": "prototype_only_no_execution",
+    "homologated": false
+  },
+  "dangling": {
+    "structural_candidate": false,
+    "stats": {
+      "ids_unicos": 2,
+      "nos_invalidos": 0,
+      "ids_ambiguos": 0,
+      "arestas_invalidas": 1,
+      "tipos_arestas": {}
+    },
+    "new_api": "prototype_only_no_execution",
+    "homologated": false
+  },
+  "duplicate": {
+    "structural_candidate": false,
+    "stats": {
+      "ids_unicos": 2,
+      "nos_invalidos": 0,
+      "ids_ambiguos": 1,
+      "arestas_invalidas": 1,
+      "tipos_arestas": {}
+    },
+    "new_api": "prototype_only_no_execution",
+    "homologated": false
+  },
+  "rules_source_sha": "33ab5c586e1902a695e0203819fd9192c12e05fbdf61928e8f6b0ef691ce3157",
+  "new_api_prototype_sha": "c5159e43cd470648dcfe432240423be911be8e574e58e4346524b94acbd2c7ad",
+  "scope": "CERBERUS strict JSON and Fabrica de Regras typed graph actual pure functions; New API only UI prototype present, not executed, no API/cloud/credentials/automation, BABEL integration partial"
+}
