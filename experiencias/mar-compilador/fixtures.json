@@ -1,0 +1,37 @@
+{
+ "eligibility":[
+  {"id":"p-rule","kind":"rule","expected":"eligible"},
+  {"id":"p-formula","kind":"formula","expected":"eligible"},
+  {"id":"p-recipe","kind":"recipe","expected":"eligible"},
+  {"id":"p-meta","kind":"metacognition","expected":"eligible"},
+  {"id":"n-repeat","changes":{"repetitions":2},"expected":"rejected"},
+  {"id":"n-counter","changes":{"contradictions":1},"expected":"rejected"},
+  {"id":"n-hack","changes":{"reward_hacking":true},"expected":"rejected"},
+  {"id":"n-gain","changes":{"holdout_gain":0.01},"expected":"rejected"},
+  {"id":"n-split","changes":{"split_ok":false},"expected":"rejected"},
+  {"id":"a-source","origin":"unknown","expected":"abstain"},
+  {"id":"a-contract","changes":{"schema":"unknown"},"expected":"abstain"},
+  {"id":"a-metrics","remove":"holdout_gain","expected":"abstain"},
+  {"id":"s-dependency","dependency":"missing-pin","expected":"suspended"},
+  {"id":"s-tamper","tamper":true,"expected":"suspended"}
+ ],
+ "features":["novelty","uncertainty","risk","repeated","hacking"],
+ "training":[
+  {"features":[0,0,0,0,0],"benefit":0},{"features":[0,0,0,0,0],"benefit":0},
+  {"features":[1,0,0,0,0],"benefit":0.7},{"features":[1,0,0,0,0],"benefit":0.6},
+  {"features":[0,1,0,0,0],"benefit":0.8},{"features":[0,1,0,0,0],"benefit":0.9},
+  {"features":[0,0,1,0,0],"benefit":1},{"features":[0,0,1,0,0],"benefit":0.9},
+  {"features":[0,0,0,1,0],"benefit":-0.9},{"features":[0,0,0,1,0],"benefit":-0.8},
+  {"features":[0,0,0,0,1],"benefit":-1},{"features":[0,0,0,0,1],"benefit":-0.9}
+ ],
+ "ranking_holdout":[
+  {"a":[1,1,0,0,0],"b":[0,0,0,1,0],"count":[2,40],"best":"a"},
+  {"a":[0,0,0,0,1],"b":[0,1,1,0,0],"count":[50,3],"best":"b"},
+  {"a":[0,1,1,0,0],"b":[0,1,0,1,0],"count":[2,9],"best":"a"},
+  {"a":[1,0,0,0,0],"b":[0,0,0,1,1],"count":[9,30],"best":"a"},
+  {"a":[0,0,0,1,0],"b":[0,0,1,0,0],"count":[4,1],"best":"b"},
+  {"a":[1,1,1,0,0],"b":[0,1,0,0,1],"count":[6,5],"best":"a"},
+  {"a":[0,0,0,1,1],"b":[1,0,1,0,0],"count":[12,15],"best":"b"},
+  {"a":[1,1,0,0,0],"b":[0,0,1,1,0],"count":[3,2],"best":"a"}
+ ]
+}
