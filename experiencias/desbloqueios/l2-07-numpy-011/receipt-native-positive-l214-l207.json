@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "slug": "medidor-de-imagem",
+      "native_positive": true,
+      "summary": {
+        "changed_px": 64,
+        "delta_e": 2.9964078537477272,
+        "state": null,
+        "samples": null
+      }
+    },
+    {
+      "slug": "filtros-em-camadas",
+      "native_positive": true,
+      "summary": {
+        "changed_px": 64,
+        "delta_e": null,
+        "state": "candidate_layers",
+        "samples": 700
+      }
+    }
+  ],
+  "all_positive": true,
+  "scope": "positive non-uniform synthetic examples via native executor C.rodar, separate from stress examples; no security changes or promotion"
+}
