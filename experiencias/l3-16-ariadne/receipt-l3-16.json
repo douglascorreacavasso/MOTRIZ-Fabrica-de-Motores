@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "dedupe": true,
+    "invalid_references": true,
+    "no_fetch": true,
+    "no_evidence_fabrication": true
+  },
+  "pass_fixture": true,
+  "result": {
+    "declared": 3,
+    "unique": 2,
+    "verified": false,
+    "fetch": false
+  },
+  "mrc_descriptive_single_case": {
+    "n": 1,
+    "ganhos": 1,
+    "perdas": 0,
+    "saldo": 1,
+    "taxa_candidato": 1.0,
+    "taxa_controle": 0.0
+  },
+  "scope": "actual Pesquisador pure normalization, CERBERUS strict JSON, MRC descriptive score only; fake source labels, no lookup, no claims about evidence validity, no statistical inference"
+}
