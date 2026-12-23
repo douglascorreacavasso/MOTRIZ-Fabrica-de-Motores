@@ -1,0 +1,12 @@
+{
+  "id": "L4-10",
+  "checks": {
+    "valid_toy": true,
+    "malformed_reject": true,
+    "input_preserved": true,
+    "supervisor_missing_pending": true,
+    "vigia_only_review": true
+  },
+  "pass_fixture": true,
+  "scope": "actual RIP scalar toy graph validation only, prior Supervisor/VIGIA evidence; no automatic repair, file edits or execution of arbitrary code, MRC/MRCF integration not proven"
+}
