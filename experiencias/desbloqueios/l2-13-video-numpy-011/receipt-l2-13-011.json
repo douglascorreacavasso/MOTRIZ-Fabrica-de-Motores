@@ -1,0 +1,93 @@
+{
+  "checks": {
+    "cut": true,
+    "duration": true,
+    "track_reset_on_cut": true,
+    "no_metric": true,
+    "no_cut_smooth": true,
+    "no_boxes_legacy": true,
+    "source_reject": true,
+    "boxes_mismatch": true
+  },
+  "direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "4 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "1 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 10000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "77.18 ms por chamada \u00b7 pico 17.5 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 3.26,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "native_positive": true,
+  "active": null,
+  "segments": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "ids": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "cut_times": [
+    0.5
+  ],
+  "scope": "CPU exact previous synthetic grayscale cut metrics and geometric boxes; no camera, no real media, no person recognition, no metric tracking"
+}
