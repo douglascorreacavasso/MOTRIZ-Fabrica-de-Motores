@@ -1,0 +1,23 @@
+{
+  "scope": "OTA background quadratic real + IRIS CPU actual mask, synthetic image; L1-20 limited scope, no hidden-object reconstruction",
+  "checks": {
+    "mask_iou": true,
+    "background_rmse": true,
+    "beats_flat_baseline": true,
+    "foreground_preserved": true,
+    "uniform_abstains": true,
+    "invalid_rgb_rejected": true
+  },
+  "rmse_background": 0.1608692209529219,
+  "rmse_flat": 3.6970328632069553,
+  "mask_iou": 1.0,
+  "gate_direct": true,
+  "native_single_ok": false,
+  "active": null,
+  "source_hashes": {
+    "background_v14.py": "a0a48ba3e2a786c9a4e59db2ee05ed728936638636275cf80f0bd5643cca7866",
+    "motor.py": "df85f16ac109759beb5f5401054abcbd98e636744d1eae63eb00e80d03aa6ac8",
+    "iris\\core.py": "ffc570e45f7292ac95a65b0907fd7dc059160d3627799d7cfef5a02a37e7c504",
+    "iris\\__init__.py": "ce6b97017c6ca76fb4db99e324635f1a8ee445087ac115242327a90f651aa14d"
+  }
+}
