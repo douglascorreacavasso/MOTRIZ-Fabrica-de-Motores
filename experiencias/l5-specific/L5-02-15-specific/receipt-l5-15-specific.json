@@ -1,0 +1,10 @@
+{
+  "id": "L5-15",
+  "checks": {
+    "one_pulse": true,
+    "timing": true
+  },
+  "pass_fixture": true,
+  "scope": "actual HEM technical energy timing of synthetic tone, no human voice/hypnosis/therapy or cloning; actual voice blocked",
+  "consumer_modified": false
+}
