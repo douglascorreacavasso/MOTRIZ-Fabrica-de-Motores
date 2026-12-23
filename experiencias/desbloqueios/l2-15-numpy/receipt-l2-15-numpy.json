@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "cube_reference": true,
+    "wrong_aspect_detected": true,
+    "duplicate_faces_idempotent": true,
+    "cv2_union_compat": true,
+    "concave_reference": true,
+    "notch_empty": true,
+    "concave_cv2_compat": true,
+    "scale_invariance": true,
+    "invalid_face_rejected": true
+  },
+  "gate_direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "3 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "1 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 5000 ms \u00b7 256 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "2.66 ms por chamada \u00b7 pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 4.48,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "cube_iou": 0.9518143961927424,
+  "wrong_iou": 0.4817825956037338,
+  "cv2_compat": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "concave_iou": 0.936768149882904,
+  "concave_cv2_compat": 1.0,
+  "projection_source_sha": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+  "scope": "NumPy triangle union alternative, actual SCAN3D projection functions exact, CV2 baseline outside guard only; candidate native silhouette only, virtual Mesa3D collisions from earlier proof remain separate, not physical alignment or full image\u2192mesh"
+}
