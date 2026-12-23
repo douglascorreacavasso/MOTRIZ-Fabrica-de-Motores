@@ -1,0 +1,55 @@
+{
+  "scope": "standalone numerical ESFORCO N0, no HEFESTO source execution; virtual plastic sample only, not qualified engineering advice",
+  "cases": [
+    {
+      "mesh_mm": 2,
+      "load_N": 50,
+      "actual_displacement_mm": 0.01812,
+      "analytical_mm": 0.018115942028985508,
+      "displacement_rel_error": 0.00022400000000000198,
+      "stress_rel_error": 8.00000000005241e-06,
+      "residual": 1.4e-15,
+      "cells": 135,
+      "pass": true
+    },
+    {
+      "mesh_mm": 2,
+      "load_N": 100,
+      "actual_displacement_mm": 0.03623,
+      "analytical_mm": 0.036231884057971016,
+      "displacement_rel_error": 5.200000000008253e-05,
+      "stress_rel_error": 8.00000000005241e-06,
+      "residual": 1.4e-15,
+      "cells": 135,
+      "pass": true
+    },
+    {
+      "mesh_mm": 1,
+      "load_N": 100,
+      "actual_displacement_mm": 0.03623,
+      "analytical_mm": 0.036231884057971016,
+      "displacement_rel_error": 5.200000000008253e-05,
+      "stress_rel_error": 8.00000000005241e-06,
+      "residual": 4.6e-15,
+      "cells": 1080,
+      "pass": true
+    },
+    {
+      "mesh_mm": 1,
+      "load_N": 200,
+      "actual_displacement_mm": 0.07246,
+      "analytical_mm": 0.07246376811594203,
+      "displacement_rel_error": 5.200000000008253e-05,
+      "stress_rel_error": 8.00000000005241e-06,
+      "residual": 4.6e-15,
+      "cells": 1080,
+      "pass": true
+    }
+  ],
+  "load_linearity": [
+    true,
+    true
+  ],
+  "empty_force_rejected": true,
+  "gate": true
+}
