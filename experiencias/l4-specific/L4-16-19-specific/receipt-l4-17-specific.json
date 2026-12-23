@@ -1,0 +1,10 @@
+{
+  "id": "L4-17",
+  "checks": {
+    "pure_formula": true,
+    "invalid_expression": true,
+    "input_preserved": true
+  },
+  "scope": "actual Fabrica de Formulas generic arithmetic and validation only, not circuit simulation, VOLTA physical integration blocked, no hardware/fabrication",
+  "pass_fixture": true
+}
