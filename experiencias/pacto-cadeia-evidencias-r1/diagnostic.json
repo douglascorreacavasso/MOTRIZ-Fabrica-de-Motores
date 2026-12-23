@@ -1,0 +1,159 @@
+{
+  "passed": false,
+  "verified_git_blobs": 16,
+  "l531_manifest_hash_pairs": [
+    {
+      "computed_from_published": "e51d3e09f6ed5feb5d749d537b72439f224bda16708307efbda5647b918fa826",
+      "declared_in_case": "561c1dd84346633c08e5456968a2ddcbed2e3cfcd754a4a5f2d10c88dfd947fa",
+      "matches": false
+    },
+    {
+      "computed_from_published": "6a112daea5dfff95383240cc531261f4fc7fefa1ccaa396d7cafc9833cbb88fb",
+      "declared_in_case": "4a90d02800f06a82061ec980856f03d1a220e5ab15b7179f70641dd9d381b5f7",
+      "matches": false
+    }
+  ],
+  "checks": {
+    "exact_chain_dag": true,
+    "explicit_abstention_all": true,
+    "no_execution_or_promotion": true,
+    "receipt_hash_valid": true,
+    "raw_receipt_tamper_refused": true,
+    "wrong_origin_blob_refused": true,
+    "wrong_version_and_cascade": true,
+    "artifact_tamper_blocks_chain": true,
+    "changed_origin_requalification": true,
+    "changed_rip_receipt_invalidates_l7_only": true,
+    "altered_overlay_receipt_refused": true
+  },
+  "cross_receipt_checks": {
+    "source_pin_manifests_identical": true,
+    "prerequisite_bindings_all_match": true,
+    "excerpt_manifest_pins_all_match": true,
+    "l531_manifest_hashes_match": false,
+    "l607_manifest_hashes_match": true,
+    "l702_historical_accepted_manifests_match": true,
+    "historical_l7_not_promoted": true
+  },
+  "raw_pin_checks": {
+    "l501_contract": {
+      "declared_sha256": "381383a4fcf8b14f8713695f6f5da31d9bb2ba66233709c0f7c64edb09f2147c",
+      "raw_matches": false,
+      "lf_matches_diagnostic_only": false,
+      "crlf_matches_diagnostic_only": true
+    },
+    "l501_artifact": {
+      "declared_sha256": "11833f83c254ddebd2b490c81452d32c30fda540bc68d3fbf23e4d97100e04da",
+      "raw_matches": false,
+      "lf_matches_diagnostic_only": false,
+      "crlf_matches_diagnostic_only": false
+    },
+    "l531_artifact": {
+      "declared_sha256": "09d5c8df9e6afb1b642d44645ebef246c8d9f08b702017da02ab9c5cdd6b1353",
+      "raw_matches": false,
+      "lf_matches_diagnostic_only": false,
+      "crlf_matches_diagnostic_only": false
+    },
+    "historical_l531_receipt": {
+      "declared_sha256": "7ef0ec0b38ea61d690d6983014b9483913b747fe3e68baaa3817287eae5fa1fb",
+      "raw_matches": false,
+      "lf_matches_diagnostic_only": false,
+      "crlf_matches_diagnostic_only": false
+    },
+    "historical_l607_receipt": {
+      "declared_sha256": "1f51a5a16788f706634259ce81b7ddbf54ef04d5c768f9c0aa9d59a44171b514",
+      "raw_matches": true,
+      "lf_matches_diagnostic_only": false,
+      "crlf_matches_diagnostic_only": true
+    },
+    "historical_l603_receipt": {
+      "available": false,
+      "declared_local_sha256": "8dcd6e88a144dd66b4dfb69f226e448ccae646071fa621b4b73683fc4a3465bb",
+      "note": "New RIP source-only receipt is separate, never substituted for historical byte hash."
+    }
+  },
+  "states": {
+    "l501": {
+      "state": "abstain",
+      "reasons": [
+        "license_missing_or_unapproved",
+        "no_trusted_scope_proof",
+        "transport_unverified"
+      ]
+    },
+    "l531": {
+      "state": "abstain",
+      "reasons": [
+        "capability_scope_unproved:l501",
+        "contract_invalid",
+        "cross_runtime_transport:l501",
+        "dependency_blocked:l501",
+        "dependency_pin_mismatch:l501",
+        "license_missing_or_unapproved",
+        "no_trusted_scope_proof",
+        "semantic_mapping_missing:l501",
+        "transport_unverified"
+      ]
+    },
+    "l603": {
+      "state": "abstain",
+      "reasons": [
+        "contract_invalid",
+        "license_missing_or_unapproved",
+        "no_trusted_scope_proof",
+        "transport_unverified"
+      ]
+    },
+    "l607": {
+      "state": "abstain",
+      "reasons": [
+        "capability_scope_unproved:l501",
+        "capability_scope_unproved:l531",
+        "contract_invalid",
+        "cross_runtime_transport:l501",
+        "cross_runtime_transport:l531",
+        "dependency_blocked:l501",
+        "dependency_blocked:l531",
+        "dependency_pin_mismatch:l501",
+        "dependency_pin_mismatch:l531",
+        "license_missing_or_unapproved",
+        "no_trusted_scope_proof",
+        "semantic_mapping_missing:l501",
+        "semantic_mapping_missing:l531",
+        "transport_unverified",
+        "version_incompatible:l531"
+      ]
+    },
+    "l702": {
+      "state": "abstain",
+      "reasons": [
+        "capability_scope_unproved:l531",
+        "capability_scope_unproved:l603",
+        "capability_scope_unproved:l607",
+        "contract_invalid",
+        "cross_runtime_transport:l531",
+        "cross_runtime_transport:l603",
+        "cross_runtime_transport:l607",
+        "dependency_blocked:l531",
+        "dependency_blocked:l603",
+        "dependency_blocked:l607",
+        "dependency_pin_mismatch:l531",
+        "dependency_pin_mismatch:l603",
+        "dependency_pin_mismatch:l607",
+        "license_missing_or_unapproved",
+        "no_trusted_scope_proof",
+        "semantic_mapping_missing:l531",
+        "semantic_mapping_missing:l603",
+        "semantic_mapping_missing:l607",
+        "transport_unverified",
+        "version_incompatible:l531",
+        "version_incompatible:l603",
+        "version_incompatible:l607"
+      ]
+    }
+  },
+  "target": {
+    "l702": "abstain"
+  },
+  "receipt_sha256": "72864df1ace3d8beb3e15f6a207f8671d2bc16008774682b165939ddf0fc7ed4"
+}
