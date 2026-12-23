@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "clean_inconclusive": true,
+    "slow_alert": true,
+    "error_alert": true,
+    "invalid_rejected": true,
+    "distinct_checks": true
+  },
+  "pass_fixture": true,
+  "clean": {
+    "state": "INCONCLUSIVO",
+    "alert_for_review": false,
+    "fully_approved": false,
+    "failed_ids": []
+  },
+  "slow": {
+    "state": "REPROVADO",
+    "alert_for_review": true,
+    "fully_approved": false,
+    "failed_ids": [
+      "latencia-p95"
+    ]
+  },
+  "fail": {
+    "state": "REPROVADO",
+    "alert_for_review": true,
+    "fully_approved": false,
+    "failed_ids": [
+      "taxa-erros"
+    ]
+  },
+  "scope": "offline own CERBERUS metrics, synthetic samples only, no monitoring live systems, no external scanning, no automatic actions, no native MOTRIZ proof",
+  "source_hash": "03b57b47a5c8439a06bb23ee3f119f627b9e836723834cf3f40f9d6431b2436e"
+}
