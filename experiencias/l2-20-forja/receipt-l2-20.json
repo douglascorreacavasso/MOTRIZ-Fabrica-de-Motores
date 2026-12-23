@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "numeric": true,
+    "trace_complete": true,
+    "version_roundtrip": true,
+    "cycle_reject": true,
+    "zero_reject": true,
+    "missing_reject": true,
+    "duplicate_port_reject": true,
+    "escaped_static_text": true
+  },
+  "pass_fixture": true,
+  "source_sha": "ff8d97a297174f1e7de9220f366e8bde1bb63d61ca7d135eccc255ad135d35f2",
+  "trace": [
+    {
+      "id": "a",
+      "kind": "constant",
+      "value": 8
+    },
+    {
+      "id": "b",
+      "kind": "constant",
+      "value": 3
+    },
+    {
+      "id": "m",
+      "kind": "multiply",
+      "value": 24
+    },
+    {
+      "id": "o",
+      "kind": "output",
+      "value": 24
+    }
+  ],
+  "scope": "RIP actual scalar graph core and static HTML escaped text; synthetic recipe only, no shell/installation/updater/browser/automation, no MOTRIZ native integration"
+}
