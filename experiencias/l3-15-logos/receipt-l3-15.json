@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "valid_fixture": true,
+    "dangling_reject": true,
+    "duplicate_reject": true,
+    "structural_diff": true
+  },
+  "pass_fixture": true,
+  "compare": {
+    "entryChanged": false,
+    "titleChanged": false,
+    "idChanged": false,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "end"
+    ]
+  },
+  "source_sha": "0b08afe498648e1b36a03e9a0e710d9562ec9b3e0d0b1ee026393f52d0213a4a",
+  "scope": "CCS actual static dialogue schema and structural diff only, neutral synthetic menu. Fabrica graph L3-03 prior partial; PERSUAS rejected no execution or targeting, no conversation generation, persuasion, human data or publish"
+}
