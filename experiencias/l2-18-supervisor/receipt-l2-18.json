@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "eligible_fixture": true,
+    "blocked_and_absent_preserved": true,
+    "bad_receipt_rejects": true,
+    "unverified_rejects": true,
+    "duplicate_reject": true,
+    "native_preview": true,
+    "native_summary_failure_visible": true,
+    "never_external_verified": true
+  },
+  "pass_fixture": true,
+  "source_sha": "21ee3a293bdef864cc19617c83b4a250c48f3a9f042e78560bebb87debe90123",
+  "positive": {
+    "schema": "supervisor.fixture/1",
+    "pending": [],
+    "review_eligible": true,
+    "external_verified": false
+  },
+  "negative": {
+    "schema": "supervisor.fixture/1",
+    "pending": [
+      "b",
+      "c"
+    ],
+    "review_eligible": false,
+    "external_verified": false
+  },
+  "preview": "nested/index.html",
+  "summary": "test (falhou) | review",
+  "scope": "BIM two pure AST functions, own evidence gate for synthetic children only; no queue state, no process/file operation, no model, no API, no native Fabrica proof"
+}
