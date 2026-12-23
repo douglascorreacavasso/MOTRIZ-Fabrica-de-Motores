@@ -1,0 +1,6 @@
+{
+  "frames": 12,
+  "known_formula": "cos/sin(15 + 3*i degrees)",
+  "max_independent_error": 4.0029660424867215e-16,
+  "gate": true
+}
