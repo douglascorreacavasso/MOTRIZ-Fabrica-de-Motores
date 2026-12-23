@@ -1,0 +1,32 @@
+{
+  "tree_lines": 2305,
+  "tree_130_exact_name_dedupe": {
+    "0.4.0": {
+      "total": 20,
+      "present": 20,
+      "absent": 0
+    },
+    "0.5.0": {
+      "total": 74,
+      "present": 74,
+      "absent": 0
+    },
+    "N0-36": {
+      "total": 36,
+      "present": 0,
+      "absent": 36
+    }
+  },
+  "total_listed": 130,
+  "method": "normalized equality against names/slugs in all three immutable snapshots; semantic duplication requires review",
+  "layers": [
+    "0 tecnologia externa",
+    "1 motores base",
+    "2 subprogramas",
+    "3 novos motores",
+    "4 capacidades",
+    "5 misturas/em programas",
+    "6 ecossistemas",
+    "7 topologia/integração geral"
+  ]
+}
