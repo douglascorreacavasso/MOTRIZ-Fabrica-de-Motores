@@ -1,0 +1,266 @@
+{
+  "scope": "real MERCURIO partial published offline identity kernel synthetic demonstration model with declared fixture weights, not trained; SOSIA candidate-only veto. No merges, no real offers or price advice",
+  "cases": [
+    {
+      "pair": 0,
+      "truth": true,
+      "baseline": {
+        "confidence": 0.9926362867749884,
+        "decision": "candidate_review",
+        "conflicts": [],
+        "native": {
+          "classification": "MODELO_CANDIDATO",
+          "score_heuristico": 0.731,
+          "similaridade_textual": 0.9038,
+          "evidence": [
+            "brand coincide",
+            "model coincide",
+            "category coincide",
+            "variant coincide",
+            "condition coincide",
+            "unit coincide"
+          ],
+          "conflicts": [],
+          "missing": [],
+          "algorithm": "0.5.0",
+          "probabilidade_calibrada": false,
+          "text_evidence": {
+            "engine": "stdlib",
+            "score": 0.9038
+          }
+        },
+        "certainty_scope": "synthetic_only_not_confirmed"
+      },
+      "sosia_same": true,
+      "candidate_review": true,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "pair": 1,
+      "truth": true,
+      "baseline": {
+        "confidence": 0.9933071490757153,
+        "decision": "candidate_review",
+        "conflicts": [],
+        "native": {
+          "classification": "MODELO_CANDIDATO",
+          "score_heuristico": 0.75,
+          "similaridade_textual": 1.0,
+          "evidence": [
+            "brand coincide",
+            "model coincide",
+            "category coincide",
+            "variant coincide",
+            "condition coincide",
+            "unit coincide"
+          ],
+          "conflicts": [],
+          "missing": [],
+          "algorithm": "0.5.0",
+          "probabilidade_calibrada": false,
+          "text_evidence": {
+            "engine": "stdlib",
+            "score": 1.0
+          }
+        },
+        "certainty_scope": "synthetic_only_not_confirmed"
+      },
+      "sosia_same": true,
+      "candidate_review": true,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "pair": 2,
+      "truth": false,
+      "baseline": {
+        "confidence": 0.0,
+        "decision": "blocked_conflict",
+        "conflicts": [
+          "medida_literal_incompativel:ml"
+        ],
+        "native": {
+          "classification": "MODELO_CANDIDATO",
+          "score_heuristico": 0.713,
+          "similaridade_textual": 0.8141,
+          "evidence": [
+            "brand coincide",
+            "model coincide",
+            "category coincide",
+            "variant coincide",
+            "condition coincide",
+            "unit coincide"
+          ],
+          "conflicts": [],
+          "missing": [],
+          "algorithm": "0.5.0",
+          "probabilidade_calibrada": false,
+          "text_evidence": {
+            "engine": "stdlib",
+            "score": 0.8141
+          }
+        }
+      },
+      "sosia_same": false,
+      "candidate_review": false,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "pair": 3,
+      "truth": false,
+      "baseline": {
+        "confidence": 0.0,
+        "decision": "blocked_conflict",
+        "conflicts": [
+          "model"
+        ],
+        "native": {
+          "classification": "CONFLITO",
+          "score_heuristico": 0.29,
+          "similaridade_textual": 1.0,
+          "evidence": [
+            "brand coincide",
+            "category coincide",
+            "variant coincide",
+            "condition coincide",
+            "unit coincide"
+          ],
+          "conflicts": [
+            "model"
+          ],
+          "missing": [],
+          "algorithm": "0.5.0",
+          "probabilidade_calibrada": false,
+          "text_evidence": {
+            "engine": "stdlib",
+            "score": 1.0
+          }
+        }
+      },
+      "sosia_same": true,
+      "candidate_review": false,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "pair": 4,
+      "truth": false,
+      "baseline": {
+        "confidence": 0.0,
+        "decision": "blocked_conflict",
+        "conflicts": [
+          "unit"
+        ],
+        "native": {
+          "classification": "VARIANTE",
+          "score_heuristico": 0.29,
+          "similaridade_textual": 1.0,
+          "evidence": [
+            "brand coincide",
+            "model coincide",
+            "category coincide",
+            "variant coincide",
+            "condition coincide"
+          ],
+          "conflicts": [
+            "unit"
+          ],
+          "missing": [],
+          "algorithm": "0.5.0",
+          "probabilidade_calibrada": false,
+          "text_evidence": {
+            "engine": "stdlib",
+            "score": 1.0
+          }
+        }
+      },
+      "sosia_same": true,
+      "candidate_review": false,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "pair": 5,
+      "truth": false,
+      "baseline": {
+        "confidence": 0.0,
+        "decision": "blocked_conflict",
+        "conflicts": [
+          "condition"
+        ],
+        "native": {
+          "classification": "CONFLITO",
+          "score_heuristico": 0.29,
+          "similaridade_textual": 1.0,
+          "evidence": [
+            "brand coincide",
+            "model coincide",
+            "category coincide",
+            "variant coincide",
+            "unit coincide"
+          ],
+          "conflicts": [
+            "condition"
+          ],
+          "missing": [],
+          "algorithm": "0.5.0",
+          "probabilidade_calibrada": false,
+          "text_evidence": {
+            "engine": "stdlib",
+            "score": 1.0
+          }
+        }
+      },
+      "sosia_same": true,
+      "candidate_review": false,
+      "baseline_correct": true,
+      "candidate_correct": true
+    }
+  ],
+  "sosia": {
+    "grupos_iguais": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "quantos_diferentes": 7,
+    "para_voce_conferir": [],
+    "peso_de_cada_campo": {
+      "condition": 0.23,
+      "model": 5.28,
+      "size": 7.87,
+      "title": 7.87,
+      "unit": 0.23,
+      "variant": 0.01
+    }
+  },
+  "baseline_correct": 6,
+  "candidate_correct": 6,
+  "real_offer_blocked": true,
+  "gate": true,
+  "source_hashes_lf": {
+    "core.py": "158d2c0a6105cdb40fd261c163a7ccd73202e4ba6fff49abb22cb4292aaf81cd",
+    "engines.py": "b3ab8bcf2e2cba1ee5f43029c4cb228f099699739bb61d8f6193b23c10ac0a22",
+    "identity_rank.py": "dd0c840512c61a10cadee10afc739dfbff2d1244bdbe35e72328572f3840991b",
+    "__init__.py": "f3cb69679c3764fbf4c0575178336de11fa2e79e61712a6fb79a4b690a2a69ba"
+  }
+}
