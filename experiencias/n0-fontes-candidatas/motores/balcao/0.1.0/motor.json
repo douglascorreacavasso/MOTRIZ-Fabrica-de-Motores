@@ -1,0 +1,156 @@
+{
+  "nome": "BALCÃO",
+  "versao": "0.1.0",
+  "categoria": "estatistica",
+  "origem": "fundido",
+  "descricao": "Megazord de venda: lê os concorrentes, junta produtos iguais e sugere preço que paga a conta.",
+  "entradas": [
+    {
+      "nome": "meus_produtos",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "nome, custo e preco"
+    },
+    {
+      "nome": "paginas",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "loja e html"
+    },
+    {
+      "nome": "concorrentes",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "nome, preco, loja, tem"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "taxa_da_loja_pct",
+      "padrao": 16,
+      "faixa": [
+        0,
+        90
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "imposto_pct",
+      "padrao": 6,
+      "faixa": [
+        0,
+        90
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "frete_e_embalagem",
+      "padrao": 0,
+      "faixa": [
+        0,
+        1000000.0
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "lucro_minimo_pct",
+      "padrao": 15,
+      "faixa": [
+        0,
+        80
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "abaixo_do_menor_pct",
+      "padrao": 1,
+      "faixa": [
+        0,
+        50
+      ],
+      "efeito": ""
+    }
+  ],
+  "capacidades": [],
+  "pais": [
+    "olheiro",
+    "sosia"
+  ],
+  "pecas": [
+    "olheiro",
+    "sosia"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 8000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "meus_produtos": [
+          {
+            "nome": "Filamento PLA preto 1kg",
+            "custo": 50
+          }
+        ],
+        "concorrentes": [
+          {
+            "nome": "PLA filamento preto 1 kg",
+            "preco": 99.9,
+            "loja": "B"
+          },
+          {
+            "nome": "Filamento PLA branco 1kg",
+            "preco": 80,
+            "loja": "D"
+          }
+        ]
+      },
+      "esperado": {
+        "produtos": [
+          {
+            "nome": "Filamento PLA preto 1kg",
+            "preco_sugerido": 98.9,
+            "preco_minimo": 79.37,
+            "preco_sem_lucro": 64.1,
+            "lucro_por_venda": 27.14,
+            "menor_deles": 99.9,
+            "meio_deles": 99.9,
+            "quantos_vendem": 1,
+            "sem_estoque_neles": 0,
+            "suspeitos_de_golpe": [],
+            "situacao": "dá para ficar com o menor preço"
+          }
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "itens para venda",
+    "New API"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "OLHEIRO lê a página, SÓSIA reconhece o mesmo produto com outro nome, e a conta respeita custo, taxa, imposto e lucro.",
+  "limites_honestos": [
+    "Taxa de 16% e imposto de 6% são só ponto de partida, não consulta às lojas.",
+    "Não muda preço em lugar nenhum: só sugere."
+  ],
+  "como_ligar": "Acerte taxa e imposto com os seus números antes de usar.",
+  "referencias": [
+    "Preto e branco não se misturam, e oferta a um décimo do preço vai para suspeitos."
+  ]
+}

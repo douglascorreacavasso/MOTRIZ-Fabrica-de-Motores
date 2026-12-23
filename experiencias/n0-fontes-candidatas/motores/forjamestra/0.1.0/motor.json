@@ -1,0 +1,322 @@
+{
+  "nome": "FORJAMESTRA",
+  "versao": "0.1.0",
+  "categoria": "3d",
+  "origem": "fundido",
+  "descricao": "Megazord de impressão: escolhe a posição que aguenta a carga e gasta menos, e monta a fila das impressoras.",
+  "entradas": [
+    {
+      "nome": "vertices",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "em mm"
+    },
+    {
+      "nome": "faces",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": ""
+    },
+    {
+      "nome": "preso_em",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "face como x-"
+    },
+    {
+      "nome": "forcas",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "onde e newtons"
+    },
+    {
+      "nome": "impressoras",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "nomes"
+    },
+    {
+      "nome": "copias",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": ""
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "faces_max",
+      "padrao": 2000,
+      "faixa": [
+        12,
+        100000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "resistencia_mpa",
+      "padrao": 45,
+      "faixa": [
+        0.1,
+        100000.0
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "cola_entre_camadas",
+      "padrao": 0.55,
+      "faixa": [
+        0.05,
+        1
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "rigidez_mpa",
+      "padrao": 2300,
+      "faixa": [
+        1,
+        1000000.0
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "folga_de_seguranca",
+      "padrao": 2,
+      "faixa": [
+        1,
+        20
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "vazao_mm3_s",
+      "padrao": 8,
+      "faixa": [
+        0.1,
+        200
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "camada_mm",
+      "padrao": 0.2,
+      "faixa": [
+        0.04,
+        1
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "densidade_g_cm3",
+      "padrao": 1.24,
+      "faixa": [
+        0.1,
+        20
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "mesa_mm",
+      "padrao": [
+        220,
+        220,
+        250
+      ],
+      "faixa": null,
+      "efeito": ""
+    },
+    {
+      "nome": "minutos_para_tirar",
+      "padrao": 10,
+      "faixa": [
+        0,
+        1000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "casa_mm",
+      "padrao": null,
+      "faixa": [
+        0.05,
+        100
+      ],
+      "efeito": ""
+    }
+  ],
+  "capacidades": [],
+  "pais": [
+    "lapidador",
+    "esforco",
+    "escala"
+  ],
+  "pecas": [
+    "lapidador",
+    "esforco",
+    "escala"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 18000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "vertices": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            40,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            40,
+            0,
+            8
+          ],
+          [
+            0,
+            8,
+            8
+          ],
+          [
+            40,
+            8,
+            8
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            5,
+            7,
+            6
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            2,
+            6,
+            3
+          ],
+          [
+            3,
+            6,
+            7
+          ],
+          [
+            0,
+            4,
+            2
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            3,
+            7,
+            5
+          ]
+        ],
+        "preso_em": "x-",
+        "forcas": [
+          {
+            "onde": "x+",
+            "newtons": [
+              0,
+              0,
+              -20
+            ]
+          }
+        ],
+        "impressoras": [
+          "A1",
+          "Ender"
+        ],
+        "copias": 4
+      },
+      "esperado": {
+        "pode_fazer": true,
+        "faces_depois": 12,
+        "volume_mm3": 2560.0
+      }
+    }
+  ],
+  "serve_pra": [
+    "S3D",
+    "CADFORGE",
+    "itens para venda"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "LAPIDADOR enxuga a malha, ESFORÇO testa as três direções de camada, a conta de suporte e tempo escolhe entre as seis posições e ESCALA divide as cópias.",
+  "limites_honestos": [
+    "Tempo e suporte são estimativas; o fatiador manda.",
+    "Peça maciça. Não use para peça que segura gente."
+  ],
+  "como_ligar": "Leia 'imprimir'. Se 'pode_fazer' for falso, 'o_que_fazer' diz o caminho.",
+  "referencias": [
+    "Viga em pé aguentou 1,1 vez a carga e deitada 2,8: escolheu deitada."
+  ]
+}
