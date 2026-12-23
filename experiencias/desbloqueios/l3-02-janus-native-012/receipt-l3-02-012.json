@@ -1,0 +1,111 @@
+{
+  "checks": {
+    "native_children_direct_same": true,
+    "shift": true,
+    "interior": true,
+    "empty_abstain": true,
+    "legacy_exact": true,
+    "never_capture": true
+  },
+  "direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "4 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "4 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "4 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 2000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "26.13 ms por chamada \u00b7 pico 17.7 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 4.87,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "same": {
+    "diferencas": [],
+    "total": 0,
+    "igual": true,
+    "visual_evidence": {
+      "changed_pixels": 0,
+      "edge_changed": 0,
+      "contour_count": 2
+    },
+    "visual_review": false,
+    "visual_state": "cpu_children_native_candidate",
+    "homologado": false,
+    "screen_capture": false
+  },
+  "shift": {
+    "diferencas": [
+      {
+        "peca": "shape",
+        "erro": "fora do lugar",
+        "px": 4
+      }
+    ],
+    "total": 1,
+    "igual": false,
+    "visual_evidence": {
+      "changed_pixels": 128,
+      "edge_changed": 160,
+      "contour_count": 2
+    },
+    "visual_review": true,
+    "visual_state": "cpu_children_native_candidate",
+    "homologado": false,
+    "screen_capture": false
+  },
+  "interior": {
+    "diferencas": [],
+    "total": 0,
+    "igual": true,
+    "visual_evidence": {
+      "changed_pixels": 16,
+      "edge_changed": 32,
+      "contour_count": 2
+    },
+    "visual_review": true,
+    "visual_state": "cpu_children_native_candidate",
+    "homologado": false,
+    "screen_capture": false
+  },
+  "scope": "JANUS existing id 0.1.2 executes native CPU heat/contour/CIS pixel diff on supplied artificial aligned pairs, no screen/production; pixel comparison not semantic identity"
+}
