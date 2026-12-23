@@ -1,0 +1,188 @@
+{
+  "schema": "pacto.static-proof-report/1",
+  "baseline": {
+    "commit": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+    "blob": "978752af4898415cc0e3d9a3db6a1899247edd1c",
+    "function": "motriz.contrato.validar",
+    "scope": "structural_only"
+  },
+  "candidate_commit": "4e2fa95ea019c91e3d365c648296fb48f8924ef5",
+  "run_id": 51318031888,
+  "job_id": 158533778179,
+  "artifact_id": 17655477614,
+  "unit_tests": "6/6",
+  "matrix": {
+    "baseline_expected_matches": 3,
+    "baseline_false_accepts": 17,
+    "fixture_rows": [
+      {
+        "baseline_shape_pass": true,
+        "case": "valid_cross_runtime",
+        "expected": true,
+        "pacto_candidate_pass": true
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "valid_integer_range",
+        "expected": true,
+        "pacto_candidate_pass": true
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "valid_target_unrelated_block",
+        "expected": true,
+        "pacto_candidate_pass": true
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "version_range",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "prerelease_not_supported",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "license_absent",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "license_unapproved",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "artifact_absent",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "artifact_hash_mismatch",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "untrusted",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "scope_wrong",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "capability_wrong",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "unit_mismatch",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "mapping_missing",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "mapping_nonexistent",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "transport_wrong",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "provider_missing",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "cycle",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "integer_precision",
+        "expected": false,
+        "pacto_candidate_pass": false
+      },
+      {
+        "baseline_shape_pass": true,
+        "case": "pin_stale",
+        "expected": false,
+        "pacto_candidate_pass": false
+      }
+    ],
+    "pacto_expected_matches": 20,
+    "pacto_false_accepts": 0
+  },
+  "regression": [
+    {
+      "baseline_valid": true,
+      "motor": "eco",
+      "pacto_shape_valid": true,
+      "sha256": "9ebe35f0c8e3c0a980f76acb40d48647aaa3927d458fac74bf38d67a0c68811f"
+    },
+    {
+      "baseline_valid": true,
+      "motor": "metron",
+      "pacto_shape_valid": true,
+      "sha256": "b292851aed64c3b0277c1abbe1d4e74003a36a01f359b323b10a24235c5d8b70"
+    },
+    {
+      "baseline_valid": true,
+      "motor": "janus",
+      "pacto_shape_valid": true,
+      "sha256": "26dbe55a17fe97de27ed578aab6e403e3706085cbbb47fc2d7886e12c9233654"
+    },
+    {
+      "baseline_valid": true,
+      "motor": "veredito",
+      "pacto_shape_valid": true,
+      "sha256": "0bc27ca033dc2fa9871297015e1b53b5bc31bcd40c025e3e09f81deb26ef1f50"
+    },
+    {
+      "baseline_valid": true,
+      "motor": "aprendiz",
+      "pacto_shape_valid": true,
+      "sha256": "4e25ad731694a19b4607784ea6fed1051b426bf3e3c03593d89a6a4f6f46db2f"
+    }
+  ],
+  "extra_checks": [
+    "cascade a->b->c",
+    "deterministic receipt hash",
+    "requalification after artifact and dependency pin change",
+    "tampered previous receipt rejected"
+  ],
+  "limitations": [
+    "synthetic authored fixtures; selection/rules not trained on real programs",
+    "baseline structural validation not production promotion or complete test",
+    "no motor execution or import of artifacts",
+    "declared proof trust provided by independent caller; not signing or legal certification",
+    "cross-runtime static schema compatibility only, no actual motor invocation",
+    "no NERAEL or activation"
+  ]
+}
