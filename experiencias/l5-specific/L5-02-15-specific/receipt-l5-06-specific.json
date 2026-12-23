@@ -1,0 +1,10 @@
+{
+  "id": "L5-06",
+  "checks": {
+    "closed": true,
+    "open": true
+  },
+  "pass_fixture": true,
+  "scope": "S3D synthetic tetrahedron pure topology only, no circuit or manufacture",
+  "consumer_modified": false
+}
