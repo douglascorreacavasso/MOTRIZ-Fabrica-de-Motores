@@ -1,0 +1,21 @@
+{
+  "fonemas_grafo.py": {
+    "sha256": "1934bae014bd3d40e743e5399c064159c96f236f318d56b2da3fd330142c1851",
+    "functions": [
+      "_banco_mel",
+      "_norm",
+      "alinhar_quadros",
+      "quadros"
+    ],
+    "module": "sinal_fonemas.py"
+  },
+  "entonacao_grafo.py": {
+    "sha256": "8bcb8caefb01580d9934155ae8f908d5e81431f30d47e551afd340a3deba74d4",
+    "functions": [
+      "_mediana_movel",
+      "curvas",
+      "frases"
+    ],
+    "module": "sinal_entonacao.py"
+  }
+}
