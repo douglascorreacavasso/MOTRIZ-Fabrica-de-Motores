@@ -1,0 +1,10 @@
+{
+  "id": "L4-16",
+  "checks": {
+    "exact_sequence": true,
+    "missing_one": true,
+    "steps_preserved": true
+  },
+  "scope": "actual recipe conformity of artificial sequence only; HERMES/APRENDIZ physical/screen action blocked, no capture or clicks",
+  "pass_fixture": true
+}
