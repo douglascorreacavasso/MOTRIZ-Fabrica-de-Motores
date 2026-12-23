@@ -1,0 +1,3 @@
+# Desbloqueio L2-15 — rasterização NumPy
+
+Candidato medidor-de-3d 0.1.0 de silhueta ortográfica aparente, não colisão ou registro métrico. Projeção pura SCAN3D extraída exata, algoritmo união de triângulos próprio sem CV2. 9/9 A/B: cubo .951814 IoU vs deformado .481783; L côncavo .936768; máscaras correspondem à união CV2 IoU 1 em 4 testes congelados. Duplicata idempotente, escala e fundo preservados, face inválida rejeitada. Fabrica 6/6 +300 stress, 2,66ms/11,2MB, inactive. Guard intacto. Colisão virtual Mesa3D permanece prova anterior separada, não física; não promove ou homologa capacidade inteira.
