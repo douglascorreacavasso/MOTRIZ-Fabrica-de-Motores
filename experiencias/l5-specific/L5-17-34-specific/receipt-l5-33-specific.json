@@ -1,0 +1,10 @@
+{
+  "id": "L5-33",
+  "checks": {
+    "synthetic_jpeg": true,
+    "wrong_format": true
+  },
+  "pass_fixture": true,
+  "scope": "TRAZ pure image verifier on generated in-memory image only; no disk scan/recovery, audio integration not authorized",
+  "consumer_modified": false
+}
