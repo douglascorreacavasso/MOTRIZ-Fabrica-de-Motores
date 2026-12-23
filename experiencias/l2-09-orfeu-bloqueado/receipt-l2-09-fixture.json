@@ -1,0 +1,8 @@
+{
+  "scope": "pure known-band FFT fixture only; not ORFEU/Demucs, not source separation of overlapping musical spectra",
+  "rmse_low": 1.532029964174586e-14,
+  "rmse_high": 1.5317040566394892e-14,
+  "recombination_error": 7.771561172376096e-16,
+  "origin": "synthetic two tones",
+  "fixture_gate": true
+}
