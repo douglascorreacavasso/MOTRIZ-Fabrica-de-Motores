@@ -1,8 +1,9 @@
 """Extrator: varre uma CÓPIA de leitura dos programas, acha módulos que já funcionam como motor e registra cada um como motor independente.
-O programa original nunca é alterado. Python é analisado por AST; JavaScript por padrões de função/classe."""
+O programa original nunca é alterado. Python é analisado por AST; JavaScript por padrões de função/classe. C/C++ apenas inventário estático limitado, jamais extração automática."""
 import ast, os, re, json, shutil, time, warnings
 from . import contrato as C
 from .automatico import _detectar_conceitos, norm
+from . import cpp_estatico as CPP
 PULAR = {"node_modules", ".git", "venv", ".venv", "site-packages", "MATERIAL_BASE", "dist", "build", "__pycache__", ".next", "vendor",
          "backup", "_backup", "tests", "test", "testes", "docs", "assets", "capturas", "outputs", ".github", "static", "img", "imagens"}
 UI = re.compile(r"^(tkinter|PyQt\d|PySide\d|customtkinter|flask|fastapi|kivy|pygame|webview|streamlit|gradio|wx)")
@@ -15,7 +16,7 @@ def de_terceiro(rel):
     """Caminho relativo ao programa que é biblioteca de fora, extensão de navegador ou script de instalação."""
     rel = rel.replace("\\", "/"); return bool(TERCEIROS.search(rel) or UTILITARIO.match(rel.rsplit("/", 1)[-1]))
 def _py(fp):
-    src = open(fp, encoding="utf-8", errors="ignore").read()
+    with open(fp, encoding="utf-8", errors="ignore") as f: src = f.read()
     try:
         with warnings.catch_warnings():  # código de terceiros com "\s" e afins não deve inundar o console
             warnings.simplefilter("ignore"); t = ast.parse(src)
@@ -34,7 +35,7 @@ def _py(fp):
     return {"linhas": src.count("\n") + 1, "imports": sorted(imps), "funcoes": funcs, "classes": classes, "doc": (ast.get_docstring(t) or "")[:240],
             "ui": any(UI.match(i) for i in imps), "texto": src[:4000]}
 def _js(fp):
-    src = open(fp, encoding="utf-8", errors="ignore").read()
+    with open(fp, encoding="utf-8", errors="ignore") as f: src = f.read()
     funcs = [{"nome": m.group(1), "args": [a.strip() for a in m.group(2).split(",") if a.strip()], "doc": ""}
              for m in re.finditer(r"(?:export\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)", src)]
     classes = [{"nome": m.group(1), "metodos": [], "doc": ""} for m in re.finditer(r"class\s+([A-Za-z_$][\w$]*)", src)]
@@ -53,14 +54,22 @@ PULAR_MIDIA = {"videos", "video", "fotos", "photos", "musicas", "music", "audio"
 def varrer_programa(raiz, limite_s=90, max_arquivos=4000, ignorar=()):
     """Varre UMA vez. Para tudo quando passa do tempo ou do número de arquivos (antes só parava o arquivo da vez e
     continuava andando pela árvore inteira). ignorar: pastas absolutas que não entram (ex.: a própria fábrica)."""
-    t0 = time.time(); mods = []; vistos = 0; cortado = None; ign = {os.path.normcase(os.path.abspath(i)) for i in ignorar}
+    t0 = time.time(); mods = []; vistos = 0; cortado = None; descartes_cpp = {}; fila_cpp=[]; cortado_cpp=None; ign = {os.path.normcase(os.path.abspath(i)) for i in ignorar}
     for r, ds, fs in os.walk(raiz):
         if time.time() - t0 > limite_s: cortado = f"tempo ({limite_s}s)"; break
         if vistos >= max_arquivos: cortado = f"limite de {max_arquivos} arquivos de código"; break
         ds[:] = [d for d in ds if d not in PULAR and d.lower() not in PULAR_MIDIA and not d.startswith((".", "bak", "_bak", "old", "$"))
                  and os.path.normcase(os.path.abspath(os.path.join(r, d))) not in ign]
         for f in fs:
-            ext = f.rsplit(".", 1)[-1].lower()
+            raw_ext=f.rsplit(".",1)[-1]; ext=raw_ext.lower()
+            if ext in CPP.EXT_CPP:
+                fp=os.path.join(r,f);rel=os.path.relpath(fp,raiz)
+                if de_terceiro(rel) or CPP.excluido(rel):
+                    descartes_cpp["teste_vendor_exclusao"]=descartes_cpp.get("teste_vendor_exclusao",0)+1
+                elif len(fila_cpp)<max_arquivos:
+                    fila_cpp.append((fp,f,ext,raw_ext))
+                else:cortado_cpp="limite de arquivos C/C++"
+                continue
             if ext not in ("py", "js", "mjs") or f.endswith(".min.js"): continue
             if time.time() - t0 > limite_s: cortado = f"tempo ({limite_s}s)"; break
             fp = os.path.join(r, f)
@@ -74,13 +83,59 @@ def varrer_programa(raiz, limite_s=90, max_arquivos=4000, ignorar=()):
             info["arquivo"] = os.path.relpath(fp, raiz); info["lingua"] = "Python" if ext == "py" else "JavaScript"
             info["nota"] = nota_modulo(f, info); mods.append(info)
         if cortado: break
+    # Legacy scan stays first; C/C++ uses bounded queued paths and only remaining time.
+    cpp_n=0;cpp_symbols=0
+    for fp,f,ext,raw_ext in fila_cpp:
+        if time.time()-t0>limite_s:
+            cortado_cpp="tempo restante esgotado";break
+        if cpp_symbols>=20000:
+            cortado_cpp="limite global de símbolos C/C++";break
+        try:info=CPP.analisar_arquivo(fp,raiz)
+        except (CPP.LimiteAnalise,UnicodeError,OSError,ValueError):
+            descartes_cpp["arquivo_recusado"]=descartes_cpp.get("arquivo_recusado",0)+1;continue
+        cpp_symbols+=len(info["simbolos"])
+        if cpp_symbols>20000:
+            cortado_cpp="limite global de símbolos C/C++";break
+        info["arquivo"]=os.path.relpath(fp,raiz)
+        info["lingua"]="C" if ext=="c" and raw_ext!="C" else "C/C++" if ext=="h" else "C++"
+        info["nota"]=nota_modulo(f,info);mods.append(info);cpp_n+=1
+    if cortado and fila_cpp and cortado_cpp is None:cortado_cpp="inventário parcial da varredura legada"
     mods.sort(key=lambda m: -m["nota"])
-    return {"modulos": mods, "segundos": round(time.time() - t0, 1), "total": len(mods), "cortado": cortado}
+    estaticos=[m for m in mods if m.get("analise_estatica")]
+    sigs={}; arquivos={}
+    for m in estaticos:
+        arquivos.setdefault(m["hash_fonte_sha256"],[]).append(m["arquivo"].replace("\\","/"))
+        for h,g in m["grupos_assinatura"].items():
+            a=sigs.setdefault(h,{"assinatura":g["assinatura"],"ocorrencias":[]})
+            for o in g["ocorrencias"]:
+                a["ocorrencias"].append(dict(o,arquivo=m["arquivo"].replace("\\","/"),
+                    hash_fonte_sha256=m["hash_fonte_sha256"]))
+    return {"modulos": mods, "segundos": round(time.time() - t0, 1), "total": len(mods), "cortado": cortado,
+            "total_extracao_legada":sum(not m.get("analise_estatica") for m in mods),
+            "analise_cpp":{"modulos":len(estaticos),"assinaturas":len(sigs),"grupos":sigs,
+                "arquivos_sha256":arquivos,"descartes":descartes_cpp,"cortado":cortado_cpp,"estado":"revisao_estatica",
+                "prova_executavel":False}}
 def hash_arquivo(fp):
     import hashlib
     with open(fp, "rb") as f: return hashlib.sha1(f.read()).hexdigest()
+def elegivel_extracao(m):
+    # Static inventory NEVER enters the legacy registration/adaptor/proof flow.
+    ext=os.path.splitext(str(m.get("arquivo","")))[1].lower()
+    return ext in (".py",".js",".mjs") and m.get("lingua") in ("Python","JavaScript") and not m.get("analise_estatica") and m.get("apto_extracao",True) is not False
 def candidatos(varredura, maximo=8):
-    return [m for m in varredura["modulos"] if m["nota"] >= 2.5][:maximo]
+    return [m for m in varredura["modulos"] if elegivel_extracao(m) and m["nota"] >= 2.5][:maximo]
+def candidatos_estaticos(varredura,maximo=8):
+    """Separate read-only review queue; one identical file SHA per representative."""
+    if maximo<=0:return []
+    mods=[m for m in varredura["modulos"] if m.get("analise_estatica") and m.get("simbolos") and m.get("estado_analise")=="revisao_estatica"]
+    mods.sort(key=lambda m:(-len(m["grupos_assinatura"]),m["arquivo"]))
+    out=[];seen=set()
+    for m in mods:
+        h=m["hash_fonte_sha256"]
+        if h not in seen:
+            seen.add(h);out.append(m)
+        if len(out)>=maximo:break
+    return out
 EFEITO = re.compile(r"^(install|uninstall|update|upgrade|write|save|salvar|grava|delete|remove|apaga|dump|set_|run$|main$|launch|download|upload|send|envia|open|close|exit|record|log|print|serve|start|stop|cli)", re.I)
 def _funcao_principal(m):
     """Escolhe a função que mais parece o 'executar' do motor: nome de motor/análise e com entradas; evita funções com efeito colateral (instalar, gravar, apagar…)."""
@@ -88,6 +143,8 @@ def _funcao_principal(m):
     fs = sorted(fs, key=lambda f: (-bool(DICA.search(f["nome"])), -(1 <= len(f["args"]) <= 4), -len(f["args"])))
     return fs[0] if fs else None
 def extrair(programa, raiz_programa, modulo, raiz_motores, banco=None):
+    if not elegivel_extracao(modulo):
+        raise ValueError("análise estática C/C++: revisão obrigatória, sem extração/registro")
     base = os.path.splitext(os.path.basename(modulo["arquivo"]))[0]
     hs = hash_arquivo(os.path.join(raiz_programa, modulo["arquivo"]))
     if banco:

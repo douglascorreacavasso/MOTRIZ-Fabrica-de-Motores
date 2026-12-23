@@ -374,9 +374,13 @@ def executar(entrada, parametros=None):
         raiz = self._caminho(programa)
         v = X.varrer_programa(raiz, limite_s=int(self.cfg.get("limite_s", 90)), max_arquivos=int(self.cfg.get("max_arquivos", 4000)), ignorar=[self.raiz])
         base = int(self.cfg.get("max_por_programa", 8))  # programa grande rende mais motores: cresce com a raiz do nº de módulos, até 40
-        cand = X.candidatos(v, max(base, min(40, int(round(v["total"] ** 0.5 / 2)))))
+        cand = X.candidatos(v, max(base, min(40, int(round(v.get("total_extracao_legada",v["total"]) ** 0.5 / 2)))))
         res = {"total": v["total"], "segundos": v["segundos"], "linhas": sum(m["linhas"] for m in v["modulos"]), "cortado": v.get("cortado"),
                "candidatos": [{k: m[k] for k in ("arquivo", "lingua", "linhas", "nota", "ui", "doc")} | {"funcoes": [f["nome"] for f in m["funcoes"]][:12], "classes": [c["nome"] for c in m["classes"]][:8]} for m in cand]}
+        res["analise_cpp"] = {k:v["analise_cpp"][k] for k in ("modulos","assinaturas","descartes","cortado","estado","prova_executavel")}
+        res["candidatos_estaticos"] = [{"arquivo":m["arquivo"],"lingua":m["lingua"],"hash_fonte_sha256":m["hash_fonte_sha256"],
+            "estado":"revisao_estatica","prova_executavel":False,"licenca":m["licenca"],"simbolos":len(m["simbolos"]),
+            "assinaturas":[x["assinatura"] for x in m["simbolos"][:12]]} for m in X.candidatos_estaticos(v,40)]
         self.b.x("INSERT OR REPLACE INTO programas VALUES(?,?,?,?)", (programa, raiz, json.dumps(res, ensure_ascii=False), time.time()))
         pn = self.b.no("programa", programa, {"modulos": v["total"], "caminho": raiz})
         for lg in {m["lingua"] for m in v["modulos"]}: self.b.liga(pn, self.b.no("linguagem", lg, None, 0.05), "escrito_em", 0.1)
@@ -388,6 +392,7 @@ def executar(entrada, parametros=None):
     def _extrair_de(self, programa, raiz, mods):
         feitos = []; copias = []
         for m in mods:
+            if not X.elegivel_extracao(m): continue
             destino = self.dir_motores if self.publica(raiz) else self.dir_locais
             sl, c = X.extrair(programa, raiz, m, destino, self.b)
             if c and c.get("copia_de"):
@@ -400,7 +405,8 @@ def executar(entrada, parametros=None):
         raiz, v, cand, _ = self._varredura(programa)
         mods = cand if arquivos is None else [m for m in v["modulos"] if m["arquivo"] in arquivos]
         feitos, copias = self._extrair_de(programa, raiz, mods)
-        return {"extraidos": feitos, "copias": copias}
+        return {"extraidos": feitos, "copias": copias,
+                "recusados_estaticos":[m["arquivo"] for m in mods if not X.elegivel_extracao(m)]}
     def extrair_todos(self):
         def fn(j):
             ps = [p for p in self.programas()["programas"] if not p.get("fora")]; tot = []

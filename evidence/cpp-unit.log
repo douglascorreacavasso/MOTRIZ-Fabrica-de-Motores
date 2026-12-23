@@ -1,0 +1,15 @@
+test_broken_exclusion_limits (test_cpp_estatico_n0.TestCpp.test_broken_exclusion_limits) ... ok
+test_conditional_overload_visibility (test_cpp_estatico_n0.TestCpp.test_conditional_overload_visibility) ... ok
+test_exact_signatures_fixture (test_cpp_estatico_n0.TestCpp.test_exact_signatures_fixture) ... ok
+test_link_rejected (test_cpp_estatico_n0.TestCpp.test_link_rejected) ... ok
+test_no_activation_and_dedupe (test_cpp_estatico_n0.TestCpp.test_no_activation_and_dedupe) ... ok
+test_no_attribution_without_license (test_cpp_estatico_n0.TestCpp.test_no_attribution_without_license) ... ok
+test_no_compiler_process (test_cpp_estatico_n0.TestCpp.test_no_compiler_process) ... ok
+test_no_include_io (test_cpp_estatico_n0.TestCpp.test_no_include_io) ... ok
+test_old_py_js_fields (test_cpp_estatico_n0.TestCpp.test_old_py_js_fields) ... ok
+test_service_review_projection_no_database (test_cpp_estatico_n0.TestCpp.test_service_review_projection_no_database) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.069s
+
+OK
