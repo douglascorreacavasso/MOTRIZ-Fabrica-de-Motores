@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "reserved_name_safe": true,
+    "path_separators_removed": true,
+    "length_bound": true,
+    "duplicate_url": true
+  },
+  "pass_fixture": true,
+  "names": [
+    "_CON",
+    "demo title"
+  ],
+  "declared_references": 2,
+  "unique_labels": 1,
+  "source_hashes": {
+    "baixador": "ef189a26a8734b830b724143e261f554d3bbaac8271fff89611991b00e505bcb",
+    "pesquisador": "b2cda92abc034821322339cc87ccae6976a36686864cd2df0e8fc16097307564"
+  },
+  "scope": "BAIXAR VIDEOS filename sanitizer AST and Pesquisador canonical URL pure synthetic labels only; no download, streaming, scraping, DRM, browsers, files from user, or rights verification; integration blocked/partial"
+}
