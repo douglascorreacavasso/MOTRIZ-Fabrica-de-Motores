@@ -1,0 +1,4 @@
+# L1-04 MNEMOS V0.6.0 — candidato advisory
+Fonte do consumidor real copiada localmente em seis módulos pinados (SHA no recibo), não redistribuída. ContinuousEngine nativo SQLite em E isolado, apenas eventos sintéticos, SGD-reference, River indisponível no ambiente e não substituído indevidamente. VIGÍLIA 0.1.0 N0 acionado pela API MOTRIZ real lendo somente erros do modelo ativo no fixture. O candidato é advisory e não retransfere/retraina automaticamente. Baseline drift duas janelas.
+
+4 regimes, 800 observações + treino e validação segregados; 24 chamadas VIGÍLIA. Estável/recuperação: sem alertas em ambos. Abrupto: primeiro alerta 125/125; gradual 175/175. Gate pré-fixado aprovado (sem falsos alarmes, sem retardo); não melhorou latência. Duplicatas, fallback e modelo preservado conferidos. Sem alteração de instalação, produção ou catálogo ativo. O código é candidato, não execução River/ADWIN ou homologação de UI.
