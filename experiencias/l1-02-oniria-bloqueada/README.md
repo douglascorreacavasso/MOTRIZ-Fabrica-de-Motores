@@ -1,0 +1,4 @@
+# L1-02 ONÍRIA — fonte pendente
+ONÍRIA 0.7.0 consta em três catálogos locais; os dois diretórios de versão verificados só possuem motor.json, sem código de execução. O STATUS do projeto registra pacote local ausente. Busca dirigida nos diretórios de projetos e Library sem resultado. DreamerV3 foi estudado apenas estaticamente no N0. Não se alegou integração ou aprendizagem ONÍRIA.
+
+Como prova de interface independente, testamos PROFETA 0.1.0 N0 via MOTRIZ real, com 3 cenários sintéticos de temperatura escalar, previsão de 8 passos contra persistência e mundo analítico independente, mudança brusca detectada e forma de entrada inválida rejeitada. MAE 4.37e-6 vs 0.802; 1.54e-6 vs 0.804; 4.72e-6 vs 0.902. Apenas fixture, sem hardware. Não constitui aprovação do consumidor original. Nenhum registro/ativação adicional. A dependência de fonte permanece aberta.
