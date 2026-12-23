@@ -1,0 +1,257 @@
+{
+  "checks": {
+    "eleven_expected": true,
+    "positive_preservation": true,
+    "overfit_detected": true,
+    "false_approvals_reduced": true,
+    "no_activation": true,
+    "input_unchanged": true
+  },
+  "direct_gate": true,
+  "native_proof": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "10 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "1 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 2500 ms \u00b7 256 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "2.75 ms por chamada \u00b7 pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 4.18,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "native_eleven_equal": true,
+  "registered_version": "0.1.0",
+  "registered_state": "candidata",
+  "proof_records": 1,
+  "active": null,
+  "baseline_false_approvals": 5,
+  "candidate_false_approvals": 0,
+  "cases": [
+    {
+      "name": "quadratic",
+      "expected": "review_candidate",
+      "baseline_state": "review_candidate",
+      "candidate_state": "review_candidate",
+      "input_unchanged": true,
+      "scores": {
+        "treino": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        },
+        "validacao": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        },
+        "teste": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        }
+      },
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "cubic",
+      "expected": "review_candidate",
+      "baseline_state": "review_candidate",
+      "candidate_state": "review_candidate",
+      "input_unchanged": true,
+      "scores": {
+        "treino": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        },
+        "validacao": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        },
+        "teste": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        }
+      },
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "train_only_overfit",
+      "expected": "review_failure",
+      "baseline_state": "review_candidate",
+      "candidate_state": "review_failure",
+      "input_unchanged": true,
+      "scores": {
+        "treino": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        },
+        "validacao": {
+          "acerto": 0.0,
+          "mae": 30.0,
+          "n": 3,
+          "invalidos": 0
+        },
+        "teste": {
+          "acerto": 0.0,
+          "mae": 222.0,
+          "n": 3,
+          "invalidos": 0
+        }
+      },
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "feature_leak",
+      "expected": "abstain_split",
+      "baseline_state": "review_candidate",
+      "candidate_state": "abstain_split",
+      "input_unchanged": true,
+      "scores": null,
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "group_leak",
+      "expected": "abstain_split",
+      "baseline_state": "review_candidate",
+      "candidate_state": "abstain_split",
+      "input_unchanged": true,
+      "scores": null,
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "cycle",
+      "expected": "abstain_graph",
+      "baseline_state": "review_candidate",
+      "candidate_state": "abstain_graph",
+      "input_unchanged": true,
+      "scores": null,
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "orphan",
+      "expected": "abstain_graph",
+      "baseline_state": "abstain_graph",
+      "candidate_state": "abstain_graph",
+      "input_unchanged": true,
+      "scores": null,
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "recipe_drift",
+      "expected": "review_failure",
+      "baseline_state": "review_failure",
+      "candidate_state": "review_failure",
+      "input_unchanged": true,
+      "scores": {
+        "treino": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        },
+        "validacao": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        },
+        "teste": {
+          "acerto": 1.0,
+          "mae": 0.0,
+          "n": 3,
+          "invalidos": 0
+        }
+      },
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "unknown_math",
+      "expected": "abstain_formula",
+      "baseline_state": "abstain_formula",
+      "candidate_state": "abstain_formula",
+      "input_unchanged": true,
+      "scores": null,
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "nonfinite_math",
+      "expected": "abstain_formula",
+      "baseline_state": "review_failure",
+      "candidate_state": "abstain_formula",
+      "input_unchanged": true,
+      "scores": null,
+      "candidate_matches": true,
+      "no_activation": true
+    },
+    {
+      "name": "duplicate_within_split",
+      "expected": "abstain_split",
+      "baseline_state": "review_candidate",
+      "candidate_state": "abstain_split",
+      "input_unchanged": true,
+      "scores": null,
+      "candidate_matches": true,
+      "no_activation": true
+    }
+  ],
+  "scope": "Actual MOTRIZ candidate registration, proof and contract execution; four source components and existing N0 DIAFRAGMA; math synthetic only; no generated code, production or full megazord certification"
+}
