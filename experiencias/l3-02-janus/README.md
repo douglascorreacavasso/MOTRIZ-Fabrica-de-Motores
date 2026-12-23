@@ -1,0 +1,3 @@
+# L3-02 – JANUS 0.1.1 candidato
+
+Evolução do JANUS 0.1.0 existente. Base original pinada como janus_base.py, p_caixa.py, p_txt.py (não republicada). Contrato existente com versão 0.1.1 e entrada opcional visual_evidence objeto de changed_pixels, edge_changed, contour_count. Três filhos L2 rodados no mesmo par sintético: heat, erro CIS e contorno. 6/6 diretas, 6/6 Fabrica wrapper, stress 300 e inativo. A/B: igualdade correta; deslocamento 5px, 240 pixels alterados; interior 64px alterados sem mudança caixa, baseline dizia igual, candidato pede revisão. Filhos CV2/SciPy não nativos; `visual_state=direto_parcial`, `homologado=false`, sem promoção.
