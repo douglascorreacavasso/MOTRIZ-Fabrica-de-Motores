@@ -104,7 +104,7 @@ def criar_laboratorio(fab,lab):
             from urllib.parse import urlparse
             p=urlparse(self.path).path
             handlers={"/api/laboratorio/freeze":lab.freeze,"/api/laboratorio/verify":lambda d:lab.verify() if not d else (_ for _ in ()).throw(ValueError("empty body")),"/api/laboratorio/invalidate":lab.invalidate}
-            if p not in handlers:return super().do_POST()
+            if p not in handlers:return self._env({"erro":"laboratório: alterações do MOTRIZ proibidas"},403)
             if not self._host_ok() or self.headers.get("Origin")!=("http://"+str(self.headers.get("Host"))):return self._env({"erro":"origin"},403)
             try:
                 n=int(self.headers.get("Content-Length",0))
