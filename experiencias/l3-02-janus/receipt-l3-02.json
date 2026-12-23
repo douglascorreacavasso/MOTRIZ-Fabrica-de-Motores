@@ -1,0 +1,113 @@
+{
+  "checks": {
+    "legacy_equal": true,
+    "identity": true,
+    "shift_detected": true,
+    "interior_change_baseline_missed": true,
+    "partial_never_approved": true,
+    "bad_visual_rejected": true
+  },
+  "direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "3 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "3 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 2000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "2.65 ms por chamada \u00b7 pico 0.3 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 1.59,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "same": {
+    "diferencas": [],
+    "total": 0,
+    "igual": true,
+    "visual_evidence": {
+      "changed_pixels": 0,
+      "edge_changed": 0,
+      "contour_count": 2
+    },
+    "visual_review": false,
+    "visual_state": "direto_parcial",
+    "homologado": false
+  },
+  "shifted": {
+    "diferencas": [
+      {
+        "peca": "shape",
+        "erro": "fora do lugar",
+        "px": 5
+      }
+    ],
+    "total": 1,
+    "igual": false,
+    "visual_evidence": {
+      "changed_pixels": 240,
+      "edge_changed": 232,
+      "contour_count": 2
+    },
+    "visual_review": true,
+    "visual_state": "direto_parcial",
+    "homologado": false
+  },
+  "interior_changed": {
+    "diferencas": [],
+    "total": 0,
+    "igual": true,
+    "visual_evidence": {
+      "changed_pixels": 64,
+      "edge_changed": 64,
+      "contour_count": 2
+    },
+    "visual_review": true,
+    "visual_state": "direto_parcial",
+    "homologado": false
+  },
+  "base_hashes": {
+    "janus_base.py": "3482a34611370be54365febef19c727c706569a046a5366ca956b46bc1c6271e",
+    "p_caixa.py": "26fae8f12a49134245f3beba9130ee667b2611573200b3ebcb817e3cea1e9861",
+    "p_txt.py": "874275a79ab425247b8d5f9a3ca54d11a3ba0b7ca9419ccb33508880a6f41327"
+  },
+  "scope": "three L2 child modules directly executed on same synthetic pairs; wrapper native only, CV2/SciPy children remain not native; no promotion"
+}
