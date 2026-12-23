@@ -1,0 +1,46 @@
+{
+  "scope": "actual synthetic Agora Book module only; no real financial activity or advice. Native CARRASCO counterexample from fictitious order capacity.",
+  "cases": [
+    {
+      "seed": 19,
+      "transactions": 23,
+      "independent_cash": 120000,
+      "independent_stock": 48,
+      "deterministic": true,
+      "pass": true
+    },
+    {
+      "seed": 41,
+      "transactions": 32,
+      "independent_cash": 120000,
+      "independent_stock": 48,
+      "deterministic": true,
+      "pass": true
+    },
+    {
+      "seed": 67,
+      "transactions": 47,
+      "independent_cash": 120000,
+      "independent_stock": 48,
+      "deterministic": true,
+      "pass": true
+    }
+  ],
+  "counterexample": {
+    "quebrou": true,
+    "menor_caso": {
+      "q": 5
+    },
+    "primeiro_caso": {
+      "q": 5
+    },
+    "motivo": "a regra deu falso",
+    "entradas_testadas": 2,
+    "passos_para_encolher": 3,
+    "conclusao": "a regra está errada: veja o menor caso"
+  },
+  "unbacked_order_rejected": true,
+  "fifo": true,
+  "invalid_order": true,
+  "gate": true
+}
