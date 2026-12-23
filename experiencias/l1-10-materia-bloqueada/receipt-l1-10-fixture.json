@@ -1,0 +1,123 @@
+{
+  "scope": "virtual G-code text parser CAMADA N0; not printing, not MATERIA; source original unavailable",
+  "cases": [
+    {
+      "case": "volume",
+      "actual": 9.62,
+      "expected": 9.62112750161874,
+      "pass": true
+    },
+    {
+      "case": "absolute_relative_equivalence",
+      "pass": true
+    },
+    {
+      "case": "stacked_layer_supported",
+      "pass": true
+    },
+    {
+      "case": "displaced_layer_warning",
+      "pass": true
+    },
+    {
+      "case": "first_layer_air_warning",
+      "pass": false
+    },
+    {
+      "case": "no_extrusion_invalid",
+      "pass": true
+    }
+  ],
+  "outputs": {
+    "relative": {
+      "tempo_min": 0.07,
+      "filamento_m": 0.004,
+      "gramas": 0.012,
+      "custo_material": 0.0,
+      "volume_mm3": 9.62,
+      "camadas": 2,
+      "tamanho_mm": [
+        10.0,
+        10.0,
+        0.4
+      ],
+      "vazao_pico_mm3_s": 2.36,
+      "recuos": 0,
+      "no_ar_mm": 0.0,
+      "camadas_no_ar": [],
+      "problemas": [],
+      "avisos": {},
+      "temperaturas": []
+    },
+    "absolute": {
+      "tempo_min": 0.07,
+      "filamento_m": 0.004,
+      "gramas": 0.012,
+      "custo_material": 0.0,
+      "volume_mm3": 9.62,
+      "camadas": 2,
+      "tamanho_mm": [
+        10.0,
+        10.0,
+        0.4
+      ],
+      "vazao_pico_mm3_s": 2.36,
+      "recuos": 0,
+      "no_ar_mm": 0.0,
+      "camadas_no_ar": [],
+      "problemas": [],
+      "avisos": {},
+      "temperaturas": []
+    },
+    "displaced": {
+      "tempo_min": 0.07,
+      "filamento_m": 0.004,
+      "gramas": 0.012,
+      "custo_material": 0.0,
+      "volume_mm3": 9.62,
+      "camadas": 2,
+      "tamanho_mm": [
+        35.0,
+        10.0,
+        0.4
+      ],
+      "vazao_pico_mm3_s": 2.38,
+      "recuos": 0,
+      "no_ar_mm": 40.0,
+      "camadas_no_ar": [
+        {
+          "altura_mm": 0.4,
+          "no_ar_mm": 40.0,
+          "no_ar_pct": 100.0
+        }
+      ],
+      "problemas": [
+        "h\u00e1 camada saindo no ar, sem nada embaixo"
+      ],
+      "avisos": {},
+      "temperaturas": []
+    },
+    "high_first_layer": {
+      "tempo_min": 0.04,
+      "filamento_m": 0.002,
+      "gramas": 0.006,
+      "custo_material": 0.0,
+      "volume_mm3": 4.81,
+      "camadas": 1,
+      "tamanho_mm": [
+        10.0,
+        10.0,
+        5.0
+      ],
+      "vazao_pico_mm3_s": 2.36,
+      "recuos": 0,
+      "no_ar_mm": 0.0,
+      "camadas_no_ar": [],
+      "problemas": [],
+      "avisos": {},
+      "temperaturas": []
+    }
+  },
+  "gate": false,
+  "notes": "first layer at 5mm should warn absent declared support/bed, unless homing/offset external information available; fixture assumes bed at z=0"
+}
