@@ -1,0 +1,961 @@
+{
+  "checks": {
+    "all_prereqs_ready": true,
+    "four_positive": true,
+    "external_rmse_small": true,
+    "abstain_step": true,
+    "external_gain": true,
+    "leak_preflight": true,
+    "no_activation": true,
+    "catalog_unchanged": true,
+    "registered_candidates_inactive": true
+  },
+  "gate": true,
+  "cases": [
+    {
+      "name": "sine",
+      "expected": true,
+      "state": "reviewed_hypothesis",
+      "baseline_review": "review_failure",
+      "candidate_review": "candidate_manifest",
+      "family": "seno",
+      "baseline_rmse": {
+        "validacao": 0.18840782957188534,
+        "teste": 0.10923942190906123
+      },
+      "candidate_rmse": {
+        "validacao": 6.879800455918813e-16,
+        "teste": 8.107922592650824e-16
+      },
+      "manifest": "2d512bcaf8068115f87f3f4e0afeb84c0041edd961bcb21ed43eb6eefa9bee88",
+      "same_train_proposals": true,
+      "seed": 7200
+    },
+    {
+      "name": "sqrt",
+      "expected": true,
+      "state": "reviewed_hypothesis",
+      "baseline_review": "review_failure",
+      "candidate_review": "candidate_manifest",
+      "family": "raiz",
+      "baseline_rmse": {
+        "validacao": 0.13882529313834088,
+        "teste": 0.10082960326948114
+      },
+      "candidate_rmse": {
+        "validacao": 1.8580901634491087e-15,
+        "teste": 1.6236945838580859e-15
+      },
+      "manifest": "a73e2b0d6ecf46f4ba9c5719d391024b0dacd02828d9c829e0bca699c11f19d6",
+      "same_train_proposals": true,
+      "seed": 7201
+    },
+    {
+      "name": "reciprocal",
+      "expected": true,
+      "state": "reviewed_hypothesis",
+      "baseline_review": "review_failure",
+      "candidate_review": "candidate_manifest",
+      "family": "rec\u00edproca",
+      "baseline_rmse": {
+        "validacao": 2.809719542201259,
+        "teste": 2.103893418968894
+      },
+      "candidate_rmse": {
+        "validacao": 9.374648538600173e-16,
+        "teste": 6.452466625510835e-16
+      },
+      "manifest": "f8c72f98324c4b41099131295c94f59287614145a31aa34089a4d7e744861f1b",
+      "same_train_proposals": true,
+      "seed": 7202
+    },
+    {
+      "name": "exponential",
+      "expected": true,
+      "state": "reviewed_hypothesis",
+      "baseline_review": "review_failure",
+      "candidate_review": "candidate_manifest",
+      "family": "exponencial",
+      "baseline_rmse": {
+        "validacao": 1.9532208562057356,
+        "teste": 1.2423470367487606
+      },
+      "candidate_rmse": {
+        "validacao": 5.239029406391377e-15,
+        "teste": 4.9639648353604615e-15
+      },
+      "manifest": "8f6ff56005adb7406af8e9d6e153b3daa7f67d4b4ccf6d720c38be555675715e",
+      "same_train_proposals": true,
+      "seed": 7203
+    },
+    {
+      "name": "step",
+      "expected": false,
+      "state": "refuted_or_abstained_hypothesis",
+      "baseline_review": "review_failure",
+      "candidate_review": "review_failure",
+      "family": "constante",
+      "baseline_rmse": {
+        "validacao": 1.8851062393463616,
+        "teste": 1.5220172403007262
+      },
+      "candidate_rmse": {
+        "validacao": 1.502592914640565,
+        "teste": 1.492773828288179
+      },
+      "manifest": null,
+      "same_train_proposals": true,
+      "seed": 7204
+    }
+  ],
+  "hypotheses": [
+    {
+      "state": "reviewed_hypothesis",
+      "discovery_called": true,
+      "frozen": {
+        "training_sha256": "4801c7e3aca22aeff3a19bcc6eadde6c6127f957cd4eed8ba5f859481f7b75f2",
+        "baseline_expression": "(2.085700712852502)+(2.3600023029053321)*x+(-0.75343420940295336)*x*x",
+        "candidate_expression": "(2.2499999999999996)*(1)+(1.6999999999999995)*(sin(x))",
+        "family": "seno",
+        "internal_state": "validada_empiricamente",
+        "seed": 7200
+      },
+      "frozen_sha256": "21b3852180e749190b5e787b9625d565e09058da81ef21579e31f37d1f1b6dae",
+      "baseline": {
+        "review_state": "review_failure",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": null,
+        "manifest": null,
+        "external_rmse": {
+          "validacao": 0.18840782957188534,
+          "teste": 0.10923942190906123
+        }
+      },
+      "candidate": {
+        "review_state": "candidate_manifest",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": "2d512bcaf8068115f87f3f4e0afeb84c0041edd961bcb21ed43eb6eefa9bee88",
+        "manifest": {
+          "schema": "motriz.proposal.review/1",
+          "preview_steps": [
+            "entrada",
+            "estatistica"
+          ],
+          "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+          "task_sha256": "5b937a4799c19f3a4000a805cf4aba7ce27806c7828d27f620505591c76679f2",
+          "prerequisites": [
+            {
+              "slug": "diafragma",
+              "version": "0.1.0",
+              "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+            },
+            {
+              "slug": "metron",
+              "version": "0.1.2",
+              "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+            },
+            {
+              "slug": "integrador-das-quatro-fabricas",
+              "version": "0.1.0",
+              "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+            }
+          ],
+          "evidence": {
+            "split": {
+              "contagens": {
+                "treino": 29,
+                "validacao": 10,
+                "teste": 9,
+                "descartado": 0
+              },
+              "grupos_cruzados": 0,
+              "hashes_cruzados": 0,
+              "componentes_cruzados": 0,
+              "fora_do_tempo": 0,
+              "em_embargo": 0,
+              "minimo_satisfeito": true,
+              "aprovado": true
+            },
+            "summary": {
+              "desvio": 1.008256,
+              "inclinacao": 0.118392,
+              "maximo": 3.587,
+              "media": 1.929517,
+              "mediana": 1.954,
+              "minimo": 0.25,
+              "n": 29.0
+            },
+            "review_scores": {
+              "treino": {
+                "acerto": 1.0,
+                "mae": 6.737905252897501e-16,
+                "n": 29,
+                "invalidos": 0
+              },
+              "validacao": {
+                "acerto": 1.0,
+                "mae": 6.217248937900876e-16,
+                "n": 10,
+                "invalidos": 0
+              },
+              "teste": {
+                "acerto": 1.0,
+                "mae": 7.894919286223335e-16,
+                "n": 9,
+                "invalidos": 0
+              }
+            }
+          },
+          "rollback": "discard_manifest_no_catalog_write",
+          "executable_created": false,
+          "activated": false,
+          "homologated": false
+        },
+        "external_rmse": {
+          "validacao": 6.879800455918813e-16,
+          "teste": 8.107922592650824e-16
+        }
+      },
+      "candidate_manifest": {
+        "schema": "motriz.proposal.review/1",
+        "preview_steps": [
+          "entrada",
+          "estatistica"
+        ],
+        "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+        "task_sha256": "5b937a4799c19f3a4000a805cf4aba7ce27806c7828d27f620505591c76679f2",
+        "prerequisites": [
+          {
+            "slug": "diafragma",
+            "version": "0.1.0",
+            "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+          },
+          {
+            "slug": "metron",
+            "version": "0.1.2",
+            "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+          },
+          {
+            "slug": "integrador-das-quatro-fabricas",
+            "version": "0.1.0",
+            "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+          }
+        ],
+        "evidence": {
+          "split": {
+            "contagens": {
+              "treino": 29,
+              "validacao": 10,
+              "teste": 9,
+              "descartado": 0
+            },
+            "grupos_cruzados": 0,
+            "hashes_cruzados": 0,
+            "componentes_cruzados": 0,
+            "fora_do_tempo": 0,
+            "em_embargo": 0,
+            "minimo_satisfeito": true,
+            "aprovado": true
+          },
+          "summary": {
+            "desvio": 1.008256,
+            "inclinacao": 0.118392,
+            "maximo": 3.587,
+            "media": 1.929517,
+            "mediana": 1.954,
+            "minimo": 0.25,
+            "n": 29.0
+          },
+          "review_scores": {
+            "treino": {
+              "acerto": 1.0,
+              "mae": 6.737905252897501e-16,
+              "n": 29,
+              "invalidos": 0
+            },
+            "validacao": {
+              "acerto": 1.0,
+              "mae": 6.217248937900876e-16,
+              "n": 10,
+              "invalidos": 0
+            },
+            "teste": {
+              "acerto": 1.0,
+              "mae": 7.894919286223335e-16,
+              "n": 9,
+              "invalidos": 0
+            }
+          }
+        },
+        "rollback": "discard_manifest_no_catalog_write",
+        "executable_created": false,
+        "activated": false,
+        "homologated": false
+      },
+      "activated": false,
+      "homologated": false,
+      "scope": "synthetic external references, not proof outside supplied domain or program generation"
+    },
+    {
+      "state": "reviewed_hypothesis",
+      "discovery_called": true,
+      "frozen": {
+        "training_sha256": "af1f3bc9c1988b78498822b39f0ae916b8a474e592ccf1a0a40bd1fbfe243240",
+        "baseline_expression": "(0.14469774196073915)+(1.8670968341208993)*x+(-0.2430563240933894)*x*x",
+        "candidate_expression": "(-0.8000000000000006)*(1)+(2.6000000000000019)*(sqrt(x))",
+        "family": "raiz",
+        "internal_state": "validada_empiricamente",
+        "seed": 7201
+      },
+      "frozen_sha256": "73a9181db76f5aade6aa66b568d563c0fc68d6b051241e2349744079285404f9",
+      "baseline": {
+        "review_state": "review_failure",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": null,
+        "manifest": null,
+        "external_rmse": {
+          "validacao": 0.13882529313834088,
+          "teste": 0.10082960326948114
+        }
+      },
+      "candidate": {
+        "review_state": "candidate_manifest",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": "a73e2b0d6ecf46f4ba9c5719d391024b0dacd02828d9c829e0bca699c11f19d6",
+        "manifest": {
+          "schema": "motriz.proposal.review/1",
+          "preview_steps": [
+            "entrada",
+            "estatistica"
+          ],
+          "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+          "task_sha256": "3c7d5751240c580b7e260236160694a3c630fe1d110c89912880b0029a3e8746",
+          "prerequisites": [
+            {
+              "slug": "diafragma",
+              "version": "0.1.0",
+              "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+            },
+            {
+              "slug": "metron",
+              "version": "0.1.2",
+              "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+            },
+            {
+              "slug": "integrador-das-quatro-fabricas",
+              "version": "0.1.0",
+              "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+            }
+          ],
+          "evidence": {
+            "split": {
+              "contagens": {
+                "treino": 29,
+                "validacao": 10,
+                "teste": 9,
+                "descartado": 0
+              },
+              "grupos_cruzados": 0,
+              "hashes_cruzados": 0,
+              "componentes_cruzados": 0,
+              "fora_do_tempo": 0,
+              "em_embargo": 0,
+              "minimo_satisfeito": true,
+              "aprovado": true
+            },
+            "summary": {
+              "desvio": 1.008256,
+              "inclinacao": 0.118392,
+              "maximo": 3.587,
+              "media": 1.929517,
+              "mediana": 1.954,
+              "minimo": 0.25,
+              "n": 29.0
+            },
+            "review_scores": {
+              "treino": {
+                "acerto": 1.0,
+                "mae": 1.6768196027097192e-15,
+                "n": 29,
+                "invalidos": 0
+              },
+              "validacao": {
+                "acerto": 1.0,
+                "mae": 1.7430501486614957e-15,
+                "n": 10,
+                "invalidos": 0
+              },
+              "teste": {
+                "acerto": 1.0,
+                "mae": 1.5419764230904952e-15,
+                "n": 9,
+                "invalidos": 0
+              }
+            }
+          },
+          "rollback": "discard_manifest_no_catalog_write",
+          "executable_created": false,
+          "activated": false,
+          "homologated": false
+        },
+        "external_rmse": {
+          "validacao": 1.8580901634491087e-15,
+          "teste": 1.6236945838580859e-15
+        }
+      },
+      "candidate_manifest": {
+        "schema": "motriz.proposal.review/1",
+        "preview_steps": [
+          "entrada",
+          "estatistica"
+        ],
+        "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+        "task_sha256": "3c7d5751240c580b7e260236160694a3c630fe1d110c89912880b0029a3e8746",
+        "prerequisites": [
+          {
+            "slug": "diafragma",
+            "version": "0.1.0",
+            "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+          },
+          {
+            "slug": "metron",
+            "version": "0.1.2",
+            "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+          },
+          {
+            "slug": "integrador-das-quatro-fabricas",
+            "version": "0.1.0",
+            "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+          }
+        ],
+        "evidence": {
+          "split": {
+            "contagens": {
+              "treino": 29,
+              "validacao": 10,
+              "teste": 9,
+              "descartado": 0
+            },
+            "grupos_cruzados": 0,
+            "hashes_cruzados": 0,
+            "componentes_cruzados": 0,
+            "fora_do_tempo": 0,
+            "em_embargo": 0,
+            "minimo_satisfeito": true,
+            "aprovado": true
+          },
+          "summary": {
+            "desvio": 1.008256,
+            "inclinacao": 0.118392,
+            "maximo": 3.587,
+            "media": 1.929517,
+            "mediana": 1.954,
+            "minimo": 0.25,
+            "n": 29.0
+          },
+          "review_scores": {
+            "treino": {
+              "acerto": 1.0,
+              "mae": 1.6768196027097192e-15,
+              "n": 29,
+              "invalidos": 0
+            },
+            "validacao": {
+              "acerto": 1.0,
+              "mae": 1.7430501486614957e-15,
+              "n": 10,
+              "invalidos": 0
+            },
+            "teste": {
+              "acerto": 1.0,
+              "mae": 1.5419764230904952e-15,
+              "n": 9,
+              "invalidos": 0
+            }
+          }
+        },
+        "rollback": "discard_manifest_no_catalog_write",
+        "executable_created": false,
+        "activated": false,
+        "homologated": false
+      },
+      "activated": false,
+      "homologated": false,
+      "scope": "synthetic external references, not proof outside supplied domain or program generation"
+    },
+    {
+      "state": "reviewed_hypothesis",
+      "discovery_called": true,
+      "frozen": {
+        "training_sha256": "6bfecf58d005460bbc195917eb245a64c8dda84b6bd714e447d4b4be9392e01f",
+        "baseline_expression": "(-12.345589512242867)+(12.498385756865829)*x+(-3.1305653628759256)*x*x",
+        "candidate_expression": "(1.1999999999999991)*(1)+(-3.4999999999999996)*(1/x)",
+        "family": "rec\u00edproca",
+        "internal_state": "validada_empiricamente",
+        "seed": 7202
+      },
+      "frozen_sha256": "fbeb70854b64e07e53ffd75f9e1980b3f0a0f0798e050c1337a60ae4e919ab51",
+      "baseline": {
+        "review_state": "review_failure",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": null,
+        "manifest": null,
+        "external_rmse": {
+          "validacao": 2.809719542201259,
+          "teste": 2.103893418968894
+        }
+      },
+      "candidate": {
+        "review_state": "candidate_manifest",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": "f8c72f98324c4b41099131295c94f59287614145a31aa34089a4d7e744861f1b",
+        "manifest": {
+          "schema": "motriz.proposal.review/1",
+          "preview_steps": [
+            "entrada",
+            "estatistica"
+          ],
+          "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+          "task_sha256": "bd979ebf5f1f36abd2dc213e47737fc45f2c31fde256057053327c5ddae2fc39",
+          "prerequisites": [
+            {
+              "slug": "diafragma",
+              "version": "0.1.0",
+              "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+            },
+            {
+              "slug": "metron",
+              "version": "0.1.2",
+              "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+            },
+            {
+              "slug": "integrador-das-quatro-fabricas",
+              "version": "0.1.0",
+              "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+            }
+          ],
+          "evidence": {
+            "split": {
+              "contagens": {
+                "treino": 29,
+                "validacao": 10,
+                "teste": 9,
+                "descartado": 0
+              },
+              "grupos_cruzados": 0,
+              "hashes_cruzados": 0,
+              "componentes_cruzados": 0,
+              "fora_do_tempo": 0,
+              "em_embargo": 0,
+              "minimo_satisfeito": true,
+              "aprovado": true
+            },
+            "summary": {
+              "desvio": 1.008256,
+              "inclinacao": 0.118392,
+              "maximo": 3.587,
+              "media": 1.929517,
+              "mediana": 1.954,
+              "minimo": 0.25,
+              "n": 29.0
+            },
+            "review_scores": {
+              "treino": {
+                "acerto": 1.0,
+                "mae": 6.316786174591407e-16,
+                "n": 29,
+                "invalidos": 0
+              },
+              "validacao": {
+                "acerto": 1.0,
+                "mae": 8.770761894538737e-16,
+                "n": 10,
+                "invalidos": 0
+              },
+              "teste": {
+                "acerto": 1.0,
+                "mae": 5.921189464667501e-16,
+                "n": 9,
+                "invalidos": 0
+              }
+            }
+          },
+          "rollback": "discard_manifest_no_catalog_write",
+          "executable_created": false,
+          "activated": false,
+          "homologated": false
+        },
+        "external_rmse": {
+          "validacao": 9.374648538600173e-16,
+          "teste": 6.452466625510835e-16
+        }
+      },
+      "candidate_manifest": {
+        "schema": "motriz.proposal.review/1",
+        "preview_steps": [
+          "entrada",
+          "estatistica"
+        ],
+        "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+        "task_sha256": "bd979ebf5f1f36abd2dc213e47737fc45f2c31fde256057053327c5ddae2fc39",
+        "prerequisites": [
+          {
+            "slug": "diafragma",
+            "version": "0.1.0",
+            "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+          },
+          {
+            "slug": "metron",
+            "version": "0.1.2",
+            "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+          },
+          {
+            "slug": "integrador-das-quatro-fabricas",
+            "version": "0.1.0",
+            "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+          }
+        ],
+        "evidence": {
+          "split": {
+            "contagens": {
+              "treino": 29,
+              "validacao": 10,
+              "teste": 9,
+              "descartado": 0
+            },
+            "grupos_cruzados": 0,
+            "hashes_cruzados": 0,
+            "componentes_cruzados": 0,
+            "fora_do_tempo": 0,
+            "em_embargo": 0,
+            "minimo_satisfeito": true,
+            "aprovado": true
+          },
+          "summary": {
+            "desvio": 1.008256,
+            "inclinacao": 0.118392,
+            "maximo": 3.587,
+            "media": 1.929517,
+            "mediana": 1.954,
+            "minimo": 0.25,
+            "n": 29.0
+          },
+          "review_scores": {
+            "treino": {
+              "acerto": 1.0,
+              "mae": 6.316786174591407e-16,
+              "n": 29,
+              "invalidos": 0
+            },
+            "validacao": {
+              "acerto": 1.0,
+              "mae": 8.770761894538737e-16,
+              "n": 10,
+              "invalidos": 0
+            },
+            "teste": {
+              "acerto": 1.0,
+              "mae": 5.921189464667501e-16,
+              "n": 9,
+              "invalidos": 0
+            }
+          }
+        },
+        "rollback": "discard_manifest_no_catalog_write",
+        "executable_created": false,
+        "activated": false,
+        "homologated": false
+      },
+      "activated": false,
+      "homologated": false,
+      "scope": "synthetic external references, not proof outside supplied domain or program generation"
+    },
+    {
+      "state": "reviewed_hypothesis",
+      "discovery_called": true,
+      "frozen": {
+        "training_sha256": "26488f351ed16d6acb40b684724aa752d32f35586ccf3357a9c5bd6839dee9fc",
+        "baseline_expression": "(1.4652352725397717)+(-1.2525542373430434)*x+(1.5115440759907859)*x*x",
+        "candidate_expression": "(0.17000000000000393)*(1)+(0.63000000000000012)*(exp(x))",
+        "family": "exponencial",
+        "internal_state": "validada_empiricamente",
+        "seed": 7203
+      },
+      "frozen_sha256": "431329f582fd82ff973d511cca1bb3f0bc94953498208d75875bd0ccb860562d",
+      "baseline": {
+        "review_state": "review_failure",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": null,
+        "manifest": null,
+        "external_rmse": {
+          "validacao": 1.9532208562057356,
+          "teste": 1.2423470367487606
+        }
+      },
+      "candidate": {
+        "review_state": "candidate_manifest",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": "8f6ff56005adb7406af8e9d6e153b3daa7f67d4b4ccf6d720c38be555675715e",
+        "manifest": {
+          "schema": "motriz.proposal.review/1",
+          "preview_steps": [
+            "entrada",
+            "estatistica"
+          ],
+          "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+          "task_sha256": "020f42db41edb652868f1958a2186cb4f22aeae755f7617db79bd9043d05d1f4",
+          "prerequisites": [
+            {
+              "slug": "diafragma",
+              "version": "0.1.0",
+              "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+            },
+            {
+              "slug": "metron",
+              "version": "0.1.2",
+              "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+            },
+            {
+              "slug": "integrador-das-quatro-fabricas",
+              "version": "0.1.0",
+              "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+            }
+          ],
+          "evidence": {
+            "split": {
+              "contagens": {
+                "treino": 29,
+                "validacao": 10,
+                "teste": 9,
+                "descartado": 0
+              },
+              "grupos_cruzados": 0,
+              "hashes_cruzados": 0,
+              "componentes_cruzados": 0,
+              "fora_do_tempo": 0,
+              "em_embargo": 0,
+              "minimo_satisfeito": true,
+              "aprovado": true
+            },
+            "summary": {
+              "desvio": 1.008256,
+              "inclinacao": 0.118392,
+              "maximo": 3.587,
+              "media": 1.929517,
+              "mediana": 1.954,
+              "minimo": 0.25,
+              "n": 29.0
+            },
+            "review_scores": {
+              "treino": {
+                "acerto": 1.0,
+                "mae": 4.831384334748095e-15,
+                "n": 29,
+                "invalidos": 0
+              },
+              "validacao": {
+                "acerto": 1.0,
+                "mae": 5.1292303737682235e-15,
+                "n": 10,
+                "invalidos": 0
+              },
+              "teste": {
+                "acerto": 1.0,
+                "mae": 4.884981308350689e-15,
+                "n": 9,
+                "invalidos": 0
+              }
+            }
+          },
+          "rollback": "discard_manifest_no_catalog_write",
+          "executable_created": false,
+          "activated": false,
+          "homologated": false
+        },
+        "external_rmse": {
+          "validacao": 5.239029406391377e-15,
+          "teste": 4.9639648353604615e-15
+        }
+      },
+      "candidate_manifest": {
+        "schema": "motriz.proposal.review/1",
+        "preview_steps": [
+          "entrada",
+          "estatistica"
+        ],
+        "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+        "task_sha256": "020f42db41edb652868f1958a2186cb4f22aeae755f7617db79bd9043d05d1f4",
+        "prerequisites": [
+          {
+            "slug": "diafragma",
+            "version": "0.1.0",
+            "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+          },
+          {
+            "slug": "metron",
+            "version": "0.1.2",
+            "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+          },
+          {
+            "slug": "integrador-das-quatro-fabricas",
+            "version": "0.1.0",
+            "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+          }
+        ],
+        "evidence": {
+          "split": {
+            "contagens": {
+              "treino": 29,
+              "validacao": 10,
+              "teste": 9,
+              "descartado": 0
+            },
+            "grupos_cruzados": 0,
+            "hashes_cruzados": 0,
+            "componentes_cruzados": 0,
+            "fora_do_tempo": 0,
+            "em_embargo": 0,
+            "minimo_satisfeito": true,
+            "aprovado": true
+          },
+          "summary": {
+            "desvio": 1.008256,
+            "inclinacao": 0.118392,
+            "maximo": 3.587,
+            "media": 1.929517,
+            "mediana": 1.954,
+            "minimo": 0.25,
+            "n": 29.0
+          },
+          "review_scores": {
+            "treino": {
+              "acerto": 1.0,
+              "mae": 4.831384334748095e-15,
+              "n": 29,
+              "invalidos": 0
+            },
+            "validacao": {
+              "acerto": 1.0,
+              "mae": 5.1292303737682235e-15,
+              "n": 10,
+              "invalidos": 0
+            },
+            "teste": {
+              "acerto": 1.0,
+              "mae": 4.884981308350689e-15,
+              "n": 9,
+              "invalidos": 0
+            }
+          }
+        },
+        "rollback": "discard_manifest_no_catalog_write",
+        "executable_created": false,
+        "activated": false,
+        "homologated": false
+      },
+      "activated": false,
+      "homologated": false,
+      "scope": "synthetic external references, not proof outside supplied domain or program generation"
+    },
+    {
+      "state": "refuted_or_abstained_hypothesis",
+      "discovery_called": true,
+      "frozen": {
+        "training_sha256": "5d630716c0349692da8fc8c5d41fc65829e7a07cb795e91063f619d02026c6cd",
+        "baseline_expression": "(2.0479366660645248)+(0.64286055567377165)*x+(-0.80572956860756961)*x*x",
+        "candidate_expression": "(0.41176470588235303)*(1)",
+        "family": "constante",
+        "internal_state": "candidata",
+        "seed": 7204
+      },
+      "frozen_sha256": "5454423e5f4127a0064fff4e6c22427c14168958c5151db689fdb3bf9d3667aa",
+      "baseline": {
+        "review_state": "review_failure",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": null,
+        "manifest": null,
+        "external_rmse": {
+          "validacao": 1.8851062393463616,
+          "teste": 1.5220172403007262
+        }
+      },
+      "candidate": {
+        "review_state": "review_failure",
+        "completed": [
+          "diafragma",
+          "metron",
+          "integrador-das-quatro-fabricas"
+        ],
+        "manifest_sha256": null,
+        "manifest": null,
+        "external_rmse": {
+          "validacao": 1.502592914640565,
+          "teste": 1.492773828288179
+        }
+      },
+      "candidate_manifest": null,
+      "activated": false,
+      "homologated": false,
+      "scope": "synthetic external references, not proof outside supplied domain or program generation"
+    }
+  ],
+  "leak": {
+    "state": "abstain_preflight",
+    "reason": "DIAFRAGMA split failed",
+    "discovery_called": false,
+    "candidate_manifest": null,
+    "activated": false,
+    "homologated": false
+  },
+  "proofs": {
+    "diafragma": {
+      "approved": true,
+      "tests": 6
+    },
+    "metron": {
+      "approved": true,
+      "tests": 6
+    },
+    "integrador-das-quatro-fabricas": {
+      "approved": true,
+      "tests": 6
+    }
+  },
+  "scope": "actual HEUREKA fallback and Fabrica formula discovery, training-only frozen proposals, external synthetic holdout, L5-31 real review and L5-01 native component. No program generation or full L6/L7 approval."
+}
