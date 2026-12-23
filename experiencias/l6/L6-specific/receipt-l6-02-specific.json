@@ -1,0 +1,11 @@
+{
+  "id": "L6-02",
+  "checks": {
+    "nonoverlap": true,
+    "last_end": true
+  },
+  "pass_fixture": true,
+  "scope": "pure chronological index split of fictitious count only, no financial records, strategies, instruments, prices, trades or advice",
+  "whole_system_tested": false,
+  "activated": false
+}
