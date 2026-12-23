@@ -1,0 +1,99 @@
+{
+  "checks": {
+    "mask_same": true,
+    "composite_same": true,
+    "sample_count_same": true,
+    "source_unchanged": true,
+    "dilation_exact": true,
+    "blank_abstains": true,
+    "invalid_rejected": true
+  },
+  "gate_direct": true,
+  "cases": [
+    {
+      "i": 0,
+      "mask_same": true,
+      "composite_same": true,
+      "sample_count_same": true,
+      "source_unchanged": true,
+      "dilation_exact": true
+    },
+    {
+      "i": 1,
+      "mask_same": true,
+      "composite_same": true,
+      "sample_count_same": true,
+      "source_unchanged": true,
+      "dilation_exact": true
+    },
+    {
+      "i": 2,
+      "mask_same": true,
+      "composite_same": true,
+      "sample_count_same": true,
+      "source_unchanged": true,
+      "dilation_exact": true
+    },
+    {
+      "i": 3,
+      "mask_same": true,
+      "composite_same": true,
+      "sample_count_same": true,
+      "source_unchanged": true,
+      "dilation_exact": true
+    }
+  ],
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "1 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "1 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 10000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "0.42 ms por chamada \u00b7 pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 3.07,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "base_sha": "a0a48ba3e2a786c9a4e59db2ee05ed728936638636275cf80f0bd5643cca7866",
+  "scope": "actual OTA background polynomial preserved except independent exact binary dilation, reuse CPU Otsu, A/B four synthetic images, same masks/composites/sample count, no guard change, no hidden content inference or production activation"
+}
