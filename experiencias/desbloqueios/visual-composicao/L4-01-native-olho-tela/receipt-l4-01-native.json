@@ -1,0 +1,104 @@
+{
+  "checks": {
+    "four_children": true,
+    "known_area_and_bbox": true,
+    "foreground_preserved": true,
+    "deterministic": true,
+    "input_unchanged": true,
+    "no_capture_or_homologation": true,
+    "blank_abstain": true,
+    "budget_5s": true
+  },
+  "gate_direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "1 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "2 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 5000 ms \u00b7 256 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "71.11 ms por chamada \u00b7 pico 17.6 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 19.77,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "direct_result": {
+    "estado": "fixture_candidate",
+    "screen_capture": false,
+    "homologado": false,
+    "shape": [
+      64,
+      64
+    ],
+    "edge_peak": 387.4945068359375,
+    "area": 576,
+    "bbox": [
+      19,
+      15,
+      43,
+      39
+    ],
+    "layer_mask_area": 576,
+    "foreground_preserved": true,
+    "sample_count": 2940,
+    "delta_e_mean": 0.06634658022714902,
+    "children": [
+      "heat",
+      "contour",
+      "layers",
+      "measure"
+    ],
+    "scope": "provided_RGB_not_screen_capture"
+  },
+  "children_hashes": {
+    "background_pure.py": "1338d87aedd604f779cf55db62522ba662981ba77d20f9158dceac8909a08c71",
+    "cis_math.py": "b3bcae96c43e74c6090f5e87719735594d9ee8e596fd739d81dd4f786497948d",
+    "contour_cpu.py": "b9afb925be6a88b1539d6beb9eb81a204ecbb91e5fd39f7212ee36ed1692661e",
+    "dilation_cpu.py": "ceed1d4410c9eb97616d62d42e52a9b69b3597b51170ffed6a0d390efa816fb5",
+    "heat_cpu.py": "da5c9371e5f3441914b0889d44f52feb55860d76567bd05d5cf199f691817014",
+    "image_cpu.py": "6188d44591d03ae401d77060180356c0b25f522c83d65737be2fb6fc3a35b8b3",
+    "layers_cpu.py": "3dce7fb97725ef1fb8cf4f83f4e37432f2c362da3dd1be350ef6b31e55c673b2",
+    "numpy_fallback.py": "a81b6f14d9d990d7777db470992c015f2006f2efce8d42ab0d529f93a1a041cd",
+    "seg_cpu.py": "b9afb925be6a88b1539d6beb9eb81a204ecbb91e5fd39f7212ee36ed1692661e"
+  },
+  "scope": "actual composition four new guarded CPU implementations in same native candidate and same image array; not screen capture or production integration, no promotion"
+}
