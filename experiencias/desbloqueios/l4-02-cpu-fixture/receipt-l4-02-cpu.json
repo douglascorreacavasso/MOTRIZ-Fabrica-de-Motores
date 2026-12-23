@@ -1,0 +1,129 @@
+{
+  "checks": {
+    "id_continuity": true,
+    "area_analytic": true,
+    "bounds": true,
+    "edges": true,
+    "no_metric": true,
+    "no_sensor": true,
+    "reject_input_matrix": true,
+    "reject_outside": true
+  },
+  "direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "1 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "2 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 4000 ms \u00b7 256 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "62.31 ms por chamada \u00b7 pico 17.6 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 14.61,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "native_positive": true,
+  "active": null,
+  "result": {
+    "ids": [
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [],
+      [
+        1
+      ]
+    ],
+    "areas": [
+      49,
+      49,
+      49,
+      0,
+      49
+    ],
+    "boxes": [
+      [
+        8,
+        12,
+        17,
+        21
+      ],
+      [
+        11,
+        12,
+        20,
+        21
+      ],
+      [
+        14,
+        12,
+        23,
+        21
+      ],
+      null,
+      [
+        17,
+        12,
+        26,
+        21
+      ]
+    ],
+    "edge_peaks": [
+      1028.59130859375,
+      1028.59130859375,
+      1028.59130859375,
+      0.0,
+      1028.59130859375
+    ],
+    "no_metric": true,
+    "camera_used": false,
+    "sonar_state": "unsupported",
+    "homologado": false,
+    "scope": "internally_generated_single_circle_geometric_fixture"
+  },
+  "scope": "only circles generated internally; no input camera, no sonar, no VOTRA GrabCut, no people, no actual monitoring"
+}
