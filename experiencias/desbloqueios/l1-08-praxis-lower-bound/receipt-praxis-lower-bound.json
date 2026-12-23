@@ -1,0 +1,80 @@
+{
+  "checks": {
+    "all_equivalent": true,
+    "any_certified_early_exit": true,
+    "aggregate_time_improved": false,
+    "unreachable_abstain": true
+  },
+  "gate": false,
+  "cases": [
+    {
+      "scene": "holdout-a",
+      "seed": 911,
+      "baseline_ok": true,
+      "candidate_ok": true,
+      "baseline_length": 1.7614822900410105,
+      "candidate_length": 1.7614822900410105,
+      "baseline_ms": 7.325799961108714,
+      "candidate_ms": 1.3327000197023153,
+      "mode": "lower_bound_proven",
+      "lower_bound": 1.7614822900410108,
+      "equivalent": true
+    },
+    {
+      "scene": "holdout-b",
+      "seed": 948,
+      "baseline_ok": true,
+      "candidate_ok": true,
+      "baseline_length": 2.031995313523752,
+      "candidate_length": 2.031995313523752,
+      "baseline_ms": 6.431600020732731,
+      "candidate_ms": 1.2262999662198126,
+      "mode": "lower_bound_proven",
+      "lower_bound": 2.0319953135237516,
+      "equivalent": true
+    },
+    {
+      "scene": "holdout-c",
+      "seed": 985,
+      "baseline_ok": false,
+      "candidate_ok": false,
+      "baseline_length": null,
+      "candidate_length": null,
+      "baseline_ms": 576.5779000357725,
+      "candidate_ms": 585.6242000008933,
+      "mode": "abstain",
+      "lower_bound": null,
+      "equivalent": true
+    },
+    {
+      "scene": "holdout-d",
+      "seed": 1022,
+      "baseline_ok": true,
+      "candidate_ok": true,
+      "baseline_length": 1.3658604463489816,
+      "candidate_length": 1.3658604463489816,
+      "baseline_ms": 5.965400021523237,
+      "candidate_ms": 0.887800008058548,
+      "mode": "lower_bound_proven",
+      "lower_bound": 1.3658604463489818,
+      "equivalent": true
+    },
+    {
+      "scene": "holdout-unreachable",
+      "seed": 1059,
+      "baseline_ok": false,
+      "candidate_ok": false,
+      "baseline_length": null,
+      "candidate_length": null,
+      "baseline_ms": 0.012000033166259527,
+      "candidate_ms": 0.007700000423938036,
+      "mode": "abstain",
+      "lower_bound": null,
+      "equivalent": true
+    }
+  ],
+  "baseline_ms_total": 596.3127000723034,
+  "candidate_ms_total": 589.0786999952979,
+  "speedup": 1.0122801929132104,
+  "scope": "generic virtual toy pick/place only, GARRA pure forward math in-process and PRAXIS original verifier/lower-bound; no hardware control; new hypothesis/holdout, preserve prior rejected candidate; same route search on fallback, no production promotion"
+}
