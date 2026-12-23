@@ -46,7 +46,7 @@ def manifest_chain(raw,pins):
     l_receipts=[h["candidate"]["manifest_sha256"] for h in accepted]
     return {
       "l501":{"shape_contract":valid_contract(json.loads(raw["l501-contract"])),"registered_version":l501["registered_version"],"state":l501["registered_state"],"active":l501["active"],"native_proof":bool(l501["native_proof"]["aprovado"]),"native_cases":len(l501["native_proof"]["provas"]),"direct_checks":sum(v is True for v in l501["checks"].values()),"review_only":True},
-      "l531":{"review_gate":p["gate"],"cases":len(p["cases"]),"manifest_count":len(p["manifests"]),"manifest_hashes_match":p_manifest_sha==p_receipts,"catalog_unchanged":p["checks"]["catalog_unchanged"],"active":False},
+      "l531":{"review_gate":p["gate"],"cases":len(p["cases"]),"manifest_count":len(p["manifests"]),"manifest_hashes_match":p_manifest_sha==p_receipts,"manifest_hash_pairs":[{"computed_from_published":x,"declared_in_case":y,"matches":x==y} for x,y in zip(p_manifest_sha,p_receipts)],"catalog_unchanged":p["checks"]["catalog_unchanged"],"active":False},
       "l607":{"review_gate":lab["gate"],"checks":sum(v is True for v in lab["checks"].values()),"accepted":len(accepted),"manifest_hashes_match":l_manifest_sha==l_receipts,"frozen_hashes_match":all(old_digest(x["frozen"])==x["frozen_sha256"] for x in accepted),"active":False},
       "l603":{"review_gate":rip["gate"],"checks":sum(v is True for v in rip["checks"].values()),"fixture_files":len(rip["manifest"]["files"]),"fixture_bytes":rip["manifest"]["bytes"],"source_only":True,"full_gate":False},
       "l702":{"historical_state":laudo["gate"]["state"],"historical_blockers":laudo["gate"]["blocked_or_rejected"],"limited":laudo["gate"]["limited"],"homologated":laudo["whole_system_homologated"],"accepted_manifest_hashes_match":l_manifest_sha==laudo["accepted_hypothesis_manifest_sha256"]},
@@ -136,6 +136,6 @@ def main():
     report={"scope":"Static Git provenance + PACTO overlay, no execution. Exact published Git blobs vs declared local raw hashes; normalized comparisons diagnostic only. No authority/licensing or formal edge semantics invented.","sources":meta,"observations":obs,"overlay_receipt":baseline,"adversarial_checks":tests,"cross_receipt_checks":expected_checks}
     report["passed"]=all(tests.values()) and all(expected_checks.values())
     q.out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf8")
-    print(json.dumps({"passed":report["passed"],"verified_git_blobs":len(meta),"checks":tests,"cross_receipt_checks":expected_checks,"raw_pin_checks":obs["declared_raw_checks"],"states":baseline["nodes"],"target":baseline["targets"],"receipt_sha256":baseline["receipt_sha256"]},ensure_ascii=False))
+    print(json.dumps({"passed":report["passed"],"verified_git_blobs":len(meta),"l531_manifest_hash_pairs":obs["l531"]["manifest_hash_pairs"],"checks":tests,"cross_receipt_checks":expected_checks,"raw_pin_checks":obs["declared_raw_checks"],"states":baseline["nodes"],"target":baseline["targets"],"receipt_sha256":baseline["receipt_sha256"]},ensure_ascii=False))
     if not report["passed"]:raise SystemExit(1)
 if __name__=="__main__":main()
