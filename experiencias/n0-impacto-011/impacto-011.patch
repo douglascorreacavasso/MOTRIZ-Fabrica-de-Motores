@@ -1,0 +1,50 @@
+--- motor.py 0.1.0
++++ motor.py 0.1.1
+@@ -48,11 +48,25 @@
+         A, B, n, t, an, bn, at, bt, kn, kt, ln, lt, ali, bias, mu, _k = c; d = B.v - A.v; vt = d @ t + bt * B.w - at * A.w; q = min(max(lt - vt / kt, -mu * ln), mu * ln); J = q - lt; c[11] = q; A.v -= t * J * A.im; A.w -= at * J * A.iI; B.v += t * J * B.im; B.w += bt * J * B.iI; d = B.v - A.v; vn = d @ n + bn * B.w - an * A.w; q = max(ln - (vn - ali + (bias if not ali and (com or bias > 0) else 0)) / kn, 0.); J = q - ln; c[10] = q; A.v -= n * J * A.im; A.w -= an * J * A.iI; B.v += n * J * B.im; B.w += bn * J * B.iI
+ def simular(C, T, dt, g, voltas=12, sub=4, gravar=None, medir=None):
+     """Contato com atrito por impulsos em sequência, guardando a força do passo anterior e com passos pequenos."""
+-    h = dt / sub; mem = {}; out = []; bat = []; k2 = 0; pares = [(i, j) for i in range(len(C)) for j in range(i + 1, len(C)) if C[i].im + C[j].im > 0]; vm = 2 * h * np.linalg.norm(g)
+-    for k in range(int(round(T / dt)) + 1):
+-        if gravar is None or k % gravar == 0: out.append((k * dt, [(c.p.copy(), c.a) for c in C]))
+-        if medir: medir(k * dt, C, mem, h)
+-        for _ in range(sub):
++    h = dt / sub; mem = {}; out = []; bat = []; k2 = 0; pares = [(i, j) for i in range(len(C)) for j in range(i + 1, len(C)) if C[i].im + C[j].im > 0]
++    # Integrate only intervals inside [0,T]. Include remainder and an exact final frame.
++    ratio = T / dt
++    full = int(round(ratio)) if abs(ratio - round(ratio)) < 1e-10 else int(math.floor(ratio))
++    intervals = [dt] * full
++    rest = T - full * dt
++    if rest > max(1e-12, dt * 1e-10): intervals.append(rest)
++    elapsed = 0.
++    for k in range(len(intervals) + 1):
++        stamp = T if k == len(intervals) else elapsed
++        if gravar is None or k % gravar == 0 or k == len(intervals): out.append((stamp, [(c.p.copy(), c.a) for c in C]))
++        if medir: medir(stamp, C, mem, h)
++        if k == len(intervals): break
++        next_h = intervals[k] / sub
++        # Prior impulse estimates are proportional to the duration of the next substep.
++        if abs(next_h - h) > 1e-14:
++            mem = {key: [v[0] * next_h / h, v[1] * next_h / h] for key, v in mem.items()}
++        h = next_h; vm = 2 * h * np.linalg.norm(g)
++        for sub_index in range(sub):
+             for c in C:
+                 if c.im: c.v += g * h
+             K = []; R = np.array([c.R for c in C]); P = np.array([c.p for c in C])
+@@ -63,7 +77,7 @@
+                 mg = .002 * min(A.R, B.R) + h * np.linalg.norm(A.v - B.v) * 1.5
+                 for n, p, f, idd in toque(A, B, mg):
+                     ra, rb = p - A.p, p - B.p; t = np.array([-n[1], n[0]]); x = lambda r, u: r[0] * u[1] - r[1] * u[0]; an, bn, at, bt = x(ra, n), x(rb, n), x(ra, t), x(rb, t); kn = A.im + B.im + an * an * A.iI + bn * bn * B.iI; kt = A.im + B.im + at * at * A.iI + bt * bt * B.iI; vr = (B.v - A.v) @ n + bn * B.w - an * A.w; key = (i, j, idd); l = mem.get(key, [0., 0.]); novo = key not in mem; e = max(A.q, B.q); ali = -e * vr if vr < -max(vm, .05) and f < -vr * h * 1.5 + 1e-6 else 0.
+-                    if novo and vr < -.2: bat.append((k * dt, A.nome, B.nome, -vr / kn, p.copy()))
++                    if novo and vr < -.2: bat.append((stamp + sub_index * h, A.nome, B.nome, -vr / kn, p.copy()))
+                     bias = f / h if f > 0 else max(.15 / h * min(f + .002 * min(A.R, B.R), 0), -2.); c = [A, B, n, t, an, bn, at, bt, kn, kt, l[0], l[1], ali, bias, math.sqrt(A.mu * B.mu), key]; K.append(c)
+             for A, B, n, t, an, bn, at, bt, _a, _b, ln, lt, *_c in K: J = n * ln + t * lt; A.v -= J * A.im; A.w -= (an * ln + at * lt) * A.iI; B.v += J * B.im; B.w += (bn * ln + bt * lt) * B.iI  # recomeça da força do passo anterior
+             for it in range(voltas): acertar(K, True)
+@@ -71,6 +85,7 @@
+                 if c.im: c.p += c.v * h; c.a += c.w * h; c.at()
+             acertar(K, False); acertar(K, False)  # tira a velocidade que só servia para desgrudar
+             mem = {c[15]: [c[10], c[11]] for c in K}
++        elapsed += intervals[k]
+     return out, bat, mem, h
+ def calcular(e, p):
+     C = [Corpo(d, i) for i, d in enumerate(lista(e, "corpos", 1, 60))]; T = num(e, "segundos", .01, 60, 2); dt = num(p, "passo_s", .001, .05, 1 / 60); g = np.array(vetor(p.get("gravidade", [0, -9.80665]), "gravidade", 2))
