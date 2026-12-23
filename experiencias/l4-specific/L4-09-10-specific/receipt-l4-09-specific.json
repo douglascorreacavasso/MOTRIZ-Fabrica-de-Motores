@@ -1,0 +1,13 @@
+{
+  "id": "L4-09",
+  "checks": {
+    "valid_features": true,
+    "invalid_features": true,
+    "nonmutating": true,
+    "prior_no_retrain": true,
+    "receipt_preserved": true
+  },
+  "pass_fixture": true,
+  "latency_ms": 0.35180000122636557,
+  "scope": "actual MNEMOS feature validation pure AST, CERBERUS strict JSON and PROTEU prior synthetic receipt; no memory DB or retrain, no production integration"
+}
