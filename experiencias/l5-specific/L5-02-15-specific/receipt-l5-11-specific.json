@@ -1,0 +1,10 @@
+{
+  "id": "L5-11",
+  "checks": {
+    "schema": true,
+    "roundtrip": true
+  },
+  "pass_fixture": true,
+  "scope": "Studio Games pure template schema, no gameplay/install, MIMESIS/MATERIA blocked",
+  "consumer_modified": false
+}
