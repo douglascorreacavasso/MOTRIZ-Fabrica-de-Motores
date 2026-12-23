@@ -1,0 +1,2 @@
+# L2-11 Ritmo da fala — somente pulsos sintéticos, candidato parcial
+Extratos puros HEM L2-10 e ORFEU `describe/compare`, fonte verificada/manifesto, sem leitura PCM externo, treino, pessoas, voz, fala ou persuasão. Três pulsos artificiais duração conhecida, corte inicial até 0,02s de erro, fins exatos; correlação idêntica 1, deslocamento 0,18s reduz a -0,1185, silêncio abstém e origem não declarada rejeitada. 5/5 diretos, 6/6 Fábrica nativa +300 stress exemplo curto. Candidato ativo NULL, não é reconhecimento de fala nem ritmo vocal real.
