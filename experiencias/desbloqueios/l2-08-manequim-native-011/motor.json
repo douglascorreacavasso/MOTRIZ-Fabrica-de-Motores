@@ -1,0 +1,46 @@
+{
+  "nome": "Manequim de movimento",
+  "versao": "0.1.1",
+  "categoria": "animacao",
+  "origem": "proprio",
+  "descricao": "Marcadores geometria virtual de eixo unico e ligacao planar; nao pose humana, sem camera, sem motor fisico.",
+  "entradas": [
+    {
+      "nome": "quadros",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 10000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "quadros": []
+      },
+      "esperado": {
+        "erro": "quadros sint�ticos esperados"
+      }
+    }
+  ],
+  "serve_pra": [
+    "OTA",
+    "�NIMA"
+  ],
+  "licenca": "pr�pria do autor",
+  "nota_versao": "Substitui a dependencia SciPy pelo solucionador CPU validado; preserva contrato e abstencao."
+}
