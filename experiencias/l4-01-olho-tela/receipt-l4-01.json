@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "edge_present": true,
+    "mask_iou": true,
+    "foreground_exact": true,
+    "background_rmse": true,
+    "identical_three_runs": true,
+    "input_hash_unchanged": true,
+    "invalid_rejected": true,
+    "budget_2s": true
+  },
+  "pass_fixture": true,
+  "iou": 1.0,
+  "rmse_background": 0.18205477031360479,
+  "latency_ms": [
+    58.42449999181554,
+    8.070700045209378,
+    5.516900040674955
+  ],
+  "input_sha": "ad635eb3c7fe7db9faa958bd47f583dd112163d291c845441bae92811b97d31e",
+  "scope": "supplied artificial image, two actual visual L2 child modules (OTA/OCROTA/IRIS/background), no screen capture/access or hidden content inference, no mutation, native CV2 blocked; L4 recipe partial not deployed"
+}
