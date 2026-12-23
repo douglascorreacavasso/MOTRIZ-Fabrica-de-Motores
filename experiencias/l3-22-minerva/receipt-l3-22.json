@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "worst_first": true,
+    "counts": true,
+    "tour_synthetic": true,
+    "prior_no_retrain": true
+  },
+  "pass_fixture": true,
+  "tour": {
+    "schema": "tour/1",
+    "pos": 0,
+    "step": "Exemplo exercise-b",
+    "total": 2,
+    "done": false,
+    "boundary": false,
+    "executed_action": false
+  },
+  "suggestion": "exercise-b",
+  "source_hash": "b1c6e1e241617b583820c8e4f585d29ed821b63873b87db4c13d3fc4d5df3b52",
+  "mnemos_receipt_sha": "b8f68b75178238666c10581528c224dc6a88fa3c3c96912597b06c8307031a57",
+  "scope": "Neurobica exact pure suggestion JS with artificial game counts, Tour Guiado actual candidate static transition, prior MNEMOS synthetic no-retrain receipt, no person assessment, diagnosis, healthcare or actual recommendation"
+}
