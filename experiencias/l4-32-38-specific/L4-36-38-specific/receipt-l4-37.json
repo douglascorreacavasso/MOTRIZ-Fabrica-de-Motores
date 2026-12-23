@@ -1,0 +1,10 @@
+{
+  "id": "L4-37",
+  "checks": {
+    "contour": true,
+    "known_area": true,
+    "four_corners": true
+  },
+  "pass_fixture": true,
+  "scope": "OCROTA/IRIS/SCAN3D contour actual on artificial rectangle only, MRCF curvature connection unverified, no manuscript reading/decipherment or hidden content"
+}
