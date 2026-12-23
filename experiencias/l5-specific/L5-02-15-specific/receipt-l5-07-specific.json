@@ -1,0 +1,10 @@
+{
+  "id": "L5-07",
+  "checks": {
+    "virtual_contact": true,
+    "contact_t": true
+  },
+  "pass_fixture": true,
+  "scope": "Mesa3D virtual segment intersection synthetic, no printer, no physical trajectory",
+  "consumer_modified": false
+}
