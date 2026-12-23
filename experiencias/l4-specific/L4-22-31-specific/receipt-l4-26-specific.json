@@ -1,0 +1,10 @@
+{
+  "id": "L4-26",
+  "checks": {
+    "virtual_fault_detected": true,
+    "virtual_baseline_safe": true,
+    "metrics_review_only": true
+  },
+  "pass_fixture": true,
+  "scope": "actual ARGOS virtual toy grid replay with deliberate boundary error, VIGIA previous synthetic latency, no external testing, no auto repair"
+}
