@@ -1,0 +1,380 @@
+{
+  "regression": {
+    "scope": "synthetic virtual parser; not MATERIA, hardware, manufacturing certification or physical support model",
+    "checks": [
+      {
+        "name": "normal",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "absolute",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "shifted",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 40,
+        "baseline_air_mm": 40,
+        "candidate_air_mm": 40,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "elevated_known",
+        "expected_status": "no_ar_relativo_ao_plano",
+        "expected_air_mm": 40,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 40,
+        "candidate_status": "no_ar_relativo_ao_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "elevated_unknown",
+        "expected_status": "desconhecido",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "desconhecido",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "partial_plane",
+        "expected_status": "desconhecido",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "desconhecido",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "partial_offset",
+        "expected_status": "desconhecido",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "desconhecido",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "offset_declared",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "support_declared",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "below_plane",
+        "expected_status": "abaixo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "abaixo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "tol_explicit",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "tol_default",
+        "expected_status": "no_ar_relativo_ao_plano",
+        "expected_air_mm": 40,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 40,
+        "candidate_status": "no_ar_relativo_ao_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "threshold",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "inches",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "relative_xyz",
+        "expected_status": "proximo_do_plano",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "proximo_do_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "G92_reference",
+        "expected_status": "no_ar_relativo_ao_plano",
+        "expected_air_mm": 10,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 10,
+        "candidate_status": "no_ar_relativo_ao_plano",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "nonplanar",
+        "expected_status": "desconhecido",
+        "expected_air_mm": 0,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": 0,
+        "candidate_status": "desconhecido",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "bad_offset",
+        "expected_status": "error",
+        "expected_air_mm": null,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": null,
+        "candidate_status": null,
+        "pass": true,
+        "error": "ValueError: 'offset_z_mm' precisa ser um número"
+      },
+      {
+        "name": "bad_plane",
+        "expected_status": "error",
+        "expected_air_mm": null,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": null,
+        "candidate_status": null,
+        "pass": true,
+        "error": "ValueError: 'apoio_z_mm' precisa ser um número"
+      },
+      {
+        "name": "bad_tol",
+        "expected_status": "error",
+        "expected_air_mm": null,
+        "baseline_air_mm": 0,
+        "candidate_air_mm": null,
+        "candidate_status": null,
+        "pass": true,
+        "error": "ValueError: 'tolerancia_apoio_mm' precisa ficar entre 0.001 e 10"
+      },
+      {
+        "name": "no_deposit",
+        "expected_status": "error",
+        "expected_air_mm": null,
+        "baseline_air_mm": null,
+        "candidate_air_mm": null,
+        "candidate_status": null,
+        "pass": true,
+        "error": "ValueError: este G-code não deposita material nenhum"
+      },
+      {
+        "name": "legacy_core_normal",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_absolute",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_shifted",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_elevated_known",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_elevated_unknown",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_partial_plane",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_partial_offset",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_offset_declared",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_support_declared",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_below_plane",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_tol_explicit",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_tol_default",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_threshold",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_inches",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_relative_xyz",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_G92_reference",
+        "pass": true
+      },
+      {
+        "name": "legacy_core_nonplanar",
+        "pass": true
+      },
+      {
+        "name": "relative_absolute_equivalence",
+        "pass": true
+      },
+      {
+        "name": "unknown_warns_without_claim",
+        "pass": true
+      },
+      {
+        "name": "counterexample_before_after",
+        "pass": true
+      },
+      {
+        "name": "original_hash_unchanged",
+        "pass": true
+      }
+    ],
+    "gate": true,
+    "original": {
+      "motor.json": "fc203bdbefdff7c0566964de72302383eabb7dfefae9759034b4785f35cc68ac",
+      "motor.py": "7674d4ade7f1d2861ae58454cca93283371c7417b28446511417bafca9d52fad",
+      "p_util.py": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8"
+    },
+    "candidate": {
+      "motor.json": "fdd0ee2628baa703121ee94206debe195e727592556da99aed2d1949d641c3a5",
+      "motor.py": "5b83d20abd774141e0b95d7ef2b8a3319e0075a31c1475cc23ae1d4904229a6d",
+      "p_util.py": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8"
+    }
+  },
+  "factory": {
+    "scope": "MOTRIZ native Fabrica.provar in isolated candidate profile, no promotion, no real printer",
+    "state": "pronto",
+    "result": {
+      "provas": [
+        {
+          "prova": "Contrato válido",
+          "volume": "4 entradas · 1 saídas",
+          "ok": true,
+          "detalhe": "motor.json completo"
+        },
+        {
+          "prova": "Exemplos do contrato",
+          "volume": "4 casos",
+          "ok": true,
+          "detalhe": "acerto médio 100.0% (mínimo 100%)",
+          "valor": 1
+        },
+        {
+          "prova": "Saída reprodutível (mesma entrada)",
+          "volume": "4 × 2",
+          "ok": true,
+          "detalhe": "idêntica nas duas rodadas"
+        },
+        {
+          "prova": "Dados inválidos e vazios",
+          "volume": "3 casos",
+          "ok": true,
+          "detalhe": "respondeu com erro explicado"
+        },
+        {
+          "prova": "Desempenho (tempo e memória)",
+          "volume": "limite 8000 ms · 512 MB",
+          "ok": true,
+          "alerta": false,
+          "detalhe": "30.21 ms por chamada · pico 17.5 MB"
+        },
+        {
+          "prova": "Estresse (300 chamadas seguidas)",
+          "volume": "300",
+          "ok": true,
+          "detalhe": "sem falha"
+        }
+      ],
+      "aprovado": true,
+      "segundos": 3.66,
+      "portoes": {
+        "contrato": true,
+        "executavel": true,
+        "reprodutivel": true,
+        "sem_quebra": true
+      }
+    },
+    "error": null,
+    "candidate_active": null,
+    "candidate_versions": [
+      {
+        "versao": "0.1.1",
+        "estado": "candidata"
+      }
+    ],
+    "candidate_proofs": [
+      {
+        "versao": "0.1.1",
+        "aprovado": 1
+      }
+    ]
+  }
+}
