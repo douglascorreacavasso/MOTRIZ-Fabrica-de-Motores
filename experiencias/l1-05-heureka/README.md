@@ -1,0 +1,4 @@
+# L1-05 HEUREKA v1.0.0 — validação candidata
+Consumidor oficial pinado ao tag v1.0.0, cinco módulos e hashes SHA256 LF no recibo (originais não redistribuídos). Modo explicitamente fallback NumPy, sem PySR, DoWhy ou Julia executados. CAUSA e CARRASCO N0 chamadas por MOTRIZ nativo. Experimento sintético com estrutura causal declarada; não prova causalidade em observações reais.
+
+Causal: três efeitos verdadeiros (1,75,0,-0,8), baseline OLS e CAUSA concordaram dentro da tolerância pré-fixada. Confundidor declarado não medido rejeitado; DAG pressuposto não confirmado rejeitado. Simbólica: quadrática RMSE 9,42e-16 sem contraprova; cúbica RMSE 5,482 e contraexemplo encontrado, rejeição correta do fallback de família fixa. Gate de fixture aprovado. O teste CARRASCO usa a lei verdadeira conhecida do experimento; isso não assegura verdade fora do fixture. Sem promoção automática, instalação ou UI.
