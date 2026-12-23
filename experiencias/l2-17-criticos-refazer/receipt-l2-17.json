@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "same_no_rework": true,
+    "wrong_rework": true,
+    "duplicate_counterexample": true,
+    "static_counterexample": true,
+    "distinct_events": true,
+    "false_positive_event": true
+  },
+  "pass_fixture": true,
+  "source_sha": "4742621e2e3228a7868b415a1ff1f1e614d1ed68862a0897e06636addda7e21f",
+  "native_score_duplicate": 1.0,
+  "candidate_score_duplicate": 0.6666666666666666,
+  "native_static": 0.0,
+  "same": {
+    "scores": {
+      "c_cortes": 1.0,
+      "c_duracao": 1.0,
+      "c_movimento_total": 1.0,
+      "c_tempo_trocas": 1.0
+    },
+    "refazer": false
+  },
+  "different": {
+    "scores": {
+      "c_cortes": 0.5,
+      "c_duracao": 0.0,
+      "c_movimento_total": 0.0,
+      "c_tempo_trocas": 0.0
+    },
+    "refazer": true
+  },
+  "native_guard": "not replayed through MOTRIZ native guard (source AST subset direct)",
+  "scope": "actual four VID&A critics + proposed score corrections on synthetic metrics only; no video synthesis or autonomous action, threshold not calibrated"
+}
