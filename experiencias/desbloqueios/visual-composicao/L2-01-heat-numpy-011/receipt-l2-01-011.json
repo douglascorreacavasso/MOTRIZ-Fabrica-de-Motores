@@ -1,0 +1,89 @@
+{
+  "checks": {
+    "edge_compat": true,
+    "heat_compat": true,
+    "peak_compat": true,
+    "blank_zero": true,
+    "unsupported_explicit": true
+  },
+  "gate_direct": true,
+  "cases": [
+    {
+      "i": 0,
+      "edge_max_diff": 0.0,
+      "heat_max_diff": 1.001100540165556e-05,
+      "peak_relative_diff": 0.0
+    },
+    {
+      "i": 1,
+      "edge_max_diff": 0.0,
+      "heat_max_diff": 1.0002160072325461e-05,
+      "peak_relative_diff": 0.0
+    },
+    {
+      "i": 2,
+      "edge_max_diff": 0.0,
+      "heat_max_diff": 1.0002160072325461e-05,
+      "peak_relative_diff": 0.0
+    },
+    {
+      "i": 3,
+      "edge_max_diff": 0.003150045871734619,
+      "heat_max_diff": 0.008280001125335668,
+      "peak_relative_diff": 0.0
+    }
+  ],
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "4 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "2 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 10000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "42.01 ms por chamada \u00b7 pico 17.5 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 4.27,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "old_sha": "dec7077dde05df2bfed8ac01f2e359694170376220e6986b11670fb167862e74",
+  "scope": "NumPy Gaussian/Sobel CPU substitute, A/B four fixed RGB artificial matrices; depth/orientation explicitly abstain, no guard changes, no semantic or camera/screen claim"
+}
