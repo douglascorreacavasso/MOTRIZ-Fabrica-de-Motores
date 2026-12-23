@@ -1,0 +1,4 @@
+# L1-12 ÂNIMA — módulo Rig real, candidato restrito
+Fonte oficial HTML autocontida `DOCUMENTA-O-BASE/projetos/ANIMA/v0.6/ANIMA-previa.html`, pin ab36bece2f92ef89ca045ec6db4dc9532b015d77, blob 44b4e5e747670be895c0f7fa2f952b9db9d39351. Extraído literalmente apenas o script UMD AnimaRig (rig.js), sem UI/procedimentos externos. Origem não republicada. COREÓGRAFO N0 entrega wxyz, adapter aceita somente rotação eixo Z e converte para Euler do módulo original, não suporta retargetar arbitrariamente multi-eixos.
+
+180 chaves originais →46 (74,44% redução). 119 tempos amostrados, 357 posições comparadas via `validateClip/sample/forward` do módulo real Node. Erro máximo 0,002156468 m abaixo de 0,003, média 0,000359766 m; chave duplicada rejeitada. Gate positivo no caso eixo único. Não é homologação UI/Skin/COLMAP/retarget, sem instalação ou ativação.
