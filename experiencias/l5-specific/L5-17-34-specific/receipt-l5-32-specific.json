@@ -1,0 +1,9 @@
+{
+  "id": "L5-32",
+  "checks": {
+    "novelty_same": true
+  },
+  "pass_fixture": true,
+  "scope": "CAIN pure novelty synthetic shape, no autonomous creation or model; GÊNESIS/MORFOGÊNESE blockers remain",
+  "consumer_modified": false
+}
