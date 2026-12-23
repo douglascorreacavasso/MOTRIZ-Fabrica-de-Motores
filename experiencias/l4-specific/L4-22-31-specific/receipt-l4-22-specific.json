@@ -1,0 +1,10 @@
+{
+  "id": "L4-22",
+  "checks": {
+    "rms": true,
+    "duration": true,
+    "no_real_audio": true
+  },
+  "pass_fixture": true,
+  "scope": "actual ORFEU pure signal measurement only, AEDO partial and stem separation blocked, no understanding of speech or human data"
+}
