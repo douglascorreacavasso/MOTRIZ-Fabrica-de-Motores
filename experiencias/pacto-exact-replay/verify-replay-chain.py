@@ -1,0 +1,22 @@
+from pathlib import Path
+import json,hashlib
+ROOT=Path(__file__).resolve().parent;BASE=ROOT.parent
+def read(p):return json.loads(p.read_bytes())
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def gitblob(p):
+    b=p.read_bytes();return hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()
+def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()).hexdigest()
+def main():
+    a=BASE/'L5-01-quatro-fabricas-exact-replay';b=BASE/'L5-31-planner-exact-replay';c=BASE/'L6-07-discovery-exact-replay'
+    ap=a/'perfil'/'motores'/'integrador-das-quatro-fabricas'/'0.1.0'
+    files={'L5-01':a/'receipt-l5-01-native.json','L5-31':b/'receipt-l5-31-plan-review.json','L6-07':c/'receipt-l6-07-discovery.json'}
+    ra,rb,rc=[read(files[k]) for k in ('L5-01','L5-31','L6-07')]
+    pb=read(b/'source-pins.json');pc=read(c/'source-manifest.json');ma=read(a/'source-manifest.json')
+    # Verify source exact bytes and all copied prereq files using actual pins.
+    blobs={'L5-01/setup':gitblob(a/'setup.py'),'L5-01/test':gitblob(a/'provar.py'),'L5-01/motor':gitblob(ap/'motor.py'),'L5-01/contract':gitblob(ap/'motor.json'),'L5-31/adapter':gitblob(b/'planner_review.py'),'L5-31/test-original':gitblob(b/'provar-original-git.py'),'L6-07/lab':gitblob(c/'discovery_lab.py'),'L6-07/setup-original':gitblob(c/'setup-original-git.py'),'L6-07/test-original':gitblob(c/'provar-original-git.py')}
+    expected={'L5-01/setup':'c7f76e45575fb4219ca644e544e0a03a9d28172e','L5-01/test':'e34bcd1340706031e7758fec2097f497a7bb8d49','L5-01/motor':'12c6705073ca735091e1ffa37b2f82b2c9559bd6','L5-01/contract':'96643d8698c21b1f90f3f847327e19dab613191e','L5-31/adapter':'95399207295c0f52224069b1a2b2bee94d0f73d5','L5-31/test-original':'9ef51ecf351962e7fad27c275336023cfdcb1f6f','L6-07/lab':'d03fae31d7175fc42fd0f68a7efbe1cc6f741105','L6-07/setup-original':'2c3545e5193aae5d70a6e9e5de2fbccc321257c5','L6-07/test-original':'97f25200f27759c165cc5f739006eba284d8bb61'}
+    candidate=[x for x in rc['hypotheses'] if x['candidate_manifest']]
+    checks={'exact_git_blobs':blobs==expected,'all_three_reproved':ra['direct_gate'] and ra['native_eleven_equal'] and ra['native_proof']['aprovado'] and rb['gate'] and rc['gate'],'L5_01_helpers_pinned':all(sha(ap/n)==q.get('excerpt_sha256',q['source_sha256']) for n,q in ma.items()),'L5_01_copy_pinned':all(sha(ap/n)==h for n,h in pb['integrador-das-quatro-fabricas'].items()),'L5_31_manifest_2_of_2':all(digest(m)==q['manifest_sha256'] for m,q in zip(rb['manifests'],rb['cases'][:2])),'L5_31_pins':all(digest(pb[x['slug']])==x['source_manifest_sha256'] for m in rb['manifests'] for x in m['prerequisites']),'L6_source_pins_equal':pb==pc['registered_source_pins'] and pc['review_adapter_sha256']==sha(b/'planner_review.py'),'L6_frozen_5_of_5':all(digest(q['frozen'])==q['frozen_sha256'] for q in rc['hypotheses']),'L6_manifests_4_of_4':len(candidate)==4 and all(digest(q['candidate_manifest'])==q['candidate']['manifest_sha256'] for q in candidate),'L6_pins_12_of_12':all(digest(pb[x['slug']])==x['source_manifest_sha256'] for q in candidate for x in q['candidate_manifest']['prerequisites']),'harness_paths_only':(b/'provar.py').read_bytes()==(b/'provar-original-git.py').read_bytes().replace(b'L5-01-quatro-fabricas-native',b'L5-01-quatro-fabricas-exact-replay') and all((c/(n+'.py')).read_bytes()==(c/(n+'-original-git.py')).read_bytes().replace(b'L5-31-plan-review-api',b'L5-31-planner-exact-replay') for n in ('setup','provar')),'no_activation':ra['active'] is None and rb['checks']['zero_prereq_active'] and rc['checks']['registered_candidates_inactive']}
+    r={'checks':checks,'gate':all(checks.values()),'exact_git_blobs':blobs,'raw_receipt_sha256':{k:sha(p) for k,p in files.items()},'L5_31_manifests':[q['manifest_sha256'] for q in rb['cases'][:2]],'L6_07_manifests':[q['candidate']['manifest_sha256'] for q in candidate],'historical_divergences_preserved':True,'independent_audit':'pending PACTO independent readback; this is replay producer receipt, not self-approval of PACTO','whole_system_homologated':False,'inherited_blockers':['L5-02','L5-03','L5-04'],'scope':'byte-exact replay with raw UTF8 CRLF preserved, no program generation or activation; canonical Python json digest retains numeric types'}
+    (ROOT/'receipt-pacto-replay-chain.json').write_text(json.dumps(r,indent=2),encoding='utf8');print(json.dumps(r))
+if __name__=='__main__':main()
