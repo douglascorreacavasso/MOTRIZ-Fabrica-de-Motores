@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "four_fixed_adjustments": true,
+    "expected_bh": true,
+    "all_attempts": true,
+    "mean_independent": true,
+    "retrospective_only": true
+  },
+  "pass_fixture": true,
+  "synthetic_p_values": [
+    0.001,
+    0.01,
+    0.2,
+    0.9
+  ],
+  "adjusted": [
+    0.004,
+    0.02,
+    0.26666666666666666,
+    0.9
+  ],
+  "mean_rmse_all_attempts": 0.5214727754848825,
+  "source_hashes": {
+    "stats-source.py": "5ff184b069f2f9f2226239291ea65f7c7b6231b129ca0c5708ab9efa9a00407f",
+    "util-source.py": "da922e2f14b81ca238908788db26e46e0af41b0705e46db12cdc25d2e5be3c09"
+  },
+  "scope": "pure BH arithmetic from esoteric lab and MARKETRON mean on artificial scientific attempts; no lottery, gambling, paranormal prediction, marketing targeting or claims of efficacy; no full integration"
+}
