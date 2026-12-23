@@ -1,0 +1,37 @@
+{
+  "schema": "diafragma-benchmark-authoral/1",
+  "datasets": 100,
+  "records_total": 8300,
+  "seeds": "8675309..8675408",
+  "strategies": {
+    "shuffle": {
+      "componentes_cruzados": 1861,
+      "temporal": 5567,
+      "retidos": 8300,
+      "datasets_contaminados": 100,
+      "retencao_pct": 100.0
+    },
+    "cronologico_sem_grupo": {
+      "componentes_cruzados": 300,
+      "temporal": 0,
+      "retidos": 8200,
+      "datasets_contaminados": 100,
+      "retencao_pct": 98.795
+    },
+    "diafragma": {
+      "componentes_cruzados": 0,
+      "temporal": 0,
+      "retidos": 7200,
+      "datasets_contaminados": 0,
+      "retencao_pct": 86.747
+    }
+  },
+  "additional_assertion_groups": 703,
+  "malformed_rejected": 20,
+  "median_ms_83_rows": 0.3759,
+  "max_10000_rows_ms": 79.441,
+  "max_10000_rows_python_heap_bytes": 7346940,
+  "oracle": "quadratic independent BFS on synthetic groups and fingerprints, plus temporal audit; no engine internals",
+  "baseline_limit": "shuffle and chronological-only illustrative, no claim superiority to mature group-aware splitters",
+  "limits": "exact fingerprints/declared links only; no real datasets, no model training, no Windows validation or L1 integration"
+}

@@ -1,0 +1,335 @@
+{
+  "nome": "DIAFRAGMA",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "descricao": "Divisão temporal, por grupo e fingerprint, com embargo e auditoria transitiva de vazamento. Não treina modelos e não inspeciona dados brutos.",
+  "origem": "automatico",
+  "objetivo": "Gerar ou auditar split científico conservador de metadados locais declarados.",
+  "entradas": [
+    {
+      "nome": "modo",
+      "tipo": "texto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "registros",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cortes",
+      "tipo": "lista_numeros",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "embargo",
+      "padrao": 0,
+      "faixa": [
+        0,
+        1000000000
+      ],
+      "efeito": "distância temporal dos cortes em uma unidade inteira única"
+    },
+    {
+      "nome": "minimo",
+      "padrao": 1,
+      "faixa": [
+        1,
+        1000
+      ],
+      "efeito": "itens mínimos em cada partição"
+    }
+  ],
+  "capacidades": [
+    "split_temporal_embargo",
+    "componentes_grupo_fingerprint_transitivos",
+    "auditoria_vazamento_declarado",
+    "manifesto_deterministico",
+    "recusa_dataset_insuficiente"
+  ],
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false,
+    "max_registros": 10000
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "modo": "gerar",
+        "registros": [
+          {
+            "id": "A",
+            "grupo": "g1",
+            "tempo": 10,
+            "fingerprint": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "id": "B",
+            "grupo": "g2",
+            "tempo": 50,
+            "fingerprint": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+          },
+          {
+            "id": "C",
+            "grupo": "g3",
+            "tempo": 90,
+            "fingerprint": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+          }
+        ],
+        "cortes": [
+          30,
+          70
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "auditoria": {
+            "contagens": {
+              "treino": 1,
+              "validacao": 1,
+              "teste": 1,
+              "descartado": 0
+            },
+            "grupos_cruzados": 0,
+            "hashes_cruzados": 0,
+            "componentes_cruzados": 0,
+            "fora_do_tempo": 0,
+            "em_embargo": 0,
+            "minimo_satisfeito": true,
+            "aprovado": true
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "modo": "gerar",
+        "registros": [
+          {
+            "id": "A",
+            "grupo": "g1",
+            "tempo": 10,
+            "fingerprint": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "id": "B",
+            "grupo": "g2",
+            "tempo": 50,
+            "fingerprint": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+          },
+          {
+            "id": "C",
+            "grupo": "g3",
+            "tempo": 90,
+            "fingerprint": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+          },
+          {
+            "id": "D",
+            "grupo": "x",
+            "tempo": 12,
+            "fingerprint": "17f29b073143d8cd97b5bbe492bdeffec1c5fee55cc1fe2112c8b9335f8b6121"
+          },
+          {
+            "id": "E",
+            "grupo": "x",
+            "tempo": 55,
+            "fingerprint": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa"
+          },
+          {
+            "id": "F",
+            "grupo": "z",
+            "tempo": 91,
+            "fingerprint": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa"
+          }
+        ],
+        "cortes": [
+          30,
+          70
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "auditoria": {
+            "contagens": {
+              "treino": 1,
+              "validacao": 1,
+              "teste": 1,
+              "descartado": 3
+            },
+            "grupos_cruzados": 0,
+            "hashes_cruzados": 0,
+            "componentes_cruzados": 0,
+            "fora_do_tempo": 0,
+            "em_embargo": 0,
+            "minimo_satisfeito": true,
+            "aprovado": true
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "modo": "gerar",
+        "registros": [
+          {
+            "id": "A",
+            "grupo": "g1",
+            "tempo": 10,
+            "fingerprint": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "id": "B",
+            "grupo": "g2",
+            "tempo": 50,
+            "fingerprint": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+          },
+          {
+            "id": "C",
+            "grupo": "g3",
+            "tempo": 90,
+            "fingerprint": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+          },
+          {
+            "id": "D",
+            "grupo": "x",
+            "tempo": 30,
+            "fingerprint": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+          },
+          {
+            "id": "E",
+            "grupo": "x",
+            "tempo": 15,
+            "fingerprint": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+          }
+        ],
+        "cortes": [
+          30,
+          70
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "auditoria": {
+            "contagens": {
+              "treino": 1,
+              "validacao": 1,
+              "teste": 1,
+              "descartado": 2
+            },
+            "grupos_cruzados": 0,
+            "hashes_cruzados": 0,
+            "componentes_cruzados": 0,
+            "fora_do_tempo": 0,
+            "em_embargo": 0,
+            "minimo_satisfeito": true,
+            "aprovado": true
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "modo": "auditar",
+        "registros": [
+          {
+            "id": "A",
+            "grupo": "g1",
+            "tempo": 10,
+            "fingerprint": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "particao": "treino"
+          },
+          {
+            "id": "B",
+            "grupo": "g2",
+            "tempo": 50,
+            "fingerprint": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "particao": "validacao"
+          },
+          {
+            "id": "C",
+            "grupo": "g3",
+            "tempo": 90,
+            "fingerprint": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+            "particao": "teste"
+          },
+          {
+            "id": "D",
+            "grupo": "x",
+            "tempo": 12,
+            "fingerprint": "17f29b073143d8cd97b5bbe492bdeffec1c5fee55cc1fe2112c8b9335f8b6121",
+            "particao": "treino"
+          },
+          {
+            "id": "E",
+            "grupo": "x",
+            "tempo": 55,
+            "fingerprint": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa",
+            "particao": "validacao"
+          },
+          {
+            "id": "F",
+            "grupo": "z",
+            "tempo": 91,
+            "fingerprint": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa",
+            "particao": "teste"
+          }
+        ],
+        "cortes": [
+          30,
+          70
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "auditoria": {
+            "contagens": {
+              "treino": 2,
+              "validacao": 2,
+              "teste": 2,
+              "descartado": 0
+            },
+            "grupos_cruzados": 1,
+            "hashes_cruzados": 1,
+            "componentes_cruzados": 1,
+            "fora_do_tempo": 0,
+            "em_embargo": 0,
+            "minimo_satisfeito": true,
+            "aprovado": false
+          }
+        }
+      }
+    }
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidata N0; não embarcada, nem instalada ou ativada.",
+  "embarcado": false,
+  "serve_pra": [
+    "HEUREKA",
+    "MOTRIZ",
+    "ESCRIBA",
+    "PLAYER",
+    "CAIN",
+    "MRC",
+    "MRCF",
+    "CERBERUS"
+  ],
+  "limites_honestos": [
+    "Apenas hashes exatos e grupos declarados; não detecta near-duplicates ou dados relacionados não marcados.",
+    "Quarentena conservadora de componentes pode reduzir cobertura; não inventa amostras para sanar.",
+    "Dados brutos nunca lidos, treinamento não executado.",
+    "Unidade temporal única declarada pelo consumidor; não converte fuso ou relógio."
+  ],
+  "como_ligar": "Passar metadados autorizados pseudonimizados e cortes temporais explicitamente antes de treinar; aceitar apenas resultado.auditoria.aprovado, revisar descartes e congelar hash de manifesto. Sem login/rede/arquivo."
+}
