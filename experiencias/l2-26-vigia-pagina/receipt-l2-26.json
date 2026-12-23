@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "unchanged_no_alert": true,
+    "model_changed_alert": true,
+    "variant_alert": true,
+    "other_page_abstains": true,
+    "real_offer_rejected": true,
+    "no_fetch": true
+  },
+  "pass_fixture": true,
+  "same": {
+    "state": "unchanged",
+    "alert": false,
+    "changed": [],
+    "identity_decision": "candidate_review",
+    "fetched": false
+  },
+  "model": {
+    "state": "review",
+    "alert": true,
+    "changed": [
+      "model"
+    ],
+    "identity_decision": "blocked_conflict",
+    "fetched": false
+  },
+  "variant": {
+    "state": "review",
+    "alert": true,
+    "changed": [
+      "title",
+      "variant"
+    ],
+    "identity_decision": "blocked_conflict",
+    "fetched": false
+  },
+  "other": {
+    "state": "different_page_abstain",
+    "alert": false
+  },
+  "scope": "synthetic page snapshot comparison, MERCURIO partial advisory and Pesquisador pure canonical URL, no network, scraping, pricing, real monitoring or merges, gate partial",
+  "source_sha": "b2cda92abc034821322339cc87ccae6976a36686864cd2df0e8fc16097307564"
+}
