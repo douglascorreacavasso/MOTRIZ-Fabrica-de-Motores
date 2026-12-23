@@ -1,0 +1,10 @@
+{
+  "id": "L6-09",
+  "checks": {
+    "missing_step": true
+  },
+  "pass_fixture": true,
+  "scope": "recipe sequence synthetic only; ORIGAMI and Artez\u00e3o complete geometry/physical paths blocked; no craft fabrication",
+  "whole_system_tested": false,
+  "activated": false
+}
