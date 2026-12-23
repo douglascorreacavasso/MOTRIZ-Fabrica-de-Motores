@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "declared_urls_dedup": true,
+    "identity_review_only": true,
+    "conflict_blocks": true,
+    "snapshot_not_fetched": true,
+    "calendar_only": true,
+    "unchanged_receipts": true
+  },
+  "pass_review": true,
+  "state": "blocked_real_research",
+  "receipt_sha": {
+    "garimpo": "aada66ccd13d66b52cf695c6c57ec7d375038e92b0dd01d92038357fb6a096d9",
+    "identity": "0953e79f6fa7019be4bb8337fe5b639650476f3d2a0df57c290d42173529508d",
+    "snapshot": "9830f7bdad88ea184ba55df52cade6fe7ec16d40fe5dc7b5e79f2563232b99e8",
+    "calendar": "bc03e13fa381af2a43c7945c9ca49a49a0f2f51211e0edef57c6ee5f6f130392"
+  },
+  "latency_ms": 0.6918000290170312,
+  "scope": "prior artificial URL labels, identity veto, simulated snapshot and calendar receipts only; no downloads, market search, public or personal data, price advice, targeting or merge"
+}
