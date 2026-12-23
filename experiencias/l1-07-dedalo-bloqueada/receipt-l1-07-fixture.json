@@ -1,0 +1,62 @@
+{
+  "scope": "GARRA N0 fixture only virtual two-link toy; NOT DEDALO integration; historical delta source requires missing v0.5 base topology/kinematics. No external dependencies executed",
+  "tests": [
+    {
+      "case": "virtual_articulated_toy",
+      "target_fixture": [
+        0.31649604609448956,
+        0,
+        0.2216129172889294
+      ],
+      "error": 3.4906585039901936e-06,
+      "limits": true,
+      "time_order": true,
+      "pass": true
+    },
+    {
+      "case": "virtual_articulated_toy",
+      "target_fixture": [
+        -0.07998565173682315,
+        0,
+        0.36079195946024
+      ],
+      "error": 0.0,
+      "limits": true,
+      "time_order": true,
+      "pass": true
+    },
+    {
+      "case": "virtual_articulated_toy",
+      "target_fixture": [
+        -0.1239902076877779,
+        0,
+        0.34066029585565866
+      ],
+      "error": 0.0,
+      "limits": true,
+      "time_order": true,
+      "pass": true
+    },
+    {
+      "case": "initial_overlap_refused",
+      "pass": true,
+      "response": {
+        "conseguiu": false,
+        "motivo": "o bra\u00e7o j\u00e1 come\u00e7a encostado em algo"
+      }
+    },
+    {
+      "case": "out_of_reach_refused",
+      "pass": true,
+      "response": {
+        "conseguiu": false,
+        "motivo": "longe demais: o bra\u00e7o n\u00e3o chega"
+      }
+    },
+    {
+      "case": "joint_limit_invalid",
+      "pass": true
+    }
+  ],
+  "gate": true
+}
