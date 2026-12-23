@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "CIS_actual_source_edit": true,
+    "RIP_actual_source_clone": true,
+    "FUSAO_actual_semantic_merge": true,
+    "MOTRIZ_new_visual_raster": true,
+    "PACTO_producer_replayed": true,
+    "inherited_preserved": true
+  },
+  "review_pass": true,
+  "direct_progress": {
+    "L5-02": "actual CIS versioned source edit, stale conflict+merge+export+restore; FUS\u00c3O semantic annotated layout and native visual measurement",
+    "L5-03": "actual RIP verified source clone, FUS\u00c3O static proposal and bounded retry",
+    "L5-04": "actual RIP project contract and FUS\u00c3O static visual synthesis only"
+  },
+  "remaining_inherited": {
+    "L5-02": {
+      "blocked": [
+        "L4-16",
+        "L4-21"
+      ],
+      "limited": [
+        "L4-01",
+        "L3-02"
+      ],
+      "whole_homologated": false
+    },
+    "L5-03": {
+      "blocked": [
+        "L4-16",
+        "L4-10"
+      ],
+      "limited": [
+        "L4-01",
+        "L3-02"
+      ],
+      "whole_homologated": false
+    },
+    "L5-04": {
+      "blocked": [
+        "L4-16",
+        "L4-08",
+        "L4-28"
+      ],
+      "limited": [],
+      "whole_homologated": false
+    }
+  },
+  "L7-02_direct_component_gate": "partial_dependency_review",
+  "L7-02_whole_system_gate": "blocked_main_inherited",
+  "raw_receipt_sha256": {
+    "CIS": "7c98318ff064163dc3d376374ebee3f0dafa4d269655c9de69baed1527a17501",
+    "RIP": "e90dd33613a35d4b83a2ac25158a7dac4ca014d621dc2760d78ad0dbf0261c16",
+    "FUSAO": "e4c2009ac3e5d8289a0630b8fa23908ceae397f9b2a8cf7aa747fb859153b690",
+    "MOTRIZ_visual": "91441eb5a7e0fbdc1a8b1ec6a6b882ad4364966a1ffd91654034386ac1cc9176",
+    "PACTO_replay": "b2160e32d0157bdf0e3f4cb024c9622b8ec915c48573ad3142e69c151fb620a4"
+  },
+  "commits": {
+    "CIS": "6e0c104dcb1c707efd949ff42f5918777da4ddec",
+    "RIP": "904fd9beb650942b97985192655ba1ed650ec3cf",
+    "FUSAO": "6e911b3dc077d30d4d466806120fe9c3f2856139",
+    "PACTO_replay": "737b2c9b6c4517bed1251ddabf91e97f489dc7e5",
+    "PACTO_independent": "b86f2c48385dcc4993be582a9830fcb679f4d6e1"
+  },
+  "whole_system_homologated": false,
+  "activated": false
+}
