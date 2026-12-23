@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "concave_iou": true,
+    "notch_remains_background": true,
+    "outside_background": true,
+    "uniform_scale_invariance": true
+  },
+  "pass": true,
+  "concave_iou": 0.936768149882904,
+  "scope": "synthetic projected L shape, not physical or full mesh validation"
+}
