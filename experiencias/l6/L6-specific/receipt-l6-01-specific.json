@@ -1,0 +1,11 @@
+{
+  "id": "L6-01",
+  "checks": {
+    "mean_fixed": true,
+    "fictional_label_dedup": true
+  },
+  "pass_fixture": true,
+  "scope": "actual pure MARKETRON arithmetic and Pesquisador label normalization, synthetic only; no marketing persuasion, publication, targeting, market search or integration",
+  "whole_system_tested": false,
+  "activated": false
+}
