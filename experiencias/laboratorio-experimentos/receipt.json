@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "ui_html": true,
+    "ui_css": true,
+    "ui_js": true,
+    "import": true,
+    "gaia_rejected": true,
+    "pacto_rejected": true,
+    "l6_not_promoted": true,
+    "all_bytes_verified": true,
+    "freeze_parent": true,
+    "freeze_child": true,
+    "freeze_grandchild": true,
+    "freeze_immutable": true,
+    "unknown_deps": true,
+    "holdout_plain_refused": true,
+    "origin_refused": true,
+    "cascade": true,
+    "persisted": true,
+    "default_unchanged": true,
+    "never_activate": true,
+    "tamper_before": true,
+    "tamper_after": true
+  },
+  "gate": true,
+  "imported": [
+    {
+      "id": "GAIA-H3",
+      "state": "rejected",
+      "blob": "a343df518dd8c67cb4a6599de2f096cf200e0f1e",
+      "sha256": "b78f96341d143f79c3287c11ae39bf1f86335a386b45660ce0220dcea92a068d"
+    },
+    {
+      "id": "L5-01-replay",
+      "state": "suspended",
+      "blob": "734646e95aa7deb85207fd5b98aebc8058a58fff",
+      "sha256": "7bcd775ab517ba0dc977d7b48f4c8c3a9a944650bc9d77185f78e4bb717f3cf0"
+    },
+    {
+      "id": "L5-31-replay",
+      "state": "suspended",
+      "blob": "fca663ca6c3d5945bfe1cab5186c40d463b85c52",
+      "sha256": "edf757533b9bfcab45c2c6ec2853c700991cb626b39247d8dda871dfb2bcd11d"
+    },
+    {
+      "id": "L6-07",
+      "state": "suspended",
+      "blob": "aa75fdc36454b5756758a609aed84997f726a4d3",
+      "sha256": "1f51a5a16788f706634259ce81b7ddbf54ef04d5c768f9c0aa9d59a44171b514"
+    },
+    {
+      "id": "PACTO-HIST",
+      "state": "rejected",
+      "blob": "db45a8e01f4fca1fbeabdaaa2939b9826150965d",
+      "sha256": "1c5594ef252e0381acd400f314cef62e9b5ce976cb69ccc26bae9a7677d33683"
+    }
+  ],
+  "scope": "opt-in isolated native MOTRIZ HTTP handler and SQLite, synthetic receipts; no activation; no browser/manual approval"
+}
