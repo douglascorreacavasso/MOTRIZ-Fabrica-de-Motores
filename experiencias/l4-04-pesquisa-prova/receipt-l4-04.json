@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "failed_attempts_preserved": true,
+    "ocr_declared": true,
+    "references_unverified": true,
+    "no_false_evidence": true,
+    "rollback_input_hashes": true
+  },
+  "pass_review": true,
+  "scientific_claim_eligible": false,
+  "state": "abstain_unverified",
+  "receipt_sha": {
+    "heureka": "8a89a383593464c72513aa1162a6c2a095c24945c68a7cbf1def932cce55bf7f",
+    "ocr": "550189a7daad31f78dae417e04bd63205260c7058860145499fdecd7d0541f9b",
+    "ariadne": "7331e96d04342d22b38a1ccf60fb3e3ba3aa06bec9bc224515049cba8d90210c"
+  },
+  "latency_ms": 0.7012999849393964,
+  "scope": "review of prior synthetic scientific/metadata/URL receipts with strict JSON, not real research, causal proof, OCR or external verification"
+}
