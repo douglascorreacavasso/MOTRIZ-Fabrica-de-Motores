@@ -1,0 +1,76 @@
+{
+  "scope": "actual PRAXIS V0.6 virtual-only planar source; GARRA advisory IK branch, original verify checks full path and object carry; no external MoveIt/curobo/LeRobot/Habitat execution",
+  "cases": [
+    {
+      "scene": "Básico",
+      "preferred": "1:1",
+      "baseline_ok": true,
+      "candidate_ok": true,
+      "baseline_strategy": "1:1",
+      "candidate_strategy": "1:1",
+      "baseline_length_rad": 2.731119436328249,
+      "candidate_length_rad": 2.731119436328249,
+      "baseline_ms": 10.496800008695573,
+      "candidate_ms": 2722.730599984061,
+      "pass": true
+    },
+    {
+      "scene": "Obstáculo",
+      "preferred": "0:0",
+      "baseline_ok": true,
+      "candidate_ok": true,
+      "baseline_strategy": "1:1",
+      "candidate_strategy": "1:1",
+      "baseline_length_rad": 4.550337185136687,
+      "candidate_length_rad": 4.550337185136687,
+      "baseline_ms": 941.0691999946721,
+      "candidate_ms": 3944.683099980466,
+      "pass": true
+    },
+    {
+      "scene": "Precisão",
+      "preferred": "1:1",
+      "baseline_ok": true,
+      "candidate_ok": true,
+      "baseline_strategy": "1:1",
+      "candidate_strategy": "1:1",
+      "baseline_length_rad": 1.6940984352553987,
+      "candidate_length_rad": 1.6940984352553987,
+      "baseline_ms": 9.485999995376915,
+      "candidate_ms": 2644.0392999793403,
+      "pass": true
+    },
+    {
+      "scene": "Inalcançável",
+      "preferred": null,
+      "baseline_ok": false,
+      "candidate_ok": false,
+      "baseline_strategy": null,
+      "candidate_strategy": null,
+      "baseline_length_rad": null,
+      "candidate_length_rad": null,
+      "baseline_ms": 0.024499953724443913,
+      "candidate_ms": 1345.0516000157222,
+      "pass": true
+    },
+    {
+      "scene": "payload-obstructed",
+      "preferred": null,
+      "baseline_ok": false,
+      "candidate_ok": false,
+      "baseline_strategy": null,
+      "candidate_strategy": null,
+      "baseline_length_rad": null,
+      "candidate_length_rad": null,
+      "baseline_ms": 0.009499955922365189,
+      "candidate_ms": 3037.699100037571,
+      "pass": true
+    }
+  ],
+  "fallback": true,
+  "gate": true,
+  "source_sha256": {
+    "core.py": "d21faa1bcab5f82c065075a3be50109d84003169531563381a94343b95e90113",
+    "__init__.py": "c5b13b9507928cda9a37e94af52f3ed98752f19980346612c7d1e1df7373ffee"
+  }
+}
