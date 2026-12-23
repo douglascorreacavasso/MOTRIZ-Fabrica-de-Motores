@@ -1,0 +1,69 @@
+{
+  "scope": "IMPACTO N0 fixture only; no CINETICA source, no MuJoCo/Drake/SOFA execution",
+  "free_fall": [
+    {
+      "dt": 0.02,
+      "t_requested": 0.2,
+      "last_frame_t": 0.2,
+      "analytic_y": 1.8038669999999999,
+      "frame_y": 1.799,
+      "fim_y": 1.75729,
+      "frame_abs_error": 0.004866999999999955,
+      "fim_abs_error": 0.04657699999999987,
+      "fim_minus_frame": -0.041709999999999914
+    },
+    {
+      "dt": 0.01,
+      "t_requested": 0.2,
+      "last_frame_t": 0.2,
+      "analytic_y": 1.8038669999999999,
+      "frame_y": 1.8014,
+      "fim_y": 1.78119,
+      "frame_abs_error": 0.002466999999999997,
+      "fim_abs_error": 0.022676999999999836,
+      "fim_minus_frame": -0.02020999999999984
+    },
+    {
+      "dt": 0.005,
+      "t_requested": 0.2,
+      "last_frame_t": 0.2,
+      "analytic_y": 1.8038669999999999,
+      "frame_y": 1.8026,
+      "fim_y": 1.79268,
+      "frame_abs_error": 0.001266999999999907,
+      "fim_abs_error": 0.011186999999999836,
+      "fim_minus_frame": -0.009919999999999929
+    }
+  ],
+  "contact": {
+    "box": {
+      "nome": "bloco",
+      "lugar": [
+        -0.0,
+        0.5
+      ],
+      "graus": 0.0,
+      "velocidade": 0.0,
+      "parado": true
+    },
+    "floor": {
+      "nome": "chao",
+      "lugar": [
+        0.0,
+        -0.5
+      ],
+      "graus": 0.0,
+      "velocidade": 0.0,
+      "parado": true
+    },
+    "lowest_center": 0.5,
+    "all_rest": true,
+    "contacts": 2
+  },
+  "contact_pass": true,
+  "frame_convergence": true,
+  "exact_final_alignment": false,
+  "invalid_shape_rejected": true,
+  "gate": false,
+  "diagnosis": "simular loops round(T/dt)+1 and integrates after final recorded time; fim may correspond to T+dt, not declared T. No change to source."
+}
