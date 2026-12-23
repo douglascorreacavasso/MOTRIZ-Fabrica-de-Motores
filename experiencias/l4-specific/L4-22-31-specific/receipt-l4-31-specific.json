@@ -1,0 +1,9 @@
+{
+  "id": "L4-31",
+  "checks": {
+    "strict_valid": true,
+    "duplicate_and_nan_reject": true
+  },
+  "pass_fixture": true,
+  "scope": "actual CERBERUS strict JSON validation of tiny artificial object only, AGIDE previous advisory, no real private data/security modification"
+}
