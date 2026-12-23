@@ -1,0 +1,130 @@
+[
+  {
+    "key": "l501-contract",
+    "checkout": "l501",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "f9da64e58c730d720daab016abfd3ad53c09bf20",
+    "path": "experiencias/desbloqueios/l5-01-quatro-fabricas-native/motor.json",
+    "git_blob_sha1": "96643d8698c21b1f90f3f847327e19dab613191e"
+  },
+  {
+    "key": "l501-artifact",
+    "checkout": "l501",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "f9da64e58c730d720daab016abfd3ad53c09bf20",
+    "path": "experiencias/desbloqueios/l5-01-quatro-fabricas-native/motor.py",
+    "git_blob_sha1": "12c6705073ca735091e1ffa37b2f82b2c9559bd6"
+  },
+  {
+    "key": "l501-receipt",
+    "checkout": "l501",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "f9da64e58c730d720daab016abfd3ad53c09bf20",
+    "path": "experiencias/desbloqueios/l5-01-quatro-fabricas-native/receipt-l5-01-native.json",
+    "git_blob_sha1": "e1ac0469cd89a30faa5921fe48989f5bbd3de521"
+  },
+  {
+    "key": "l501-source-manifest",
+    "checkout": "l501",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "f9da64e58c730d720daab016abfd3ad53c09bf20",
+    "path": "experiencias/desbloqueios/l5-01-quatro-fabricas-native/source-manifest.json",
+    "git_blob_sha1": "d2d4062a8560cfab1534b5a9264bb837891b34e9"
+  },
+  {
+    "key": "l531-artifact",
+    "checkout": "l531",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "63d37d7feeafa0742dcb59160bed3ea97f27e2fc",
+    "path": "experiencias/desbloqueios/l5-31-planejamento-review/planner_review.py",
+    "git_blob_sha1": "95399207295c0f52224069b1a2b2bee94d0f73d5"
+  },
+  {
+    "key": "l531-receipt",
+    "checkout": "l531",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "63d37d7feeafa0742dcb59160bed3ea97f27e2fc",
+    "path": "experiencias/desbloqueios/l5-31-planejamento-review/receipt-l5-31-plan-review.json",
+    "git_blob_sha1": "520a9b374947f85b9fa11994a04545ba0a210f7e"
+  },
+  {
+    "key": "l531-pins",
+    "checkout": "l531",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "63d37d7feeafa0742dcb59160bed3ea97f27e2fc",
+    "path": "experiencias/desbloqueios/l5-31-planejamento-review/source-pins.json",
+    "git_blob_sha1": "3c26a29b2a3fdcdde303f1df090530c3117fffc7"
+  },
+  {
+    "key": "l607-artifact",
+    "checkout": "l607",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "c8263b8f3a3d575a554637a8a649d1225e1a534a",
+    "path": "experiencias/desbloqueios/l6-07-descoberta-l7-02-review/discovery_lab.py",
+    "git_blob_sha1": "d03fae31d7175fc42fd0f68a7efbe1cc6f741105"
+  },
+  {
+    "key": "l607-receipt",
+    "checkout": "l607",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "c8263b8f3a3d575a554637a8a649d1225e1a534a",
+    "path": "experiencias/desbloqueios/l6-07-descoberta-l7-02-review/receipt-l6-07-discovery.json",
+    "git_blob_sha1": "aa75fdc36454b5756758a609aed84997f726a4d3"
+  },
+  {
+    "key": "l607-source-manifest",
+    "checkout": "l607",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "c8263b8f3a3d575a554637a8a649d1225e1a534a",
+    "path": "experiencias/desbloqueios/l6-07-descoberta-l7-02-review/source-manifest.json",
+    "git_blob_sha1": "e3290ec3f9bc9f98e269477684e84b59c5bd52f4"
+  },
+  {
+    "key": "l702-artifact",
+    "checkout": "l607",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "c8263b8f3a3d575a554637a8a649d1225e1a534a",
+    "path": "experiencias/desbloqueios/l6-07-descoberta-l7-02-review/review-l7-02.py",
+    "git_blob_sha1": "d8f64b2d85d4d3698077d5671abfda1a6a710fc0"
+  },
+  {
+    "key": "l702-receipt",
+    "checkout": "l607",
+    "repository": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "c8263b8f3a3d575a554637a8a649d1225e1a534a",
+    "path": "experiencias/desbloqueios/l6-07-descoberta-l7-02-review/receipt-l7-02-partial-chain.json",
+    "git_blob_sha1": "a04ae6b97bfc2ad8f7770e0a8a20e2aaf9d5ee79"
+  },
+  {
+    "key": "l603-artifact",
+    "checkout": "l603",
+    "repository": "douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada",
+    "ref": "904fd9beb650942b97985192655ba1ed650ec3cf",
+    "path": "src/oficina.cjs",
+    "git_blob_sha1": "d2c5136256f56dc7de93510185ae32ba4357399c"
+  },
+  {
+    "key": "l603-ipc",
+    "checkout": "l603",
+    "repository": "douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada",
+    "ref": "904fd9beb650942b97985192655ba1ed650ec3cf",
+    "path": "src/mesa-ipc.cjs",
+    "git_blob_sha1": "746e9d2bc21b78f157cf0658a1968df87381058c"
+  },
+  {
+    "key": "l603-receipt",
+    "checkout": "l603",
+    "repository": "douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada",
+    "ref": "904fd9beb650942b97985192655ba1ed650ec3cf",
+    "path": "experimentos/l6-03-verified-source-replica/receipt-l6-03-demo-replay.json",
+    "git_blob_sha1": "a4cdf609791806d3ef21104d47ec4712095a705c"
+  },
+  {
+    "key": "l603-note",
+    "checkout": "l603",
+    "repository": "douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada",
+    "ref": "904fd9beb650942b97985192655ba1ed650ec3cf",
+    "path": "experimentos/l6-03-verified-source-replica/README.md",
+    "git_blob_sha1": "3f20d5e782271ee2614620e0565aaead248d1948"
+  }
+]
