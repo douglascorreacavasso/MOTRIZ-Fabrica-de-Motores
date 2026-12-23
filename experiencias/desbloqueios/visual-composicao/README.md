@@ -1,0 +1,3 @@
+# Desbloqueios L2-01 e L4-01 composição CPU
+
+L2-01 0.1.1: Gaussian/Sobel independente sem OpenCV, 5/5 A/B 4 matrizes, calor erro máx .00828, borda .00315, pico idem; native 6/6 +300 stress, 42,01ms/17,5MB; profundidade/orientação abstêm. L4-01 candidato Olho de Tela: quatro filhos CPU realmente executados juntos no native (heat, contour, layers, measure), 8/8 direct, 6/6 native +300 stress, 71,11ms/17,6MB, área 576, 2940 amostras, foreground/input preservados. Sem captura, sem homologação produtiva, nenhum ativo. Setup usa apenas versões locais autorizadas e hashadas, não republica peças originais.
