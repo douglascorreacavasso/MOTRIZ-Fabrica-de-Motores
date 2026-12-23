@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "matching_candidate_advisory": true,
+    "same_shape_conflicting_metadata_abstains": true,
+    "shape_mismatch_abstains": true,
+    "real_offer_rejected": true,
+    "never_merge_or_color_identity": true
+  },
+  "pass_fixture": true,
+  "same": {
+    "decision": "candidate_review",
+    "color_identity_proven": false,
+    "area_ratio": 1.0,
+    "metadata_decision": "candidate_review",
+    "automatic_merge": false
+  },
+  "metadata_conflict": {
+    "decision": "abstain",
+    "color_identity_proven": false,
+    "area_ratio": 1.0,
+    "metadata_decision": "blocked_conflict",
+    "automatic_merge": false
+  },
+  "shape_conflict": {
+    "decision": "abstain",
+    "color_identity_proven": false,
+    "area_ratio": 0.5,
+    "metadata_decision": "candidate_review",
+    "automatic_merge": false
+  },
+  "scope": "synthetic toy offers only; real MERCURIO partial identity fixture and OCROTA/IRIS/SCAN3D direct contour, area veto not semantic identity. Untrained model, no prices, no merge, no product data; native gate blocked CV2 PATH"
+}
