@@ -1,0 +1,1134 @@
+{
+  "schema": "motriz.n0.autoria.audit.v1",
+  "archive_sha256": "a480066890df3544672d848eaf6b08d5aac59a7b0484fe79833692c5de76f1d3",
+  "base": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+  "motors_total": 36,
+  "source_published": 34,
+  "source_withheld": 2,
+  "published_files": 127,
+  "verification": "SHA256 original e arquivo de auditoria correspondente; AST Python; leitura de referências, exemplos, imports e origem; readback Git blob SHA1 de cada arquivo",
+  "motors": [
+    {
+      "slug": "alavanca",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "28171740fc2e17d0645a881ea7504706b381a35a126de2aba6d9196572541410",
+          "git": "bd57339a5881e1e7ede0e376ce84368db6512581",
+          "bytes": 5808
+        },
+        {
+          "name": "motor.json",
+          "sha256": "f0b87db0bb2b2335bea57e9e3f859151bc3feb650d5fcb5f746e2ed69fa59ee6",
+          "git": "dcd3910469782c5831c571d8e8a94d27fcff57f1",
+          "bytes": 4856
+        }
+      ]
+    },
+    {
+      "slug": "arena",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "lastro",
+        "vigilia",
+        "pregoeiro"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_pregoeiro.py",
+          "sha256": "658baee81a680ccdcc9728575187b8f13aa3916f47c5e0a17a18cbe8887b119d",
+          "git": "76161803e0f54d7bacc9ec5007376a6536ac468f",
+          "bytes": 6519
+        },
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_lastro.py",
+          "sha256": "31082ea864b20a153e6a655a4c5939cd6a84e46a40fa290398d85e62f9a6d7b1",
+          "git": "1eb554cc7be3c2831864eadb7058ecc683571dd4",
+          "bytes": 4720
+        },
+        {
+          "name": "p_vigilia.py",
+          "sha256": "a0bc2ec563f9ca631432790a75310ef506306c62c38960c7819fdf6c9dfbaaa8",
+          "git": "c40b2db4a425458ed48188777c521e14e1a959b2",
+          "bytes": 5014
+        },
+        {
+          "name": "motor.py",
+          "sha256": "5294d9385e7eebada1979cf5290f2b95080b7629511e13bce3ed62b66e2ec04e",
+          "git": "272a355023584f431e1488a6d76f6df0a058861f",
+          "bytes": 4050
+        },
+        {
+          "name": "motor.json",
+          "sha256": "d6ce7c27eb3583fe4286b72b882f616d8463a31904e4a667392856ba7e8e6529",
+          "git": "5dec56a676c0244c6abb747a48d7052d103c8f68",
+          "bytes": 13629
+        }
+      ]
+    },
+    {
+      "slug": "atalho",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "f2462f55a8eefde9a0801551f92d08577ef5ba6c02dcb20226d178c491cc01ce",
+          "git": "574518e08b2724cb72d1bfcda6241d6aad28f181",
+          "bytes": 4655
+        },
+        {
+          "name": "motor.json",
+          "sha256": "81c866db1057b31f7ce097118019f978996ebea65aa601b75df3e86157e418a8",
+          "git": "e45302e46caad1ea1d736a0fcb8e49992beaac6f",
+          "bytes": 2972
+        }
+      ]
+    },
+    {
+      "slug": "avatar",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "senda",
+        "coreografo"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_senda.py",
+          "sha256": "77c1e4f89d6e6da0974cf1238b0137617fd92315d29468d50314a70cc7cca2ae",
+          "git": "92839c03a31d4aa00a4979bf7c17636a94f19112",
+          "bytes": 7240
+        },
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "a5c0ef440e97176394051ae0eebbed88f13c5782a14b91ce992693a712f45e54",
+          "git": "476f45fb6ce1fddd6a4a2f7c00a52d9bfa73dcae",
+          "bytes": 6061
+        },
+        {
+          "name": "p_coreografo.py",
+          "sha256": "0279ffc8933a4e596190eee2587727bd3a5c6c69d417cd404b8ff2625066ee6b",
+          "git": "1014b42f52387937a1310bae5a2805e5ec6da625",
+          "bytes": 6279
+        },
+        {
+          "name": "motor.json",
+          "sha256": "14bd6b708cab3d5b768966a8f988c8f2a67cad36ae9914b43b00117c9b90f41a",
+          "git": "2654a068e46e2b312676c3dae58cc7fd439528c1",
+          "bytes": 9111
+        }
+      ]
+    },
+    {
+      "slug": "balcao",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "olheiro",
+        "sosia"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_sosia.py",
+          "sha256": "53e9158736d961b6b7bf7367fa6fdf868512cad235f42aaa90ec6303bda7b6e2",
+          "git": "8b5e7c0f6767870264f5464eb06c78990a387c47",
+          "bytes": 6842
+        },
+        {
+          "name": "motor.py",
+          "sha256": "25ad8b81f6781287b890e2507aa5e2273bbf9f638e282711086dc3e879d35922",
+          "git": "f5d46d10a2ea53e144d346869aead7fbdbd1b11a",
+          "bytes": 4175
+        },
+        {
+          "name": "p_olheiro.py",
+          "sha256": "c2c776b671227ad244498fc579290a50eb52b44a65af482d797475bd8f47ecd4",
+          "git": "e1dbb34311cd90e151c4b3199c188dffa471cc1e",
+          "bytes": 7543
+        },
+        {
+          "name": "motor.json",
+          "sha256": "d15e31b72d262400915692416d09ab1bf6481428fb15918ccae86a29835acde5",
+          "git": "58da9a693c5566837c248e6e49a0949c3c161dae",
+          "bytes": 3353
+        }
+      ]
+    },
+    {
+      "slug": "beta",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "3796e5d94215469f71710fa5926eedd8bc1ea27681ad248cecafce69110c4686",
+          "git": "a29490e839c502f42e606639136629d0b01ed2a3",
+          "bytes": 7749
+        },
+        {
+          "name": "motor.json",
+          "sha256": "f4709cd4e31f51046b8632d025d3001d3d3009d1ba64709d3f4a831fef939cb9",
+          "git": "e543551d947faddbc02a832195e5c5bcac08c362",
+          "bytes": 2843
+        }
+      ]
+    },
+    {
+      "slug": "bioma",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "ea6ae2742624404b56a9893250f25b8cc73bf265e2e8b28cc0ebdc45306554ee",
+          "git": "3237eb06b360c17ed2190814cc6d2a658d61104e",
+          "bytes": 4401
+        },
+        {
+          "name": "motor.json",
+          "sha256": "0efc73c983d219e33197740a9abda1184c0cd374ec46879a92c3c0a5e01c711d",
+          "git": "978c6ae6d6c87b89283e8bc146b2deade23985df",
+          "bytes": 9730
+        }
+      ]
+    },
+    {
+      "slug": "camada",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "7674d4ade7f1d2861ae58454cca93283371c7417b28446511417bafca9d52fad",
+          "git": "cddef41253c523bd07d73d31ecff570a918a1682",
+          "bytes": 8070
+        },
+        {
+          "name": "motor.json",
+          "sha256": "fc203bdbefdff7c0566964de72302383eabb7dfefae9759034b4785f35cc68ac",
+          "git": "8abfe834fb6de251d299f5d72126b3ea03545e20",
+          "bytes": 4374
+        }
+      ]
+    },
+    {
+      "slug": "cardume",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_conta.py",
+          "sha256": "16b97a6ac6f263082a1b95d219bd667ed99c9a745630e50d1d6b6ffa2a563742",
+          "git": "033ce56b7d8619da3ce7d99821ca9f9484418378",
+          "bytes": 3689
+        },
+        {
+          "name": "motor.py",
+          "sha256": "dade930c93c32db189de13b24b679b27df91a0fb33b1196a1b23e6ac38e6ccaa",
+          "git": "239fc1f647139f742b8d919b70be738eab2298dd",
+          "bytes": 5756
+        },
+        {
+          "name": "motor.json",
+          "sha256": "e810a1bbddd0e7601d1a821fee4c4c56adc34c72b04e9cbf7e9b8bf459acaa0e",
+          "git": "48e0bcce2626a46c41893d824077f08dc96f2439",
+          "bytes": 2966
+        }
+      ]
+    },
+    {
+      "slug": "carrasco",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_conta.py",
+          "sha256": "16b97a6ac6f263082a1b95d219bd667ed99c9a745630e50d1d6b6ffa2a563742",
+          "git": "033ce56b7d8619da3ce7d99821ca9f9484418378",
+          "bytes": 3689
+        },
+        {
+          "name": "motor.py",
+          "sha256": "f637b2d609357b8adc15e2e314bad1bb151ca0242f26cb0816593500ce4fc115",
+          "git": "490cd6be51a5f570dc856505922b76b8de50aed8",
+          "bytes": 6517
+        },
+        {
+          "name": "motor.json",
+          "sha256": "7519884a8f7b470be9049187daee36a72ac83e72f99aa6aa6d86c51cf80c19e4",
+          "git": "04ba85af563fc88a8cd8e878ec457cae464bc6ec",
+          "bytes": 2535
+        }
+      ]
+    },
+    {
+      "slug": "causa",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "82dae24f517c953adb80aef4036f42274e2094b29d4f5d84dc887a36959f365f",
+          "git": "6ce43dc58fc1e32ef9a0c1b63fde9539b51f1f0c",
+          "bytes": 6529
+        },
+        {
+          "name": "motor.json",
+          "sha256": "f3926b4ea148c799906a7c4dbf9900ca8ac10f49c2910be0d3d19478c6b49c76",
+          "git": "aabab09e1d4b73f74fa8b9cc20460653d792d6d9",
+          "bytes": 42723
+        }
+      ]
+    },
+    {
+      "slug": "cirurgiao",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "garra",
+        "mestre"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_garra.py",
+          "sha256": "c1dfd225cbd269ee1763118b9ce751ca65d808071b86888ce60b123f69e5bc58",
+          "git": "be2cca8ba7ba6345b7a776af63da608da231cbc6",
+          "bytes": 8022
+        },
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_mestre.py",
+          "sha256": "66c43c559eb0659586af37115d173cd291568cac713be29f017ab3bcbe7a0609",
+          "git": "065bdc1806f6124f15415cf0edb6715fdb7dcd74",
+          "bytes": 3820
+        },
+        {
+          "name": "motor.py",
+          "sha256": "bac8012e4fac3415e5502eaf34eb0440a6c3cfb08319de391b49b849195b72bd",
+          "git": "372ea3f06598077fe518576a966520e947636bdc",
+          "bytes": 5144
+        },
+        {
+          "name": "motor.json",
+          "sha256": "25000d73fe850420218219f480b0e638611e672893d4f173288263f097f180ec",
+          "git": "2499d5b28382cc6919547edb8b05ed0c4a793fa1",
+          "bytes": 15813
+        }
+      ]
+    },
+    {
+      "slug": "coreografo",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "c2c2af78b591f1471886393591c48edfbac8ece23493d5fa26beb7411f13dcbb",
+          "git": "ad9972bc69b50bcf8e77ff19ac8997b7615d396d",
+          "bytes": 6657
+        },
+        {
+          "name": "motor.json",
+          "sha256": "ee52efc2301ef0461cccb79c7b5f1ddd6f051d809a05c03a365a20f93da985f8",
+          "git": "a56a26aa79b81e4b9f7e7e559f8f7e1862f50e5a",
+          "bytes": 11717
+        }
+      ]
+    },
+    {
+      "slug": "escada",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "948a8f2a5abc1d4df86a5ff4b30b96874618b1feea77d7c37821c4681ecb6f25",
+          "git": "09406489c0e1f8efe0ab4a2c964bf8a9dc894a5f",
+          "bytes": 4244
+        },
+        {
+          "name": "motor.json",
+          "sha256": "e6a3fe9475131e380e7f489e0e690c5fe852aab30e9ef2d81524b71686ab5b00",
+          "git": "2b2c380c465543385e993c686b9ff36af47600fb",
+          "bytes": 9222
+        }
+      ]
+    },
+    {
+      "slug": "escala",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "4fdc11ff771fcc4e3caa16f183527036e9c2e6819ddd148f419e971b2d3d4404",
+          "git": "7619e8d80a1d1bd7306b0e2843605bde075e8e2c",
+          "bytes": 7206
+        },
+        {
+          "name": "motor.json",
+          "sha256": "bdc2a8d790790386c158e44619c17a4931ee035d38100fb75bdd0afb1d742f5f",
+          "git": "385e8b4d47c45e92f6af455979676661822f1669",
+          "bytes": 3191
+        }
+      ]
+    },
+    {
+      "slug": "esforco",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "19dd77f52b4765a11d2c6565cb76126cb7328f619d9a90bd5136aa07a9a9ff9a",
+          "git": "6919e9ebe5af7fe0cec52c96f9c4a493b0004d33",
+          "bytes": 9707
+        },
+        {
+          "name": "motor.json",
+          "sha256": "15f69aa4f9c0e829f5fa1c1fb30c41503492cce8ec22e42d6ff27001ae3e5593",
+          "git": "630d5aaf4da4eba95670dbeb285f8528269f1980",
+          "bytes": 3853
+        }
+      ]
+    },
+    {
+      "slug": "forjamestra",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "lapidador",
+        "esforco",
+        "escala"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_esforco.py",
+          "sha256": "7ad5f900bc95f22c603a379cc569786cca6ed22e3c7b3f83fc19ec896d7287ff",
+          "git": "9a44d4abc62d7542277431476de595c629659eb8",
+          "bytes": 9131
+        },
+        {
+          "name": "p_lapidador.py",
+          "sha256": "aa45838f6aa31849b79653d0daed1cc371b259dc7872cd3f18b26bd8459f9b27",
+          "git": "9b282820f02ff0344cfa8a2122fc38981b01e3b6",
+          "bytes": 6447
+        },
+        {
+          "name": "p_escala.py",
+          "sha256": "0ce8907205f557566aee32547b9d971209604575cc1b3ca4270f711d93cdf862",
+          "git": "165c61c21ef8ed2e51d98b0e926b713e70820e67",
+          "bytes": 6635
+        },
+        {
+          "name": "motor.py",
+          "sha256": "4a8a5ef4a494ef88a4325b7dcc96f2487b293b32805012597d7f15e010125c83",
+          "git": "dc5c51ffe0a41e936af78e3b32848a45c8460bf6",
+          "bytes": 4718
+        },
+        {
+          "name": "motor.json",
+          "sha256": "984c9c8eeaf090c81c038076e39e8c0f21181477b8f568046bebc84948aad5ad",
+          "git": "c2a963a4ab8eccc4cbfeb3da1c4732ab6c98bbf9",
+          "bytes": 5484
+        }
+      ]
+    },
+    {
+      "slug": "garra",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "d8dfe48a3cb9c0606021e12910ba4e42bc6eb39b9d677bae594945150c94e13f",
+          "git": "bb0c805eb2bc1209ff74687da0fc2a71cf40dcb1",
+          "bytes": 8589
+        },
+        {
+          "name": "motor.json",
+          "sha256": "89b37265c8a861665987dcc72f1c47a8c25bda001857d5185f18b626dd822f60",
+          "git": "ef15ac30b8a30f8a70cbcbd8c3e9135b9f2bc44b",
+          "bytes": 4802
+        }
+      ]
+    },
+    {
+      "slug": "impacto",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "ae3442aa425c722912552aaefaf182dde72f3901cb083ffb0ba668e8d10e889f",
+          "git": "58298fb025513b832af84905997a75da94a02f91",
+          "bytes": 9063
+        },
+        {
+          "name": "motor.json",
+          "sha256": "3fe3602e550b38456f3c6f9f726320264b58d0f01300545eeb5049003c6232df",
+          "git": "d16cff6cbe23f10ac051d55cd51eaeb9fe85e3fb",
+          "bytes": 2765
+        }
+      ]
+    },
+    {
+      "slug": "lapidador",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "86fbcbd3c820dd0a3908a18a2562487b5eb2ad7c0b403b87502dde169dbbf3ca",
+          "git": "4bbe4d947b8e19198c3c6cb27b509b2b1a71afe5",
+          "bytes": 7021
+        },
+        {
+          "name": "motor.json",
+          "sha256": "0e6daf22e462678f9d23b5eb8262cf250b8039f303bb89e0270a938fd9391619",
+          "git": "1a03d48e986e9baee41a7b59df208989486199ce",
+          "bytes": 11641
+        }
+      ]
+    },
+    {
+      "slug": "lastro",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "aef7dbd320e914f4aceee8a0a539948d8a185e3e9dabfc528a43f807fb80398c",
+          "git": "9dcb3ae9d3c53f6925b916052e70aaba6e92a84d",
+          "bytes": 5304
+        },
+        {
+          "name": "motor.json",
+          "sha256": "cb41b0d39acc7978ee46644857204bf6ca586be19549cd0c10b721d4e497c325",
+          "git": "e69c5d3e8568291cfe6d3d27462d51244e43ec81",
+          "bytes": 13575
+        }
+      ]
+    },
+    {
+      "slug": "mestre",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "3743670a6a48d7b4342ce639c3913f78a3be2000c027f0955d50446442e1bf14",
+          "git": "6eb24caa2daed74e61af3d850da957cc19f7d9e4",
+          "bytes": 4177
+        },
+        {
+          "name": "motor.json",
+          "sha256": "41055a573723f9d75cb1d518cbf8278bd7fecab1bbadff75697cf879f338c7b2",
+          "git": "e5f63486d818cdf01e744c35732044e8a34a0bb0",
+          "bytes": 6861
+        }
+      ]
+    },
+    {
+      "slug": "muralha",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "sonda",
+        "carrasco"
+      ],
+      "status": "withheld_scope_review",
+      "files": [],
+      "reason": "O gerador de testes API aceita destino HTTP arbitrário e métodos mutantes; falta restrição comprovada a fixture ou loopback. Fonte original preservada sem publicação neste lote."
+    },
+    {
+      "slug": "olheiro",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "fd18f0c31dbff9812db65bb418857a83be112a916dff7fbfa02ba14759d3ad87",
+          "git": "de8b02e830d68a6677a4944a852974619aed9c21",
+          "bytes": 7888
+        },
+        {
+          "name": "motor.json",
+          "sha256": "03a181509443c811316f59d14f33868f6636b6f2b23e4fb1c77fe96f8dddf231",
+          "git": "d35775b5dfbc8ae405ece7f0b1392f4e03ae02c2",
+          "bytes": 2808
+        }
+      ]
+    },
+    {
+      "slug": "olimpo",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "cardume",
+        "escada",
+        "beta"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_beta.py",
+          "sha256": "53a093c2b0b6c5a7aa23a30ed12485be7c05709ee21d1883a4acb1d0578cd72b",
+          "git": "2b9a197d8b247c312d671582c279f156d8811b6f",
+          "bytes": 7151
+        },
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_cardume.py",
+          "sha256": "998f21a7a14ccc2a6f11c7db7d041e0de089dae40d8a18db07ed69b1e434169e",
+          "git": "d6308b0bfb379634eaaa52f863b5a20599524363",
+          "bytes": 5193
+        },
+        {
+          "name": "p_conta.py",
+          "sha256": "16b97a6ac6f263082a1b95d219bd667ed99c9a745630e50d1d6b6ffa2a563742",
+          "git": "033ce56b7d8619da3ce7d99821ca9f9484418378",
+          "bytes": 3689
+        },
+        {
+          "name": "p_escada.py",
+          "sha256": "1c33f86fb2b94241a3c55602de0530e3c193d81c1eb6ccea4dcea2267018c4a0",
+          "git": "1c1122c94e3dc44afe4a6e834209a940e20b9664",
+          "bytes": 3673
+        },
+        {
+          "name": "motor.py",
+          "sha256": "6ea6017c05749fbb66599f908ac69883eb6cc79dd835c852fc05e9f729f5945b",
+          "git": "ec20167b1bb62fe7d0f87dcc8254611bf0f79066",
+          "bytes": 4534
+        },
+        {
+          "name": "motor.json",
+          "sha256": "370d38719e56c333e0a32f3256916f7c539502c05a02231e14d97590ec18fe04",
+          "git": "2dd77aa08330020ec37c17e001608a0db91856b5",
+          "bytes": 2272
+        }
+      ]
+    },
+    {
+      "slug": "pregoeiro",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "2c27b90755754e56141be07d670457fc7a980ad3b0436e31ffbc7f7e422e6ed2",
+          "git": "403bc502f1be07f251d42ffd1fd2b9b904a902fe",
+          "bytes": 7104
+        },
+        {
+          "name": "motor.json",
+          "sha256": "a74748ee2bf6cb3553e8d835fe526457bc6ec174b4b6f42d0a4f77ec5d8f5a63",
+          "git": "24099823b7f9a0d9b5af0b2422da82f19ea5277c",
+          "bytes": 3422
+        }
+      ]
+    },
+    {
+      "slug": "pressagio",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "af7dc8e11e67e838d3de084ad5d4f2f0f89c6580cb9fe85b7db960f93d9e2566",
+          "git": "311cd56d3ef52ea5843180c14c50a9f59cea9752",
+          "bytes": 4488
+        },
+        {
+          "name": "motor.json",
+          "sha256": "57ac2c690b90ca6884541f878b0a5e8cff61c2d9747bb9d2196250dc5475d0c2",
+          "git": "a949a208d82f32df9c865a9424f19387b0e6f10e",
+          "bytes": 18603
+        }
+      ]
+    },
+    {
+      "slug": "profeta",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "pressagio",
+        "vigilia"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_vigilia.py",
+          "sha256": "a0bc2ec563f9ca631432790a75310ef506306c62c38960c7819fdf6c9dfbaaa8",
+          "git": "c40b2db4a425458ed48188777c521e14e1a959b2",
+          "bytes": 5014
+        },
+        {
+          "name": "p_pressagio.py",
+          "sha256": "8f36958f1ed928ca15a016a3038f60bb99c95eda5d1eea0aa6b5986039863f79",
+          "git": "97c67b27c49701940a46380f05d53edb7730d019",
+          "bytes": 3913
+        },
+        {
+          "name": "motor.py",
+          "sha256": "ce775148549870212e1ce84511dfc1577c26799831500a8d601f1d98d00903b8",
+          "git": "e0603a1b0731de453426a303c602fb6d9082075c",
+          "bytes": 3995
+        },
+        {
+          "name": "motor.json",
+          "sha256": "b286e20de6cb35e988ee3ccdc356fd00157c8eaaf751e28e3e56fcf5360830b6",
+          "git": "3b5f116a81d9ba8790ac9ada3fff7430f4fabea2",
+          "bytes": 18408
+        }
+      ]
+    },
+    {
+      "slug": "seguidor",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "a0a4e22484063511159011c001abbe78cb301d08214cd35d75a94d099371ae57",
+          "git": "90ecf75d854f2a2a9a67ca6054259f44d31e2f2b",
+          "bytes": 6910
+        },
+        {
+          "name": "motor.json",
+          "sha256": "3f9b9f86b234780aa9c988746a6e01e91270cf7457966a2a2d28495ae5916b2f",
+          "git": "e4b49d8acf48a8ab411ebfb8e33681f5d4424e42",
+          "bytes": 99477
+        }
+      ]
+    },
+    {
+      "slug": "senda",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "5f024cb1ba8159366941b38e1fd88135f094322b7e472b56937c775e0b1f5f57",
+          "git": "dd894e04e27eb7dd6bad28868c1969b258ec4077",
+          "bytes": 7800
+        },
+        {
+          "name": "motor.json",
+          "sha256": "5ec8a3074b12cb43dde68f2241fd7d9f3a5dfa06982734b55a03085c41f31219",
+          "git": "e46156bce7d4debac706d1f43fd5c05cc6f94806",
+          "bytes": 8971
+        }
+      ]
+    },
+    {
+      "slug": "sonda",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "withheld_scope_review",
+      "files": [],
+      "reason": "O gerador de testes API aceita destino HTTP arbitrário e métodos mutantes; falta restrição comprovada a fixture ou loopback. Fonte original preservada sem publicação neste lote."
+    },
+    {
+      "slug": "sosia",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "6b6f483f9a907aebca76840b06db9b39d17bb5f1cd030b91d18fa7bd1477463e",
+          "git": "68b53523383beda4a0b4da1ad005d51141db3f5c",
+          "bytes": 7415
+        },
+        {
+          "name": "motor.json",
+          "sha256": "08b334db461e769dd513b6a7458453bf2bc83269977ac00c61b588d2a4603519",
+          "git": "2ea9dd4050b090c8c8a213ff48cb67d1381072c5",
+          "bytes": 3820
+        }
+      ]
+    },
+    {
+      "slug": "tribunal",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "causa",
+        "carrasco"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_conta.py",
+          "sha256": "16b97a6ac6f263082a1b95d219bd667ed99c9a745630e50d1d6b6ffa2a563742",
+          "git": "033ce56b7d8619da3ce7d99821ca9f9484418378",
+          "bytes": 3689
+        },
+        {
+          "name": "motor.py",
+          "sha256": "733d3ca53b36fae879bc75f07935613d394f0e35684bfe10477304cc06dc806d",
+          "git": "1c09317fab487cb347db97bcf9040de66c3ccc4e",
+          "bytes": 3325
+        },
+        {
+          "name": "p_causa.py",
+          "sha256": "4a18b2776c8f5d2534515a1bf4cd4f333b37a784d55c6b038ee72a8a524c0635",
+          "git": "4e8cb892fe26606bca7822a87410e299851566fa",
+          "bytes": 5961
+        },
+        {
+          "name": "motor.json",
+          "sha256": "0a78ccb7a9f57d43d86c70153a423774bbb921fc5049d5a3e4ee9911e63d508c",
+          "git": "435b38fd89147e47aaa8117e03a2595a9b789610",
+          "bytes": 42586
+        }
+      ]
+    },
+    {
+      "slug": "verniz",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "7368d5107fb477f25f032a53a56fcbd4b6b1847ef58a1c8ec2e1701552b0f228",
+          "git": "38575593f13689d4b7ffd027f2e3eec0950ebd8f",
+          "bytes": 5657
+        },
+        {
+          "name": "motor.json",
+          "sha256": "d7f9457937cbff1b7e5cd93fee666c51b095d694a546769940c552ff45b8a12c",
+          "git": "f8e9c8afbdde570e3a1bb9185644ed775ea4eb76",
+          "bytes": 17868
+        }
+      ]
+    },
+    {
+      "slug": "vigilia",
+      "origin": "proprio",
+      "licence": "própria do autor",
+      "parents": [],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "motor.py",
+          "sha256": "41f554f67700c17804323a183ecca5ae77fb8013fd0179b4302a9993cdffa051",
+          "git": "d24efce7ee068d0b7010e52c8c7ec093c39afe1d",
+          "bytes": 5591
+        },
+        {
+          "name": "motor.json",
+          "sha256": "00962531c268e4087fdbd3da5a72896a954c57eae228c7fc4194a5235611bd57",
+          "git": "fd848426f8569a436a5e0636c47ed04b25995c3f",
+          "bytes": 10616
+        }
+      ]
+    },
+    {
+      "slug": "viveiro",
+      "origin": "fundido",
+      "licence": "própria do autor",
+      "parents": [
+        "bioma",
+        "cardume"
+      ],
+      "status": "published_candidate",
+      "files": [
+        {
+          "name": "p_util.py",
+          "sha256": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8",
+          "git": "3690fd87dd49c335b1261e39c469ae9d37dada52",
+          "bytes": 1806
+        },
+        {
+          "name": "p_cardume.py",
+          "sha256": "998f21a7a14ccc2a6f11c7db7d041e0de089dae40d8a18db07ed69b1e434169e",
+          "git": "d6308b0bfb379634eaaa52f863b5a20599524363",
+          "bytes": 5193
+        },
+        {
+          "name": "p_conta.py",
+          "sha256": "16b97a6ac6f263082a1b95d219bd667ed99c9a745630e50d1d6b6ffa2a563742",
+          "git": "033ce56b7d8619da3ce7d99821ca9f9484418378",
+          "bytes": 3689
+        },
+        {
+          "name": "p_bioma.py",
+          "sha256": "249638c9873121671598c001243fed6b6a194ec0937e2744371f8ab89447683f",
+          "git": "bf9adff3ca99c0010391ab311eaa2786ca8aba36",
+          "bytes": 3814
+        },
+        {
+          "name": "motor.py",
+          "sha256": "0d80651f048108af2d140297036cb318723cd0f91acbc8626edc11d3ce231338",
+          "git": "328f6a2e3b42670ff6007fc7ce8c42941b4de754",
+          "bytes": 3068
+        },
+        {
+          "name": "motor.json",
+          "sha256": "2f58904531d867157d3ced98a8f6232c8d0783efc29a19e7864f1fc040db84d3",
+          "git": "326413925e47b66d1462405acdadfd5d5aff2a3c",
+          "bytes": 2263
+        }
+      ]
+    }
+  ],
+  "activation": false,
+  "third_party_raw": false,
+  "proof_history": "See candidato/n0-provas-windows"
+}
