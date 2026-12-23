@@ -1,0 +1,125 @@
+{
+  "checks": {
+    "legacy_identical": true,
+    "all_four_counted": true,
+    "partial_children_visible": true,
+    "no_false_approval": true,
+    "missing_child": true,
+    "duplicate_reject": true,
+    "bad_digest_reject": true,
+    "all_native_claim_not_approved": true
+  },
+  "direct": true,
+  "comparison_legacy": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "2 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "4 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "4 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 2000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "0.12 ms por chamada \u00b7 pico 0.9 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 0.38,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "child_composition": {
+    "tipo": "multimodal_recibos",
+    "schema": "metron.receipts/1",
+    "filhos": {
+      "audio": {
+        "estado": "native_escopo_limitado",
+        "sha256_declarado": "7fa97eea976fda481d76d8770d1b818265006381568280f5471355370add228b",
+        "medidas": {
+          "checks_count": 8,
+          "checks_passed": 8
+        },
+        "verificado_externo": false
+      },
+      "video": {
+        "estado": "native_escopo_limitado",
+        "sha256_declarado": "ecdcd7cdcf4ff4797eac7c50c0f9082df73f4e14bc8309f5b60eb6a961582513",
+        "medidas": {
+          "checks_count": 5,
+          "checks_passed": 5
+        },
+        "verificado_externo": false
+      },
+      "imagem": {
+        "estado": "direto_parcial",
+        "sha256_declarado": "9d395854fa3c1ea7e251cb15eeff8872a7ed5a2e77765d58b3a6bdea272e6b9a",
+        "medidas": {
+          "checks_count": 7,
+          "checks_passed": 7
+        },
+        "verificado_externo": false
+      },
+      "3d": {
+        "estado": "direto_parcial",
+        "sha256_declarado": "820745be7dcf414b782c4521babb5a2039312e2d098803912e12f61dfa9768e4",
+        "medidas": {
+          "checks_count": 4,
+          "checks_passed": 4
+        },
+        "verificado_externo": false
+      }
+    },
+    "faltantes": [],
+    "limitados": [
+      "imagem",
+      "3d"
+    ],
+    "estado": "parcial",
+    "homologado": false
+  },
+  "base_hashes": {
+    "metron_base.py": "56818645b86d4941d4d098a00284de442191c15d041b095fea0545d39584375f",
+    "p_num.py": "bdc9e1558b82b4bbddf2140ded58c7a3eea8ed59daa2efadd11923d2b74be026",
+    "p_grafo.py": "bad2b757a78e22488f95008137a358282733ecff55325727a916054c6289a8fc"
+  },
+  "scope": "existing METRON receipt composition adapter; four previous actual fixture receipts independently hashed locally, not runtime reexecution of media, cannot verify caller digest; two children partial; no promotion"
+}
