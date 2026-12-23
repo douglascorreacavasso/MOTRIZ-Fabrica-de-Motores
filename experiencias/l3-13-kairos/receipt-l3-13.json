@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "j2000": true,
+    "calendar_transition": true,
+    "gap_rejected": true,
+    "linear_slope": true
+  },
+  "pass_fixture": true,
+  "j2000": 2451545.0,
+  "transition_days": 1.0,
+  "derivative_points": 5,
+  "mrc_score": {
+    "n": 4,
+    "ganhos": 0,
+    "perdas": 0,
+    "saldo": 0,
+    "taxa_candidato": 1.0,
+    "taxa_controle": 1.0
+  },
+  "source_hashes": {
+    "astral-source.py": "5bc4e91ec3a75abe5fb76e7cbbe7b82827b5aeb3a05f96a6e79d454b476d00d1",
+    "micro-source.py": "ea42c5fbef516f955d5e79f46d567c957d6ec8ac741083408d7810d08f1a175a"
+  },
+  "scope": "ASTRAL pure calendar/Julian day arithmetic under adopted 1582 convention, MRCF analytic linear geometry, MRC descriptive placar; no astrology prediction, personal data, astronomy model, statistical inference or live integrations"
+}
