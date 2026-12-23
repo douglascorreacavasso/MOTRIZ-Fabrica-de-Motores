@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "voxel_geometry_heldout_fixture": true,
+    "one_view_lower": true,
+    "janus_not_homologated": true,
+    "child_hashes_preserved": true,
+    "negative_native_gate_preserved": true
+  },
+  "pass_review": true,
+  "receipt_sha": {
+    "voxel": "10b1ab521c5304a035035c6b193fb1222c8d8060a6ca44dee89fef001540d558",
+    "geom": "d072189185d225e0a40482c49fd67d5610162a73d1915320166f65ff46b2802c",
+    "janus": "42c1e5ba6f10dc0e3a209a1c83be59a707e9fd06837ad4b000dfccae73bc6ab9"
+  },
+  "latency_ms": 0.5215000128373504,
+  "voxel_iou": 1.0,
+  "state": "blocked_main",
+  "blockers": [
+    "MIMESIS complete source/COLMAP absent",
+    "no full mesh in L2-06",
+    "geometry track temporal unverified",
+    "JANUS wrapper not media homologation"
+  ],
+  "scope": "review previous synthetic evidence only; no photo or reconstruction run, no full integration, no source modifications"
+}
