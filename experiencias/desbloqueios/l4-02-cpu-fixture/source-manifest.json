@@ -1,0 +1,8 @@
+{
+  "heat_cpu.py": "da5c9371e5f3441914b0889d44f52feb55860d76567bd05d5cf199f691817014",
+  "contour_cpu.py": "b9afb925be6a88b1539d6beb9eb81a204ecbb91e5fd39f7212ee36ed1692661e",
+  "tracker_cpu.py": "ef17c5291b06f87a99f89e0847a5e205c46fa254414040113e98970f7bee8ef6",
+  "assignment_cpu.py": "45589b5c4d2cd6eada09fef3db2bf7544a09cc311a52559e2e50d326ae9a571d",
+  "rastreio3d.py": "e181cee3e08d9efb4089141cec674712ec87cb9271ece0785c4ff8a2e8734f9c",
+  "numpy_fallback.py": "a81b6f14d9d990d7777db470992c015f2006f2efce8d42ab0d529f93a1a041cd"
+}
