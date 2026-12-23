@@ -1,0 +1,24 @@
+{
+  "scope": "CIS actual pure region/CIEDE2000/Dice supplied synthetic text and OCROTA sharpness, no OCR or private image",
+  "checks": {
+    "identical_zero_dice_one": true,
+    "changed_region": true,
+    "color_nonzero": true,
+    "symmetry": true,
+    "known_delta_e_pair": true,
+    "supplied_text_difference": true,
+    "dimensions_rejected": true
+  },
+  "delta_e_reference_pair": 2.0424596801565738,
+  "changed_delta_e_mean": 5.084733963012695,
+  "text_dice_changed": 0.5,
+  "gate_direct": true,
+  "native_single_ok": false,
+  "active": null,
+  "source_hashes": {
+    "cis_cor_texto.py": "556127289443e787a5149cb8b95eb7ee91fc02a092b7df0faba1fe6008602b3d",
+    "comparar_capturas.py": "8b3201d08e16b005350c7ea9c312a4c664a064b7afa9cdc3bfb91a8f6140cdc3",
+    "motor.py": "cbfeada652b6a84cd1965d86a8e6f12d5398c2351a76868bfed32cf50d6b69ac",
+    "nitidez3d.py": "54261973188b5fa0d9db525c5b71da28ff0bce12a066f992034e3c874d693c66"
+  }
+}
