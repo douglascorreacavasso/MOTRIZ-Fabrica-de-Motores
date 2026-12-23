@@ -1,0 +1,30 @@
+{
+  "initial_gate": false,
+  "why": "test harness counted 4 built-in active seeds auto-initialized by Fabrica, not candidate; no candidate was activated. Original raw receipt retained.",
+  "builtin_active_seeded": [
+    [
+      "eco",
+      "0.1.0"
+    ],
+    [
+      "prisma",
+      "0.1.0"
+    ],
+    [
+      "pulso",
+      "0.1.0"
+    ],
+    [
+      "limiar",
+      "0.1.0"
+    ]
+  ],
+  "candidate_active": false,
+  "candidate_state": "candidata",
+  "native_proof_approved": true,
+  "analytic_regression_passes": 9,
+  "total": 9,
+  "parent_hashes_match": true,
+  "candidate_hashes_match": true,
+  "candidate_gate": true
+}
