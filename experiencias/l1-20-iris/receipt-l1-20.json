@@ -1,0 +1,83 @@
+{
+  "scope": "ÍRIS official CPU module actual, OpenCV local 4.13.0 and NumPy verified E; SEGUIDOR N0 advisory only synthetic geometric object; no SAM2/weights/private images",
+  "initial_segmentation": {
+    "iou": 1.0,
+    "dice": 1.0
+  },
+  "rows": [
+    {
+      "frame": 0,
+      "present": true,
+      "flow_iou": 1.0,
+      "native_iou": 1.0,
+      "candidate_iou": 1.0,
+      "native_seen": true,
+      "agreement": 1.0,
+      "baseline_area": 256,
+      "candidate_area": 256
+    },
+    {
+      "frame": 1,
+      "present": true,
+      "flow_iou": 1.0,
+      "native_iou": 0.984375,
+      "candidate_iou": 1.0,
+      "native_seen": true,
+      "agreement": 0.984375,
+      "baseline_area": 256,
+      "candidate_area": 256
+    },
+    {
+      "frame": 2,
+      "present": true,
+      "flow_iou": 1.0,
+      "native_iou": 0.984375,
+      "candidate_iou": 1.0,
+      "native_seen": true,
+      "agreement": 0.984375,
+      "baseline_area": 256,
+      "candidate_area": 256
+    },
+    {
+      "frame": 3,
+      "present": true,
+      "flow_iou": 1.0,
+      "native_iou": 0.984375,
+      "candidate_iou": 1.0,
+      "native_seen": true,
+      "agreement": 0.984375,
+      "baseline_area": 256,
+      "candidate_area": 256
+    },
+    {
+      "frame": 4,
+      "present": true,
+      "flow_iou": 1.0,
+      "native_iou": 0.984375,
+      "candidate_iou": 1.0,
+      "native_seen": true,
+      "agreement": 0.984375,
+      "baseline_area": 256,
+      "candidate_area": 256
+    },
+    {
+      "frame": 5,
+      "present": false,
+      "flow_iou": 0.0,
+      "native_iou": 1.0,
+      "candidate_iou": 1.0,
+      "native_seen": false,
+      "agreement": 0,
+      "baseline_area": 196,
+      "candidate_area": 0
+    }
+  ],
+  "invalid_image_rejected": true,
+  "gate": true,
+  "opencv": "4.13.0",
+  "numpy": "2.5.5",
+  "source_hashes_lf": {
+    "core.py": "8aa8e8fea2ca944fc7e34938f55f9a4025cbc0e5d26441dc7ed8feed3b275fad",
+    "__init__.py": "c24337173ab8aabf3a3973681c6c16a06c7dd73a5133f3279b3c14c3733da456"
+  }
+}
