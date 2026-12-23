@@ -1,0 +1,274 @@
+{
+  "reviewed": 9,
+  "blocked_main": 9,
+  "partial_review": 0,
+  "promoted": 0,
+  "records": [
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-21",
+        "L5-22",
+        "L5-23",
+        "L5-24"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-01",
+      "declared_ids": [
+        "L5-21",
+        "L5-22",
+        "L5-23",
+        "L5-24"
+      ],
+      "receipt_sha": {
+        "L5-21": "f6d23656d9622a48b262f8d58b720fe0805e589abdf7ce5e4699e91714427d86",
+        "L5-22": "5aee2e1895d422fa6092d834764aa0eb8ad53a015cb8f8e5a71001f74389d127",
+        "L5-23": "073cbd4afd8b0595f65e6f8dd0ffd989d503bc48bd037a65dddde6261036dc63",
+        "L5-24": "ed0f9d92919e373657f17d5319a9ba889f309a9bd5322310d9b3e77ec1f1a710"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-28",
+        "L5-30"
+      ],
+      "limited": [
+        "L5-26",
+        "L5-27",
+        "L5-29"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-02",
+      "declared_ids": [
+        "L5-26",
+        "L5-27",
+        "L5-28",
+        "L5-29",
+        "L5-30"
+      ],
+      "receipt_sha": {
+        "L5-26": "429b981e07f17c64e32f565f8462e4f194af0efc7a42bf1e994345cbd91f9b42",
+        "L5-27": "f4a4a2797314c606eda19964060750cb991400ff310125e67d5011c25a768e0e",
+        "L5-28": "6dc2ece316353895e99aafeffef11987e2b1bb1c41061149b7c1074e4a760276",
+        "L5-29": "34091f3e09f3363cce45597a166e34e73b13d8fabdb9bd2f7dd2518dd4345912",
+        "L5-30": "e706c68204b5f20569b58734611b1aab597beb5128d03306e08e273600bca05e"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-03",
+        "L5-02",
+        "L5-04"
+      ],
+      "limited": [
+        "L4-26"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-03",
+      "declared_ids": [
+        "L5-03",
+        "L5-02",
+        "L5-04",
+        "L4-26"
+      ],
+      "receipt_sha": {
+        "L5-03": "1ed43529f344f62e5415a87cab2176f65acb1c16dfc30102cb95f44f306caace",
+        "L5-02": "f917fc6fcf1df8d8269c8d7e11bbcda07791d7fad64070d86a1e8b5ab2abc527",
+        "L5-04": "d728e0371d55112cf0ea4ba449710de4abf9c573ad150c9b847a9e133783de05",
+        "L4-26": "3acd377761c3c3a487b65eec19ef8d79859c51b3b7f4603bb9dc489c8bd2c377"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-05",
+        "L5-06",
+        "L5-07"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-04",
+      "declared_ids": [
+        "L5-05",
+        "L5-06",
+        "L5-07"
+      ],
+      "receipt_sha": {
+        "L5-05": "ceebef3439a535a564c2d06d6e42fd85b6c7ced328c32872971c1da102bffb31",
+        "L5-06": "b7894e7836c700baa8873024f1e67d9052f4785ee6ec2c3f1749b152a8e9e742",
+        "L5-07": "4e29c0100ae39326305c2779d738b09e6c6cc5c7ea986369b2d4e0ba02baaa03"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-10",
+        "L5-11",
+        "L5-12"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-05",
+      "declared_ids": [
+        "L5-10",
+        "L5-11",
+        "L5-12"
+      ],
+      "receipt_sha": {
+        "L5-10": "12e35cadd2051493d880dfb155d92116d0708836c2a7a1c4522982f69a132c57",
+        "L5-11": "38662f4e4abc54d0dbe4e6e76e73e33c0d62b2b9f0ed65b63673d46b334f5716",
+        "L5-12": "0244ccb14b838e3df3741c951b8eb17e4b118f127201c266deb67704a772a344"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-13",
+        "L5-14",
+        "L4-21"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-06",
+      "declared_ids": [
+        "L5-13",
+        "L5-14",
+        "L4-21"
+      ],
+      "receipt_sha": {
+        "L5-13": "ddf126dd2ff0eff66f985432c7a72fc0d3c5cf135f94324fdf1964d5379967d0",
+        "L5-14": "fe5a195aaf081edfb5dc02e2f9f0eeae04bae80369db80f50cff08bb46db0025",
+        "L4-21": "55b7675517d986217538f05bdd7963324893e13ed55c3618a745dcbe59aefa16"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-32"
+      ],
+      "limited": [
+        "L5-01",
+        "L4-05",
+        "L4-04",
+        "L5-16"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-07",
+      "declared_ids": [
+        "L5-01",
+        "L4-05",
+        "L4-04",
+        "L5-32",
+        "L5-16"
+      ],
+      "receipt_sha": {
+        "L5-01": "fd206d4f836dae7e47ea9ae326d6c35a1b5101bfdc371faff8c188e62789690f",
+        "L4-05": "1b86e916e5250e61f4eb19e8cb1a2a79edecb1b44a3fa7dee4c769148b340dc4",
+        "L4-04": "b81af4aad38698913a4390166d7b882d81d03de9131f4c31316602048d65dacf",
+        "L5-32": "10df2b954802c2a777f3adc23bba01df3cadc96a83aab289a3ade7ded5e2bb90",
+        "L5-16": "8f26f40fea6aaadd48d4830350663281c4e089b7a51d7e328e3a63cfab066b68"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-15"
+      ],
+      "limited": [
+        "L5-18",
+        "L5-19"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-08",
+      "declared_ids": [
+        "L5-18",
+        "L5-19",
+        "L5-15"
+      ],
+      "receipt_sha": {
+        "L5-18": "1793cd82e4ec1ed0ce133a6cf6b3eb9f401b3c85315d2095bcff03aeb238ce58",
+        "L5-19": "e599ad826847b681aefa316c0d17359bc313e3144ae397f8f928c72ca52fd955",
+        "L5-15": "9f3a7583d6df91135b99ea5d6ca07de6f50a80e3cf6ced9b40a06e3aac49ea18"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L5-08",
+        "L5-09"
+      ],
+      "limited": [
+        "L4-27"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L6-09",
+      "declared_ids": [
+        "L5-08",
+        "L5-09",
+        "L4-27"
+      ],
+      "receipt_sha": {
+        "L5-08": "27a1bb6e47ce971a23818b9ffbadc61b0cd3ffc600513363712bea61e7ddc66a",
+        "L5-09": "b17b5eb3e68bdf9cb7d532d1806ac654b2fc5f9a386196e558527ec4f4034597",
+        "L4-27": "b5b8f1d10893458a90ff95767a48dae10413822e4b17221dde3655037cc0e362"
+      },
+      "unchanged": true,
+      "whole_system_tested": false,
+      "activated": false,
+      "scope": "dependency review, not a complete ecosystem"
+    }
+  ]
+}
