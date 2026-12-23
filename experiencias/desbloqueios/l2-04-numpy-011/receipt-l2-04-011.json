@@ -1,0 +1,98 @@
+{
+  "checks": {
+    "four_shape_area_bbox": true,
+    "rect_four_nodes": true,
+    "concave_nodes": true,
+    "hole_detected": true,
+    "ambiguous_diagonal_abstain": true,
+    "empty_abstain": true,
+    "depth_explicit_abstain": true
+  },
+  "gate_direct": true,
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "2 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "2 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 15000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "1.98 ms por chamada \u00b7 pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 3.02,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "cases": [
+    {
+      "i": 0,
+      "same_area": true,
+      "same_bbox": true,
+      "nodes_count": 4,
+      "state": "contorno_candidato",
+      "holes_count": 0
+    },
+    {
+      "i": 1,
+      "same_area": true,
+      "same_bbox": true,
+      "nodes_count": 6,
+      "state": "contorno_candidato",
+      "holes_count": 0
+    },
+    {
+      "i": 2,
+      "same_area": true,
+      "same_bbox": true,
+      "nodes_count": 0,
+      "state": "contorno_candidato",
+      "holes_count": 0
+    },
+    {
+      "i": 3,
+      "same_area": true,
+      "same_bbox": true,
+      "nodes_count": 0,
+      "state": "contorno_candidato",
+      "holes_count": 1
+    }
+  ],
+  "scope": "independent NumPy/stdlib Otsu and components with edge polygon, exact shape area and bbox against old CV2 in 4 synthetic fixtures, ambiguous topology and depth abstain; pixel corners not old pixel centers; no identity or physical geometry; guard intact"
+}
