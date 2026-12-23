@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "clean_inconclusive": true,
+    "drift_review": true,
+    "no_automatic_action": true,
+    "typed_graph": true
+  },
+  "pass_fixture": true,
+  "clean": {
+    "review": false,
+    "state": "inconclusive",
+    "authorized_action": false
+  },
+  "drift": {
+    "review": true,
+    "state": "review",
+    "authorized_action": false
+  },
+  "graph": {
+    "ids_unicos": 3,
+    "nos_invalidos": 0,
+    "ids_ambiguos": 0,
+    "arestas_invalidas": 0,
+    "tipos_arestas": {
+      "advisory": 2
+    }
+  },
+  "receipt_sha": {
+    "temis": "ff3e026da24578368b0cac98e683ea8f9157285973c66c23afc6dff3fa7b99dc",
+    "cerberus": "fb488eaaefe0fa5b630844fb4ebcdee25aa48b9f4ec148debe02774df2afabd1"
+  },
+  "scope": "prior synthetic software load and latency evidence, actual TEMIS/CERBERUS receipts and typed Fabrica graph, advisory only; no real risk/finance/credit/medical/security testing or automated intervention"
+}
