@@ -1,0 +1,10 @@
+{
+  "id": "L5-14",
+  "checks": {
+    "rms": true,
+    "duration": true
+  },
+  "pass_fixture": true,
+  "scope": "actual ORFEU synthetic non-speech tone metrics; no model or musical generation",
+  "consumer_modified": false
+}
