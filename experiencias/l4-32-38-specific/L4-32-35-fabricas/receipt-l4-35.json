@@ -1,0 +1,16 @@
+{
+  "id": "L4-35",
+  "checks": {
+    "dedup_tokens": true,
+    "different_fixture": true,
+    "shared_tokens": true
+  },
+  "pass_fixture": true,
+  "scope": "actual Metacognicao pure token profile, no memory access or inference; MRCF not integrated",
+  "source_sha": "c056377972b1e8d5b7253bca9c969e448f1d859ca41babd1b21b06595ee74be8",
+  "tokens": [
+    "3",
+    "demo",
+    "forma"
+  ]
+}
