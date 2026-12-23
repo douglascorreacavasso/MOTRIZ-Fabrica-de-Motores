@@ -1,0 +1,10 @@
+{
+  "id": "L5-03",
+  "checks": {
+    "escape": true,
+    "not_raw": true
+  },
+  "pass_fixture": true,
+  "scope": "actual RIP pure static HTML serialization, no cloning/autoconserto or app modification",
+  "consumer_modified": false
+}
