@@ -1,0 +1,129 @@
+{
+  "checks": {
+    "lab_compat": true,
+    "de_max_compat": true,
+    "de_mean_compat": true,
+    "sharpness_compat": true,
+    "identical_zero": true,
+    "uniform_low_texture": true,
+    "known_pixels": true,
+    "reference_de": true
+  },
+  "gate_direct": true,
+  "pairs": [
+    {
+      "seed_index": 0,
+      "max_lab_error": 0.2884996568129772,
+      "max_delta_e_error": 0.1900954055832642,
+      "mean_delta_e_error": 0.0013448696733702192,
+      "sharpness_error": 0.00015604496002197266
+    },
+    {
+      "seed_index": 1,
+      "max_lab_error": 0.27005183998684323,
+      "max_delta_e_error": 0.17429375819456538,
+      "mean_delta_e_error": 0.0009392251096027593,
+      "sharpness_error": 0.0002824068069458008
+    },
+    {
+      "seed_index": 2,
+      "max_lab_error": 0.3744713732947229,
+      "max_delta_e_error": 0.20762592289905513,
+      "mean_delta_e_error": 0.001398781117374348,
+      "sharpness_error": 0.00010967254638671875
+    },
+    {
+      "seed_index": 3,
+      "max_lab_error": 0.29591490466453507,
+      "max_delta_e_error": 0.171651516454304,
+      "mean_delta_e_error": 0.00047421729360141995,
+      "sharpness_error": 0.00023186206817626953
+    },
+    {
+      "seed_index": 4,
+      "max_lab_error": 0.2886553005790944,
+      "max_delta_e_error": 0.2197277112547873,
+      "mean_delta_e_error": 0.0009999131428886088,
+      "sharpness_error": 0.0
+    },
+    {
+      "seed_index": 5,
+      "max_lab_error": 0.28102985472154884,
+      "max_delta_e_error": 0.15199225895727153,
+      "mean_delta_e_error": 0.000635118642128063,
+      "sharpness_error": 8.58306884765625e-06
+    },
+    {
+      "seed_index": 6,
+      "max_lab_error": 0.2832757546216875,
+      "max_delta_e_error": 0.18304535665106414,
+      "mean_delta_e_error": 0.0014404245120402948,
+      "sharpness_error": 0.00020647048950195312
+    },
+    {
+      "seed_index": 7,
+      "max_lab_error": 0.27984348467254705,
+      "max_delta_e_error": 0.15578873960149053,
+      "mean_delta_e_error": 0.0014068827309627885,
+      "sharpness_error": 0.0
+    }
+  ],
+  "native": {
+    "provas": [
+      {
+        "prova": "Contrato v\u00e1lido",
+        "volume": "4 entradas \u00b7 1 sa\u00eddas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+        "volume": "1 \u00d7 2",
+        "ok": true,
+        "detalhe": "id\u00eantica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inv\u00e1lidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e mem\u00f3ria)",
+        "volume": "limite 10000 ms \u00b7 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "90.11 ms por chamada \u00b7 pico 17.5 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 5.44,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "active": null,
+  "original_hashes": {
+    "motor.py": "cbfeada652b6a84cd1965d86a8e6f12d5398c2351a76868bfed32cf50d6b69ac",
+    "cis_cor_texto.py": "556127289443e787a5149cb8b95eb7ee91fc02a092b7df0faba1fe6008602b3d",
+    "nitidez3d.py": "54261973188b5fa0d9db525c5b71da28ff0bce12a066f992034e3c874d693c66",
+    "comparar_capturas.py": "8b3201d08e16b005350c7ea9c312a4c664a064b7afa9cdc3bfb91a8f6140cdc3"
+  },
+  "scope": "NumPy alternative candidate, exact CIS pure functions preserved, A/B against OpenCV outside guard on eight frozen artificial RGB pairs, no path mutation inside native sandbox, no OCR or real image homologation"
+}
