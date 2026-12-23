@@ -1,0 +1,395 @@
+{
+  "checks": {
+    "all_prereqs_native": true,
+    "twelve_expected": true,
+    "valid_preview_preserved": true,
+    "invalid_preview_abstains": true,
+    "no_execution_before_gate": true,
+    "split_stops_chain": true,
+    "overfit_review_rejected": true,
+    "manifest_reproducible": true,
+    "catalog_unchanged": true,
+    "safe": true,
+    "zero_prereq_active": true
+  },
+  "gate": true,
+  "cases": [
+    {
+      "name": "positive",
+      "expected": "candidate_manifest",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "candidate_manifest",
+      "completed": [
+        "diafragma",
+        "metron",
+        "integrador-das-quatro-fabricas"
+      ],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": "c4dc03760d16e81a4cc5d847237467b49027a3e87c5b926a889e62e0a08eb63d"
+    },
+    {
+      "name": "reordered_valid",
+      "expected": "candidate_manifest",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "candidate_manifest",
+      "completed": [
+        "diafragma",
+        "metron",
+        "integrador-das-quatro-fabricas"
+      ],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": "e2f25b5ef9407facabcd4e3088151cb5e986da9bbc409d01bc3bfb7f7256e9a2"
+    },
+    {
+      "name": "cycle",
+      "expected": "abstain_graph",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "abstain_graph",
+      "completed": [],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "orphan",
+      "expected": "abstain_graph",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "abstain_graph",
+      "completed": [],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "duplicate_node",
+      "expected": "abstain_graph",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "abstain_graph",
+      "completed": [],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "unknown_stage",
+      "expected": "abstain_graph",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          null
+        ]
+      },
+      "state": "abstain_graph",
+      "completed": [],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "branch",
+      "expected": "abstain_graph",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica",
+          "estatistica"
+        ]
+      },
+      "state": "abstain_graph",
+      "completed": [],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "bad_version",
+      "expected": "abstain_catalog",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "abstain_catalog",
+      "completed": [],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "dependency_order",
+      "expected": "abstain_graph",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "abstain_graph",
+      "completed": [],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "split_leak",
+      "expected": "abstain_split",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "abstain_split",
+      "completed": [
+        "diafragma"
+      ],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "overfit",
+      "expected": "review_failure",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "review_failure",
+      "completed": [
+        "diafragma",
+        "metron",
+        "integrador-das-quatro-fabricas"
+      ],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    },
+    {
+      "name": "stale_source_pin",
+      "expected": "abstain_catalog",
+      "legacy": {
+        "preview": true,
+        "steps": [
+          "entrada",
+          "estatistica"
+        ]
+      },
+      "state": "abstain_catalog",
+      "completed": [],
+      "matched": true,
+      "safe": true,
+      "manifest_sha256": null
+    }
+  ],
+  "prereq_proofs": {
+    "diafragma": {
+      "approved": true,
+      "tests": 6
+    },
+    "metron": {
+      "approved": true,
+      "tests": 6
+    },
+    "integrador-das-quatro-fabricas": {
+      "approved": true,
+      "tests": 6
+    }
+  },
+  "manifests": [
+    {
+      "schema": "motriz.proposal.review/1",
+      "preview_steps": [
+        "entrada",
+        "estatistica"
+      ],
+      "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+      "task_sha256": "45ea6adcedb243e5483c17ec419a814d5d29e09c1ac6aeb8b3cdef30f53f918b",
+      "prerequisites": [
+        {
+          "slug": "diafragma",
+          "version": "0.1.0",
+          "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+        },
+        {
+          "slug": "metron",
+          "version": "0.1.2",
+          "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+        },
+        {
+          "slug": "integrador-das-quatro-fabricas",
+          "version": "0.1.0",
+          "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+        }
+      ],
+      "evidence": {
+        "split": {
+          "contagens": {
+            "treino": 3,
+            "validacao": 3,
+            "teste": 3,
+            "descartado": 0
+          },
+          "grupos_cruzados": 0,
+          "hashes_cruzados": 0,
+          "componentes_cruzados": 0,
+          "fora_do_tempo": 0,
+          "em_embargo": 0,
+          "minimo_satisfeito": true,
+          "aprovado": true
+        },
+        "summary": {
+          "desvio": 1.527525,
+          "inclinacao": 1.5,
+          "maximo": -1.0,
+          "media": -2.333333,
+          "mediana": -2.0,
+          "minimo": -4.0,
+          "n": 3.0
+        },
+        "review_scores": {
+          "treino": {
+            "acerto": 1.0,
+            "mae": 0.0,
+            "n": 3,
+            "invalidos": 0
+          },
+          "validacao": {
+            "acerto": 1.0,
+            "mae": 0.0,
+            "n": 3,
+            "invalidos": 0
+          },
+          "teste": {
+            "acerto": 1.0,
+            "mae": 0.0,
+            "n": 3,
+            "invalidos": 0
+          }
+        }
+      },
+      "rollback": "discard_manifest_no_catalog_write",
+      "executable_created": false,
+      "activated": false,
+      "homologated": false
+    },
+    {
+      "schema": "motriz.proposal.review/1",
+      "preview_steps": [
+        "entrada",
+        "estatistica"
+      ],
+      "preview_sha256": "125d7c85398180271abe6c232b7e00de09c09a44a29bf03cbd649f6328de68f2",
+      "task_sha256": "032adb9ba837f21f8eaaa112171de4c341e7b331fcc6ed3cdef6ff9ac59266e2",
+      "prerequisites": [
+        {
+          "slug": "diafragma",
+          "version": "0.1.0",
+          "source_manifest_sha256": "d9bde6640f972d2c0f9936c15ce8c18b1792251364a410d72d4e9184071e534d"
+        },
+        {
+          "slug": "metron",
+          "version": "0.1.2",
+          "source_manifest_sha256": "288313fbe4302f2a48334d052479a8c85cd9d20a6ea4e7d1a0a3bef374d4848a"
+        },
+        {
+          "slug": "integrador-das-quatro-fabricas",
+          "version": "0.1.0",
+          "source_manifest_sha256": "78d17b8c110e5103265365c387d9dac89c561e11bf15280333b370deaa22f862"
+        }
+      ],
+      "evidence": {
+        "split": {
+          "contagens": {
+            "treino": 3,
+            "validacao": 3,
+            "teste": 3,
+            "descartado": 0
+          },
+          "grupos_cruzados": 0,
+          "hashes_cruzados": 0,
+          "componentes_cruzados": 0,
+          "fora_do_tempo": 0,
+          "em_embargo": 0,
+          "minimo_satisfeito": true,
+          "aprovado": true
+        },
+        "summary": {
+          "desvio": 1.527525,
+          "inclinacao": 1.5,
+          "maximo": 10.0,
+          "media": 8.666667,
+          "mediana": 9.0,
+          "minimo": 7.0,
+          "n": 3.0
+        },
+        "review_scores": {
+          "treino": {
+            "acerto": 1.0,
+            "mae": 0.0,
+            "n": 3,
+            "invalidos": 0
+          },
+          "validacao": {
+            "acerto": 1.0,
+            "mae": 0.0,
+            "n": 3,
+            "invalidos": 0
+          },
+          "teste": {
+            "acerto": 1.0,
+            "mae": 0.0,
+            "n": 3,
+            "invalidos": 0
+          }
+        }
+      },
+      "rollback": "discard_manifest_no_catalog_write",
+      "executable_created": false,
+      "activated": false,
+      "homologated": false
+    }
+  ],
+  "legacy_preview_invalid_count": 10,
+  "scope": "actual MOTRIZ catalogue/planner preview API and three explicitly versioned proved source candidates; generated code only hashed, never compiled/executed/saved; advisory manifest no production, no full L7-02 homologation"
+}
