@@ -1,0 +1,9 @@
+{
+  "id": "L4-18",
+  "checks": {
+    "virtual_pose": true,
+    "unit_bone": true
+  },
+  "scope": "actual ANIMA single virtual bone interpolation, COMPASSO/manequim prior partial, no EMOTION inference/person/rig integration or runtime",
+  "pass_fixture": true
+}
