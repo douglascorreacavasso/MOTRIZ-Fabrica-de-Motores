@@ -1,0 +1,366 @@
+{
+  "nome": "MESTRE",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "proprio",
+  "descricao": "Aprende um movimento vendo você fazer algumas vezes e refaz com outro começo e outro fim.",
+  "entradas": [
+    {
+      "nome": "demonstracoes",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "cada uma é uma lista de pontos"
+    },
+    {
+      "nome": "inicio",
+      "tipo": "lista_numeros",
+      "obrigatorio": false,
+      "descricao": "novo começo"
+    },
+    {
+      "nome": "fim",
+      "tipo": "lista_numeros",
+      "obrigatorio": false,
+      "descricao": "novo fim"
+    },
+    {
+      "nome": "passar_por",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "quando (0 a 1) e ponto"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "pontos",
+      "padrao": 60,
+      "faixa": [
+        5,
+        2000
+      ],
+      "efeito": "pontos na saída"
+    },
+    {
+      "nome": "rigor_com_erro",
+      "padrao": 4,
+      "faixa": [
+        1.5,
+        50
+      ],
+      "efeito": "menor descarta mais"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 4000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "demonstracoes": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.05,
+              0.0782
+            ],
+            [
+              0.1,
+              0.1545
+            ],
+            [
+              0.15,
+              0.227
+            ],
+            [
+              0.2,
+              0.2939
+            ],
+            [
+              0.25,
+              0.3536
+            ],
+            [
+              0.3,
+              0.4045
+            ],
+            [
+              0.35,
+              0.4455
+            ],
+            [
+              0.4,
+              0.4755
+            ],
+            [
+              0.45,
+              0.4938
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.55,
+              0.4938
+            ],
+            [
+              0.6,
+              0.4755
+            ],
+            [
+              0.65,
+              0.4455
+            ],
+            [
+              0.7,
+              0.4045
+            ],
+            [
+              0.75,
+              0.3536
+            ],
+            [
+              0.8,
+              0.2939
+            ],
+            [
+              0.85,
+              0.227
+            ],
+            [
+              0.9,
+              0.1545
+            ],
+            [
+              0.95,
+              0.0782
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.05,
+              0.0813
+            ],
+            [
+              0.1,
+              0.1607
+            ],
+            [
+              0.15,
+              0.2361
+            ],
+            [
+              0.2,
+              0.3056
+            ],
+            [
+              0.25,
+              0.3677
+            ],
+            [
+              0.3,
+              0.4207
+            ],
+            [
+              0.35,
+              0.4633
+            ],
+            [
+              0.4,
+              0.4945
+            ],
+            [
+              0.45,
+              0.5136
+            ],
+            [
+              0.5,
+              0.52
+            ],
+            [
+              0.55,
+              0.5136
+            ],
+            [
+              0.6,
+              0.4945
+            ],
+            [
+              0.65,
+              0.4633
+            ],
+            [
+              0.7,
+              0.4207
+            ],
+            [
+              0.75,
+              0.3677
+            ],
+            [
+              0.8,
+              0.3056
+            ],
+            [
+              0.85,
+              0.2361
+            ],
+            [
+              0.9,
+              0.1607
+            ],
+            [
+              0.95,
+              0.0813
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.05,
+              0.0751
+            ],
+            [
+              0.1,
+              0.1483
+            ],
+            [
+              0.15,
+              0.2179
+            ],
+            [
+              0.2,
+              0.2821
+            ],
+            [
+              0.25,
+              0.3394
+            ],
+            [
+              0.3,
+              0.3883
+            ],
+            [
+              0.35,
+              0.4277
+            ],
+            [
+              0.4,
+              0.4565
+            ],
+            [
+              0.45,
+              0.4741
+            ],
+            [
+              0.5,
+              0.48
+            ],
+            [
+              0.55,
+              0.4741
+            ],
+            [
+              0.6,
+              0.4565
+            ],
+            [
+              0.65,
+              0.4277
+            ],
+            [
+              0.7,
+              0.3883
+            ],
+            [
+              0.75,
+              0.3394
+            ],
+            [
+              0.8,
+              0.2821
+            ],
+            [
+              0.85,
+              0.2179
+            ],
+            [
+              0.9,
+              0.1483
+            ],
+            [
+              0.95,
+              0.0751
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ]
+        ],
+        "inicio": [
+          0,
+          0
+        ],
+        "fim": [
+          2,
+          0
+        ]
+      },
+      "esperado": {
+        "demonstracoes_descartadas": []
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "jogos",
+    "ORIGAMI"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Acerta o ritmo das demonstrações, joga fora a que destoa e guarda a forma média; as pontas obedecem ao pedido.",
+  "limites_honestos": [
+    "Se pedir algo muito longe do que foi mostrado, ele avisa e pode errar."
+  ],
+  "como_ligar": "Grave de 3 a 10 vezes o mesmo gesto. 'variacao_permitida' diz onde o gesto precisa ser exato.",
+  "referencias": [
+    "Aprendido estudando LeRobot e ProMP (Apache-2.0); código escrito do zero, nada copiado.",
+    "12 gestos com um estragado: achou o estragado. Em 20 pedidos novos errou 0,058 contra 0,067 de só esticar a média."
+  ]
+}

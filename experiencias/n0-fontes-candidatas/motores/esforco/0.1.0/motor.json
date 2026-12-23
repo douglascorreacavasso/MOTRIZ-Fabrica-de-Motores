@@ -1,0 +1,194 @@
+{
+  "nome": "ESFORÇO",
+  "versao": "0.1.0",
+  "categoria": "fisica",
+  "origem": "proprio",
+  "descricao": "Diz se a peça impressa aguenta a carga, onde quebra e em que posição imprimir.",
+  "entradas": [
+    {
+      "nome": "caixa_mm",
+      "tipo": "lista_numeros",
+      "obrigatorio": false,
+      "descricao": "bloco simples"
+    },
+    {
+      "nome": "vertices",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "ou uma malha"
+    },
+    {
+      "nome": "faces",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": ""
+    },
+    {
+      "nome": "casa_mm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "tamanho do cubinho"
+    },
+    {
+      "nome": "furos",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "caixas de/ate"
+    },
+    {
+      "nome": "preso_em",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "face como x- ou caixa de/ate"
+    },
+    {
+      "nome": "forcas",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "onde e newtons"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "rigidez_mpa",
+      "padrao": 2300,
+      "faixa": [
+        1,
+        1000000.0
+      ],
+      "efeito": "PLA"
+    },
+    {
+      "nome": "resistencia_mpa",
+      "padrao": 45,
+      "faixa": [
+        0.1,
+        100000.0
+      ],
+      "efeito": "PLA"
+    },
+    {
+      "nome": "cola_entre_camadas",
+      "padrao": 0.55,
+      "faixa": [
+        0.05,
+        1
+      ],
+      "efeito": "força entre camadas"
+    },
+    {
+      "nome": "camadas_em",
+      "padrao": "z",
+      "faixa": [
+        "x",
+        "y",
+        "z"
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "folga_de_seguranca",
+      "padrao": 2,
+      "faixa": [
+        1,
+        20
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "poisson",
+      "padrao": 0.35,
+      "faixa": [
+        0,
+        0.45
+      ],
+      "efeito": ""
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 15000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "caixa_mm": [
+          60,
+          6,
+          6
+        ],
+        "preso_em": "x-",
+        "forcas": [
+          {
+            "onde": "x+",
+            "newtons": [
+              100,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "aguenta": true
+      }
+    },
+    {
+      "entrada": {
+        "caixa_mm": [
+          60,
+          6,
+          6
+        ],
+        "preso_em": "x-",
+        "forcas": [
+          {
+            "onde": "x+",
+            "newtons": [
+              0,
+              0,
+              -40
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "aguenta": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "S3D",
+    "ROBOFICINA",
+    "CADFORGE"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Corta a peça em cubinhos que sabem dobrar, resolve o equilíbrio e separa quebra do plástico de camada descolando.",
+  "limites_honestos": [
+    "Peça maciça: enchimento parcial aguenta menos.",
+    "Canto vivo e furo pequeno pedem casa menor.",
+    "Os valores de resistência são de tabela, não do seu carretel. Não use para peça que segura gente."
+  ],
+  "como_ligar": "Troque resistência e cola entre camadas pelos valores do seu filamento.",
+  "referencias": [
+    "Conta própria de elementos finitos. PrintOpt (sem licença) foi só lido.",
+    "Viga de 60 mm: flecha 1,3% e esforço 3% abaixo da teoria."
+  ]
+}

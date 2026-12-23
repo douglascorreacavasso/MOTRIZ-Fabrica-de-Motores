@@ -1,0 +1,232 @@
+{
+  "nome": "GARRA",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "origem": "proprio",
+  "descricao": "Leva a ponta do braço até o alvo sem bater em nada, por um caminho curto.",
+  "entradas": [
+    {
+      "nome": "elos",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "cada junta: eixo, ate_o_proximo em metros, min e max em graus"
+    },
+    {
+      "nome": "alvo",
+      "tipo": "lista_numeros",
+      "obrigatorio": true,
+      "descricao": "ponto x, y, z em metros"
+    },
+    {
+      "nome": "angulos_agora",
+      "tipo": "lista_numeros",
+      "obrigatorio": false,
+      "descricao": "pose atual"
+    },
+    {
+      "nome": "obstaculos",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "bolas (centro, raio) e caixas (centro, tamanho)"
+    },
+    {
+      "nome": "raio_do_braco",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "grossura"
+    },
+    {
+      "nome": "chao_z",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "altura do chão"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "margem_m",
+      "padrao": 0.005,
+      "faixa": [
+        0,
+        0.2
+      ],
+      "efeito": "distância mínima"
+    },
+    {
+      "nome": "velocidade_rad_s",
+      "padrao": 1.5,
+      "faixa": [
+        0.01,
+        20
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "aceleracao_rad_s2",
+      "padrao": 4,
+      "faixa": [
+        0.01,
+        100
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 15000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "elos": [
+          {
+            "eixo": "z",
+            "ate_o_proximo": [
+              0,
+              0,
+              0.1
+            ]
+          },
+          {
+            "eixo": "y",
+            "ate_o_proximo": [
+              0,
+              0,
+              0.3
+            ],
+            "min": -110,
+            "max": 110
+          },
+          {
+            "eixo": "y",
+            "ate_o_proximo": [
+              0,
+              0,
+              0.25
+            ],
+            "min": -140,
+            "max": 140
+          },
+          {
+            "eixo": "y",
+            "ate_o_proximo": [
+              0,
+              0,
+              0.12
+            ],
+            "min": -110,
+            "max": 110
+          }
+        ],
+        "alvo": [
+          0.3,
+          0.2,
+          0.3
+        ],
+        "angulos_agora": [
+          0,
+          20,
+          30,
+          20
+        ]
+      },
+      "esperado": {
+        "conseguiu": true
+      }
+    },
+    {
+      "entrada": {
+        "elos": [
+          {
+            "eixo": "z",
+            "ate_o_proximo": [
+              0,
+              0,
+              0.1
+            ]
+          },
+          {
+            "eixo": "y",
+            "ate_o_proximo": [
+              0,
+              0,
+              0.3
+            ],
+            "min": -110,
+            "max": 110
+          },
+          {
+            "eixo": "y",
+            "ate_o_proximo": [
+              0,
+              0,
+              0.25
+            ],
+            "min": -140,
+            "max": 140
+          },
+          {
+            "eixo": "y",
+            "ate_o_proximo": [
+              0,
+              0,
+              0.12
+            ],
+            "min": -110,
+            "max": 110
+          }
+        ],
+        "alvo": [
+          3,
+          0,
+          0
+        ]
+      },
+      "esperado": {
+        "conseguiu": false,
+        "motivo": "longe demais: o braço não chega"
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "S3D"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Duas árvores crescem uma em direção à outra até se encontrarem; depois o caminho é encurtado. A folga é conferida em todo o trajeto, não só nas pontas.",
+  "limites_honestos": [
+    "Obstáculos parados.",
+    "Não testado em braço real; comece devagar e com a mão no botão de parar."
+  ],
+  "como_ligar": "Use 'caminho_graus' com 'tempos_s'. Não mova se 'conseguiu' for falso.",
+  "referencias": [
+    "Aprendido estudando MoveIt 2 e cuRobo (BSD-3 e Apache-2.0); código escrito do zero, nada copiado.",
+    "60 cenas com 6 obstáculos: 60 caminhos, nenhuma batida em 2.000 pontos conferidos por trecho."
+  ]
+}

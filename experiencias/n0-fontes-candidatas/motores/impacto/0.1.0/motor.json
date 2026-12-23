@@ -1,0 +1,132 @@
+{
+  "nome": "IMPACTO",
+  "versao": "0.1.0",
+  "categoria": "fisica",
+  "origem": "proprio",
+  "descricao": "Simula coisas caindo, batendo, escorregando e empilhando, com atrito de verdade.",
+  "entradas": [
+    {
+      "nome": "corpos",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "tamanho, raio ou pontos; lugar, graus, velocidade, atrito, quique, densidade, fixo"
+    },
+    {
+      "nome": "segundos",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": ""
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "passo_s",
+      "padrao": 0.016666666666666666,
+      "faixa": [
+        0.001,
+        0.05
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "quadros",
+      "padrao": 30,
+      "faixa": [
+        1,
+        600
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "voltas",
+      "padrao": 12,
+      "faixa": [
+        1,
+        100
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "gravidade",
+      "padrao": [
+        0,
+        -9.80665
+      ],
+      "faixa": null,
+      "efeito": ""
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 18000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "corpos": [
+          {
+            "nome": "chao",
+            "tamanho": [
+              20,
+              1
+            ],
+            "lugar": [
+              0,
+              -0.5
+            ],
+            "fixo": true
+          },
+          {
+            "nome": "caixa",
+            "tamanho": [
+              1,
+              1
+            ],
+            "lugar": [
+              0,
+              0.6
+            ]
+          }
+        ],
+        "segundos": 1
+      },
+      "esperado": {
+        "tudo_parado": true
+      }
+    }
+  ],
+  "serve_pra": [
+    "jogos",
+    "Jogo das Esferas",
+    "ROBOFICINA",
+    "LABORATÓRIO"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Quatro passos pequenos por quadro; a força de cada contato começa da do passo anterior, por isso pilha não treme.",
+  "limites_honestos": [
+    "Em duas dimensões, com peças sem reentrância.",
+    "Até 60 corpos."
+  ],
+  "como_ligar": "Use 'quadros' para animar e 'batidas' para som e estrago.",
+  "referencias": [
+    "Aprendido estudando MuJoCo e Drake (Apache-2.0 e BSD-3); código escrito do zero, nada copiado.",
+    "Pilha de 8 caixas parada por 4 s com erro de peso abaixo de 0,001%; na rampa, começa a escorregar no ângulo da teoria."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "nome": "CAMADA",
+  "versao": "0.1.0",
+  "categoria": "3d",
+  "origem": "proprio",
+  "descricao": "Impressora virtual: lê o G-code e diz tempo, material e onde vai sair plástico no ar.",
+  "entradas": [
+    {
+      "nome": "gcode",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "o arquivo do fatiador"
+    },
+    {
+      "nome": "custo_kg",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "preço do quilo"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "bico_mm",
+      "padrao": 0.4,
+      "faixa": [
+        0.1,
+        2
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "filamento_mm",
+      "padrao": 1.75,
+      "faixa": [
+        1,
+        3.5
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "aceleracao",
+      "padrao": 1500,
+      "faixa": [
+        10,
+        50000
+      ],
+      "efeito": "mm/s²"
+    },
+    {
+      "nome": "densidade_g_cm3",
+      "padrao": 1.24,
+      "faixa": [
+        0.5,
+        10
+      ],
+      "efeito": "PLA 1,24"
+    },
+    {
+      "nome": "vazao_max_mm3_s",
+      "padrao": 12,
+      "faixa": [
+        0.5,
+        100
+      ],
+      "efeito": "do bico"
+    },
+    {
+      "nome": "casa_mm",
+      "padrao": 0.2,
+      "faixa": [
+        0.05,
+        2
+      ],
+      "efeito": "precisão"
+    },
+    {
+      "nome": "tempo_min_camada_s",
+      "padrao": 5,
+      "faixa": [
+        0,
+        100
+      ],
+      "efeito": ""
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 8000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "gcode": "G21\nG90\nM83\nG0 Z0.20 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z0.40 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z0.60 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z0.80 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z1.00 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\n"
+      },
+      "esperado": {
+        "camadas": 5,
+        "volume_mm3": 36.0,
+        "camadas_no_ar": []
+      }
+    },
+    {
+      "entrada": {
+        "gcode": "G21\nG90\nM83\nG0 Z0.20 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z0.40 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z0.60 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z0.80 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z1.00 F600\nG0 X10 Y10 F6000\nG1 X30 Y10 E0.74835 F1800\nG1 X30 Y30 E0.74835 F1800\nG1 X10 Y30 E0.74835 F1800\nG1 X10 Y10 E0.74835 F1800\nG0 Z1.2\nG0 X10 Y20 F6000\nG1 X30 Y20 E0.74835 F1800\n"
+      },
+      "esperado": {
+        "camadas": 6
+      }
+    }
+  ],
+  "serve_pra": [
+    "S3D",
+    "CADFORGE",
+    "itens para venda"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Refaz cada movimento com a aceleração da máquina, desenha cada camada e compara com a de baixo.",
+  "limites_honestos": [
+    "Ponte e suporte de verdade também aparecem como 'no ar': olhe a camada.",
+    "Não simula entupimento, empeno nem peça descolando.",
+    "Tempo não conferido em impressora real."
+  ],
+  "como_ligar": "Rode antes de imprimir; leia 'problemas'.",
+  "referencias": [
+    "Conta e código próprios. FullControl e VOLCO (GPL) foram só lidos como referência de ideia; nada deles entrou.",
+    "Volume bate com a conta à mão; traço de 20 mm no ar foi acusado com 94% no ar."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "nome": "ESCALA",
+  "versao": "0.1.0",
+  "categoria": "estatistica",
+  "origem": "proprio",
+  "descricao": "Monta a fila de trabalhos nas máquinas e prova até onde daria para melhorar.",
+  "entradas": [
+    {
+      "nome": "maquinas",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "nomes, ou nome com livre_em e troca_agora"
+    },
+    {
+      "nome": "trabalhos",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "nome, minutos (ou por máquina), prazo, importancia, depois_de, troca"
+    },
+    {
+      "nome": "objetivo",
+      "tipo": "texto",
+      "obrigatorio": false,
+      "descricao": "prazo, terminar_logo ou entregar_cedo"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "minutos_de_troca",
+      "padrao": 0,
+      "faixa": [
+        0,
+        100000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "voltas",
+      "padrao": 12000,
+      "faixa": [
+        0,
+        100000
+      ],
+      "efeito": "mais voltas, melhor e mais lento"
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 15000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "maquinas": [
+          "A1",
+          "Ender"
+        ],
+        "trabalhos": [
+          {
+            "nome": "a",
+            "minutos": 30
+          },
+          {
+            "nome": "b",
+            "minutos": 30
+          },
+          {
+            "nome": "c",
+            "minutos": 60
+          }
+        ]
+      },
+      "esperado": {
+        "termina_tudo_em": 60.0,
+        "e_o_melhor_possivel": true
+      }
+    },
+    {
+      "entrada": {
+        "maquinas": [
+          "A1"
+        ],
+        "trabalhos": [
+          {
+            "nome": "x",
+            "minutos": 50,
+            "prazo": 100
+          },
+          {
+            "nome": "y",
+            "minutos": 20,
+            "prazo": 20
+          }
+        ]
+      },
+      "esperado": {
+        "atrasados": [],
+        "termina_tudo_em": 70.0
+      }
+    }
+  ],
+  "serve_pra": [
+    "S3D",
+    "ROBOFICINA",
+    "itens para venda"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Começa pelas regras conhecidas e depois tira e recoloca trabalhos, às vezes aceitando piorar. Um piso matemático mostra se ainda há o que ganhar.",
+  "limites_honestos": [
+    "Nem sempre chega no melhor; quando chega e dá para provar, ele diz."
+  ],
+  "como_ligar": "Use 'troca' para a cor do filamento e 'minutos_de_troca' para o tempo de trocar.",
+  "referencias": [
+    "Aprendido estudando OR-Tools (Apache-2.0); código escrito do zero, nada copiado.",
+    "25 trabalhos em 4 máquinas contra o CP-SAT com 6 segundos: tempo total até 1% pior; atraso de 0% a 29% pior em 4 casos e melhor em 1."
+  ]
+}
