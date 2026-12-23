@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "cube_vertices_faces": true,
+    "xodo_valid_bbox": true,
+    "xodo_invalid_bbox": true,
+    "studio_template_roundtrip": true,
+    "studio_invalid_dimension": true
+  },
+  "pass_fixture": true,
+  "bbox": [
+    -1,
+    -1,
+    -1,
+    1,
+    1,
+    1
+  ],
+  "template_schema": "studio.games.template/1",
+  "source_hashes": {
+    "xodo.cjs": "1d82b5414756e6179ea0ef3fb59b5fc3fd5ac1666ab9f8045c5e955c2d648f1f",
+    "player.cjs": "7301592a35a01165f0add2db198131fa1fda25fde0e2eefef96ce37d4f81f9b8",
+    "templates.cjs": "0bb665031809a381778f816a4044ea76f0fc8f13670782929887469bf2e99166",
+    "engines/solid_guard.js": "d13f357c6720ecb13834914adea35dae1bb6f9ba4939509a51aa2fcc914a845e",
+    "engines/swept_surface.js": "52afa56729cc9b77e00b599613b66b490dc35e4d3d727447ab86aeec8f34fe21"
+  },
+  "scope": "three existing pure game geometry/schema functions, synthetic cube bbox passed to XODO, Studio Games standalone template contract; GÊNESIS candidate rejected, no actual gameplay/editor integration or user game modifications"
+}
