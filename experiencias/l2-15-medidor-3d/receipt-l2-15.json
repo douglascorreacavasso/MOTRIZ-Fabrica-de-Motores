@@ -1,0 +1,104 @@
+{
+  "checks": {
+    "same_projection": false,
+    "wrong_aspect_worse": false,
+    "empty_rejected": true,
+    "virtual_collision": true,
+    "clear": true,
+    "outside": true,
+    "margin": true,
+    "nonfinite_rejected": true
+  },
+  "passed": 6,
+  "total": 8,
+  "gate_direct": false,
+  "silhouette_same": {
+    "nota_pct": 11.7,
+    "distancia_contorno_pct": 4.18,
+    "yaw": 0.0,
+    "pitch": 0.0,
+    "escala": 0.96,
+    "faltou_pct": 88.3,
+    "sobrou_pct": 0.0
+  },
+  "silhouette_wrong": {
+    "nota_pct": 6.8,
+    "distancia_contorno_pct": 11.3,
+    "yaw": 0.0,
+    "pitch": 0.0,
+    "escala": 0.922,
+    "faltou_pct": 92.6,
+    "sobrou_pct": 8.2
+  },
+  "virtual": {
+    "checks": {
+      "virtual_collision": true,
+      "clear": true,
+      "outside": true,
+      "margin": true,
+      "nonfinite_rejected": true
+    },
+    "hit": {
+      "valid": false,
+      "count": 1,
+      "issues": [
+        {
+          "segment": 0,
+          "type": "obst\u00e2\u201d\u0153\u00c3\u00adculo",
+          "shape": "aabb",
+          "obstacle": 0,
+          "t": 0.4,
+          "point": [
+            8,
+            10,
+            10
+          ]
+        }
+      ]
+    },
+    "clear": {
+      "valid": true,
+      "count": 0,
+      "issues": []
+    },
+    "outside": {
+      "valid": false,
+      "count": 1,
+      "issues": [
+        {
+          "segment": 0,
+          "type": "limite",
+          "point": [
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "tangent": {
+      "valid": false,
+      "count": 1,
+      "issues": [
+        {
+          "segment": 0,
+          "type": "obst\u00e2\u201d\u0153\u00c3\u00adculo",
+          "shape": "aabb",
+          "obstacle": 0,
+          "t": 0.34375,
+          "point": [
+            7.5,
+            7.5,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  "native_motriz_gate": false,
+  "limits": "Direct separate Python and JS tests; OpenCV PATH mutation remains inadmissible in native MOTRIZ sandbox. Virtual point-segment collisions only, not mesh-mesh or physical hardware. Fit measured by reference projection, not metrological alignment. No physical machine.",
+  "source_hashes": {
+    "render.py": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+    "collision-core.cjs": "cbe49d5ae1c4d20d8e599b874d3bb693e791aef67cdb9cde95fc9f4d47de1073"
+  }
+}
