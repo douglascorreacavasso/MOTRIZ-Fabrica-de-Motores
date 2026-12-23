@@ -1,0 +1,999 @@
+{
+  "scope": "real PERSUAS reconstruction statistical module only, aggregate synthetic automated test batches; no audience, ads, user attributes or targeting. VIGILIA N0 independent advisory.",
+  "cases": [
+    {
+      "shift_injected": false,
+      "baseline": {
+        "estado": "inconclusivo",
+        "referencia": "batch0",
+        "comparacoes": [
+          {
+            "periodo": "batch1",
+            "delta": 0.007000000000000006,
+            "ic": [
+              -0.015008663729170691,
+              0.029083352543967815
+            ],
+            "p": 0.5298567036493917,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch2",
+            "delta": 0.0010000000000000009,
+            "ic": [
+              -0.021485201745604535,
+              0.023495019272825022
+            ],
+            "p": 0.9299327407682326,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch3",
+            "delta": 0.007999999999999896,
+            "ic": [
+              -0.013927224491972666,
+              0.030013790944214188
+            ],
+            "p": 0.47122169441997497,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch4",
+            "delta": 0.0020000000000000018,
+            "ic": [
+              -0.02040717781729971,
+              0.02442708492223321
+            ],
+            "p": 0.8599423576716027,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch5",
+            "delta": 0.008999999999999897,
+            "ic": [
+              -0.012845186131644686,
+              0.030943956926258398
+            ],
+            "p": 0.41597476044712,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch6",
+            "delta": 0.0030000000000000027,
+            "ic": [
+              -0.01932860483101648,
+              0.02535888052841643
+            ],
+            "p": 0.7905748539414206,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch7",
+            "delta": 0.009999999999999898,
+            "ic": [
+              -0.011762539412515653,
+              0.031873850328550904
+            ],
+            "p": 0.3643899756480895,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch8",
+            "delta": 0.0040000000000000036,
+            "ic": [
+              -0.01824947502584368,
+              0.02629040555295693
+            ],
+            "p": 0.7223725932531215,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch9",
+            "delta": 0.010999999999999899,
+            "ic": [
+              -0.010679274812501829,
+              0.032803471071582324
+            ],
+            "p": 0.3166687354562543,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch10",
+            "delta": 0.0050000000000000044,
+            "ic": [
+              -0.017169780420788427,
+              0.027221659508481946
+            ],
+            "p": 0.6558613637058528,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch11",
+            "delta": 0.0119999999999999,
+            "ic": [
+              -0.009595382509484312,
+              0.033732819164600344
+            ],
+            "p": 0.2729376557066104,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch12",
+            "delta": 0.006000000000000005,
+            "ic": [
+              -0.016089512805290376,
+              0.028152641962900137
+            ],
+            "p": 0.5915376603597071,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch13",
+            "delta": 0.0,
+            "ic": [
+              -0.02256268416572115,
+              0.02256268416572115
+            ],
+            "p": 1.0,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch14",
+            "delta": 0.007000000000000006,
+            "ic": [
+              -0.015008663729170691,
+              0.029083352543967815
+            ],
+            "p": 0.5298567036493917,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch15",
+            "delta": 0.0010000000000000009,
+            "ic": [
+              -0.021485201745604535,
+              0.023495019272825022
+            ],
+            "p": 0.9299327407682326,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch16",
+            "delta": 0.007999999999999896,
+            "ic": [
+              -0.013927224491972666,
+              0.030013790944214188
+            ],
+            "p": 0.47122169441997497,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch17",
+            "delta": 0.0020000000000000018,
+            "ic": [
+              -0.02040717781729971,
+              0.02442708492223321
+            ],
+            "p": 0.8599423576716027,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch18",
+            "delta": 0.008999999999999897,
+            "ic": [
+              -0.012845186131644686,
+              0.030943956926258398
+            ],
+            "p": 0.41597476044712,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch19",
+            "delta": 0.0030000000000000027,
+            "ic": [
+              -0.01932860483101648,
+              0.02535888052841643
+            ],
+            "p": 0.7905748539414206,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch20",
+            "delta": 0.009999999999999898,
+            "ic": [
+              -0.011762539412515653,
+              0.031873850328550904
+            ],
+            "p": 0.3643899756480895,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch21",
+            "delta": 0.0040000000000000036,
+            "ic": [
+              -0.01824947502584368,
+              0.02629040555295693
+            ],
+            "p": 0.7223725932531215,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch22",
+            "delta": 0.010999999999999899,
+            "ic": [
+              -0.010679274812501829,
+              0.032803471071582324
+            ],
+            "p": 0.3166687354562543,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch23",
+            "delta": 0.0050000000000000044,
+            "ic": [
+              -0.017169780420788427,
+              0.027221659508481946
+            ],
+            "p": 0.6558613637058528,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch24",
+            "delta": 0.0119999999999999,
+            "ic": [
+              -0.009595382509484312,
+              0.033732819164600344
+            ],
+            "p": 0.2729376557066104,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch25",
+            "delta": 0.006000000000000005,
+            "ic": [
+              -0.016089512805290376,
+              0.028152641962900137
+            ],
+            "p": 0.5915376603597071,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch26",
+            "delta": 0.0,
+            "ic": [
+              -0.02256268416572115,
+              0.02256268416572115
+            ],
+            "p": 1.0,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch27",
+            "delta": 0.007000000000000006,
+            "ic": [
+              -0.015008663729170691,
+              0.029083352543967815
+            ],
+            "p": 0.5298567036493917,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch28",
+            "delta": 0.0010000000000000009,
+            "ic": [
+              -0.021485201745604535,
+              0.023495019272825022
+            ],
+            "p": 0.9299327407682326,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch29",
+            "delta": 0.007999999999999896,
+            "ic": [
+              -0.013927224491972666,
+              0.030013790944214188
+            ],
+            "p": 0.47122169441997497,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          }
+        ],
+        "n_validas": 29,
+        "alpha": 0.05,
+        "efeito_minimo": 0.02,
+        "escopo": "agregado_sintetico",
+        "limites": [
+          "Assume agregados independentes, definição da medida estável e primeiro período fixo.",
+          "Não concluir ausência de deriva a partir de teste inconclusivo.",
+          "Valores-p Holm; os intervalos individuais são descritivos."
+        ]
+      },
+      "independent_n0": {
+        "mudou": false,
+        "mudancas": [],
+        "estranhas": [],
+        "quantas_estranhas": 0,
+        "media_de_agora": [
+          0.935733
+        ],
+        "leituras_que_valem_agora": [
+          30
+        ]
+      },
+      "candidate_alert": false
+    },
+    {
+      "shift_injected": true,
+      "baseline": {
+        "estado": "mudanca_detectada",
+        "referencia": "batch0",
+        "comparacoes": [
+          {
+            "periodo": "batch1",
+            "delta": 0.007000000000000006,
+            "ic": [
+              -0.015008663729170691,
+              0.029083352543967815
+            ],
+            "p": 0.5298567036493917,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch2",
+            "delta": 0.0010000000000000009,
+            "ic": [
+              -0.021485201745604535,
+              0.023495019272825022
+            ],
+            "p": 0.9299327407682326,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch3",
+            "delta": 0.007999999999999896,
+            "ic": [
+              -0.013927224491972666,
+              0.030013790944214188
+            ],
+            "p": 0.47122169441997497,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch4",
+            "delta": 0.0020000000000000018,
+            "ic": [
+              -0.02040717781729971,
+              0.02442708492223321
+            ],
+            "p": 0.8599423576716027,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch5",
+            "delta": 0.008999999999999897,
+            "ic": [
+              -0.012845186131644686,
+              0.030943956926258398
+            ],
+            "p": 0.41597476044712,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch6",
+            "delta": 0.0030000000000000027,
+            "ic": [
+              -0.01932860483101648,
+              0.02535888052841643
+            ],
+            "p": 0.7905748539414206,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch7",
+            "delta": 0.009999999999999898,
+            "ic": [
+              -0.011762539412515653,
+              0.031873850328550904
+            ],
+            "p": 0.3643899756480895,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch8",
+            "delta": 0.0040000000000000036,
+            "ic": [
+              -0.01824947502584368,
+              0.02629040555295693
+            ],
+            "p": 0.7223725932531215,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch9",
+            "delta": 0.010999999999999899,
+            "ic": [
+              -0.010679274812501829,
+              0.032803471071582324
+            ],
+            "p": 0.3166687354562543,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch10",
+            "delta": 0.0050000000000000044,
+            "ic": [
+              -0.017169780420788427,
+              0.027221659508481946
+            ],
+            "p": 0.6558613637058528,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch11",
+            "delta": 0.0119999999999999,
+            "ic": [
+              -0.009595382509484312,
+              0.033732819164600344
+            ],
+            "p": 0.2729376557066104,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch12",
+            "delta": 0.006000000000000005,
+            "ic": [
+              -0.016089512805290376,
+              0.028152641962900137
+            ],
+            "p": 0.5915376603597071,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch13",
+            "delta": 0.0,
+            "ic": [
+              -0.02256268416572115,
+              0.02256268416572115
+            ],
+            "p": 1.0,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch14",
+            "delta": 0.007000000000000006,
+            "ic": [
+              -0.015008663729170691,
+              0.029083352543967815
+            ],
+            "p": 0.5298567036493917,
+            "p_holm": 1.0,
+            "estado": "inconclusivo"
+          },
+          {
+            "periodo": "batch15",
+            "delta": -0.49000000000000005,
+            "ic": [
+              -0.5236337510133697,
+              -0.4544488682884273
+            ],
+            "p": 5.1881606497621655e-123,
+            "p_holm": 1.504566588431028e-121,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch16",
+            "delta": -0.47900000000000004,
+            "ic": [
+              -0.5127392907881326,
+              -0.4434208099564503
+            ],
+            "p": 9.342507952881951e-119,
+            "p_holm": 1.588226351989932e-117,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch17",
+            "delta": -0.48100000000000004,
+            "ic": [
+              -0.5147211195142737,
+              -0.4454249298297888
+            ],
+            "p": 1.5930667983106314e-119,
+            "p_holm": 3.0268269167902e-118,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch18",
+            "delta": -0.48300000000000004,
+            "ic": [
+              -0.5167024963804808,
+              -0.4474294853989987
+            ],
+            "p": 2.7013151798099356e-120,
+            "p_holm": 5.672761877600864e-119,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch19",
+            "delta": -0.48500000000000004,
+            "ic": [
+              -0.5186834209825526,
+              -0.44943447715851337
+            ],
+            "p": 4.5548975193333075e-121,
+            "p_holm": 1.0476264294466607e-119,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch20",
+            "delta": -0.48700000000000004,
+            "ic": [
+              -0.5206638928978927,
+              -0.45143990561978237
+            ],
+            "p": 7.637219642691617e-122,
+            "p_holm": 1.9093049106729044e-120,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch21",
+            "delta": -0.48900000000000005,
+            "ic": [
+              -0.5226439116854316,
+              -0.4534457713113747
+            ],
+            "p": 1.2733167051399486e-122,
+            "p_holm": 3.437955103877861e-121,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch22",
+            "delta": -0.47800000000000004,
+            "ic": [
+              -0.5117482070988885,
+              -0.44241891325585053
+            ],
+            "p": 2.2577193245297055e-118,
+            "p_holm": 3.386578986794558e-117,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch23",
+            "delta": -0.48000000000000004,
+            "ic": [
+              -0.5137302616091487,
+              -0.44442281546137574
+            ],
+            "p": 3.8605736863600495e-119,
+            "p_holm": 6.949032635448089e-118,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch24",
+            "delta": -0.48200000000000004,
+            "ic": [
+              -0.5157118644547014,
+              -0.44642715312190534
+            ],
+            "p": 6.56460831381809e-120,
+            "p_holm": 1.3129216627636181e-118,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch25",
+            "delta": -0.48400000000000004,
+            "ic": [
+              -0.5176930152405138,
+              -0.4484319267234023
+            ],
+            "p": 1.110023620894996e-120,
+            "p_holm": 2.4420519659689912e-119,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch26",
+            "delta": -0.48600000000000004,
+            "ic": [
+              -0.519673713553197,
+              -0.45043713676879543
+            ],
+            "p": 1.8664369816116e-121,
+            "p_holm": 4.4794487558678396e-120,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch27",
+            "delta": -0.48800000000000004,
+            "ic": [
+              -0.521653958960928,
+              -0.45244278377808095
+            ],
+            "p": 3.1206377173833333e-122,
+            "p_holm": 8.113658065196667e-121,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch28",
+            "delta": -0.49000000000000005,
+            "ic": [
+              -0.5236337510133697,
+              -0.4544488682884273
+            ],
+            "p": 5.1881606497621655e-123,
+            "p_holm": 1.504566588431028e-121,
+            "estado": "mudanca_detectada"
+          },
+          {
+            "periodo": "batch29",
+            "delta": -0.47900000000000004,
+            "ic": [
+              -0.5127392907881326,
+              -0.4434208099564503
+            ],
+            "p": 9.342507952881951e-119,
+            "p_holm": 1.588226351989932e-117,
+            "estado": "mudanca_detectada"
+          }
+        ],
+        "n_validas": 29,
+        "alpha": 0.05,
+        "efeito_minimo": 0.02,
+        "escopo": "agregado_sintetico",
+        "limites": [
+          "Assume agregados independentes, definição da medida estável e primeiro período fixo.",
+          "Não concluir ausência de deriva a partir de teste inconclusivo.",
+          "Valores-p Holm; os intervalos individuais são descritivos."
+        ]
+      },
+      "independent_n0": {
+        "mudou": false,
+        "mudancas": [],
+        "estranhas": [],
+        "quantas_estranhas": 0,
+        "media_de_agora": [
+          0.6908
+        ],
+        "leituras_que_valem_agora": [
+          30
+        ]
+      },
+      "candidate_alert": false
+    }
+  ],
+  "balanced_test_batches": {
+    "estado": "diferenca_detectada",
+    "motivos": [],
+    "alpha": 0.05,
+    "efeito_minimo": 0.02,
+    "srm": {
+      "fracao_esperada_b": 0.5,
+      "global": {
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      "estratos": [
+        {
+          "estrato": "test-suite",
+          "p": 1.0,
+          "p_holm": 1.0
+        }
+      ],
+      "srm_detectado": false
+    },
+    "principal": {
+      "delta": 0.15000000000000002,
+      "ic": [
+        0.1137762471513145,
+        0.18578296186226712
+      ],
+      "p": 9.732580194740715e-16,
+      "delta_bruto": 0.15000000000000002,
+      "ic_bruto": [
+        0.1137762471513145,
+        0.18578296186226712
+      ],
+      "inversao_sinal": false,
+      "estratos": [
+        {
+          "delta": 0.15000000000000002,
+          "ic": [
+            0.1137762471513145,
+            0.18578296186226712
+          ],
+          "p": 9.732580194740715e-16,
+          "p_holm": 9.732580194740715e-16,
+          "estrato": "test-suite"
+        }
+      ],
+      "n": 2000,
+      "amostra_insuficiente": false
+    },
+    "placebo": {
+      "delta": 0.0,
+      "ic": [
+        -0.043742190649046844,
+        0.043742190649046844
+      ],
+      "p": 1.0,
+      "delta_bruto": 0.0,
+      "ic_bruto": [
+        -0.043742190649046844,
+        0.043742190649046844
+      ],
+      "inversao_sinal": false,
+      "estratos": [
+        {
+          "delta": 0.0,
+          "ic": [
+            -0.043742190649046844,
+            0.043742190649046844
+          ],
+          "p": 1.0,
+          "p_holm": 1.0,
+          "estrato": "test-suite"
+        }
+      ],
+      "n": 2000,
+      "amostra_insuficiente": false,
+      "margem": 0.1,
+      "ic_simultaneo_global": [
+        -0.04999386422893883,
+        0.04999386422893883
+      ],
+      "ic_simultaneos_por_estrato": [
+        [
+          -0.04999386422893883,
+          0.04999386422893883
+        ]
+      ],
+      "estado": "compatibilidade_dentro_da_margem"
+    },
+    "randomizacao_declarada": true,
+    "escopo": "agregado_sintetico",
+    "limites": [
+      "Randomização é metadado, não inferida nem provada por SRM.",
+      "CMH assintótico e diferença padronizada pela mistura observada; nenhuma recomendação operacional.",
+      "Intervalos aproximados Wilson/Newcombe e MOVER; insuficiência ou SRM bloqueiam a conclusão."
+    ]
+  },
+  "undeclared_randomization": {
+    "estado": "abster",
+    "motivos": [
+      "randomizacao_nao_declarada"
+    ],
+    "alpha": 0.05,
+    "efeito_minimo": 0.02,
+    "srm": {
+      "fracao_esperada_b": 0.5,
+      "global": {
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      "estratos": [
+        {
+          "estrato": "test-suite",
+          "p": 1.0,
+          "p_holm": 1.0
+        }
+      ],
+      "srm_detectado": false
+    },
+    "principal": {
+      "delta": 0.15000000000000002,
+      "ic": [
+        0.1137762471513145,
+        0.18578296186226712
+      ],
+      "p": 9.732580194740715e-16,
+      "delta_bruto": 0.15000000000000002,
+      "ic_bruto": [
+        0.1137762471513145,
+        0.18578296186226712
+      ],
+      "inversao_sinal": false,
+      "estratos": [
+        {
+          "delta": 0.15000000000000002,
+          "ic": [
+            0.1137762471513145,
+            0.18578296186226712
+          ],
+          "p": 9.732580194740715e-16,
+          "p_holm": 9.732580194740715e-16,
+          "estrato": "test-suite"
+        }
+      ],
+      "n": 2000,
+      "amostra_insuficiente": false
+    },
+    "placebo": {
+      "delta": 0.0,
+      "ic": [
+        -0.043742190649046844,
+        0.043742190649046844
+      ],
+      "p": 1.0,
+      "delta_bruto": 0.0,
+      "ic_bruto": [
+        -0.043742190649046844,
+        0.043742190649046844
+      ],
+      "inversao_sinal": false,
+      "estratos": [
+        {
+          "delta": 0.0,
+          "ic": [
+            -0.043742190649046844,
+            0.043742190649046844
+          ],
+          "p": 1.0,
+          "p_holm": 1.0,
+          "estrato": "test-suite"
+        }
+      ],
+      "n": 2000,
+      "amostra_insuficiente": false,
+      "margem": 0.1,
+      "ic_simultaneo_global": [
+        -0.04999386422893883,
+        0.04999386422893883
+      ],
+      "ic_simultaneos_por_estrato": [
+        [
+          -0.04999386422893883,
+          0.04999386422893883
+        ]
+      ],
+      "estado": "compatibilidade_dentro_da_margem"
+    },
+    "randomizacao_declarada": false,
+    "escopo": "agregado_sintetico",
+    "limites": [
+      "Randomização é metadado, não inferida nem provada por SRM.",
+      "CMH assintótico e diferença padronizada pela mistura observada; nenhuma recomendação operacional.",
+      "Intervalos aproximados Wilson/Newcombe e MOVER; insuficiência ou SRM bloqueiam a conclusão."
+    ]
+  },
+  "unequal_allocation": {
+    "estado": "abster",
+    "motivos": [
+      "desequilibrio_de_alocacao"
+    ],
+    "alpha": 0.05,
+    "efeito_minimo": 0.02,
+    "srm": {
+      "fracao_esperada_b": 0.5,
+      "global": {
+        "p": 9.505397766554741e-111,
+        "p_holm": 9.505397766554741e-111
+      },
+      "estratos": [
+        {
+          "estrato": "test-suite",
+          "p": 9.505397766554741e-111,
+          "p_holm": 9.505397766554741e-111
+        }
+      ],
+      "srm_detectado": true
+    },
+    "principal": {
+      "delta": 0.15000000000000002,
+      "ic": [
+        0.10706703653500027,
+        0.1949762345399887
+      ],
+      "p": 1.0051522981625094e-13,
+      "delta_bruto": 0.15000000000000002,
+      "ic_bruto": [
+        0.10706703653500027,
+        0.1949762345399887
+      ],
+      "inversao_sinal": false,
+      "estratos": [
+        {
+          "delta": 0.15000000000000002,
+          "ic": [
+            0.10706703653500027,
+            0.1949762345399887
+          ],
+          "p": 1.0051522981625094e-13,
+          "p_holm": 1.0051522981625094e-13,
+          "estrato": "test-suite"
+        }
+      ],
+      "n": 2000,
+      "amostra_insuficiente": false
+    },
+    "placebo": {
+      "delta": 0.0,
+      "ic": [
+        -0.05044494816563331,
+        0.05044494816563331
+      ],
+      "p": 1.0,
+      "delta_bruto": 0.0,
+      "ic_bruto": [
+        -0.05044494816563331,
+        0.05044494816563331
+      ],
+      "inversao_sinal": false,
+      "estratos": [
+        {
+          "delta": 0.0,
+          "ic": [
+            -0.05044494816563331,
+            0.05044494816563331
+          ],
+          "p": 1.0,
+          "p_holm": 1.0,
+          "estrato": "test-suite"
+        }
+      ],
+      "n": 2000,
+      "amostra_insuficiente": false,
+      "margem": 0.1,
+      "ic_simultaneo_global": [
+        -0.05763223128556442,
+        0.05763223128556439
+      ],
+      "ic_simultaneos_por_estrato": [
+        [
+          -0.05763223128556442,
+          0.05763223128556439
+        ]
+      ],
+      "estado": "compatibilidade_dentro_da_margem"
+    },
+    "randomizacao_declarada": true,
+    "escopo": "agregado_sintetico",
+    "limites": [
+      "Randomização é metadado, não inferida nem provada por SRM.",
+      "CMH assintótico e diferença padronizada pela mistura observada; nenhuma recomendação operacional.",
+      "Intervalos aproximados Wilson/Newcombe e MOVER; insuficiência ou SRM bloqueiam a conclusão."
+    ]
+  },
+  "gate": false,
+  "source_sha256_lf": "08a8f98bfe80bf2282f0836f3c73f633674eb3bddc293f59e0432c3762aa325d"
+}
