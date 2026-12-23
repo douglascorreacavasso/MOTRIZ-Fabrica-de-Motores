@@ -1,0 +1,12 @@
+{
+  "id": "L5-17",
+  "checks": {
+    "conservation": true,
+    "two_glyph_candidates": true,
+    "structure_and_speck": true,
+    "input_unchanged": true
+  },
+  "pass_fixture": true,
+  "scope": "actual ESCRIBA segmentation on artificial marks, no book/page data, OCR or translation; app and model untouched",
+  "consumer_modified": false
+}
