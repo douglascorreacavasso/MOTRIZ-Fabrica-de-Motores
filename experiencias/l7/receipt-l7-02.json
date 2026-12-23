@@ -1,0 +1,36 @@
+{
+  "recipe_id": "L7-02",
+  "declared_ids": [
+    "L5-31",
+    "L6-03",
+    "L6-07"
+  ],
+  "gate": {
+    "state": "blocked_main",
+    "missing_or_invalid": [],
+    "blocked_or_rejected": [
+      "L5-31",
+      "L6-03",
+      "L6-07"
+    ],
+    "limited": [],
+    "homologated": false,
+    "child_execution": false
+  },
+  "receipt_sha": {
+    "L5-31": "699bdecad1ca068611e9b9d8596d9264fe6bc8346ae0641f0e2cf3603c21f1af",
+    "L6-03": "550466f528d2b18845572a17ad04c97dcfc9cf61940ad88033540f2086d6e65c",
+    "L6-07": "16417ffd5d50404967a6750bb9467435d27f8b4ab9459452dea15e053dba9168"
+  },
+  "specific": {
+    "checks": {
+      "four_factory_actual_component": true,
+      "unsupported_expression_abstains": true,
+      "no_activation": true
+    },
+    "scope": "four Factory pure adapter executed on new synthetic formula; no new production motor/program, no cloning/installation, all megazord main gates blocked"
+  },
+  "pass_fixture": true,
+  "whole_system_homologated": false,
+  "activated": false
+}
