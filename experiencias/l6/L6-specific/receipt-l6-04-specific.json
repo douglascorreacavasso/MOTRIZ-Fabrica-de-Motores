@@ -1,0 +1,11 @@
+{
+  "id": "L6-04",
+  "checks": {
+    "tetra_scaled": true,
+    "closed": true
+  },
+  "pass_fixture": true,
+  "scope": "S3D synthetic scaled tetrahedron topology only; physical ecosystem blocked, no hardware manufacturing or control",
+  "whole_system_tested": false,
+  "activated": false
+}
