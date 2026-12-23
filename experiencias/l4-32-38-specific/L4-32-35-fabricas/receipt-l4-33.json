@@ -1,0 +1,19 @@
+{
+  "id": "L4-33",
+  "checks": {
+    "formula_exact": true,
+    "linear_wrong": true,
+    "second_derivative": true
+  },
+  "pass_fixture": true,
+  "scope": "Fabrica formula restricted evaluation, MRCF derivatives, MRC descriptive score on known synthetic quadratic only",
+  "mrc": {
+    "n": 2,
+    "ganhos": 0,
+    "perdas": 0,
+    "saldo": 0,
+    "taxa_candidato": 0.5,
+    "taxa_controle": 0.5
+  },
+  "derivative_points": 18
+}
