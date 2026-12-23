@@ -1,0 +1,14 @@
+const fs=require('fs'),crypto=require('crypto'),B=require('./brain.js'),Grafo=require('./grafo_aprendizado.cjs');
+const base=['sphere:1:2:3:#ffffff','cube:2:2:1:#111111'];
+const identical=B.structuralNovelty(['sphere:1:2:3:#000000','cube:2:2:1:#333333'],[{signatures:base}]);
+const novel=B.structuralNovelty(['ring:0:0:0:#ffffff'],[{signatures:base}]);
+const mem=new Map(),storage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
+let g=new Grafo('synthetic-musa',{armazenamento:storage});let utc='2026-01-01T00:00:00Z';
+g.registrar('start','shape','novel',true,1,{},'fixture-1',utc);
+g.registrar('start','shape','novel',true,1,{},'fixture-1',utc);
+g.registrar('start','shape','repeat',false,1,{},'fixture-2',utc);
+g=new Grafo('synthetic-musa',{armazenamento:storage});
+let events=g.exportarMnemos();
+const checks={identical_novelty_zero:identical===0,new_shape_novelty_one:novel===1,duplicate_id_once:events.length===2,persistence:g.estatisticas().eventos===2,typed_event_fields:events.every(e=>['project','task','schema_id','x','y','event_id','source'].every(k=>k in e))};
+const rec={checks,pass_fixture:Object.values(checks).every(Boolean),novelty:{identical,novel},events_count:events.length,source_hashes:Object.fromEntries(['brain.js','core.js','grafo_aprendizado.cjs'].map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/'+n)).digest('hex')])),scope:'actual CAIN Lab structural novelty + Autotelic in-memory graph, two fixed synthetic events; prior GÊNESIS candidate rejected and MRC retrospective receipt not a training or promotion; MUSA whole integration blocked; no models, user files, agent control, hardware'};
+fs.writeFileSync(__dirname+'/receipt-l3-06.json',JSON.stringify(rec,null,2));console.log(JSON.stringify(rec));
