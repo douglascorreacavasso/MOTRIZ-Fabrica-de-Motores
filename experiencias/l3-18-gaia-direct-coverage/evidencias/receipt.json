@@ -1,0 +1,2483 @@
+{
+  "metrics": {
+    "A_completed": 31,
+    "B_completed": 31,
+    "B_lost": 0,
+    "B_new": 0,
+    "scenarios_per_arm": 72,
+    "gain": 0
+  },
+  "checks": {
+    "gain": false,
+    "max_lost": true,
+    "native_exact": true,
+    "reference": true,
+    "equal_budget": true,
+    "guards": true
+  },
+  "gate": false,
+  "cases": [
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 277.5218705185255,
+      "hit_samples": 0,
+      "score": 0.375218705185255
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": false,
+      "finalX": 277.5218705185255,
+      "hit_samples": 0,
+      "score": 0.375218705185255
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 277.5218705185255,
+      "hit_samples": 0,
+      "score": 0.375218705185255
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 277.5218705185255,
+      "hit_samples": 0,
+      "score": 0.375218705185255
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 277.5218705185255,
+      "hit_samples": 0,
+      "score": 0.375218705185255
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": false,
+      "finalX": 277.5218705185255,
+      "hit_samples": 0,
+      "score": 0.375218705185255
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 277.5218705185255,
+      "hit_samples": 0,
+      "score": 0.375218705185255
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 277.5218705185255,
+      "hit_samples": 0,
+      "score": 0.375218705185255
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": false,
+      "finalX": 271.24455895385427,
+      "hit_samples": 0,
+      "score": 0.3124455895385425
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": false,
+      "finalX": 271.24455895385427,
+      "hit_samples": 0,
+      "score": 0.3124455895385425
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 271.24455895385427,
+      "hit_samples": 0,
+      "score": 0.3124455895385425
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 271.24455895385427,
+      "hit_samples": 0,
+      "score": 0.3124455895385425
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": false,
+      "finalX": 271.24455895385427,
+      "hit_samples": 0,
+      "score": 0.3124455895385425
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": false,
+      "finalX": 271.24455895385427,
+      "hit_samples": 0,
+      "score": 0.3124455895385425
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 271.24455895385427,
+      "hit_samples": 0,
+      "score": 0.3124455895385425
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 271.24455895385427,
+      "hit_samples": 0,
+      "score": 0.3124455895385425
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 275.3876521616391,
+      "hit_samples": 0,
+      "score": 0.353876521616391
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": false,
+      "finalX": 275.3876521616391,
+      "hit_samples": 0,
+      "score": 0.353876521616391
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 275.3876521616391,
+      "hit_samples": 0,
+      "score": 0.353876521616391
+    },
+    {
+      "seed": 1213,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 275.3876521616391,
+      "hit_samples": 0,
+      "score": 0.353876521616391
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 275.3876521616391,
+      "hit_samples": 0,
+      "score": 0.353876521616391
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": false,
+      "finalX": 275.3876521616391,
+      "hit_samples": 0,
+      "score": 0.353876521616391
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 275.3876521616391,
+      "hit_samples": 0,
+      "score": 0.353876521616391
+    },
+    {
+      "seed": 1213,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 275.3876521616391,
+      "hit_samples": 0,
+      "score": 0.353876521616391
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 313.9664275118513,
+      "hit_samples": 0,
+      "score": 0.7396642751185132
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": true,
+      "finalX": 313.9664275118513,
+      "hit_samples": 0,
+      "score": 0.7396642751185132
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 313.9664275118513,
+      "hit_samples": 6,
+      "score": 0.7396642751185132
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 313.9664275118513,
+      "hit_samples": 2,
+      "score": 0.7396642751185132
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 313.9664275118513,
+      "hit_samples": 0,
+      "score": 0.7396642751185132
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": true,
+      "finalX": 313.9664275118513,
+      "hit_samples": 0,
+      "score": 0.7396642751185132
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 313.9664275118513,
+      "hit_samples": 6,
+      "score": 0.7396642751185132
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 313.9664275118513,
+      "hit_samples": 2,
+      "score": 0.7396642751185132
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 313.68856094711634,
+      "hit_samples": 0,
+      "score": 0.7368856094711637
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": true,
+      "finalX": 313.68856094711634,
+      "hit_samples": 0,
+      "score": 0.7368856094711637
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 313.68856094711634,
+      "hit_samples": 7,
+      "score": 0.7368856094711637
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 313.68856094711634,
+      "hit_samples": 1,
+      "score": 0.7368856094711637
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 313.68856094711634,
+      "hit_samples": 0,
+      "score": 0.7368856094711637
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": true,
+      "finalX": 313.68856094711634,
+      "hit_samples": 0,
+      "score": 0.7368856094711637
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 313.68856094711634,
+      "hit_samples": 7,
+      "score": 0.7368856094711637
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 313.68856094711634,
+      "hit_samples": 1,
+      "score": 0.7368856094711637
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 297.99905206441287,
+      "hit_samples": 0,
+      "score": 0.5799905206441283
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": true,
+      "finalX": 297.99905206441287,
+      "hit_samples": 0,
+      "score": 0.5799905206441283
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 297.99905206441287,
+      "hit_samples": 4,
+      "score": 0.5799905206441283
+    },
+    {
+      "seed": 1289,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": true,
+      "finalX": 297.99905206441287,
+      "hit_samples": 0,
+      "score": 0.5799905206441283
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 297.99905206441287,
+      "hit_samples": 0,
+      "score": 0.5799905206441283
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": true,
+      "finalX": 297.99905206441287,
+      "hit_samples": 0,
+      "score": 0.5799905206441283
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 297.99905206441287,
+      "hit_samples": 4,
+      "score": 0.5799905206441283
+    },
+    {
+      "seed": 1289,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": true,
+      "finalX": 297.99905206441287,
+      "hit_samples": 0,
+      "score": 0.5799905206441283
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 304.7891844551476,
+      "hit_samples": 0,
+      "score": 0.6478918445514759
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": true,
+      "finalX": 304.7891844551476,
+      "hit_samples": 0,
+      "score": 0.6478918445514759
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 304.7891844551476,
+      "hit_samples": 2,
+      "score": 0.6478918445514759
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 304.7891844551476,
+      "hit_samples": 9,
+      "score": 0.6478918445514759
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 304.7891844551476,
+      "hit_samples": 0,
+      "score": 0.6478918445514759
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": true,
+      "finalX": 304.7891844551476,
+      "hit_samples": 0,
+      "score": 0.6478918445514759
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 304.7891844551476,
+      "hit_samples": 2,
+      "score": 0.6478918445514759
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 304.7891844551476,
+      "hit_samples": 9,
+      "score": 0.6478918445514759
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 306.92379182739626,
+      "hit_samples": 0,
+      "score": 0.6692379182739625
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": true,
+      "finalX": 306.92379182739626,
+      "hit_samples": 0,
+      "score": 0.6692379182739625
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 306.92379182739626,
+      "hit_samples": 5,
+      "score": 0.6692379182739625
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 306.92379182739626,
+      "hit_samples": 8,
+      "score": 0.6692379182739625
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 306.92379182739626,
+      "hit_samples": 0,
+      "score": 0.6692379182739625
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": true,
+      "finalX": 306.92379182739626,
+      "hit_samples": 0,
+      "score": 0.6692379182739625
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 306.92379182739626,
+      "hit_samples": 5,
+      "score": 0.6692379182739625
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 306.92379182739626,
+      "hit_samples": 8,
+      "score": 0.6692379182739625
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 297.8968451604816,
+      "hit_samples": 0,
+      "score": 0.5789684516048159
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": true,
+      "finalX": 297.8968451604816,
+      "hit_samples": 0,
+      "score": 0.5789684516048159
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 297.8968451604816,
+      "hit_samples": 0,
+      "score": 0.5789684516048159
+    },
+    {
+      "seed": 1327,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 297.8968451604816,
+      "hit_samples": 8,
+      "score": 0.5789684516048159
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 297.8968451604816,
+      "hit_samples": 0,
+      "score": 0.5789684516048159
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": true,
+      "finalX": 297.8968451604816,
+      "hit_samples": 0,
+      "score": 0.5789684516048159
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 297.8968451604816,
+      "hit_samples": 0,
+      "score": 0.5789684516048159
+    },
+    {
+      "seed": 1327,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 297.8968451604816,
+      "hit_samples": 8,
+      "score": 0.5789684516048159
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 321.1927439065155,
+      "hit_samples": 0,
+      "score": 0.8119274390651551
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": true,
+      "finalX": 321.1927439065155,
+      "hit_samples": 0,
+      "score": 0.8119274390651551
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 321.1927439065155,
+      "hit_samples": 3,
+      "score": 0.8119274390651551
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 321.1927439065155,
+      "hit_samples": 4,
+      "score": 0.8119274390651551
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 321.1927439065155,
+      "hit_samples": 0,
+      "score": 0.8119274390651551
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": true,
+      "finalX": 321.1927439065155,
+      "hit_samples": 0,
+      "score": 0.8119274390651551
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 321.1927439065155,
+      "hit_samples": 3,
+      "score": 0.8119274390651551
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 321.1927439065155,
+      "hit_samples": 4,
+      "score": 0.8119274390651551
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 335.8289263528963,
+      "hit_samples": 0,
+      "score": 0.9582892635289628
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": true,
+      "finalX": 335.8289263528963,
+      "hit_samples": 0,
+      "score": 0.9582892635289628
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 335.8289263528963,
+      "hit_samples": 9,
+      "score": 0.9582892635289628
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 335.8289263528963,
+      "hit_samples": 6,
+      "score": 0.9582892635289628
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 335.8289263528963,
+      "hit_samples": 0,
+      "score": 0.9582892635289628
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": true,
+      "finalX": 335.8289263528963,
+      "hit_samples": 0,
+      "score": 0.9582892635289628
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 335.8289263528963,
+      "hit_samples": 9,
+      "score": 0.9582892635289628
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 335.8289263528963,
+      "hit_samples": 6,
+      "score": 0.9582892635289628
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 310.04369602382627,
+      "hit_samples": 0,
+      "score": 0.7004369602382626
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": true,
+      "finalX": 310.04369602382627,
+      "hit_samples": 0,
+      "score": 0.7004369602382626
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 310.04369602382627,
+      "hit_samples": 2,
+      "score": 0.7004369602382626
+    },
+    {
+      "seed": 1409,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 310.04369602382627,
+      "hit_samples": 4,
+      "score": 0.7004369602382626
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 310.04369602382627,
+      "hit_samples": 0,
+      "score": 0.7004369602382626
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": true,
+      "finalX": 310.04369602382627,
+      "hit_samples": 0,
+      "score": 0.7004369602382626
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 310.04369602382627,
+      "hit_samples": 2,
+      "score": 0.7004369602382626
+    },
+    {
+      "seed": 1409,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 310.04369602382627,
+      "hit_samples": 4,
+      "score": 0.7004369602382626
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": false,
+      "finalX": 241.1367084530848,
+      "hit_samples": 0,
+      "score": 0.01136708453084783
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": false,
+      "finalX": 241.1367084530848,
+      "hit_samples": 0,
+      "score": 0.01136708453084783
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 241.1367084530848,
+      "hit_samples": 0,
+      "score": 0.01136708453084783
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 241.1367084530848,
+      "hit_samples": 6,
+      "score": 0.01136708453084783
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": false,
+      "finalX": 241.1367084530848,
+      "hit_samples": 0,
+      "score": 0.01136708453084783
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": false,
+      "finalX": 241.1367084530848,
+      "hit_samples": 0,
+      "score": 0.01136708453084783
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 241.1367084530848,
+      "hit_samples": 0,
+      "score": 0.01136708453084783
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 241.1367084530848,
+      "hit_samples": 6,
+      "score": 0.01136708453084783
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 282.65787051168354,
+      "hit_samples": 0,
+      "score": 0.4265787051168353
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": false,
+      "finalX": 282.65787051168354,
+      "hit_samples": 0,
+      "score": 0.4265787051168353
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 282.65787051168354,
+      "hit_samples": 0,
+      "score": 0.4265787051168353
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 282.65787051168354,
+      "hit_samples": 3,
+      "score": 0.4265787051168353
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 282.65787051168354,
+      "hit_samples": 0,
+      "score": 0.4265787051168353
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": false,
+      "finalX": 282.65787051168354,
+      "hit_samples": 0,
+      "score": 0.4265787051168353
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 282.65787051168354,
+      "hit_samples": 0,
+      "score": 0.4265787051168353
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 282.65787051168354,
+      "hit_samples": 3,
+      "score": 0.4265787051168353
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": false,
+      "finalX": 264.8234560297474,
+      "hit_samples": 0,
+      "score": 0.24823456029747382
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": false,
+      "finalX": 264.8234560297474,
+      "hit_samples": 0,
+      "score": 0.24823456029747382
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 264.8234560297474,
+      "hit_samples": 0,
+      "score": 0.24823456029747382
+    },
+    {
+      "seed": 1481,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 264.8234560297474,
+      "hit_samples": 3,
+      "score": 0.24823456029747382
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": false,
+      "finalX": 264.8234560297474,
+      "hit_samples": 0,
+      "score": 0.24823456029747382
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": false,
+      "finalX": 264.8234560297474,
+      "hit_samples": 0,
+      "score": 0.24823456029747382
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 264.8234560297474,
+      "hit_samples": 0,
+      "score": 0.24823456029747382
+    },
+    {
+      "seed": 1481,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": false,
+      "finalX": 264.8234560297474,
+      "hit_samples": 3,
+      "score": 0.24823456029747382
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 306.279458323323,
+      "hit_samples": 0,
+      "score": 0.6627945832332302
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": true,
+      "finalX": 306.279458323323,
+      "hit_samples": 0,
+      "score": 0.6627945832332302
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 306.279458323323,
+      "hit_samples": 4,
+      "score": 0.6627945832332302
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": true,
+      "finalX": 306.279458323323,
+      "hit_samples": 0,
+      "score": 0.6627945832332302
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "short",
+      "completed": true,
+      "finalX": 306.279458323323,
+      "hit_samples": 0,
+      "score": 0.6627945832332302
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "long",
+      "completed": true,
+      "finalX": 306.279458323323,
+      "hit_samples": 0,
+      "score": 0.6627945832332302
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 306.279458323323,
+      "hit_samples": 4,
+      "score": 0.6627945832332302
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 0.29,
+      "stage": "ceiling",
+      "completed": true,
+      "finalX": 306.279458323323,
+      "hit_samples": 0,
+      "score": 0.6627945832332302
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 318.65837844360067,
+      "hit_samples": 0,
+      "score": 0.7865837844360066
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": true,
+      "finalX": 318.65837844360067,
+      "hit_samples": 0,
+      "score": 0.7865837844360066
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 318.65837844360067,
+      "hit_samples": 9,
+      "score": 0.7865837844360066
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": true,
+      "finalX": 318.65837844360067,
+      "hit_samples": 0,
+      "score": 0.7865837844360066
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "short",
+      "completed": true,
+      "finalX": 318.65837844360067,
+      "hit_samples": 0,
+      "score": 0.7865837844360066
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "long",
+      "completed": true,
+      "finalX": 318.65837844360067,
+      "hit_samples": 0,
+      "score": 0.7865837844360066
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 318.65837844360067,
+      "hit_samples": 9,
+      "score": 0.7865837844360066
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 0.62,
+      "stage": "ceiling",
+      "completed": true,
+      "finalX": 318.65837844360067,
+      "hit_samples": 0,
+      "score": 0.7865837844360066
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 300.31920120796207,
+      "hit_samples": 0,
+      "score": 0.6031920120796205
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": true,
+      "finalX": 300.31920120796207,
+      "hit_samples": 0,
+      "score": 0.6031920120796205
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 300.31920120796207,
+      "hit_samples": 4,
+      "score": 0.6031920120796205
+    },
+    {
+      "seed": 1531,
+      "mode": "A",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": true,
+      "finalX": 300.31920120796207,
+      "hit_samples": 0,
+      "score": 0.6031920120796205
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "short",
+      "completed": true,
+      "finalX": 300.31920120796207,
+      "hit_samples": 0,
+      "score": 0.6031920120796205
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "long",
+      "completed": true,
+      "finalX": 300.31920120796207,
+      "hit_samples": 0,
+      "score": 0.6031920120796205
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "barrier",
+      "completed": false,
+      "finalX": 300.31920120796207,
+      "hit_samples": 4,
+      "score": 0.6031920120796205
+    },
+    {
+      "seed": 1531,
+      "mode": "B",
+      "friction": 1.34,
+      "stage": "ceiling",
+      "completed": true,
+      "finalX": 300.31920120796207,
+      "hit_samples": 0,
+      "score": 0.6031920120796205
+    }
+  ],
+  "archives": [
+    {
+      "seed": 1213,
+      "A": {
+        "best": 0.3326933152084254,
+        "selected": {
+          "genome": [
+            0.9907440032614896,
+            0.45437924156938675,
+            -0.05356419419824815,
+            -0.2584975330228814,
+            -0.9700760126791004,
+            0.5812875763940273,
+            0.3610358395008302,
+            0.6553367083908725,
+            0.4051310490372345,
+            -1.0,
+            -0.555341046686245,
+            0.5471834297132796,
+            -0.18964212036107353,
+            -0.3847645478897991
+          ],
+          "coverage": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "scores": [
+            0.3748794916335253,
+            0.3326933152084254,
+            0.34581650451327417
+          ]
+        },
+        "base": {
+          "genome": [
+            0.9907440032614896,
+            0.45437924156938675,
+            -0.05356419419824815,
+            -0.2584975330228814,
+            -0.9700760126791004,
+            0.5812875763940273,
+            0.3610358395008302,
+            0.6553367083908725,
+            0.4051310490372345,
+            -1.0,
+            -0.555341046686245,
+            0.5471834297132796,
+            -0.18964212036107353,
+            -0.3847645478897991
+          ],
+          "coverage": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "scores": [
+            0.3748794916335253,
+            0.3326933152084254,
+            0.34581650451327417
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 10
+      },
+      "B": {
+        "best": 0.3326933152084254,
+        "selected": {
+          "genome": [
+            0.9907440032614896,
+            0.45437924156938675,
+            -0.05356419419824815,
+            -0.2584975330228814,
+            -0.9700760126791004,
+            0.5812875763940273,
+            0.3610358395008302,
+            0.6553367083908725,
+            0.4051310490372345,
+            -1.0,
+            -0.555341046686245,
+            0.5471834297132796,
+            -0.18964212036107353,
+            -0.3847645478897991
+          ],
+          "coverage": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "scores": [
+            0.3748794916335253,
+            0.3326933152084254,
+            0.34581650451327417
+          ]
+        },
+        "base": {
+          "genome": [
+            0.9907440032614896,
+            0.45437924156938675,
+            -0.05356419419824815,
+            -0.2584975330228814,
+            -0.9700760126791004,
+            0.5812875763940273,
+            0.3610358395008302,
+            0.6553367083908725,
+            0.4051310490372345,
+            -1.0,
+            -0.555341046686245,
+            0.5471834297132796,
+            -0.18964212036107353,
+            -0.3847645478897991
+          ],
+          "coverage": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "scores": [
+            0.3748794916335253,
+            0.3326933152084254,
+            0.34581650451327417
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 10
+      }
+    },
+    {
+      "seed": 1289,
+      "A": {
+        "best": 0.6980198772618239,
+        "selected": {
+          "genome": [
+            -0.7345524711344779,
+            0.10697724162015693,
+            0.704905822113414,
+            0.43811697344665546,
+            -0.3241948536806065,
+            0.5203307261896291,
+            -0.8757500150387263,
+            -0.040008898864478504,
+            1.0,
+            0.53933208821099,
+            -0.5195437363539723,
+            0.48285323688294085,
+            0.7006838688879831,
+            0.8543581114600222
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.7469962254847744,
+            0.6980198772618239,
+            0.6341347998801471
+          ]
+        },
+        "base": {
+          "genome": [
+            -0.7345524711344779,
+            0.10697724162015693,
+            0.704905822113414,
+            0.43811697344665546,
+            -0.3241948536806065,
+            0.5203307261896291,
+            -0.8757500150387263,
+            -0.040008898864478504,
+            1.0,
+            0.53933208821099,
+            -0.5195437363539723,
+            0.48285323688294085,
+            0.7006838688879831,
+            0.8543581114600222
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.7469962254847744,
+            0.6980198772618239,
+            0.6341347998801471
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 8
+      },
+      "B": {
+        "best": 0.6980198772618239,
+        "selected": {
+          "genome": [
+            -0.7345524711344779,
+            0.10697724162015693,
+            0.704905822113414,
+            0.43811697344665546,
+            -0.3241948536806065,
+            0.5203307261896291,
+            -0.8757500150387263,
+            -0.040008898864478504,
+            1.0,
+            0.53933208821099,
+            -0.5195437363539723,
+            0.48285323688294085,
+            0.7006838688879831,
+            0.8543581114600222
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.7469962254847744,
+            0.6980198772618239,
+            0.6341347998801471
+          ]
+        },
+        "base": {
+          "genome": [
+            -0.7345524711344779,
+            0.10697724162015693,
+            0.704905822113414,
+            0.43811697344665546,
+            -0.3241948536806065,
+            0.5203307261896291,
+            -0.8757500150387263,
+            -0.040008898864478504,
+            1.0,
+            0.53933208821099,
+            -0.5195437363539723,
+            0.48285323688294085,
+            0.7006838688879831,
+            0.8543581114600222
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.7469962254847744,
+            0.6980198772618239,
+            0.6341347998801471
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 8
+      }
+    },
+    {
+      "seed": 1327,
+      "A": {
+        "best": 0.6421096149869395,
+        "selected": {
+          "genome": [
+            -0.18211035034675754,
+            0.49668625545433126,
+            0.9193155655891133,
+            -0.5694943770054091,
+            0.9211395417920215,
+            0.5155296623845835,
+            0.13636186176764073,
+            -0.5116722923923315,
+            0.5629773692300767,
+            -0.35873676498122153,
+            -0.7590950982083754,
+            0.690590165255305,
+            -0.3368707767581771,
+            0.875888780128894
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.6644104206999497,
+            0.6421096149869395,
+            0.5968690229493455
+          ]
+        },
+        "base": {
+          "genome": [
+            -0.18211035034675754,
+            0.49668625545433126,
+            0.9193155655891133,
+            -0.5694943770054091,
+            0.9211395417920215,
+            0.5155296623845835,
+            0.13636186176764073,
+            -0.5116722923923315,
+            0.5629773692300767,
+            -0.35873676498122153,
+            -0.7590950982083754,
+            0.690590165255305,
+            -0.3368707767581771,
+            0.875888780128894
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.6644104206999497,
+            0.6421096149869395,
+            0.5968690229493455
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 10
+      },
+      "B": {
+        "best": 0.6421096149869395,
+        "selected": {
+          "genome": [
+            -0.18211035034675754,
+            0.49668625545433126,
+            0.9193155655891133,
+            -0.5694943770054091,
+            0.9211395417920215,
+            0.5155296623845835,
+            0.13636186176764073,
+            -0.5116722923923315,
+            0.5629773692300767,
+            -0.35873676498122153,
+            -0.7590950982083754,
+            0.690590165255305,
+            -0.3368707767581771,
+            0.875888780128894
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.6644104206999497,
+            0.6421096149869395,
+            0.5968690229493455
+          ]
+        },
+        "base": {
+          "genome": [
+            -0.18211035034675754,
+            0.49668625545433126,
+            0.9193155655891133,
+            -0.5694943770054091,
+            0.9211395417920215,
+            0.5155296623845835,
+            0.13636186176764073,
+            -0.5116722923923315,
+            0.5629773692300767,
+            -0.35873676498122153,
+            -0.7590950982083754,
+            0.690590165255305,
+            -0.3368707767581771,
+            0.875888780128894
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.6644104206999497,
+            0.6421096149869395,
+            0.5968690229493455
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 10
+      }
+    },
+    {
+      "seed": 1409,
+      "A": {
+        "best": 0.9200153383203651,
+        "selected": {
+          "genome": [
+            1.0,
+            -0.20991990447765846,
+            -1.0,
+            0.5949805279512831,
+            -0.14121277869061974,
+            -0.09961216630423025,
+            0.7989640091059685,
+            1.0,
+            0.8862641732945241,
+            -0.1292230077022843,
+            0.4673109337276401,
+            -0.25655223113617465,
+            -0.14980531530627855,
+            1.0
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.8217241030496598,
+            0.9200153383203651,
+            0.7875820700268037
+          ]
+        },
+        "base": {
+          "genome": [
+            1.0,
+            -0.20991990447765846,
+            -1.0,
+            0.5949805279512831,
+            -0.14121277869061974,
+            -0.09961216630423025,
+            0.7989640091059685,
+            1.0,
+            0.8862641732945241,
+            -0.1292230077022843,
+            0.4673109337276401,
+            -0.25655223113617465,
+            -0.14980531530627855,
+            1.0
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.8217241030496598,
+            0.9200153383203651,
+            0.7875820700268037
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 9
+      },
+      "B": {
+        "best": 0.9200153383203651,
+        "selected": {
+          "genome": [
+            1.0,
+            -0.20991990447765846,
+            -1.0,
+            0.5949805279512831,
+            -0.14121277869061974,
+            -0.09961216630423025,
+            0.7989640091059685,
+            1.0,
+            0.8862641732945241,
+            -0.1292230077022843,
+            0.4673109337276401,
+            -0.25655223113617465,
+            -0.14980531530627855,
+            1.0
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.8217241030496598,
+            0.9200153383203651,
+            0.7875820700268037
+          ]
+        },
+        "base": {
+          "genome": [
+            1.0,
+            -0.20991990447765846,
+            -1.0,
+            0.5949805279512831,
+            -0.14121277869061974,
+            -0.09961216630423025,
+            0.7989640091059685,
+            1.0,
+            0.8862641732945241,
+            -0.1292230077022843,
+            0.4673109337276401,
+            -0.25655223113617465,
+            -0.14980531530627855,
+            1.0
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.8217241030496598,
+            0.9200153383203651,
+            0.7875820700268037
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 9
+      }
+    },
+    {
+      "seed": 1481,
+      "A": {
+        "best": 0.37144607762099013,
+        "selected": {
+          "genome": [
+            0.6679347480655835,
+            0.5397619981393906,
+            -0.8649074622642281,
+            0.1564375084784561,
+            1.0,
+            -0.867250761136012,
+            1.0,
+            0.26209744387154027,
+            -0.45198815760376154,
+            -0.2822805288482643,
+            -0.5605774296192811,
+            -0.22219298146825103,
+            0.5007393239593305,
+            -0.2882576912145587
+          ],
+          "coverage": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "scores": [
+            0.0070984152601396705,
+            0.37144607762099013,
+            0.29556735117031313
+          ]
+        },
+        "base": {
+          "genome": [
+            0.6679347480655835,
+            0.5397619981393906,
+            -0.8649074622642281,
+            0.1564375084784561,
+            1.0,
+            -0.867250761136012,
+            1.0,
+            0.26209744387154027,
+            -0.45198815760376154,
+            -0.2822805288482643,
+            -0.5605774296192811,
+            -0.22219298146825103,
+            0.5007393239593305,
+            -0.2882576912145587
+          ],
+          "coverage": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "scores": [
+            0.0070984152601396705,
+            0.37144607762099013,
+            0.29556735117031313
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 8
+      },
+      "B": {
+        "best": 0.37144607762099013,
+        "selected": {
+          "genome": [
+            0.6679347480655835,
+            0.5397619981393906,
+            -0.8649074622642281,
+            0.1564375084784561,
+            1.0,
+            -0.867250761136012,
+            1.0,
+            0.26209744387154027,
+            -0.45198815760376154,
+            -0.2822805288482643,
+            -0.5605774296192811,
+            -0.22219298146825103,
+            0.5007393239593305,
+            -0.2882576912145587
+          ],
+          "coverage": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "scores": [
+            0.0070984152601396705,
+            0.37144607762099013,
+            0.29556735117031313
+          ]
+        },
+        "base": {
+          "genome": [
+            0.6679347480655835,
+            0.5397619981393906,
+            -0.8649074622642281,
+            0.1564375084784561,
+            1.0,
+            -0.867250761136012,
+            1.0,
+            0.26209744387154027,
+            -0.45198815760376154,
+            -0.2822805288482643,
+            -0.5605774296192811,
+            -0.22219298146825103,
+            0.5007393239593305,
+            -0.2882576912145587
+          ],
+          "coverage": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "scores": [
+            0.0070984152601396705,
+            0.37144607762099013,
+            0.29556735117031313
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 8
+      }
+    },
+    {
+      "seed": 1531,
+      "A": {
+        "best": 0.6859861996762436,
+        "selected": {
+          "genome": [
+            0.7194556596007388,
+            -0.4332705395468189,
+            1.0,
+            0.027256370782572426,
+            -0.4618911764267697,
+            -0.3919045457182932,
+            0.02099137040625304,
+            0.24208237273368202,
+            0.8633251106662565,
+            -0.6379744070892479,
+            1.0,
+            -0.6953966375243539,
+            0.281739319940495,
+            0.5332616607284341
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.6752226715407559,
+            0.6859861996762436,
+            0.6064459432238667
+          ]
+        },
+        "base": {
+          "genome": [
+            0.7194556596007388,
+            -0.4332705395468189,
+            1.0,
+            0.027256370782572426,
+            -0.4618911764267697,
+            -0.3919045457182932,
+            0.02099137040625304,
+            0.24208237273368202,
+            0.8633251106662565,
+            -0.6379744070892479,
+            1.0,
+            -0.6953966375243539,
+            0.281739319940495,
+            0.5332616607284341
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.6752226715407559,
+            0.6859861996762436,
+            0.6064459432238667
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 9
+      },
+      "B": {
+        "best": 0.6859861996762436,
+        "selected": {
+          "genome": [
+            0.7194556596007388,
+            -0.4332705395468189,
+            1.0,
+            0.027256370782572426,
+            -0.4618911764267697,
+            -0.3919045457182932,
+            0.02099137040625304,
+            0.24208237273368202,
+            0.8633251106662565,
+            -0.6379744070892479,
+            1.0,
+            -0.6953966375243539,
+            0.281739319940495,
+            0.5332616607284341
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.6752226715407559,
+            0.6859861996762436,
+            0.6064459432238667
+          ]
+        },
+        "base": {
+          "genome": [
+            0.7194556596007388,
+            -0.4332705395468189,
+            1.0,
+            0.027256370782572426,
+            -0.4618911764267697,
+            -0.3919045457182932,
+            0.02099137040625304,
+            0.24208237273368202,
+            0.8633251106662565,
+            -0.6379744070892479,
+            1.0,
+            -0.6953966375243539,
+            0.281739319940495,
+            0.5332616607284341
+          ],
+          "coverage": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            0.6752226715407559,
+            0.6859861996762436,
+            0.6064459432238667
+          ]
+        },
+        "switches": 0,
+        "budget": [
+          56,
+          24
+        ],
+        "archive_size": 9
+      }
+    }
+  ],
+  "guards": {
+    "origin": true,
+    "stage": true,
+    "frames": true
+  },
+  "scope": "virtual sampled static stage review only"
+}
