@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "known_unit": true,
+    "background_ignored": true,
+    "invalid_text_ignored": true,
+    "normalized_reference": true,
+    "invalid_box": true,
+    "explicit_ocr_supplied": true
+  },
+  "pass_fixture": true,
+  "facts": [
+    {
+      "value_mm": 100.0,
+      "source_label_unverified": "https://example.invalid/demo",
+      "box": [
+        1,
+        1,
+        10,
+        5
+      ],
+      "ocr_supplied": true
+    }
+  ],
+  "source_sha": {
+    "ocr-source.py": "9a7bab5e8d9cb8fa8261a2dd3325d39182d6c9860b47e9997db3c075be669b97",
+    "pesquisador-source.py": "b2cda92abc034821322339cc87ccae6976a36686864cd2df0e8fc16097307564"
+  },
+  "scope": "own OCROTA associate and Pesquisador canonical URL pure AST, supplied artificial OCR boxes only; no OCR executable, external lookup, file/image acquisition or verified datasource; datasheet gate partial"
+}
