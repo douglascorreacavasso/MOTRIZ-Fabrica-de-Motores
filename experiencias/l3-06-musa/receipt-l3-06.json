@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "identical_novelty_zero": true,
+    "new_shape_novelty_one": true,
+    "duplicate_id_once": true,
+    "persistence": true,
+    "typed_event_fields": true
+  },
+  "pass_fixture": true,
+  "novelty": {
+    "identical": 0,
+    "novel": 1
+  },
+  "events_count": 2,
+  "source_hashes": {
+    "brain.js": "0568aff3bc251c01efbbdb89c48c4adc9806e178df88a83f326cd8912b8f5e15",
+    "core.js": "c2f3b867b3fb4513e2bcbf59115b88156491b8bb30c2acfdaf90c23e015175c2",
+    "grafo_aprendizado.cjs": "d1d630d8082f6e3b7fe970c9cead53654e2075050610e789fd25d4bde5148c61"
+  },
+  "scope": "actual CAIN Lab structural novelty + Autotelic in-memory graph, two fixed synthetic events; prior GÊNESIS candidate rejected and MRC retrospective receipt not a training or promotion; MUSA whole integration blocked; no models, user files, agent control, hardware"
+}
