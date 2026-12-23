@@ -1,0 +1,135 @@
+{
+  "nome": "BETA",
+  "versao": "0.1.0",
+  "categoria": "ia",
+  "origem": "proprio",
+  "descricao": "Joga sua fase de todos os jeitos: diz se dá para terminar, onde o jogador trava e o que é inalcançável.",
+  "entradas": [
+    {
+      "nome": "mapa",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "linhas de texto: # parede, S começo, F fim, * moeda, a-e chave, A-E porta, ^ perigo, B caixa, o buraco, > < v u mão única"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "gravidade",
+      "padrao": false,
+      "faixa": [
+        false,
+        true
+      ],
+      "efeito": "jogo de plataforma"
+    },
+    {
+      "nome": "pulo",
+      "padrao": 2,
+      "faixa": [
+        1,
+        10
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "todas_moedas",
+      "padrao": false,
+      "faixa": [
+        false,
+        true
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "partidas",
+      "padrao": 200,
+      "faixa": [
+        1,
+        2000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "maximo_de_situacoes",
+      "padrao": 60000,
+      "faixa": [
+        100,
+        500000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 15000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "mapa": [
+          "######",
+          "#Sa#F#",
+          "#..A.#",
+          "######"
+        ]
+      },
+      "esperado": {
+        "da_para_terminar": true,
+        "becos_sem_saida": []
+      }
+    },
+    {
+      "entrada": {
+        "mapa": [
+          "######",
+          "#S.#F#",
+          "#..A.#",
+          "######"
+        ]
+      },
+      "esperado": {
+        "da_para_terminar": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "jogos",
+    "Jogo das Esferas"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Percorre todas as situações possíveis e volta do fim para o começo: o que não chega no fim é beco sem saída. Depois solta 200 jogadores sem mapa.",
+  "limites_honestos": [
+    "Jogos em grade. Muitas caixas estouram o limite de situações; 'olhou_tudo' avisa."
+  ],
+  "como_ligar": "Use 'como_travar' para repetir o defeito.",
+  "referencias": [
+    "Aprendido estudando ml-agents e NetHack Learning Environment (Apache-2.0 e NGPL, só a ideia); código escrito do zero, nada copiado.",
+    "iv4XR (licença a decidir) foi só lido."
+  ]
+}

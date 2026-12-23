@@ -1,0 +1,562 @@
+{
+  "nome": "SENDA",
+  "versao": "0.1.0",
+  "categoria": "3d",
+  "origem": "proprio",
+  "descricao": "Acha por onde um personagem consegue passar em qualquer cenário 3D.",
+  "entradas": [
+    {
+      "nome": "vertices",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "pontos do cenário"
+    },
+    {
+      "nome": "faces",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "triângulos"
+    },
+    {
+      "nome": "inicio",
+      "tipo": "lista_numeros",
+      "obrigatorio": true,
+      "descricao": "x, y, z em metros"
+    },
+    {
+      "nome": "fim",
+      "tipo": "lista_numeros",
+      "obrigatorio": true,
+      "descricao": "x, y, z em metros"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "casa_m",
+      "padrao": 0.2,
+      "faixa": [
+        0.001,
+        100
+      ],
+      "efeito": "precisão"
+    },
+    {
+      "nome": "raio_m",
+      "padrao": 0.3,
+      "faixa": [
+        0,
+        100
+      ],
+      "efeito": "metade da largura do corpo"
+    },
+    {
+      "nome": "altura_m",
+      "padrao": 1.8,
+      "faixa": [
+        0,
+        100
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "degrau_m",
+      "padrao": 0.4,
+      "faixa": [
+        0,
+        100
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "ladeira_max_graus",
+      "padrao": 45,
+      "faixa": [
+        1,
+        89
+      ],
+      "efeito": ""
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 8000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "vertices": [
+          [
+            0.0,
+            0.0,
+            -0.2
+          ],
+          [
+            10.0,
+            0.0,
+            -0.2
+          ],
+          [
+            0.0,
+            10.0,
+            -0.2
+          ],
+          [
+            10.0,
+            10.0,
+            -0.2
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            10.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            10.0,
+            0.0
+          ],
+          [
+            10.0,
+            10.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.0,
+            0.0
+          ],
+          [
+            5.0,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            8.0,
+            0.0
+          ],
+          [
+            5.0,
+            8.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.0,
+            3.0
+          ],
+          [
+            5.0,
+            0.0,
+            3.0
+          ],
+          [
+            4.0,
+            8.0,
+            3.0
+          ],
+          [
+            5.0,
+            8.0,
+            3.0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            5,
+            7,
+            6
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            2,
+            6,
+            3
+          ],
+          [
+            3,
+            6,
+            7
+          ],
+          [
+            0,
+            4,
+            2
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            3,
+            7,
+            5
+          ],
+          [
+            8,
+            10,
+            9
+          ],
+          [
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14
+          ],
+          [
+            13,
+            15,
+            14
+          ],
+          [
+            8,
+            9,
+            12
+          ],
+          [
+            9,
+            13,
+            12
+          ],
+          [
+            10,
+            14,
+            11
+          ],
+          [
+            11,
+            14,
+            15
+          ],
+          [
+            8,
+            12,
+            10
+          ],
+          [
+            10,
+            12,
+            14
+          ],
+          [
+            9,
+            11,
+            13
+          ],
+          [
+            11,
+            15,
+            13
+          ]
+        ],
+        "inicio": [
+          1,
+          1,
+          0
+        ],
+        "fim": [
+          9,
+          1,
+          0
+        ]
+      },
+      "esperado": {
+        "achou": true
+      }
+    },
+    {
+      "entrada": {
+        "vertices": [
+          [
+            0.0,
+            0.0,
+            -0.2
+          ],
+          [
+            10.0,
+            0.0,
+            -0.2
+          ],
+          [
+            0.0,
+            10.0,
+            -0.2
+          ],
+          [
+            10.0,
+            10.0,
+            -0.2
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            10.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            10.0,
+            0.0
+          ],
+          [
+            10.0,
+            10.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.0,
+            0.0
+          ],
+          [
+            5.0,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            10.0,
+            0.0
+          ],
+          [
+            5.0,
+            10.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.0,
+            3.0
+          ],
+          [
+            5.0,
+            0.0,
+            3.0
+          ],
+          [
+            4.0,
+            10.0,
+            3.0
+          ],
+          [
+            5.0,
+            10.0,
+            3.0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            5,
+            7,
+            6
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            2,
+            6,
+            3
+          ],
+          [
+            3,
+            6,
+            7
+          ],
+          [
+            0,
+            4,
+            2
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            3,
+            7,
+            5
+          ],
+          [
+            8,
+            10,
+            9
+          ],
+          [
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14
+          ],
+          [
+            13,
+            15,
+            14
+          ],
+          [
+            8,
+            9,
+            12
+          ],
+          [
+            9,
+            13,
+            12
+          ],
+          [
+            10,
+            14,
+            11
+          ],
+          [
+            11,
+            14,
+            15
+          ],
+          [
+            8,
+            12,
+            10
+          ],
+          [
+            10,
+            12,
+            14
+          ],
+          [
+            9,
+            11,
+            13
+          ],
+          [
+            11,
+            15,
+            13
+          ]
+        ],
+        "inicio": [
+          1,
+          1,
+          0
+        ],
+        "fim": [
+          9,
+          1,
+          0
+        ]
+      },
+      "esperado": {
+        "achou": false,
+        "motivo": "não existe passagem para esse tamanho de personagem"
+      }
+    }
+  ],
+  "serve_pra": [
+    "jogos",
+    "LABORATÓRIO",
+    "ROBOFICINA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Corta o cenário em colunas e guarda todos os pisos, tira a beira que não cabe o corpo, busca o caminho e estica a linha.",
+  "limites_honestos": [
+    "Cenário parado, até 60 mil triângulos.",
+    "O caminho fica até 5% maior que o ideal por causa das casas."
+  ],
+  "como_ligar": "Z é para cima. Ajuste raio, altura e degrau ao personagem.",
+  "referencias": [
+    "Aprendido estudando Recast/Detour (Zlib); código escrito do zero, nada copiado.",
+    "Rota de 17,63 m onde a ideal tem 17,17 m; passou por baixo de ponte, por cima dela, e respeitou degrau e altura."
+  ]
+}
