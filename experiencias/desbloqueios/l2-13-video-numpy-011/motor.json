@@ -1,0 +1,230 @@
+{
+  "nome": "Medidor de video",
+  "versao": "0.1.1",
+  "categoria": "video",
+  "origem": "proprio",
+  "descricao": "Medidor de video anterior com associacao geometrica de caixas sinteticas executada sem SciPy. Nao usa camera ou reconhecimento.",
+  "entradas": [
+    {
+      "nome": "origem",
+      "tipo": "texto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "frames",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fps",
+      "tipo": "numero",
+      "obrigatorio": true
+    },
+    {
+      "nome": "boxes",
+      "tipo": "lista",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 10000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "origem": "sintetica",
+        "fps": 10,
+        "frames": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "duration_s": 0.2,
+        "cut_times": [],
+        "scope": "synthetic_video_metrics"
+      }
+    }
+  ],
+  "serve_pra": [
+    "VID&A",
+    "OTA"
+  ],
+  "licenca": "pr�pria do autor",
+  "nota_versao": "Substitui apenas o solucionador opcional SciPy pela alternativa CPU validada; preserva metricas e reset no corte."
+}
