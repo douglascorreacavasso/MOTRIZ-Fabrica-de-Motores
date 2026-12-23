@@ -1,0 +1,10 @@
+{
+  "id": "L5-04",
+  "checks": {
+    "version": true,
+    "empty_draft": true
+  },
+  "pass_fixture": true,
+  "scope": "actual RIP Studio draft contract only, ONIRIA and New API absent",
+  "consumer_modified": false
+}
