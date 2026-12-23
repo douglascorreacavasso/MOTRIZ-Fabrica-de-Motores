@@ -1,0 +1,45 @@
+{
+  "schema": "referencial-benchmark-authoral/1",
+  "seed": 98531,
+  "planar_fixtures": 200,
+  "positive_assertion_groups": 1007,
+  "malformed_rejected": 23,
+  "max_planar_error_m": 1.3322676295501878e-15,
+  "monte_carlo": {
+    "samples": 4000,
+    "coordinates": [
+      "rz",
+      "tx",
+      "ty"
+    ],
+    "predicted_variances": [
+      5.69e-06,
+      3.755660481919077e-06,
+      5.386339518080923e-06
+    ],
+    "empirical_variances": [
+      5.92933275466018e-06,
+      3.728361857102587e-06,
+      5.399168986066916e-06
+    ],
+    "relative_error": [
+      0.04206199554660465,
+      0.007268661517172315,
+      0.0023818528228544125
+    ],
+    "coverage_95pct_empirical": [
+      0.94325,
+      0.94975,
+      0.951
+    ]
+  },
+  "large_graph": {
+    "nodes": 64,
+    "edges": 128,
+    "cycles": 65,
+    "duration_ms": 44.561,
+    "python_heap_peak_bytes": 830600
+  },
+  "baseline": "independent scalar SE(2) compose/inverse and exact sample residuals for planar perturbations, analytic 3D unit and adjoint checks. No physical or camera calibration tested.",
+  "limits": "linearized independent-edge covariance only; no real calibration, no cycle fusion, no hardware/Unity/Windows integration"
+}

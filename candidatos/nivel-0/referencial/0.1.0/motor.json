@@ -1,0 +1,832 @@
+{
+  "nome": "REFERENCIAL",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "descricao": "Grafo SE(3) declarativo, conversão de mm e metros e propagação linearizada de covariância independente. Verifica resíduos geométricos de ciclos, sem fusão nem comando de hardware.",
+  "origem": "automatico",
+  "entradas": [
+    {
+      "nome": "arestas",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "origem",
+      "tipo": "texto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "destino",
+      "tipo": "texto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "ponto",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "tol_m",
+      "padrao": 0.001,
+      "faixa": [
+        1e-09,
+        10
+      ],
+      "efeito": "limiar geométrico de fechamento translacional em metros"
+    },
+    {
+      "nome": "tol_rad",
+      "padrao": 0.001,
+      "faixa": [
+        1e-09,
+        3.141592653589793
+      ],
+      "efeito": "limiar angular em radianos"
+    }
+  ],
+  "capacidades": [
+    "grafo_referenciais_SE3",
+    "normaliza_unidades_mm_m",
+    "propaga_covariancia_linearizada",
+    "verifica_ciclos_geometricos",
+    "recusa_reflexao_inconsistencia"
+  ],
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false,
+    "max_arestas": 128,
+    "max_frames": 64
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "origem": "A",
+        "destino": "B",
+        "arestas": [
+          {
+            "id": "ab",
+            "origem": "A",
+            "destino": "B",
+            "rotacao": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translacao": [
+              1000,
+              0,
+              0
+            ],
+            "unidade": "mm",
+            "covariancia": [
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "ponto": {
+          "xyz": [
+            2,
+            0,
+            0
+          ],
+          "unidade": "m"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "aprovado": true,
+          "translacao_m": [
+            1,
+            0,
+            0
+          ],
+          "ponto_m": [
+            3,
+            0,
+            0
+          ],
+          "covariancia_m_rad": [
+            [
+              1e-06,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4e-06,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9e-06,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "origem": "A",
+        "destino": "C",
+        "arestas": [
+          {
+            "id": "ab",
+            "origem": "A",
+            "destino": "B",
+            "rotacao": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translacao": [
+              1,
+              0,
+              0
+            ],
+            "unidade": "m",
+            "covariancia": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "bc",
+            "origem": "B",
+            "destino": "C",
+            "rotacao": [
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translacao": [
+              0,
+              2,
+              0
+            ],
+            "unidade": "m",
+            "covariancia": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "ponto": {
+          "xyz": [
+            1,
+            0,
+            0
+          ],
+          "unidade": "m"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "aprovado": true,
+          "rotacao": [
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "translacao_m": [
+            0,
+            3,
+            0
+          ],
+          "ponto_m": [
+            0,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "origem": "B",
+        "destino": "A",
+        "arestas": [
+          {
+            "id": "ab",
+            "origem": "A",
+            "destino": "B",
+            "rotacao": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translacao": [
+              1000,
+              0,
+              0
+            ],
+            "unidade": "mm",
+            "covariancia": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "ponto": {
+          "xyz": [
+            2,
+            0,
+            0
+          ],
+          "unidade": "m"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "aprovado": true,
+          "translacao_m": [
+            -1,
+            0,
+            0
+          ],
+          "ponto_m": [
+            1,
+            0,
+            0
+          ],
+          "caminho": [
+            {
+              "aresta": "ab",
+              "inversa": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "origem": "A",
+        "destino": "C",
+        "arestas": [
+          {
+            "id": "ab",
+            "origem": "A",
+            "destino": "B",
+            "rotacao": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translacao": [
+              1,
+              0,
+              0
+            ],
+            "unidade": "m",
+            "covariancia": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "bc",
+            "origem": "B",
+            "destino": "C",
+            "rotacao": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translacao": [
+              1,
+              0,
+              0
+            ],
+            "unidade": "m",
+            "covariancia": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "ac",
+            "origem": "A",
+            "destino": "C",
+            "rotacao": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translacao": [
+              3,
+              0,
+              0
+            ],
+            "unidade": "m",
+            "covariancia": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "ponto": {
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "unidade": "m"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "aprovado": false,
+          "ciclos": [
+            {
+              "aresta": "bc",
+              "residuo_m": 1,
+              "residuo_rad": 0,
+              "consistente": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "licenca": "própria do autor",
+  "embarcado": false,
+  "nota_versao": "Candidato N0, fora dos motores ativos.",
+  "serve_pra": [
+    "SCAN3D",
+    "PLAYER",
+    "VOTRA",
+    "ROBOFICINA (somente simulação)",
+    "Mesa 3D",
+    "MOTRIZ"
+  ],
+  "limites_honestos": [
+    "Convenção dest_from_source, direita, perturbação à esquerda no [tx,ty,tz,rx,ry,rz]. Covariância de cada aresta independente no caminho BFS; sem estimador conjunto ou fusão de ciclos.",
+    "Aprovação é consistência geométrica relativa às tolerâncias declaradas, não calibração física. Sistema desconectado ou ciclo incoerente retorna não aprovado.",
+    "Não corrige unidade desconhecida, eixo espelhado, viés não declarado ou referência sem informação. Não usa hardware nem executa ações."
+  ],
+  "como_ligar": "Passar grafo e covariâncias auditadas, com unidade explícita; aceitar somente resultado.aprovado na própria bancada de simulação; calibrar fisicamente por procedimento separado."
+}
