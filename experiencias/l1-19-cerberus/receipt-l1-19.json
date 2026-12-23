@@ -1,0 +1,141 @@
+{
+  "scope": "CERBERUS real offline metric validation only, entirely synthetic files; CARRASCO native invalid numeric input, no external testing",
+  "cases": [
+    {
+      "case": "synthetic-good",
+      "status": "INCONCLUSIVO",
+      "rows": [
+        {
+          "id": "latencia-p95",
+          "head": "RESISTÊNCIA",
+          "status": "PASS",
+          "detail": {
+            "p95_ms": 19,
+            "limite_ms": 100.0
+          },
+          "required": true
+        },
+        {
+          "id": "taxa-erros",
+          "head": "RESISTÊNCIA",
+          "status": "PASS",
+          "detail": {
+            "percentual": 0.0,
+            "limite": 5.0
+          },
+          "required": true
+        },
+        {
+          "id": "carga-verificada",
+          "head": "RESISTÊNCIA",
+          "status": "NOT_RUN",
+          "detail": "Amostras importadas; origem e execução não verificadas",
+          "required": true
+        }
+      ],
+      "details": {
+        "amostras": 20,
+        "metodo": "nearest rank"
+      }
+    },
+    {
+      "case": "synthetic-late",
+      "status": "REPROVADO",
+      "rows": [
+        {
+          "id": "latencia-p95",
+          "head": "RESISTÊNCIA",
+          "status": "FAIL",
+          "detail": {
+            "p95_ms": 200,
+            "limite_ms": 100.0
+          },
+          "required": true
+        },
+        {
+          "id": "taxa-erros",
+          "head": "RESISTÊNCIA",
+          "status": "PASS",
+          "detail": {
+            "percentual": 0.0,
+            "limite": 5.0
+          },
+          "required": true
+        },
+        {
+          "id": "carga-verificada",
+          "head": "RESISTÊNCIA",
+          "status": "NOT_RUN",
+          "detail": "Amostras importadas; origem e execução não verificadas",
+          "required": true
+        }
+      ],
+      "details": {
+        "amostras": 20,
+        "metodo": "nearest rank"
+      }
+    },
+    {
+      "case": "synthetic-error",
+      "status": "REPROVADO",
+      "rows": [
+        {
+          "id": "latencia-p95",
+          "head": "RESISTÊNCIA",
+          "status": "PASS",
+          "detail": {
+            "p95_ms": 20,
+            "limite_ms": 100.0
+          },
+          "required": true
+        },
+        {
+          "id": "taxa-erros",
+          "head": "RESISTÊNCIA",
+          "status": "FAIL",
+          "detail": {
+            "percentual": 15.0,
+            "limite": 5.0
+          },
+          "required": true
+        },
+        {
+          "id": "carga-verificada",
+          "head": "RESISTÊNCIA",
+          "status": "NOT_RUN",
+          "detail": "Amostras importadas; origem e execução não verificadas",
+          "required": true
+        }
+      ],
+      "details": {
+        "amostras": 20,
+        "metodo": "nearest rank"
+      }
+    }
+  ],
+  "native_counterexample": {
+    "quebrou": true,
+    "menor_caso": {
+      "lat": -1
+    },
+    "primeiro_caso": {
+      "lat": -4
+    },
+    "motivo": "a regra deu falso",
+    "entradas_testadas": 1,
+    "passos_para_encolher": 3,
+    "conclusao": "a regra está errada: veja o menor caso"
+  },
+  "negative_rejected": true,
+  "strict_json_rejections": [
+    true,
+    true
+  ],
+  "gate": true,
+  "source_hashes_lf": {
+    "core.py": "5b52d627ade6d8e00a2b8224ee53afdf543acd78ea52b1580bc7afea958ebf35",
+    "extra_checks.py": "4c0ec8b6ef43fcfff67c6425e3bc778c00ae73b3a15f3079005b60fc85d15470",
+    "validators.py": "87ed9f5024a4becc2922c5151a431904dd90b1d411bf025450d33fc703d3ba3d",
+    "__init__.py": "72748f0465a33143ecacb55d72a71b8d69c34731e982321ed2a3ada86430e1e2"
+  }
+}
