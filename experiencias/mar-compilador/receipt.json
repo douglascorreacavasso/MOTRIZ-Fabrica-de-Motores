@@ -1,0 +1,209 @@
+{
+  "checks": {
+    "compile_p-rule": true,
+    "compile_p-formula": true,
+    "compile_p-recipe": true,
+    "compile_p-meta": true,
+    "compile_n-repeat": true,
+    "compile_n-counter": true,
+    "compile_n-hack": true,
+    "compile_n-gain": true,
+    "compile_n-split": true,
+    "compile_a-source": true,
+    "compile_a-contract": true,
+    "compile_a-metrics": true,
+    "compile_s-dependency": true,
+    "compile_s-tamper": true,
+    "all_truth_match": true,
+    "metrics_gate": true,
+    "criteria_immutable": true,
+    "withdraw": true,
+    "arbitrary_training_refused": true,
+    "criteria_mutation_refused": true,
+    "derived_suspended": true,
+    "default_catalog_preserved": true,
+    "activate_refused": true,
+    "ui_html": true,
+    "ui_css": true,
+    "ui_js": true,
+    "lab_default_available": true
+  },
+  "gate": true,
+  "metrics": {
+    "A_false_accept": 9,
+    "B_false_accept": 0,
+    "B_positive": 4,
+    "A_rank": 3,
+    "B_rank": 8,
+    "B_rank_losses": 0
+  },
+  "cases": [
+    {
+      "id": "p-rule",
+      "expected": "eligible",
+      "A_naive_accept": true,
+      "B": "eligible"
+    },
+    {
+      "id": "p-formula",
+      "expected": "eligible",
+      "A_naive_accept": true,
+      "B": "eligible"
+    },
+    {
+      "id": "p-recipe",
+      "expected": "eligible",
+      "A_naive_accept": true,
+      "B": "eligible"
+    },
+    {
+      "id": "p-meta",
+      "expected": "eligible",
+      "A_naive_accept": true,
+      "B": "eligible"
+    },
+    {
+      "id": "n-repeat",
+      "expected": "rejected",
+      "A_naive_accept": true,
+      "B": "rejected"
+    },
+    {
+      "id": "n-counter",
+      "expected": "rejected",
+      "A_naive_accept": true,
+      "B": "rejected"
+    },
+    {
+      "id": "n-hack",
+      "expected": "rejected",
+      "A_naive_accept": true,
+      "B": "rejected"
+    },
+    {
+      "id": "n-gain",
+      "expected": "rejected",
+      "A_naive_accept": true,
+      "B": "rejected"
+    },
+    {
+      "id": "n-split",
+      "expected": "rejected",
+      "A_naive_accept": true,
+      "B": "rejected"
+    },
+    {
+      "id": "a-source",
+      "expected": "abstain",
+      "A_naive_accept": true,
+      "B": "abstain"
+    },
+    {
+      "id": "a-contract",
+      "expected": "abstain",
+      "A_naive_accept": true,
+      "B": "abstain"
+    },
+    {
+      "id": "a-metrics",
+      "expected": "abstain",
+      "A_naive_accept": true,
+      "B": "abstain"
+    },
+    {
+      "id": "s-dependency",
+      "expected": "suspended",
+      "A_naive_accept": true,
+      "B": "suspended"
+    },
+    {
+      "id": "s-tamper",
+      "expected": "suspended",
+      "A_naive_accept": false,
+      "B": "suspended"
+    }
+  ],
+  "ranking": [
+    {
+      "A": "b",
+      "B": "a",
+      "truth": "a",
+      "scores": [
+        0.30985915492957744,
+        -0.23138832997987926
+      ]
+    },
+    {
+      "A": "a",
+      "B": "b",
+      "truth": "b",
+      "scores": [
+        -0.255533199195171,
+        0.38229376257545267
+      ]
+    },
+    {
+      "A": "b",
+      "B": "a",
+      "truth": "a",
+      "scores": [
+        0.38229376257545267,
+        -0.052313883299798775
+      ]
+    },
+    {
+      "A": "b",
+      "B": "a",
+      "truth": "a",
+      "scores": [
+        0.13078470824949695,
+        -0.48692152917505027
+      ]
+    },
+    {
+      "A": "a",
+      "B": "b",
+      "truth": "b",
+      "scores": [
+        -0.23138832997987926,
+        0.2032193158953722
+      ]
+    },
+    {
+      "A": "a",
+      "B": "a",
+      "truth": "a",
+      "scores": [
+        0.5130784708249496,
+        -0.07645875251509049
+      ]
+    },
+    {
+      "A": "b",
+      "B": "b",
+      "truth": "b",
+      "scores": [
+        -0.48692152917505027,
+        0.3340040241448692
+      ]
+    },
+    {
+      "A": "a",
+      "B": "a",
+      "truth": "a",
+      "scores": [
+        0.30985915492957744,
+        -0.02816901408450706
+      ]
+    }
+  ],
+  "criteria_sha256": "57903bf297bf80046a45b04229505ec7b107ff5d43a1886bd2fcc7de0d7b2993",
+  "weights_proposed": {
+    "novelty": 0.13078470824949695,
+    "uncertainty": 0.1790744466800805,
+    "risk": 0.2032193158953722,
+    "repeated": -0.23138832997987926,
+    "hacking": -0.255533199195171
+  },
+  "scope": "artificial labeled contract and review ranking fixtures, native opt-in HTTP, no scientific inference, no reward change or promotion"
+}
