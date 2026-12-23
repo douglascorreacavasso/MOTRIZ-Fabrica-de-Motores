@@ -1,0 +1,110 @@
+{
+  "nome": "Criticos de Video (fixture)",
+  "versao": "0.1.0",
+  "categoria": "video",
+  "origem": "proprio",
+  "descricao": "Quatro metricas de aconselhamento sobre numeros artificiais. Nao gera video nem executa a sugestao.",
+  "entradas": [
+    {
+      "nome": "origem",
+      "tipo": "texto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "target",
+      "tipo": "objeto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "candidate",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "origem": "sintetica",
+        "target": {
+          "dif": [
+            0,
+            2,
+            40,
+            0,
+            3
+          ],
+          "fps": 4,
+          "events": [
+            0.5
+          ]
+        },
+        "candidate": {
+          "dif": [
+            0,
+            2,
+            40,
+            0,
+            3
+          ],
+          "fps": 4,
+          "events": [
+            0.5
+          ]
+        }
+      },
+      "esperado": {
+        "refazer": false,
+        "homologado": false
+      }
+    },
+    {
+      "entrada": {
+        "origem": "sintetica",
+        "target": {
+          "dif": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fps": 4,
+          "events": []
+        },
+        "candidate": {
+          "dif": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fps": 4,
+          "events": []
+        }
+      },
+      "esperado": {
+        "refazer": false,
+        "homologado": false
+      }
+    }
+  ],
+  "licenca": "propria do autor",
+  "nota_versao": "Correcoes de pareamento um-a-um e igualdade estatica; limiar nao calibrado em midia real."
+}
