@@ -1,0 +1,10 @@
+{
+  "id": "L5-34",
+  "checks": {
+    "static_tour": true,
+    "no_action": true
+  },
+  "pass_fixture": true,
+  "scope": "actual Tour candidate static neutral fixture, Neurobica prior artificial counts, no personal assessment or clinical recommendations",
+  "consumer_modified": false
+}
