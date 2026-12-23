@@ -1,0 +1,72 @@
+[
+  {
+    "repo": "motriz",
+    "commit": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+    "file": "motores/aprendiz/0.1.0/motor.py",
+    "blob": "3a560ff0f73d1ad6bc56332243b1724a4718d43f",
+    "sha256": "cf68caca3297552115b79785a62710880aa508a3d78b1e21664bd1a9f346bbbb"
+  },
+  {
+    "repo": "motriz",
+    "commit": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+    "file": "motores/aprendiz/0.1.0/p_base.py",
+    "blob": "6db8453fa454d625d036c9e806d459b0058498e5",
+    "sha256": "b9760ea89156c55097f77eef953a88cba55f91ef817d9c2dbb90a9eb133c21b6"
+  },
+  {
+    "repo": "motriz",
+    "commit": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+    "file": "motores/aprendiz/0.1.0/p_ver.py",
+    "blob": "1930e3c419b5b218fe23863d4861d90a6b0f6e0c",
+    "sha256": "f61911b2cb01eac69194df561d4ca12b568341c7d95b7af8704baec0b64b3a18"
+  },
+  {
+    "repo": "motriz",
+    "commit": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+    "file": "motores/aprendiz/0.1.0/p_plano.py",
+    "blob": "54b2b7c39f137c858484c0a2e127c960eca0d99a",
+    "sha256": "4da51947e42f94bc1bbdc1dc2f81c3cd33d7b4e05d456c33e71916eb7d305d78"
+  },
+  {
+    "repo": "rules",
+    "commit": "b9b7306b2802f5c8760441afac84e99c59fd7222",
+    "file": "PROGRAMA/evidencia.py",
+    "blob": "bf91ad99190786060e2283ecfed3d57f9ef1366a",
+    "sha256": "33ab5c586e1902a695e0203819fd9192c12e05fbdf61928e8f6b0ef691ce3157"
+  },
+  {
+    "repo": "formula",
+    "commit": "7d87b83fe8417f2082770b63c8e1db1666167169",
+    "file": "fabrica/engine.py",
+    "blob": "c972e4a68b81b61a0411ea41e10ee847f2473eaf",
+    "sha256": "05c8acfa32a58e23a97f1a7c42c7a74b6b998ca8bf962c05cd37088cd48b23cf"
+  },
+  {
+    "repo": "meta",
+    "commit": "48261bcbd8f00ad4f500304e235e4c2bb2090989",
+    "file": "app/cognicao31.py",
+    "blob": "42ff239640065ec8972fcaf8e4d80bae65f1af25",
+    "sha256": "c056377972b1e8d5b7253bca9c969e448f1d859ca41babd1b21b06595ee74be8"
+  },
+  {
+    "repo": "recipes",
+    "commit": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+    "file": "src/receitas_v32.py",
+    "blob": "97f2a994cbfe3d5e65ddb0693595e75bc8673eb8",
+    "sha256": "6383cf8c3adf70a3f1edb1fb7df88fe37e9d81580ad84d12a94cb732dc82207f"
+  },
+  {
+    "repo": "recipes",
+    "commit": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+    "file": "src/receitas_v31.py",
+    "blob": "82e860ed804c2548f43d6fcf02a8df4baf3341e4",
+    "sha256": "5ef278e21940576bdc4030a0a4eb40200be517527125f88699158ef4653e70ba"
+  },
+  {
+    "repo": "api",
+    "commit": "51071f47cd89d3bd071ca2fc0ab748c0c03afdbb",
+    "file": "programa/candidato/server.py",
+    "blob": "4177b2dec6f8b81cebee858126e3810c359b3be5",
+    "sha256": "01396197a7c1b28fc6eee438e351801aa7aadb8b46b5c62ad596559dca567c60"
+  }
+]

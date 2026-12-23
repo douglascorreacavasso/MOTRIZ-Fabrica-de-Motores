@@ -1,0 +1,16 @@
+{
+  "status": "queued",
+  "registered": true,
+  "dedup": true,
+  "card": "intake-l7-02-aprendiz-programa-entrada-r1",
+  "complete": false,
+  "receipt": {
+    "schema": "rip.project-receipt.v1",
+    "id": "l7-02-aprendiz-programa-entrada-r1",
+    "objective": "Criar candidato autoral de programa finito via APRENDIZ e New API; somente fixture sintetica",
+    "status": "queued",
+    "provenance": "RIP intake: pedido fixo, candidato isolado, sem execucao automatica do RIP",
+    "evidence": "request_sha256:c11d030eb5fd4c6544ec8d1ef1baca4609261bc6c1346ee1caf52c206396458d"
+  },
+  "legacy_cases_preserved": 3
+}

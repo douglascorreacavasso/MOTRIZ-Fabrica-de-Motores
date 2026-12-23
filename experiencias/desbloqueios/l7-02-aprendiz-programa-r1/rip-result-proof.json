@@ -1,0 +1,16 @@
+{
+  "status": "external-verified",
+  "registered": true,
+  "dedup": true,
+  "card": "intake-l7-02-aprendiz-programa-resultado-r1",
+  "complete": false,
+  "receipt": {
+    "schema": "rip.project-receipt.v1",
+    "id": "l7-02-aprendiz-programa-resultado-r1",
+    "objective": "Resultado de corredor candidato APRENDIZ + 4 Fabricas + New API; tres programas sinteticos finitos",
+    "status": "external-verified",
+    "provenance": "Solicitacao registrada pelo RIP e lida no adaptador local explicitamente; execucao native API, programa nao gerado automaticamente pelo RIP",
+    "evidence": "proof_sha256:93b5b5c9fce9c91e46a884df3b04211b6f48e79b586f759729b20fa40f7738b3; 25 checks, 18 casos 3660 holdouts, 384 estados + 6 invalidas, 3 programas fixos; sem ativacao, homologacao integral L7-02 pendente"
+  },
+  "legacy_cases_preserved": 3
+}
