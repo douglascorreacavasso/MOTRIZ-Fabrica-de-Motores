@@ -1,0 +1,8 @@
+# L7-02 – overlay da prova real RIP L6-03
+O histórico de 154 receitas e o laudo anterior são preservados. A dependência L6-03 antes tinha só serialização estática. Agora a API real RIP Oficina executou réplica de quatro fontes autorais (346 bytes), manifesto SHA, mudança controlada pelo plano AST, contrato da função pura antes/depois/restauração, falha e limpeza, 14/14 e duas execuções reprodutíveis. A branch candidata de RIP está em [904fd9beb650942b97985192655ba1ed650ec3cf](https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/tree/candidate/l6-03-verified-source-replica/experimentos/l6-03-verified-source-replica), recibo Git blob a4cdf609791806d3ef21104d47ec4712095a705c. Nenhum instalador, binário, software de terceiro, jogo ou código de programa gerado, nenhum backup oculto.
+
+## Dois gates, não confundir
+- **Evidência direta de componentes:** L5-31, L6-03 e L6-07 têm todos evidências verificadas de escopo limitado; gate `partial_dependency_review` (nenhuma dependência imediata sem prova). 9/9 checks de transferência, inclusive recibo adulterado.
+- **Cadeia integral:** `blocked_main_inherited`. L5-02 CIS evoluído, L5-03 RIP evoluído e L5-04 RIP Studio evoluído continuam bloqueados em suas provas integrais, L4-26 Testador limitado. L6-03 não prova interface Electron, dependências, clone comercial ou criação funcional arbitrária, e não demonstra integração completa desses ancestrais. O Megazord L7-02 não foi homologado, nenhum programa novo criado/instalado/ativado.
+
+O código de overlay usa o gate original, hashes dos recibos e validação de rollback/limpeza, sem executar filhos ou alterar catálogo. As impressões digitais locais ficam no recibo, e o link Git identifica a prova RIP publicada. 
