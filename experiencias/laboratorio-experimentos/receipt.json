@@ -19,6 +19,7 @@
     "persisted": true,
     "default_unchanged": true,
     "never_activate": true,
+    "native_write_refused": true,
     "tamper_before": true,
     "tamper_after": true
   },
