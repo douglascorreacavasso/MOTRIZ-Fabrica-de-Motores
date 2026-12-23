@@ -1,0 +1,10 @@
+{
+  "id": "L5-12",
+  "checks": {
+    "valid_bbox": true,
+    "invalid_bbox": true
+  },
+  "pass_fixture": true,
+  "scope": "XODO pure geometry validation, no gameplay/editor/robot body modification",
+  "consumer_modified": false
+}
