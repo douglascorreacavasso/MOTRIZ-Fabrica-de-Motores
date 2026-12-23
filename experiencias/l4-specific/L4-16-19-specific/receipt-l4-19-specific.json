@@ -1,0 +1,9 @@
+{
+  "id": "L4-19",
+  "checks": {
+    "static_template_roundtrip": true,
+    "abstract_novelty": true
+  },
+  "scope": "actual synthetic game template schema and CAIN novelty, no narrative generation, no game edits or gameplay, GÊNESIS rejection preserved",
+  "pass_fixture": true
+}
