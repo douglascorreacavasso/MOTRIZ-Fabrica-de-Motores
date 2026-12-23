@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "quadratic_fit": true,
+    "cubic_not_supported": true,
+    "metron_mean": true,
+    "curvature_constant": true,
+    "veredito_checks": true,
+    "input_invariance": true
+  },
+  "pass_fixture": true,
+  "rmse_quadratic": 3.674150546805964e-15,
+  "rmse_cubic": 6.598435420766896,
+  "mrc_score": {
+    "n": 2,
+    "ganhos": 0,
+    "perdas": 0,
+    "saldo": 0,
+    "taxa_candidato": 0.5,
+    "taxa_controle": 0.5
+  },
+  "latency_ms": 82.35400001285598,
+  "scope": "actual HEUREKA fallback/MRCF geometry/METRON legacy/MRC descriptive on artificial formulas, prior VEREDITO math receipt, no new scientific inference or extrapolation, no native media/production"
+}
