@@ -1,0 +1,2 @@
+# L2-09 Separação de faixas — ORFEU bloqueado
+ORFEU programa/analise_musica.py `_separar` usa torch/librosa/Demucs htdemucs_6s e get_model pode baixar pesos. Não se verificou dependência/weights isoladamente, não invocar nem instalar. `stems_profissionais` somente empacota pistas já separadas. Fixture NumPy independente de dois tons exatamente disjuntos (200/1200Hz), RMSE ~1,53e-14 e recomposição 7,77e-16; NÃO separação musical/demucs, nem integração ORFEU. Sem gravação, voz ou arquivo de mídia.
