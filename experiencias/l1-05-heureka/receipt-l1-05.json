@@ -1,0 +1,239 @@
+{
+  "scope": "HEUREKA v1.0.0 real offline fallback, native N0 CAUSA and CARRASCO only; no external PySR/DoWhy/Julia execution",
+  "causal": [
+    {
+      "seed": 19,
+      "true_effect": 1.75,
+      "baseline": {
+        "engine": "numpy-OLS",
+        "effect": 1.7559521337134405,
+        "limitation": "Ajuste condicionado a confundidores medidos e pressupostos causais expl\u00edcitos.",
+        "dag": "digraph { Z -> T; Z -> Y; T -> Y; }",
+        "requested_mode": "fallback",
+        "fallback_reason": null,
+        "elapsed_seconds": 0.044321,
+        "version": "2.5.5"
+      },
+      "native_check": {
+        "da_para_responder": true,
+        "efeito": 1.756852,
+        "faixa_95": [
+          1.741068,
+          1.772636
+        ],
+        "diferenca_crua": 2.327657,
+        "descontado": [
+          "Z"
+        ],
+        "testes": {
+          "causa_embaralhada_da_zero": true,
+          "variavel_inventada_nao_muda": true,
+          "parte_dos_dados_concorda": true,
+          "ha_comparaveis_nos_dois_grupos": true
+        },
+        "confiavel": true,
+        "existe_efeito": true,
+        "para_uma_causa_escondida_apagar_pct": 99.7,
+        "resumo": "Mudar 'T' em 1 muda 'Y' em 1.757."
+      },
+      "candidate_accepts": true,
+      "accurate": true
+    },
+    {
+      "seed": 41,
+      "true_effect": 0,
+      "baseline": {
+        "engine": "numpy-OLS",
+        "effect": -0.011882214565221316,
+        "limitation": "Ajuste condicionado a confundidores medidos e pressupostos causais expl\u00edcitos.",
+        "dag": "digraph { Z -> T; Z -> Y; T -> Y; }",
+        "requested_mode": "fallback",
+        "fallback_reason": null,
+        "elapsed_seconds": 0.000219,
+        "version": "2.5.5"
+      },
+      "native_check": {
+        "da_para_responder": true,
+        "efeito": -0.012001,
+        "faixa_95": [
+          -0.029651,
+          0.005649
+        ],
+        "diferenca_crua": 0.619109,
+        "descontado": [
+          "Z"
+        ],
+        "testes": {
+          "causa_embaralhada_da_zero": true,
+          "variavel_inventada_nao_muda": true,
+          "parte_dos_dados_concorda": true,
+          "ha_comparaveis_nos_dois_grupos": true
+        },
+        "confiavel": true,
+        "existe_efeito": false,
+        "para_uma_causa_escondida_apagar_pct": 10.1,
+        "resumo": "N\u00e3o h\u00e1 sinal claro de que 'T' mude 'Y'."
+      },
+      "candidate_accepts": true,
+      "accurate": true
+    },
+    {
+      "seed": 67,
+      "true_effect": -0.8,
+      "baseline": {
+        "engine": "numpy-OLS",
+        "effect": -0.7911702856598677,
+        "limitation": "Ajuste condicionado a confundidores medidos e pressupostos causais expl\u00edcitos.",
+        "dag": "digraph { Z -> T; Z -> Y; T -> Y; }",
+        "requested_mode": "fallback",
+        "fallback_reason": null,
+        "elapsed_seconds": 0.000155,
+        "version": "2.5.5"
+      },
+      "native_check": {
+        "da_para_responder": true,
+        "efeito": -0.790498,
+        "faixa_95": [
+          -0.811673,
+          -0.769324
+        ],
+        "diferenca_crua": -0.095104,
+        "descontado": [
+          "Z"
+        ],
+        "testes": {
+          "causa_embaralhada_da_zero": true,
+          "variavel_inventada_nao_muda": true,
+          "parte_dos_dados_concorda": true,
+          "ha_comparaveis_nos_dois_grupos": true
+        },
+        "confiavel": true,
+        "existe_efeito": true,
+        "para_uma_causa_escondida_apagar_pct": 97.2,
+        "resumo": "Mudar 'T' em 1 muda 'Y' em -0.7905."
+      },
+      "candidate_accepts": true,
+      "accurate": true
+    }
+  ],
+  "unmeasured_declared_confounder": {
+    "da_para_responder": false,
+    "motivo": "existe uma causa em comum que n\u00e3o foi medida: U",
+    "diferenca_crua": 1.0
+  },
+  "assumption_missing_rejected": true,
+  "symbolic": [
+    {
+      "power": 2,
+      "baseline": {
+        "engine": "numpy-polynomial",
+        "coefficients": [
+          0.7000000000000003,
+          1.9999999999999996,
+          0.44999999999999996
+        ],
+        "rmse_test": 9.42055475210265e-16,
+        "test_n": 20,
+        "test_predictions": [
+          3.260775516744112,
+          3.410495112962666,
+          3.562522031725684,
+          3.7168562730331676,
+          3.873497836885114,
+          4.0324467232815255,
+          4.193702932222401,
+          4.357266463707738,
+          4.523137317737542,
+          4.691315494311809,
+          4.861800993430538,
+          5.034593815093734,
+          5.209693959301393,
+          5.387101426053517,
+          5.566816215350104,
+          5.748838327191154,
+          5.93316776157667,
+          6.119804518506648,
+          6.308748597981092,
+          6.499999999999999
+        ],
+        "limitation": "Fam\u00edlia quadr\u00e1tica fixa; n\u00e3o regress\u00e3o simb\u00f3lica irrestrita.",
+        "requested_mode": "fallback",
+        "fallback_reason": null,
+        "elapsed_seconds": 0.141799,
+        "version": "2.5.5"
+      },
+      "rule_test": {
+        "quebrou": false,
+        "menor_caso": null,
+        "primeiro_caso": null,
+        "motivo": null,
+        "entradas_testadas": 300,
+        "passos_para_encolher": 0,
+        "conclusao": "n\u00e3o achei falha em 300 entradas; isso n\u00e3o prova que n\u00e3o exista"
+      },
+      "candidate_accepts": true
+    },
+    {
+      "power": 3,
+      "baseline": {
+        "engine": "numpy-polynomial",
+        "coefficients": [
+          1.1565577976590087,
+          2.491510975805159,
+          -0.7651898734177227
+        ],
+        "rmse_test": 5.481755293893839,
+        "test_n": 20,
+        "test_predictions": [
+          2.918274091907535,
+          2.962034686911175,
+          3.0018718600354104,
+          3.037785611280241,
+          3.0697759406456666,
+          3.0978428481316866,
+          3.1219863337383016,
+          3.142206397465512,
+          3.1585030393133167,
+          3.170876259281717,
+          3.1793260573707114,
+          3.1838524335803013,
+          3.1844553879104858,
+          3.1811349203612647,
+          3.17389103093264,
+          3.1627237196246085,
+          3.1476329864371735,
+          3.1286188313703325,
+          3.1056812544240864,
+          3.078820255598435
+        ],
+        "limitation": "Fam\u00edlia quadr\u00e1tica fixa; n\u00e3o regress\u00e3o simb\u00f3lica irrestrita.",
+        "requested_mode": "fallback",
+        "fallback_reason": null,
+        "elapsed_seconds": 0.000301,
+        "version": "2.5.5"
+      },
+      "rule_test": {
+        "quebrou": true,
+        "menor_caso": {
+          "x": 0
+        },
+        "primeiro_caso": {
+          "x": 1
+        },
+        "motivo": "a regra deu falso",
+        "entradas_testadas": 1,
+        "passos_para_encolher": 1,
+        "conclusao": "a regra est\u00e1 errada: veja o menor caso"
+      },
+      "candidate_accepts": false
+    }
+  ],
+  "gate": true,
+  "source_hashes_lf": {
+    "adapters.py": "32e62df070b2aec41d70e560a9587b3b1ccd0fa971499b2fdc1945dcc5594253",
+    "engines.py": "68c4acf91d404cdea214d1c4dfad35e4bf8ad72950a33779da2cd63ee0c6cd13",
+    "fallbacks.py": "33089a27f05a57f8132f63136c5b54d309b48c9d921617268af8003b0cbaac6c",
+    "native_runtime.py": "9b7e6cd97f0c81feb5e5351895b663adee773d43cbbd63825e2cd39f5a009c1e",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
