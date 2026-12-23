@@ -1,0 +1,3 @@
+# Desbloqueio L2-14 — Medidor de imagem 0.1.1
+
+Alternativa NumPy legítima, não bypass: sRGB→Lab D65 e Laplaciano interior, funções puras CIS originais extraídas como estão (sem republicar peças). Oito pares RGB artificiais congelados; 8/8 A/B tolerâncias predefinidas. Máx Lab .3745 (<.5), ΔE máx .2197 (<.6), erro médio ΔE .00144 (<.15), nitidez .000282 (<.02). Fabrica native 6/6 +300 stress, 90,11ms/17,5MB e inativo. Guard preservado; original 0.1.0 intacto, sem OCR ou imagens produtivas. Scripts reconstruem candidato apenas de fonte original autorizada pinada; não ativar automaticamente. Recebe novo resultado nativo restrito sem reclassificar dependências inteiras como concluídas.
