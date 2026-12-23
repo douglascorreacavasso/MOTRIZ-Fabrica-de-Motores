@@ -1,0 +1,130 @@
+{
+  "scope": "fixture authorial only",
+  "not_bim": true,
+  "provenance": [
+    {
+      "role": "rules",
+      "commit": "b9b7306b2802f5c8760441afac84e99c59fd7222",
+      "source": "PROGRAMA/mre.py",
+      "sha256": "af41e90b366a33609e2e8536e8ae7780c5a873f1556284bd64ddf8d0a8d3c19a"
+    },
+    {
+      "role": "recipe",
+      "commit": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+      "source": "src/receitas_v32.py",
+      "sha256": "6383cf8c3adf70a3f1edb1fb7df88fe37e9d81580ad84d12a94cb732dc82207f"
+    },
+    {
+      "role": "recipe",
+      "commit": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+      "source": "src/receitas_v31.py",
+      "sha256": "5ef278e21940576bdc4030a0a4eb40200be517527125f88699158ef4653e70ba"
+    },
+    {
+      "role": "recipe",
+      "commit": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+      "source": "src/fabrica.py",
+      "sha256": "e308a7c86ccba3d489d02c5dca09ec651ea33c0e1c4f620bdd900c76404ff9f3"
+    },
+    {
+      "role": "recipe",
+      "commit": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+      "source": "src/mrc.py",
+      "sha256": "e016ca5116dfc24a4fe328058577047995b610a55d482b01fa47a4d3c1162f82"
+    },
+    {
+      "role": "meta",
+      "commit": "48261bcbd8f00ad4f500304e235e4c2bb2090989",
+      "source": "app/cognicao31.py",
+      "sha256": "c056377972b1e8d5b7253bca9c969e448f1d859ca41babd1b21b06595ee74be8"
+    },
+    {
+      "role": "meta",
+      "commit": "48261bcbd8f00ad4f500304e235e4c2bb2090989",
+      "source": "app/evolucao.py",
+      "sha256": "e8a0c00e86acc45813110b897a315ac635d48e7ae404a3df3e8fd332a87172da"
+    },
+    {
+      "role": "api",
+      "source": "New API candidate previously verified in CCS; fixed loopback server",
+      "sha256": "01396197a7c1b28fc6eee438e351801aa7aadb8b46b5c62ad596559dca567c60"
+    }
+  ],
+  "tests": {
+    "real API contract served": true,
+    "missing auth denied": true,
+    "non-allowlisted denied": true,
+    "path field rejected": true,
+    "out of scope abstention": true,
+    "conflicting evidence abstention": true,
+    "mandatory edit blocked abstention": true,
+    "already-labelled no action": true,
+    "negative cases unchanged": true,
+    "actual UI inaccessible label baseline": true,
+    "actual API completed planning": true,
+    "bounded plan": true,
+    "approved prior to mutation": true,
+    "actual button accessible by exact name": true,
+    "geometry preserved": true,
+    "keyboard action causes expected state": true,
+    "only intended literal changed": true,
+    "rollback file byte exact and UI exact": true,
+    "before after rollback images byte exact": true,
+    "API actual transitions": true
+  },
+  "before": {
+    "aria_label": null,
+    "named_button_count": 0,
+    "bbox": {
+      "x": 290,
+      "y": 246.21875,
+      "width": 71.890625,
+      "height": 73
+    },
+    "status": "Ainda não salvo"
+  },
+  "observe_ms": 141.01,
+  "edit_ms": 0.433,
+  "after": {
+    "aria_label": "Salvar rascunho",
+    "named_button_count": 1,
+    "bbox": {
+      "x": 290,
+      "y": 246.21875,
+      "width": 71.890625,
+      "height": 73
+    },
+    "status": "Ainda não salvo"
+  },
+  "hashes": {
+    "before": "b8f4fd248a3215ed2ff182d5888cc0b1d556a195d83144ae5f1d0029995536ef",
+    "after": "41ea1658fe8b20d01c82aba5c17e08ffdc168f712fd3184e7829cac0e29ce2e6",
+    "rollback": "b8f4fd248a3215ed2ff182d5888cc0b1d556a195d83144ae5f1d0029995536ef"
+  },
+  "rollback_ms": 101.748,
+  "rollback_observation": {
+    "aria_label": null,
+    "named_button_count": 0,
+    "bbox": {
+      "x": 290,
+      "y": 246.21875,
+      "width": 71.890625,
+      "height": 73
+    },
+    "status": "Ainda não salvo"
+  },
+  "image_hashes": {
+    "01-before.png": "ba9e590baff9d8557b9138d701655bd43100d079ff2afd0785f47fafdf9f36b2",
+    "02-after.png": "ba9e590baff9d8557b9138d701655bd43100d079ff2afd0785f47fafdf9f36b2",
+    "03-keyboard.png": "765e44bf3fb3e676a77051f13bafc0a605bef5207c2a311e51b9d0cc058dadd3",
+    "04-rollback.png": "ba9e590baff9d8557b9138d701655bd43100d079ff2afd0785f47fafdf9f36b2"
+  },
+  "passed": 20,
+  "tested": 20,
+  "limitations": [
+    "fixed symbolic task and authored fixture; no open-ended assistant or language understanding",
+    "no desktop observation/screen scraping or real OS control",
+    "no production access, no credential, no learning or generalisation claim",
+    "New API job is read-only planning; reversible literal change performed by harness on own authorial fixture only"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "operation": "fixture.layout.plan",
+  "status": "completed",
+  "revision": 3,
+  "result": {
+    "decision": "permitido",
+    "native_rules": true,
+    "meta": {
+      "estado": "plano_simbolico",
+      "passos": [
+        "identificar",
+        "isolamento",
+        "extrair_limitado",
+        "qualificar",
+        "cruzar",
+        "revisar",
+        "exportar"
+      ],
+      "estados": 8,
+      "custo": 7
+    },
+    "recipe": {
+      "tipo": "replanejamento",
+      "versao": "32.0",
+      "evidencia_sha256": "56044b3af1796037f1092d5c7723733bc18f6c91d60d54180d7ec1a78ac46d31",
+      "estado_publicacao": "candidato",
+      "politica": "somente_simulacao",
+      "estado": "plano_encontrado",
+      "passos": [
+        "identificar",
+        "isolar",
+        "observar",
+        "corrigir_rotulo",
+        "verificar",
+        "exportar"
+      ],
+      "custo": 6,
+      "estado_final": {
+        "corrigir_rotulo": true,
+        "exportar": true,
+        "identificar": true,
+        "isolar": true,
+        "observar": true,
+        "verificar": true
+      },
+      "expansoes": 6
+    },
+    "steps": [
+      "identificar",
+      "isolar",
+      "observar",
+      "corrigir_rotulo",
+      "verificar",
+      "exportar"
+    ],
+    "ms": 0.267
+  }
+}
