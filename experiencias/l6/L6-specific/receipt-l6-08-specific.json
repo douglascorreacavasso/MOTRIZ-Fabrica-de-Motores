@@ -1,0 +1,10 @@
+{
+  "id": "L6-08",
+  "checks": {
+    "known_bh": true
+  },
+  "pass_fixture": true,
+  "scope": "abstract arithmetic only; no Feiti\u00e7o/HEM therapy/voice, no astrology, paranormal claims, lottery or wagering",
+  "whole_system_tested": false,
+  "activated": false
+}
