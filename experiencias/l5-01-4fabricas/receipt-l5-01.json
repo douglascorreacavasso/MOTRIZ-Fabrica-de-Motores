@@ -1,0 +1,68 @@
+{
+  "id": "L5-01",
+  "checks": {
+    "all_four_positive": true,
+    "wrong_formula_review": true,
+    "bad_graph_abstain": true,
+    "missing_step_review": true,
+    "no_activation": true,
+    "input_unchanged": true
+  },
+  "pass_fixture": true,
+  "good": {
+    "state": "review_candidate",
+    "metric": {
+      "acerto": 1.0,
+      "mae": 0.0,
+      "n": 3,
+      "invalidos": 0
+    },
+    "recipe_distance": 0,
+    "terms": [
+      "demo",
+      "formula",
+      "synthetic"
+    ],
+    "activated": false,
+    "homologated": false
+  },
+  "wrong": {
+    "state": "review_failure",
+    "metric": {
+      "acerto": 0.0,
+      "mae": 3.0,
+      "n": 3,
+      "invalidos": 0
+    },
+    "recipe_distance": 0,
+    "terms": [
+      "demo",
+      "formula",
+      "synthetic"
+    ],
+    "activated": false,
+    "homologated": false
+  },
+  "bad": {
+    "state": "abstain_graph"
+  },
+  "incomplete": {
+    "state": "review_failure",
+    "metric": {
+      "acerto": 1.0,
+      "mae": 0.0,
+      "n": 3,
+      "invalidos": 0
+    },
+    "recipe_distance": 1,
+    "terms": [
+      "demo",
+      "formula",
+      "synthetic"
+    ],
+    "activated": false,
+    "homologated": false
+  },
+  "latency_ms": 1.1604000465013087,
+  "scope": "four actual factory pure functions same synthetic arithmetic task, own review-only adapter, not integrated into productive factories or live MRC/MRCF workflow"
+}
