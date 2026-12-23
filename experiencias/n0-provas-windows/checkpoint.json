@@ -1,0 +1,23 @@
+{
+  "programs": 46,
+  "source_sha_verified": 46,
+  "native_modules": 3128,
+  "study_observations": 217,
+  "distinct_study_hashes": 217,
+  "duplicates": 0,
+  "third_party_executed": 0,
+  "third_party_code_as_motor": 0,
+  "n0_registered": 36,
+  "n0_approved": 36,
+  "proof_checks": 216,
+  "historical_proof_runs": 70,
+  "n0_active": 0,
+  "graph_nodes_before": 214,
+  "graph_nodes_after": 439,
+  "graph_edges_before": 269,
+  "graph_edges_after": 490,
+  "factory_evidence_count": 4,
+  "sample_io_count": 5,
+  "no_level1_advanced": true,
+  "source": "native Fabrica/Banco and native contrato.rodar, profile isolated; guard hardened locally"
+}
