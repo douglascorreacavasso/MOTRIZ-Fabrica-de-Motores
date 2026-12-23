@@ -1,0 +1,48 @@
+[
+  {
+    "project": "Studio XODO",
+    "commit": "a183770fa9eaa242886ed5da1d8c1837edbf078b",
+    "path": "js/03-contracts.js",
+    "local_name": "xodo.cjs",
+    "git_blob": "c9e9479613e48ddcd70d625533b837eff0415be8",
+    "sha256": "1d82b5414756e6179ea0ef3fb59b5fc3fd5ac1666ab9f8045c5e955c2d648f1f"
+  },
+  {
+    "project": "PLAYER -  criar jogos",
+    "commit": "00dee5cca0625766e4658fe4b5bb42b51ece3bba",
+    "path": "PROGRAMA_V1/web/malhas_core.js",
+    "local_name": "player.cjs",
+    "git_blob": "67a5abaa46997b0a97864fa35022f1e17ba2221d",
+    "sha256": "a3676f3b8652b5ecbac24fee8261414aa5d6a5007c3ba3e12bb14172873daf8a"
+  },
+  {
+    "project": "PLAYER -  criar jogos",
+    "commit": "00dee5cca0625766e4658fe4b5bb42b51ece3bba",
+    "path": "PROGRAMA_V1/web/engines/solid_guard.js",
+    "local_name": "engines/solid_guard.js",
+    "git_blob": "12d6ab860a710e86b69dc646297ca46c88ea8ab3",
+    "sha256": "1848c0e74121852f2ba0b6f91bf38a933d9c0bca704dcbff704a13017508225d"
+  },
+  {
+    "project": "PLAYER -  criar jogos",
+    "commit": "00dee5cca0625766e4658fe4b5bb42b51ece3bba",
+    "path": "PROGRAMA_V1/web/engines/swept_surface.js",
+    "local_name": "engines/swept_surface.js",
+    "git_blob": "02ca0c1debe957403e2828368d180276ff19a3dc",
+    "sha256": "8d137865c9b515086eeff18fe375d65527e0e4e2acdd1906239cba927ccb85e2"
+  },
+  {
+    "project": "Studio Games",
+    "commit": "4e18edc94dcdc303d3d42726559f310e9515dbd8",
+    "path": "src/templates.js",
+    "local_name": "templates.cjs",
+    "git_blob": "57959bce61bf55310fa300fbefcc3d3444f894f3",
+    "sha256": "aa6a61bc62d0ca3abf6b4a4c96573d85fd875f63fd17cbce1bc172b25dfdb107"
+  },
+  {
+    "project": "GENESIS",
+    "commit": "34b3f175535530fd7dc4c932510be44a3eeadb39",
+    "physics_sha256": "22fe01aa7301d0a0713eacfc84666698ae509b83a9f8a19340e51e35ba812673",
+    "robust_sha256": "9ec50b75df86b82e4a5416eac8f7986657c00e3d2ba62e6b43adf6c072da2c4c"
+  }
+]
