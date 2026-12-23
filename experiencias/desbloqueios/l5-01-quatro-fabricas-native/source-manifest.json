@@ -1,0 +1,40 @@
+{
+  "rules_pure.py": {
+    "source_sha256": "33ab5c586e1902a695e0203819fd9192c12e05fbdf61928e8f6b0ef691ce3157",
+    "excerpt_sha256": "463c3061cb2064f904e63798296a9d300b7f22742456ea810e53bcc8b9609636",
+    "functions": [
+      "grafo_validado",
+      "identidade"
+    ]
+  },
+  "formula_pure.py": {
+    "source_sha256": "05c8acfa32a58e23a97f1a7c42c7a74b6b998ca8bf962c05cd37088cd48b23cf",
+    "excerpt_sha256": "06e935739d1c2e71194481808ef4754716834520c5643c64b0896bba26432831",
+    "functions": [
+      "compile_expr",
+      "evaluate",
+      "metrics",
+      "names_ok",
+      "within"
+    ]
+  },
+  "meta_pure.py": {
+    "source_sha256": "c056377972b1e8d5b7253bca9c969e448f1d859ca41babd1b21b06595ee74be8",
+    "excerpt_sha256": "6b2b1e01b758e5f6c9063ad1f14b958b8ee323b172f965cf2b26cebc303c6462",
+    "functions": [
+      "tokens"
+    ]
+  },
+  "p_v31.py": {
+    "source_sha256": "0bbd9d6ea76f5a149935ee801ef3b2a1f5f2244298ef0c52024dff332215e4dd",
+    "scope": "actual METIS recipe and digest"
+  },
+  "p_base.py": {
+    "source_sha256": "2b80c2bd7d722d62cb783cf8d09909cec95b3473ec4cbef7a28025d5fab8b17f",
+    "scope": "actual METIS recipe and digest"
+  },
+  "diafragma.py": {
+    "source_sha256": "4c9e76f83c5294724263ddc818c827ee348ee41bb6003cb3990b9dc13704bbc9",
+    "scope": "N0 DIAFRAGMA 0.1.0 verified existing"
+  }
+}
