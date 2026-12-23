@@ -1,0 +1,712 @@
+{
+  "gate_tests": {
+    "limited_never_homologated": true,
+    "missing_blocks": true,
+    "tampered_blocks": true,
+    "rejected_blocks": true,
+    "duplicate_reject": true
+  },
+  "reviewed": 25,
+  "blocked_main": 13,
+  "partial_dependency_review": 12,
+  "promoted": 0,
+  "results": [
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L1-01"
+      ],
+      "limited": [
+        "L3-06",
+        "L3-08"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-07",
+      "receipt_sha": {
+        "L3-06": "5357e7259c37f184897b98e54d676c76369d1776bb49cd8b9ddd06aa386ad4d6",
+        "L3-08": "41ed211f15114649bf40ce8fd587d03f5b57fba4fed6869e34d1b3631b60162a",
+        "L1-01": "39c9f00df47138a640ab3df1acc4e6a673ae2e6bd7afe12faa17f626a62bb2b1"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L3-06",
+        "L3-08",
+        "L1-01"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-01"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-02"
+      ],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L1-17"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-08",
+      "receipt_sha": {
+        "L1-17": "ff3e026da24578368b0cac98e683ea8f9157285973c66c23afc6dff3fa7b99dc"
+      },
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L1-02",
+        "L1-17"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-02"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L1-04",
+        "L1-19",
+        "L3-09"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-09",
+      "receipt_sha": {
+        "L1-04": "b8f68b75178238666c10581528c224dc6a88fa3c3c96912597b06c8307031a57",
+        "L1-19": "65f664e0cddc310abf21010d6f6690b83bcf566ee34468a1fb054c8c7091d1e3",
+        "L3-09": "7216fb9739b934b58ed2673093c31c025a3e870974db5123d7d8461d01110417"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L1-04",
+        "L1-19",
+        "L3-09"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L2-18",
+        "L2-19",
+        "L2-20"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-10",
+      "receipt_sha": {
+        "L2-18": "9fc435579b23c7be2ffba7162580c9381b2fcbca9e1de1a2fad4bff2aeef429c",
+        "L2-19": "fb488eaaefe0fa5b630844fb4ebcdee25aa48b9f4ec148debe02774df2afabd1",
+        "L2-20": "853ac13cf6fbcd030f781850dfbb11649f81150415a17e921ae40c4db1bf8807"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L2-18",
+        "L2-19",
+        "L2-20"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": true,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-18"
+      ],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L1-17",
+        "L2-18"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-11",
+      "receipt_sha": {
+        "L1-17": "ff3e026da24578368b0cac98e683ea8f9157285973c66c23afc6dff3fa7b99dc",
+        "L2-18": "9fc435579b23c7be2ffba7162580c9381b2fcbca9e1de1a2fad4bff2aeef429c"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L1-18",
+        "L1-17",
+        "L2-18"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-18"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-06",
+        "L1-10"
+      ],
+      "blocked_or_rejected": [],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-12",
+      "receipt_sha": {},
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L1-06",
+        "L1-10"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-06",
+        "L1-10"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-09",
+        "L1-10",
+        "L1-18"
+      ],
+      "blocked_or_rejected": [],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-13",
+      "receipt_sha": {},
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L1-09",
+        "L1-10",
+        "L1-18"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-09",
+        "L1-10",
+        "L1-18"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-07",
+        "L1-03"
+      ],
+      "blocked_or_rejected": [
+        "L1-01"
+      ],
+      "limited": [],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-14",
+      "receipt_sha": {
+        "L1-01": "39c9f00df47138a640ab3df1acc4e6a673ae2e6bd7afe12faa17f626a62bb2b1"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L1-07",
+        "L1-03",
+        "L1-01"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-07",
+        "L1-03",
+        "L1-01"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-06"
+      ],
+      "blocked_or_rejected": [
+        "L1-08"
+      ],
+      "limited": [
+        "L1-04",
+        "L3-07"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-15",
+      "receipt_sha": {
+        "L1-08": "237898c766f690945f53a30af5f024d11a9868bf2e0f99d2defe3721cf258b3c",
+        "L1-04": "b8f68b75178238666c10581528c224dc6a88fa3c3c96912597b06c8307031a57",
+        "L3-07": "507ef199813a29a26d2a59b1282f590938f15bf9d6dc0a42ec7eaa01167194df"
+      },
+      "declared_dependency_count": 4,
+      "declared_ids": [
+        "L1-08",
+        "L1-06",
+        "L1-04",
+        "L3-07"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-08",
+        "L1-06"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-04",
+        "L3-07"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-16",
+      "receipt_sha": {
+        "L3-04": "1fecc285e3083b8bb58afeee8dc087da3a66518977cdadd3f78a182addd404fb",
+        "L3-07": "507ef199813a29a26d2a59b1282f590938f15bf9d6dc0a42ec7eaa01167194df"
+      },
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L3-04",
+        "L3-07"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-12"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-17",
+      "receipt_sha": {
+        "L3-12": "2f554a65cf954fa2f8aaefa0717e32ca538802bca57637b54bbaa2a47de2a6da"
+      },
+      "declared_dependency_count": 1,
+      "declared_ids": [
+        "L3-12"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": true,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L1-12",
+        "L3-19",
+        "L2-08"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-18",
+      "receipt_sha": {
+        "L1-12": "6c146060f9286deb60e8e38264e74e5137fe466f8333fbe96ed3a91b023aa4ee",
+        "L3-19": "b7be7defe5d1cbaea723dbcd06f9c0f45b757b7ce2b4614c15d9264daef5ca04",
+        "L2-08": "acfbe84975d0175f7a7e2b25067db997192dc7db1e2a6ec1dab85609a270a8e1"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L1-12",
+        "L3-19",
+        "L2-08"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": true,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-18",
+        "L3-20"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-19",
+      "receipt_sha": {
+        "L3-18": "9294c8718a2c1b58a2cbffe0b1cf8fdc34d8c1b37103b26b155f6d57acb4615e",
+        "L3-20": "86cd885f48a9d39e59d4e239ebd60f97fc3180846a34f230a20f22d79f7617ab"
+      },
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L3-18",
+        "L3-20"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-10"
+      ],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-11"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-20",
+      "receipt_sha": {
+        "L3-11": "a1d5ba74cdb0cbcd7c3dff850a724645513deca17b3374aed3c3372d3af79a57"
+      },
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L3-11",
+        "L1-10"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-10"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L2-16"
+      ],
+      "limited": [
+        "L1-20",
+        "L3-21"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-21",
+      "receipt_sha": {
+        "L1-20": "2e6dc18cf58fd25c3aa77f80f5812fbbcefb355c09215f2849d2fac0b7f9ecd1",
+        "L3-21": "4c47c6c7e161bba71603c47c99a7cb6dd445de45463ce816f87f7c4a9f227f71",
+        "L2-16": "033a151f1494627e52406111a591e67dc4b9a1340aeca4b75a78d5c9035a0b04"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L1-20",
+        "L3-21",
+        "L2-16"
+      ],
+      "known_blocked_or_rejected": [
+        "L2-16"
+      ],
+      "external_base_unverified": true,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-14",
+        "L2-12"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-22",
+      "receipt_sha": {
+        "L3-14": "3c044041cfe768fd6fa1ff85e510eb63ac3cdfc50063205d36483dbcc14777c3",
+        "L2-12": "7fa97eea976fda481d76d8770d1b818265006381568280f5471355370add228b"
+      },
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L3-14",
+        "L2-12"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": true,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L2-21"
+      ],
+      "limited": [
+        "L3-15",
+        "L3-14"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-23",
+      "receipt_sha": {
+        "L3-15": "8c4d098334d72e29820bf4fe9da935e89e45457efaa35d6a65a8e98bf50cf78e",
+        "L3-14": "3c044041cfe768fd6fa1ff85e510eb63ac3cdfc50063205d36483dbcc14777c3",
+        "L2-21": "c484b1ea7ebe94a41140ab36d7b30b766f71530c35da3259da3dbec163a889b0"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L3-15",
+        "L3-14",
+        "L2-21"
+      ],
+      "known_blocked_or_rejected": [
+        "L2-21"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [
+        "L1-15"
+      ],
+      "limited": [
+        "L1-05",
+        "L2-25",
+        "L3-23"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-24",
+      "receipt_sha": {
+        "L1-15": "63f84db66dd3558793914560fbc1150760dd9041ec1d92476c27a8b1cb1691e7",
+        "L1-05": "e07e3b58cac2c836ef7ae531996fe940a3a4a220dcaf1318e3a71b6637f404c5",
+        "L2-25": "8a89a383593464c72513aa1162a6c2a095c24945c68a7cbf1def932cce55bf7f",
+        "L3-23": "348e3ec3d6c0c0bad867f1dc12734e797916b702a3a3f155be8a0c224fc2d123"
+      },
+      "declared_dependency_count": 4,
+      "declared_ids": [
+        "L1-15",
+        "L1-05",
+        "L2-25",
+        "L3-23"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-15"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-18"
+      ],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L1-16",
+        "L1-17"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-25",
+      "receipt_sha": {
+        "L1-16": "f42403630df83ee6b769790530054df94b64692a91e9900ae294fec51f3461c4",
+        "L1-17": "ff3e026da24578368b0cac98e683ea8f9157285973c66c23afc6dff3fa7b99dc"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L1-16",
+        "L1-17",
+        "L1-18"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-18"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L1-13",
+        "L1-19",
+        "L2-19"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-26",
+      "receipt_sha": {
+        "L1-13": "f3905a53865c10f78fd40cf70bfb698f3108bf0e89b3d58ce457ca45225e18fe",
+        "L1-19": "65f664e0cddc310abf21010d6f6690b83bcf566ee34468a1fb054c8c7091d1e3",
+        "L2-19": "fb488eaaefe0fa5b630844fb4ebcdee25aa48b9f4ec148debe02774df2afabd1"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L1-13",
+        "L1-19",
+        "L2-19"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-24",
+        "L3-16"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-27",
+      "receipt_sha": {
+        "L3-24": "aada66ccd13d66b52cf695c6c57ec7d375038e92b0dd01d92038357fb6a096d9",
+        "L3-16": "7331e96d04342d22b38a1ccf60fb3e3ba3aa06bec9bc224515049cba8d90210c"
+      },
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L3-24",
+        "L3-16"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": true,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-03"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-28",
+      "receipt_sha": {
+        "L3-03": "9878fd49b3736d073dc57f901bf3db0b747def666d2c9c9a4aad6fb883bf12ab"
+      },
+      "declared_dependency_count": 1,
+      "declared_ids": [
+        "L3-03"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": true,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "blocked_main",
+      "missing_or_invalid": [
+        "L1-02"
+      ],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-05",
+        "L1-04"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-29",
+      "receipt_sha": {
+        "L3-05": "708919c385758b0f6a71e96fbff71a1b22f869ebcf01fb81fb37f91ed7c63f50",
+        "L1-04": "b8f68b75178238666c10581528c224dc6a88fa3c3c96912597b06c8307031a57"
+      },
+      "declared_dependency_count": 3,
+      "declared_ids": [
+        "L3-05",
+        "L1-02",
+        "L1-04"
+      ],
+      "known_blocked_or_rejected": [
+        "L1-02"
+      ],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-22",
+        "L2-22"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-30",
+      "receipt_sha": {
+        "L3-22": "74647f2854d4fed5dabbedf7db48b9b1c416fb521b8bb05f94275e5799358f9f",
+        "L2-22": "56e959248ae2ead7965f2bee178d834646504be9bd80eb53868866dcbc8941b0"
+      },
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L3-22",
+        "L2-22"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": true,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    },
+    {
+      "state": "partial_dependency_review",
+      "missing_or_invalid": [],
+      "blocked_or_rejected": [],
+      "limited": [
+        "L3-17",
+        "L1-19"
+      ],
+      "homologated": false,
+      "child_execution": false,
+      "recipe_id": "L4-31",
+      "receipt_sha": {
+        "L3-17": "8df91e6a2f6657b099891b6843afdba3965b873d1fc0ea177171e714e2c9361a",
+        "L1-19": "65f664e0cddc310abf21010d6f6690b83bcf566ee34468a1fb054c8c7091d1e3"
+      },
+      "declared_dependency_count": 2,
+      "declared_ids": [
+        "L3-17",
+        "L1-19"
+      ],
+      "known_blocked_or_rejected": [],
+      "external_base_unverified": false,
+      "source_inputs_unchanged": true,
+      "scope": "dependency review only, no new capability execution; external base dependencies not certified"
+    }
+  ],
+  "scope": "review of exact declared receipt dependencies in private matrix order; not integration, not capability test; missing receipt blocks, external dependencies unverified"
+}
