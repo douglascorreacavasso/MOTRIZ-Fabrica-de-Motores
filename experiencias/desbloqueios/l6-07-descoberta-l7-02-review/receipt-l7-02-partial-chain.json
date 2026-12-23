@@ -1,0 +1,51 @@
+{
+  "id": "L7-02",
+  "checks": {
+    "planner_real_gate": true,
+    "discovery_real_gate": true,
+    "four_bound_manifests": true,
+    "step_refused": true,
+    "leak_refused_before_discovery": true,
+    "rip_still_blocked": true,
+    "no_full_homologation": true,
+    "tampered_receipt_rejected": true,
+    "missing_receipt_rejected": true
+  },
+  "pass_review_fixture": true,
+  "gate": {
+    "state": "blocked_main",
+    "missing_or_invalid": [],
+    "blocked_or_rejected": [
+      "L6-03"
+    ],
+    "limited": [
+      "L5-31",
+      "L6-07"
+    ],
+    "homologated": false,
+    "child_execution": false
+  },
+  "dependencies": {
+    "L5-31": {
+      "state": "native_limited",
+      "local_receipt_sha256": "7ef0ec0b38ea61d690d6983014b9483913b747fe3e68baaa3817287eae5fa1fb"
+    },
+    "L6-03": {
+      "state": "blocked",
+      "local_receipt_sha256": "8dcd6e88a144dd66b4dfb69f226e448ccae646071fa621b4b73683fc4a3465bb"
+    },
+    "L6-07": {
+      "state": "partial",
+      "local_receipt_sha256": "1f51a5a16788f706634259ce81b7ddbf54ef04d5c768f9c0aa9d59a44171b514"
+    }
+  },
+  "accepted_hypothesis_manifest_sha256": [
+    "291cc968b0c3275aee50b09492ac0b6db6bcc28c30d0b324f5dc8cb2cca5c2e9",
+    "ca51479ba9dd81470600cef9ced081d6c4cfcc1692dc136ff3a73faedf5b16ae",
+    "70aa0fb46136e3ccb36fe532ddf44223d638bb7fb731115464a11081e321757d",
+    "f774a12bb8f37f5f2054661553f48b50e8c7d4f7774ad2a500285a353ca52ff0"
+  ],
+  "whole_system_homologated": false,
+  "activated": false,
+  "scope": "review-only transfer of fresh L5-31 and L6-07 evidence; L6-03 RIP execution/creation not established. Original dependency gate remains blocked; no generated program executed"
+}
