@@ -1,0 +1,23 @@
+{
+  "scope": "actual SCAN3D _carvar+Vista, OCROTA observe_shape manual synthetic polygons; voxel occupancy cuboid only; skimage meshing unavailable, no full 3D reconstruction",
+  "checks": {
+    "two_views_improve": true,
+    "cuboid_occupancy_iou": true,
+    "no_hidden_geometry_claim": true,
+    "empty_views_rejected": true
+  },
+  "iou_one_view": 0.7333333333333333,
+  "iou_two_views": 1.0,
+  "occupied_count": 7161,
+  "expected_count": 7161,
+  "gate_direct": true,
+  "native_single_ok": false,
+  "active": null,
+  "source_hashes": {
+    "contour_observation.py": "6143a9d2cf121a5a473e44ffb5286fba7b8936bd91c86f43ecf50a101acdc75b",
+    "motor.py": "9006fbab943e45661307842c36c239232b40468fba9e401ca1a1268b63434cf8",
+    "scan3d\\modelagem.py": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "scan3d\\reconstrucao.py": "7707fc651eafd2f7fe212f9f716888623ff96c6b6b4a499c783729f77ab5454e",
+    "scan3d\\render.py": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9"
+  }
+}
