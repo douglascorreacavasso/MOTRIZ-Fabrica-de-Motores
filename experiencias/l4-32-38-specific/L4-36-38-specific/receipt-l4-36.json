@@ -1,0 +1,10 @@
+{
+  "id": "L4-36",
+  "checks": {
+    "quarter_day": true,
+    "one_day": true,
+    "calendar_scope": true
+  },
+  "pass_fixture": true,
+  "scope": "ASTRAL pure calendar arithmetic only, prior KAIR\u00d3S MRC/MRCF mathematical receipt, no personal data or astrology prediction"
+}
