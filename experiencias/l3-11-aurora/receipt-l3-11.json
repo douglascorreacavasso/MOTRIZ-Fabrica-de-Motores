@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "known_fixture_improved": true,
+    "occupancy_exact": true,
+    "mrc_single_case_gain": true,
+    "native_gate_not_passed": true
+  },
+  "pass_fixture": true,
+  "source_receipt_sha": "10b1ab521c5304a035035c6b193fb1222c8d8060a6ca44dee89fef001540d558",
+  "before_iou": 0.7333333333333333,
+  "after_iou": 1.0,
+  "mrc_score": {
+    "n": 1,
+    "ganhos": 1,
+    "perdas": 0,
+    "saldo": 1,
+    "taxa_candidato": 1.0,
+    "taxa_controle": 0.0
+  },
+  "scope": "OCROTA+SCAN3D prior known voxel fixture receipt and MRC pure single-case placar, no statistical inference, MIMESIS source partial COLMAP absent and meshing unverified, AURORA integration blocked"
+}
