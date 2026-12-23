@@ -1,0 +1,94 @@
+{
+  "nome": "OLHEIRO",
+  "versao": "0.1.0",
+  "categoria": "texto",
+  "origem": "proprio",
+  "descricao": "Lê a página de um produto, acha nome, preço e estoque, e avisa o que mudou.",
+  "entradas": [
+    {
+      "nome": "pagina",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "o HTML da página"
+    },
+    {
+      "nome": "pagina_antes",
+      "tipo": "texto",
+      "obrigatorio": false,
+      "descricao": "o HTML da visita anterior"
+    },
+    {
+      "nome": "ignorar",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "textos que não interessam"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "aviso_pct",
+      "padrao": 1,
+      "faixa": [
+        0,
+        1000
+      ],
+      "efeito": "variação que merece aviso"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "pagina": "<title>Loja</title><h1>Filamento PLA preto 1kg</h1><div class=\"old-price\"><s>R$ 139,90</s></div><div class=\"product-price\">R$ 99,90 à vista</div><p>ou 10x de R$ 12,99</p><button>Comprar</button>"
+      },
+      "esperado": {
+        "preco": 99.9,
+        "moeda": "BRL",
+        "tem": true
+      }
+    },
+    {
+      "entrada": {
+        "pagina": "<title>Loja</title><h1>Filamento PLA preto 1kg</h1><div class=\"old-price\"><s>R$ 139,90</s></div><div class=\"product-price\">R$ 89,91 à vista</div><p>ou 10x de R$ 12,99</p><button>Comprar</button>",
+        "pagina_antes": "<title>Loja</title><h1>Filamento PLA preto 1kg</h1><div class=\"old-price\"><s>R$ 139,90</s></div><div class=\"product-price\">R$ 99,90 à vista</div><p>ou 10x de R$ 12,99</p><button>Avise-me</button>"
+      },
+      "esperado": {
+        "variacao_pct": -10.0,
+        "voltou_ao_estoque": true,
+        "avisar": true
+      }
+    }
+  ],
+  "serve_pra": [
+    "itens para venda",
+    "New API"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Procura primeiro a ficha escondida do produto, depois as etiquetas, depois o texto, fugindo de preço riscado, parcela e frete.",
+  "limites_honestos": [
+    "Não abre página: página montada só por JavaScript precisa ser salva pelo navegador.",
+    "Preço sem R$, US$ ou € não é reconhecido no texto."
+  ],
+  "como_ligar": "Você baixa a página; o motor só lê. Respeite as regras de cada site.",
+  "referencias": [
+    "Aprendido estudando changedetection.io e Scrapy (Apache-2.0 e BSD-3); código escrito do zero, nada copiado."
+  ]
+}

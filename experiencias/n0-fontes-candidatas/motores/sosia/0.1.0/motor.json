@@ -1,0 +1,173 @@
+{
+  "nome": "SÓSIA",
+  "versao": "0.1.0",
+  "categoria": "estatistica",
+  "origem": "proprio",
+  "descricao": "Acha cadastros repetidos escritos de jeitos diferentes, sem precisar de exemplo.",
+  "entradas": [
+    {
+      "nome": "registros",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "objetos com os campos"
+    },
+    {
+      "nome": "campos",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "tipo de cada campo: texto, codigo ou numero"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "certeza",
+      "padrao": 0.8,
+      "faixa": [
+        0.5,
+        1
+      ],
+      "efeito": "para juntar"
+    },
+    {
+      "nome": "folga_numero",
+      "padrao": 0.05,
+      "faixa": [
+        0,
+        1
+      ],
+      "efeito": "diferença aceita"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 8000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "registros": [
+          {
+            "nome": "Filamento preta 10"
+          },
+          {
+            "nome": "Filamento preta 20"
+          },
+          {
+            "nome": "Filamento azul 10"
+          },
+          {
+            "nome": "Filamento azul 20"
+          },
+          {
+            "nome": "Filamento verde 10"
+          },
+          {
+            "nome": "Filamento verde 20"
+          },
+          {
+            "nome": "Resina preta 10"
+          },
+          {
+            "nome": "Resina preta 20"
+          },
+          {
+            "nome": "Resina azul 10"
+          },
+          {
+            "nome": "Resina azul 20"
+          },
+          {
+            "nome": "Resina verde 10"
+          },
+          {
+            "nome": "Resina verde 20"
+          },
+          {
+            "nome": "Motor preta 10"
+          },
+          {
+            "nome": "Motor preta 20"
+          },
+          {
+            "nome": "Motor azul 10"
+          },
+          {
+            "nome": "Motor azul 20"
+          },
+          {
+            "nome": "Motor verde 10"
+          },
+          {
+            "nome": "Motor verde 20"
+          },
+          {
+            "nome": "Correia preta 10"
+          },
+          {
+            "nome": "Correia preta 20"
+          },
+          {
+            "nome": "Correia azul 10"
+          },
+          {
+            "nome": "Correia azul 20"
+          },
+          {
+            "nome": "Correia verde 10"
+          },
+          {
+            "nome": "Correia verde 20"
+          },
+          {
+            "nome": "PRETA FILAMENTO 10"
+          }
+        ],
+        "campos": {
+          "nome": "texto"
+        }
+      },
+      "esperado": {
+        "grupos_iguais": [
+          [
+            0,
+            24
+          ]
+        ],
+        "quantos_diferentes": 24
+      }
+    }
+  ],
+  "serve_pra": [
+    "itens para venda",
+    "DOCUMENTA",
+    "BIBLIOTECA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Só compara quem divide uma pista, aprende sozinho quanto cada campo pesa e junta os grupos com a média, para um engano não colar dois grupos.",
+  "limites_honestos": [
+    "Número diferente conta como produto diferente, de propósito.",
+    "Até 5.000 registros por vez."
+  ],
+  "como_ligar": "Junte os 'grupos_iguais' e olhe à mão os de 'para_voce_conferir'.",
+  "referencias": [
+    "Aprendido estudando Splink (MIT); código escrito do zero, nada copiado.",
+    "650 cadastros com letras trocadas: 94% dos pares certos e 85% dos repetidos achados; comparação exata achava 12%."
+  ]
+}

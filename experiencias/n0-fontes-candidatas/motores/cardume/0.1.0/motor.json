@@ -1,0 +1,132 @@
+{
+  "nome": "CARDUME",
+  "versao": "0.1.0",
+  "categoria": "criatividade",
+  "origem": "proprio",
+  "descricao": "Acha muitas soluções boas e diferentes entre si, em vez de uma só.",
+  "entradas": [
+    {
+      "nome": "variaveis",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "nome: [mínimo, máximo]"
+    },
+    {
+      "nome": "nota",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "a conta que diz quanto é bom"
+    },
+    {
+      "nome": "medidas",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "uma ou duas contas, com min e max, que dizem em que as soluções são diferentes"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "casas",
+      "padrao": 15,
+      "faixa": [
+        2,
+        60
+      ],
+      "efeito": "divisões de cada medida"
+    },
+    {
+      "nome": "avaliacoes",
+      "padrao": 6000,
+      "faixa": [
+        100,
+        60000
+      ],
+      "efeito": "quantas tentativas"
+    },
+    {
+      "nome": "mostrar",
+      "padrao": 30,
+      "faixa": [
+        1,
+        2000
+      ],
+      "efeito": "quantas devolve"
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 15000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "variaveis": {
+          "x": [
+            -1,
+            1
+          ],
+          "y": [
+            -1,
+            1
+          ]
+        },
+        "nota": "-(x^2 + y^2)",
+        "medidas": [
+          {
+            "conta": "x",
+            "min": -1,
+            "max": 1
+          }
+        ]
+      },
+      "esperado": {
+        "casas_total": 15,
+        "casas_preenchidas": 15,
+        "cobertura_pct": 100.0
+      }
+    }
+  ],
+  "serve_pra": [
+    "IMAGINE",
+    "GOLEM",
+    "S3D",
+    "jogos"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Vários caçadores (CMA-ES) dividem o terreno em casas. Cada casa guarda a melhor solução e sobe a própria régua devagar, para insistir onde ainda rende.",
+  "limites_honestos": [
+    "Contas de até duas medidas de diferença.",
+    "Quanto mais variáveis, mais avaliações precisa."
+  ],
+  "como_ligar": "Troque a conta 'nota' pelo que você quer melhorar; use as medidas para os estilos que quer ver lado a lado.",
+  "referencias": [
+    "Aprendido estudando pyribs e CMA-MAE (MIT); código escrito do zero, nada copiado.",
+    "20.000 avaliações, esfera de 10 dimensões, 3 sementes: preencheu 0,685 das casas; mutação simples 0,654; sorteio puro 0,404."
+  ]
+}

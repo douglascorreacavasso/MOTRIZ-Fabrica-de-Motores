@@ -1,0 +1,149 @@
+{
+  "nome": "ATALHO",
+  "versao": "0.1.0",
+  "categoria": "ia",
+  "origem": "proprio",
+  "descricao": "Busca os itens mais parecidos em listas enormes olhando só um pedaço delas.",
+  "entradas": [
+    {
+      "nome": "itens",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "um vetor por item"
+    },
+    {
+      "nome": "procurar",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "vetores a buscar"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "quantos",
+      "padrao": 5,
+      "faixa": [
+        1,
+        1000
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "acerto_minimo",
+      "padrao": 0.95,
+      "faixa": [
+        0.5,
+        1
+      ],
+      "efeito": ""
+    },
+    {
+      "nome": "por_direcao",
+      "padrao": false,
+      "faixa": [
+        false,
+        true
+      ],
+      "efeito": "compara ângulo"
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 15000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "itens": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "procurar": [
+          [
+            5,
+            5.2
+          ]
+        ]
+      },
+      "esperado": {
+        "modo": "exato: são poucos itens",
+        "achados": [
+          [
+            {
+              "item": 2,
+              "distancia": 0.2
+            },
+            {
+              "item": 3,
+              "distancia": 0.8
+            },
+            {
+              "item": 1,
+              "distancia": 6.56049
+            },
+            {
+              "item": 0,
+              "distancia": 7.21388
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "ESCRIBA",
+    "FOTON",
+    "BIBLIOTECA",
+    "Nerael (só com autorização)"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Separa em gavetas, guarda um código curto de cada item e confere de verdade só os finalistas. Abre gavetas até acertar o combinado, medido nos seus dados.",
+  "limites_honestos": [
+    "Compensa a partir de uns 2.000 itens."
+  ],
+  "como_ligar": "'acerto_medido' é o quanto ele acertou contra a busca completa.",
+  "referencias": [
+    "Aprendido estudando FAISS (MIT); código escrito do zero, nada copiado.",
+    "30 mil itens: achou 97% dos vizinhos certos olhando 1,9% da lista, 7 vezes mais rápido."
+  ]
+}

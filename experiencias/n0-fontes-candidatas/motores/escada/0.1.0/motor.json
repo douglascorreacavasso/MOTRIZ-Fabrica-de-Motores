@@ -1,0 +1,477 @@
+{
+  "nome": "ESCADA",
+  "versao": "0.1.0",
+  "categoria": "aprendizado",
+  "origem": "proprio",
+  "descricao": "Escolhe a próxima tarefa na dificuldade em que o aluno mais está aprendendo.",
+  "entradas": [
+    {
+      "nome": "limites",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "[mínimo, máximo] de cada botão da tarefa"
+    },
+    {
+      "nome": "tentativas",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "o que já foi feito: tarefa e nota de 0 a 1"
+    },
+    {
+      "nome": "quantas",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "quantas tarefas devolver"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "acaso",
+      "padrao": 0.2,
+      "faixa": [
+        0,
+        1
+      ],
+      "efeito": "parte sorteada, para não se fechar"
+    },
+    {
+      "nome": "semente",
+      "padrao": 0,
+      "faixa": [
+        0,
+        99999
+      ],
+      "efeito": "repete o mesmo sorteio"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 8000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "limites": [
+          [
+            0,
+            10
+          ]
+        ],
+        "tentativas": [
+          {
+            "tarefa": [
+              8.05
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              8.08
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              5.15
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              2.86
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              0.54
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              3.83
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              4.08
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              0.44999999999999996
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              0.49
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              9.99
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              6.5200000000000005
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              2.3499999999999996
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              4.35
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              9.74
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              8.98
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              8.44
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              3.92
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              4.93
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              6.7700000000000005
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              0.61
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              5.5600000000000005
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              2.71
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              8.8
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              0.64
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              6.790000000000001
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              8.7
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              2.27
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              8.95
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              8.72
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              0.19
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              7.069999999999999
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              0.01
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              5.03
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              4.37
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              2.0300000000000002
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              3.25
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              8.06
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              3.16
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              1.49
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              6.989999999999999
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              4.49
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              7.99
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              2.36
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              3.2
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              8.0
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              5.07
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              5.0600000000000005
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              2.36
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              0.15
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              9.33
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              0.8599999999999999
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              8.45
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              3.6799999999999997
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              9.51
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              3.99
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              9.360000000000001
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              5.5600000000000005
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              2.4
+            ],
+            "nota": 1.0
+          },
+          {
+            "tarefa": [
+              7.41
+            ],
+            "nota": 0.0
+          },
+          {
+            "tarefa": [
+              6.74
+            ],
+            "nota": 0.0
+          }
+        ],
+        "quantas": 3
+      },
+      "esperado": {
+        "fase": "treino dirigido"
+      }
+    },
+    {
+      "entrada": {
+        "limites": [
+          [
+            0,
+            10
+          ]
+        ],
+        "quantas": 2
+      },
+      "esperado": {
+        "fase": "aquecimento: ainda sorteando"
+      }
+    }
+  ],
+  "serve_pra": [
+    "Neuróbica",
+    "ESCRIBA",
+    "jogos",
+    "Fábrica de Metacognição"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Compara cada tentativa com a mais parecida de antes; onde a nota está mudando há aprendizado. Uma mistura de gaussianas acha essas zonas e sorteia ali.",
+  "limites_honestos": [
+    "Precisa de umas 20 tentativas para começar a dirigir.",
+    "Medido com aluno simulado, não com gente."
+  ],
+  "como_ligar": "Guarde tarefa e nota; peça as próximas antes de cada treino.",
+  "referencias": [
+    "Aprendido estudando TeachMyAgent / ALP-GMM (MIT); código escrito do zero, nada copiado.",
+    "Aluno simulado, 5 sementes: dominou 0,606 das tarefas contra 0,140 com tarefas ao acaso."
+  ]
+}
