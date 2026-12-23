@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "zero_no_review": true,
+    "known_area": true,
+    "changed_review": true,
+    "no_rebuild": true,
+    "critic_counterexample_preserved": true
+  },
+  "pass_fixture": true,
+  "good": {
+    "review": false,
+    "automatic_rebuild": false
+  },
+  "bad": {
+    "review": true,
+    "automatic_rebuild": false
+  },
+  "mrc_descriptive": {
+    "n": 2,
+    "ganhos": 0,
+    "perdas": 0,
+    "saldo": 0,
+    "taxa_candidato": 1.0,
+    "taxa_controle": 1.0
+  },
+  "critic_receipt_sha": "a7958b524ed485859d0a33e99c67fb8e6cd51fb89d56b56952fb3424985d26f9",
+  "scope": "actual CIS aligned artificial pixel diff, prior synthetic VID&A critic result, MRC descriptive comparison, no video generation/rebuild/user data, threshold not calibrated"
+}
