@@ -1,0 +1,189 @@
+{
+  "version": "0.1.1",
+  "tests": [
+    {
+      "case": "freefall",
+      "T": 0.2,
+      "dt": 0.02,
+      "error_baseline": 0.04657699999999987,
+      "error_candidate": 0.004906999999999995,
+      "bound": 0.004913325,
+      "alignment": 4.0000000000040004e-05,
+      "last_frame": 0.2,
+      "pass": true
+    },
+    {
+      "case": "freefall",
+      "T": 0.203,
+      "dt": 0.02,
+      "error_baseline": 0.040648880075000005,
+      "error_candidate": 0.004918880074999965,
+      "bound": 0.004986874875,
+      "alignment": 2.0000000000131024e-05,
+      "last_frame": 0.203,
+      "pass": true
+    },
+    {
+      "case": "freefall",
+      "T": 0.201,
+      "dt": 0.01,
+      "error_baseline": 0.020710766674999936,
+      "error_candidate": 0.0024507666749999935,
+      "bound": 0.0024739208125,
+      "alignment": 4.999999999988347e-05,
+      "last_frame": 0.201,
+      "pass": true
+    },
+    {
+      "case": "freefall",
+      "T": 0.01,
+      "dt": 0.05,
+      "error_baseline": 0.014829667499999921,
+      "error_candidate": 0.00011966749999992032,
+      "bound": 0.000132583125,
+      "alignment": 1.0000000000065512e-05,
+      "last_frame": 0.01,
+      "pass": true
+    },
+    {
+      "case": "freefall",
+      "T": 0.2,
+      "dt": 0.005,
+      "error_baseline": 0.011186999999999836,
+      "error_candidate": 0.001226999999999867,
+      "bound": 0.00123583125,
+      "alignment": 4.0000000000040004e-05,
+      "last_frame": 0.2,
+      "pass": true
+    },
+    {
+      "case": "zero_gravity_constant_translation_rotation",
+      "position": [
+        0.0609,
+        1.0406
+      ],
+      "expected": [
+        0.0609,
+        1.0406
+      ],
+      "angle": 2.03,
+      "pass": true
+    },
+    {
+      "case": "floor_contact",
+      "T": 1.0,
+      "dt": 0.01,
+      "baseline": {
+        "nome": "bloco",
+        "lugar": [
+          -0.0,
+          0.5
+        ],
+        "graus": 0.0,
+        "velocidade": 0.0,
+        "parado": true
+      },
+      "candidate": {
+        "nome": "bloco",
+        "lugar": [
+          -0.0,
+          0.5
+        ],
+        "graus": 0.0,
+        "velocidade": 0.0,
+        "parado": true
+      },
+      "min_center": 0.5,
+      "pass": true
+    },
+    {
+      "case": "floor_contact",
+      "T": 1.003,
+      "dt": 0.02,
+      "baseline": {
+        "nome": "bloco",
+        "lugar": [
+          -0.0,
+          0.5
+        ],
+        "graus": 0.0,
+        "velocidade": 0.0,
+        "parado": true
+      },
+      "candidate": {
+        "nome": "bloco",
+        "lugar": [
+          -0.0,
+          0.5
+        ],
+        "graus": 0.0,
+        "velocidade": 0.0,
+        "parado": true
+      },
+      "min_center": 0.5,
+      "pass": true
+    },
+    {
+      "case": "invalid_shape",
+      "pass": true
+    }
+  ],
+  "native_proof": {
+    "state": "pronto",
+    "approved": true,
+    "checks": [
+      {
+        "prova": "Contrato válido",
+        "volume": "2 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "1 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1.0
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "1 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 18000 ms · 512 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "757.07 ms por chamada · pico 11.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "error": null
+  },
+  "active": 4,
+  "parent_hashes": {
+    "motor.json": "3fe3602e550b38456f3c6f9f726320264b58d0f01300545eeb5049003c6232df",
+    "motor.py": "ae3442aa425c722912552aaefaf182dde72f3901cb083ffb0ba668e8d10e889f",
+    "p_util.py": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8"
+  },
+  "candidate_hashes": {
+    "motor.json": "d7058300d0cc2b7cc84e854fff383cd13c8cfbc0c6b40e60db2ad56cf07e5590",
+    "motor.py": "90fee4d48bbec579dd18bd168bc5f7d071deee7d9693f45d55fdaddf7b651b8c",
+    "p_util.py": "920b2b003ab0362e435ceae6643529c248479007e4185f8400fedc845dfd6fe8"
+  },
+  "original_unchanged": true,
+  "gate": false
+}
