@@ -1,0 +1,10 @@
+{
+  "id": "L5-20",
+  "checks": {
+    "select": true,
+    "fixture": true
+  },
+  "pass_fixture": true,
+  "scope": "actual NexSQL lexical tokens only, no query execution or DB access, consumer unchanged",
+  "consumer_modified": false
+}
