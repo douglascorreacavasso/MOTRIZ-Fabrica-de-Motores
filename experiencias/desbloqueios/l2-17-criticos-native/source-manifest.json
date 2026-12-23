@@ -1,0 +1,10 @@
+{
+  "source_sha256": "4742621e2e3228a7868b415a1ff1f1e614d1ed68862a0897e06636addda7e21f",
+  "selected": [
+    "_eventos",
+    "c_cortes",
+    "c_duracao",
+    "c_movimento_total",
+    "c_tempo_trocas"
+  ]
+}
