@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "exact_git_blobs": true,
+    "all_three_reproved": true,
+    "L5_01_helpers_pinned": true,
+    "L5_01_copy_pinned": true,
+    "L5_31_manifest_2_of_2": true,
+    "L5_31_pins": true,
+    "L6_source_pins_equal": true,
+    "L6_frozen_5_of_5": true,
+    "L6_manifests_4_of_4": true,
+    "L6_pins_12_of_12": true,
+    "harness_paths_only": true,
+    "no_activation": true
+  },
+  "gate": true,
+  "exact_git_blobs": {
+    "L5-01/setup": "c7f76e45575fb4219ca644e544e0a03a9d28172e",
+    "L5-01/test": "e34bcd1340706031e7758fec2097f497a7bb8d49",
+    "L5-01/motor": "12c6705073ca735091e1ffa37b2f82b2c9559bd6",
+    "L5-01/contract": "96643d8698c21b1f90f3f847327e19dab613191e",
+    "L5-31/adapter": "95399207295c0f52224069b1a2b2bee94d0f73d5",
+    "L5-31/test-original": "9ef51ecf351962e7fad27c275336023cfdcb1f6f",
+    "L6-07/lab": "d03fae31d7175fc42fd0f68a7efbe1cc6f741105",
+    "L6-07/setup-original": "2c3545e5193aae5d70a6e9e5de2fbccc321257c5",
+    "L6-07/test-original": "97f25200f27759c165cc5f739006eba284d8bb61"
+  },
+  "raw_receipt_sha256": {
+    "L5-01": "7bcd775ab517ba0dc977d7b48f4c8c3a9a944650bc9d77185f78e4bb717f3cf0",
+    "L5-31": "edf757533b9bfcab45c2c6ec2853c700991cb626b39247d8dda871dfb2bcd11d",
+    "L6-07": "0e9974487c56eea7ceb540d4edc83e9d1bcaaabbefb8da1865e0fd07f0a2c3c0"
+  },
+  "L5_31_manifests": [
+    "c4dc03760d16e81a4cc5d847237467b49027a3e87c5b926a889e62e0a08eb63d",
+    "e2f25b5ef9407facabcd4e3088151cb5e986da9bbc409d01bc3bfb7f7256e9a2"
+  ],
+  "L6_07_manifests": [
+    "2d512bcaf8068115f87f3f4e0afeb84c0041edd961bcb21ed43eb6eefa9bee88",
+    "a73e2b0d6ecf46f4ba9c5719d391024b0dacd02828d9c829e0bca699c11f19d6",
+    "f8c72f98324c4b41099131295c94f59287614145a31aa34089a4d7e744861f1b",
+    "8f6ff56005adb7406af8e9d6e153b3daa7f67d4b4ccf6d720c38be555675715e"
+  ],
+  "historical_divergences_preserved": true,
+  "independent_audit": "pending PACTO independent readback; this is replay producer receipt, not self-approval of PACTO",
+  "whole_system_homologated": false,
+  "inherited_blockers": [
+    "L5-02",
+    "L5-03",
+    "L5-04"
+  ],
+  "scope": "byte-exact replay with raw UTF8 CRLF preserved, no program generation or activation; canonical Python json digest retains numeric types"
+}
