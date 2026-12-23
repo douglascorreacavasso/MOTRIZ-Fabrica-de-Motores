@@ -1,0 +1,2012 @@
+{
+  "scope": "real MNEMOS V0.6.0 ContinuousEngine SQLite isolated; SGD-reference, no River execution; VIGILIA native N0 advisory",
+  "source_hashes": {
+    "continuous.py": "fa411c33eaee0eb9a3fd2ca55364f91b16410848e2173e99d982c0fa1754f751",
+    "core.py": "68bcf77c19c0d16fb6a21a2749a59dc1c025dd30cb2a6214a1cec79270a719d6",
+    "governance.py": "e1f349c445d464c6ebfae283bd6e49affbf9dd0895abd0dd948b6db10fb03508",
+    "quarantine.py": "a9c3e427ba96153883e135488052d06f829d69f68099f5d8d2a7d13d3550fdbb",
+    "validated.py": "b2d8648badcce6a2b1245c3b617fd1d0f2ee9eb697bae63595a6bca65e49f61c",
+    "__init__.py": "dc8424c064416230782912d2d36f2f33cc2e25abc7736f39e1d828171533539b"
+  },
+  "cases": [
+    {
+      "seed": 33,
+      "mode": "stationary",
+      "fit_metrics": {
+        "accepted": true,
+        "retention_before": 0.5,
+        "recent_before": 0.5,
+        "retention_after": 1.0,
+        "recent_after": 1.0,
+        "n_train": 120,
+        "n_new_updates": 120,
+        "n_retention": 40,
+        "n_recent": 40,
+        "policy": "incremental-v2"
+      },
+      "checkpoints": [
+        {
+          "n": 80,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0,
+            "recent_error": 0.075,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.075,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 1,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              80
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 100,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.05,
+            "recent_error": 0.05,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.05,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 95,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 2,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              100
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 125,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.05,
+            "recent_error": 0.05,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.05,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 95,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 107,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 3,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              125
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 150,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.05,
+            "recent_error": 0.025,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.025,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 95,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 107,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 138,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 4,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              150
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 175,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.05,
+            "recent_error": 0.075,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.075,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 95,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 107,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 138,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 154,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 161,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 6,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              175
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 200,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.05,
+            "recent_error": 0.05,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.05,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 95,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 107,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 138,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 154,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 161,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 177,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 7,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              200
+            ]
+          },
+          "fallback": false
+        }
+      ],
+      "baseline_first_alarm": null,
+      "candidate_first_alarm": null,
+      "no_retrain": true,
+      "duplicate_rejected": true
+    },
+    {
+      "seed": 49,
+      "mode": "abrupt",
+      "fit_metrics": {
+        "accepted": true,
+        "retention_before": 0.5,
+        "recent_before": 0.5,
+        "retention_after": 1.0,
+        "recent_after": 1.0,
+        "n_train": 120,
+        "n_new_updates": 120,
+        "n_retention": 40,
+        "n_recent": 40,
+        "policy": "incremental-v2"
+      },
+      "checkpoints": [
+        {
+          "n": 80,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.025,
+            "recent_error": 0.05,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.025,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 72,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 1,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              80
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 100,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.025,
+            "recent_error": 0.05,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.025,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 72,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 81,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 2,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              100
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 125,
+          "baseline": {
+            "status": "alert",
+            "n": 80,
+            "old_error": 0.075,
+            "recent_error": 0.6,
+            "method": "two-window-heuristic"
+          },
+          "advice": "alert",
+          "increase": 0.575,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 103,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 72,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 81,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 100,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 102,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 103,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 104,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 105,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 106,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 107,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 108,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 109,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 110,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 111,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 112,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 15,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              29
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 150,
+          "baseline": {
+            "status": "alert",
+            "n": 80,
+            "old_error": 0.3,
+            "recent_error": 0.95,
+            "method": "two-window-heuristic"
+          },
+          "advice": "alert",
+          "increase": 0.9249999999999999,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 103,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 72,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 81,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 100,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 102,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 103,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 104,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 105,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 106,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 107,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 108,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 109,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 110,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 111,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 112,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 15,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              54
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 175,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.825,
+            "recent_error": 0.975,
+            "method": "two-window-heuristic"
+          },
+          "advice": "alert",
+          "increase": 0.95,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 103,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 72,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 81,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 100,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 102,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 103,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 104,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 105,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 106,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 107,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 108,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 109,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 110,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 111,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 112,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 170,
+                "estranheza": 0.4375,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 16,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              79
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 200,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.975,
+            "recent_error": 0.9,
+            "method": "two-window-heuristic"
+          },
+          "advice": "alert",
+          "increase": 0.875,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 103,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 72,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 81,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 100,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 102,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 103,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 104,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 105,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 106,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 107,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 108,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 109,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 110,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 111,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 112,
+                "estranheza": 0.9993,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 170,
+                "estranheza": 0.4375,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 179,
+                "estranheza": 0.4375,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 185,
+                "estranheza": 0.4375,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 186,
+                "estranheza": 0.4375,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 19,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              104
+            ]
+          },
+          "fallback": false
+        }
+      ],
+      "baseline_first_alarm": 125,
+      "candidate_first_alarm": 125,
+      "no_retrain": true,
+      "duplicate_rejected": true
+    },
+    {
+      "seed": 67,
+      "mode": "gradual",
+      "fit_metrics": {
+        "accepted": true,
+        "retention_before": 0.5,
+        "recent_before": 0.5,
+        "retention_after": 1.0,
+        "recent_after": 1.0,
+        "n_train": 120,
+        "n_new_updates": 120,
+        "n_retention": 40,
+        "n_recent": 40,
+        "policy": "incremental-v2"
+      },
+      "checkpoints": [
+        {
+          "n": 80,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.05,
+            "recent_error": 0.025,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": -0.025,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [],
+            "quantas_estranhas": 0,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              80
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 100,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.05,
+            "recent_error": 0.075,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.024999999999999994,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 85,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 89,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 3,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              100
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 125,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.025,
+            "recent_error": 0.1,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.05,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 85,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 89,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 4,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              125
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 150,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.1,
+            "recent_error": 0.2,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.15000000000000002,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 85,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 89,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 125,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 132,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 134,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 135,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 140,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 142,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 145,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 148,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 12,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              150
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 175,
+          "baseline": {
+            "status": "alert",
+            "n": 80,
+            "old_error": 0.125,
+            "recent_error": 0.5,
+            "method": "two-window-heuristic"
+          },
+          "advice": "alert",
+          "increase": 0.45,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 150,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              },
+              {
+                "linha": 160,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              },
+              {
+                "linha": 173,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 85,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 89,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 125,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 132,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 134,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 135,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 140,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 142,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 145,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 148,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 150,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 154,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 155,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 159,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 160,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 161,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 18,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              79
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 200,
+          "baseline": {
+            "status": "alert",
+            "n": 80,
+            "old_error": 0.3,
+            "recent_error": 0.675,
+            "method": "two-window-heuristic"
+          },
+          "advice": "alert",
+          "increase": 0.625,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 150,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              },
+              {
+                "linha": 160,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              },
+              {
+                "linha": 173,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              },
+              {
+                "linha": 197,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  0.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 85,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 89,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 125,
+                "estranheza": 0.9989,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 132,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 134,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 135,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 140,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 142,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 145,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 148,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 150,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 154,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 155,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 159,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 160,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              },
+              {
+                "linha": 161,
+                "estranheza": 0.9982,
+                "distancia_do_normal": 20000000000.0
+              }
+            ],
+            "quantas_estranhas": 18,
+            "media_de_agora": [
+              0.0
+            ],
+            "leituras_que_valem_agora": [
+              88
+            ]
+          },
+          "fallback": false
+        }
+      ],
+      "baseline_first_alarm": 175,
+      "candidate_first_alarm": 175,
+      "no_retrain": true,
+      "duplicate_rejected": true
+    },
+    {
+      "seed": 83,
+      "mode": "recovery",
+      "fit_metrics": {
+        "accepted": true,
+        "retention_before": 0.5,
+        "recent_before": 0.5,
+        "retention_after": 1.0,
+        "recent_after": 1.0,
+        "n_train": 120,
+        "n_new_updates": 120,
+        "n_retention": 40,
+        "n_recent": 40,
+        "policy": "incremental-v2"
+      },
+      "checkpoints": [
+        {
+          "n": 80,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.75,
+            "recent_error": 0.8,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.050000000000000044,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 66,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 71,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 72,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 75,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              }
+            ],
+            "quantas_estranhas": 5,
+            "media_de_agora": [
+              1.0
+            ],
+            "leituras_que_valem_agora": [
+              80
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 100,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.85,
+            "recent_error": 0.8,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": 0.050000000000000044,
+          "vigilia": {
+            "mudou": false,
+            "mudancas": [],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 66,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 71,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 72,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 75,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 97,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 98,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              }
+            ],
+            "quantas_estranhas": 8,
+            "media_de_agora": [
+              1.0
+            ],
+            "leituras_que_valem_agora": [
+              100
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 125,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.825,
+            "recent_error": 0.3,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": -0.45,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 104,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  1.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 66,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 71,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 72,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 75,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 97,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 98,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 100,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 102,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 103,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 104,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 105,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 106,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              }
+            ],
+            "quantas_estranhas": 15,
+            "media_de_agora": [
+              1.0
+            ],
+            "leituras_que_valem_agora": [
+              33
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 150,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.6,
+            "recent_error": 0,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": -0.75,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 104,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  1.0
+                ]
+              },
+              {
+                "linha": 130,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  1.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 66,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 71,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 72,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 75,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 97,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 98,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 100,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 102,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 103,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 104,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 105,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 106,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              }
+            ],
+            "quantas_estranhas": 15,
+            "media_de_agora": [
+              1.0
+            ],
+            "leituras_que_valem_agora": [
+              50
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 175,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0.05,
+            "recent_error": 0.025,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": -0.725,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 104,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  1.0
+                ]
+              },
+              {
+                "linha": 130,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  1.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 66,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 71,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 72,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 75,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 97,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 98,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 100,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 102,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 103,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 104,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 105,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 106,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 167,
+                "estranheza": 0.5625,
+                "distancia_do_normal": 10000000000.0
+              }
+            ],
+            "quantas_estranhas": 16,
+            "media_de_agora": [
+              1.0
+            ],
+            "leituras_que_valem_agora": [
+              75
+            ]
+          },
+          "fallback": false
+        },
+        {
+          "n": 200,
+          "baseline": {
+            "status": "stable",
+            "n": 80,
+            "old_error": 0,
+            "recent_error": 0.05,
+            "method": "two-window-heuristic"
+          },
+          "advice": "stable",
+          "increase": -0.7,
+          "vigilia": {
+            "mudou": true,
+            "mudancas": [
+              {
+                "linha": 104,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  1.0
+                ]
+              },
+              {
+                "linha": 130,
+                "colunas": [
+                  0
+                ],
+                "media_nova": [
+                  1.0
+                ]
+              }
+            ],
+            "estranhas": [
+              {
+                "linha": 65,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 66,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 71,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 72,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 75,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 97,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 98,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 99,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 100,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 101,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 102,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 103,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 104,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 105,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 106,
+                "estranheza": 0.7969,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 167,
+                "estranheza": 0.5625,
+                "distancia_do_normal": 10000000000.0
+              },
+              {
+                "linha": 180,
+                "estranheza": 0.5625,
+                "distancia_do_normal": 10000000000.0
+              }
+            ],
+            "quantas_estranhas": 17,
+            "media_de_agora": [
+              1.0
+            ],
+            "leituras_que_valem_agora": [
+              100
+            ]
+          },
+          "fallback": false
+        }
+      ],
+      "baseline_first_alarm": null,
+      "candidate_first_alarm": null,
+      "no_retrain": true,
+      "duplicate_rejected": true
+    }
+  ],
+  "gate": true,
+  "no_false_alarms": true,
+  "no_later_than_baseline": true,
+  "native_calls": 24,
+  "automatic_activations": 0,
+  "river_installed_isolated": false
+}
