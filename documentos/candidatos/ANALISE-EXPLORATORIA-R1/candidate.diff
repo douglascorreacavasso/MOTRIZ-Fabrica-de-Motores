@@ -1,0 +1,64 @@
+--- before/extrator.py
++++ candidate/extrator.py
+@@ -30,7 +30,7 @@
+             funcs.append({"nome": n.name, "args": ar, "opcionais": ar[len(ar) - nd:] if nd else [], "doc": (ast.get_docstring(n) or "")[:160]})
+         elif isinstance(n, ast.ClassDef) and not n.name.startswith("_"):
+             ms = [m.name for m in n.body if isinstance(m, ast.FunctionDef) and not m.name.startswith("_")]
+-            classes.append({"nome": n.name, "metodos": ms[:12], "doc": (ast.get_docstring(n) or "")[:160]})
++            classes.append({"nome": n.name, "metodos": ms, "doc": (ast.get_docstring(n) or "")[:160]})
+     return {"linhas": src.count("\n") + 1, "imports": sorted(imps), "funcoes": funcs, "classes": classes, "doc": (ast.get_docstring(t) or "")[:240],
+             "ui": any(UI.match(i) for i in imps), "texto": src[:4000]}
+ def _js(fp):
+@@ -39,7 +39,7 @@
+              for m in re.finditer(r"(?:export\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)", src)]
+     classes = [{"nome": m.group(1), "metodos": [], "doc": ""} for m in re.finditer(r"class\s+([A-Za-z_$][\w$]*)", src)]
+     ui = len(re.findall(r"document\.|querySelector|innerHTML|addEventListener", src))
+-    return {"linhas": src.count("\n") + 1, "imports": [], "funcoes": funcs[:60], "classes": classes[:20], "doc": "", "ui": ui > 25, "ui_refs": ui, "texto": src[:4000]}
++    return {"linhas": src.count("\n") + 1, "imports": [], "funcoes": funcs, "classes": classes, "doc": "", "ui": ui > 25, "ui_refs": ui, "texto": src[:4000]}
+ def nota_modulo(nome, info):
+     s = 0.0; n = len(info["funcoes"]) + 2 * len(info["classes"])
+     if DICA.search(nome): s += 3
+@@ -81,6 +81,11 @@
+     with open(fp, "rb") as f: return hashlib.sha1(f.read()).hexdigest()
+ def candidatos(varredura, maximo=8):
+     return [m for m in varredura["modulos"] if m["nota"] >= 2.5][:maximo]
++def explorar_candidatos(varredura, offset=0, limite=100):
++    mods=varredura["modulos"]
++    if type(offset) is not int or not 0<=offset<=len(mods) or type(limite) is not int or not 1<=limite<=500:raise ValueError("Invalid analysis page")
++    return {"scope":"static observations only; no motor execution or graph promotion","total":len(mods),"cortado":varredura.get("cortado"),"next":offset+limite if offset+limite<len(mods) else None,"modulos":[{**m,"gate_recomendacao":m["nota"]>=2.5,"promotion_authorized":False} for m in mods[offset:offset+limite]]}
++
+ EFEITO = re.compile(r"^(install|uninstall|update|upgrade|write|save|salvar|grava|delete|remove|apaga|dump|set_|run$|main$|launch|download|upload|send|envia|open|close|exit|record|log|print|serve|start|stop|cli)", re.I)
+ def _funcao_principal(m):
+     """Escolhe a função que mais parece o 'executar' do motor: nome de motor/análise e com entradas; evita funções com efeito colateral (instalar, gravar, apagar…)."""
+@@ -198,3 +203,31 @@
+ '''
+     open(os.path.join(pasta, "motor.py"), "w", encoding="utf-8").write(code)
+     return True, "adaptador criado: motor.py chama " + c["funcao_principal"]
++
++def varrer_exploracao(raiz,cursor=None,max_arquivos=100,limite_s=30):
++    """Continue a deterministic source scan; rank does not decide which module is observed.
++    Cursor is the previous visited relative file. Changed inventory must be rerun.
++    """
++    if type(max_arquivos) is not int or not 1<=max_arquivos<=1000 or type(limite_s) not in (int,float) or not 0<limite_s<=90:raise ValueError("Invalid scan budget")
++    if cursor is not None and (type(cursor) is not str or os.path.isabs(cursor) or ".." in cursor.replace(chr(92),"/").split("/")):raise ValueError("Invalid scan cursor")
++    raiz=os.path.abspath(raiz);t0=time.monotonic();found=(cursor is None);last=cursor;mods=[];skipped=[];count=0
++    for root,ds,fs in os.walk(raiz,followlinks=False):
++        ds[:]=sorted(d for d in ds if d not in PULAR and d.lower() not in PULAR_MIDIA and not d.startswith((".","bak","_bak","old","$")) and not os.path.islink(os.path.join(root,d)))
++        for f in sorted(fs):
++            fp=os.path.join(root,f);rel=os.path.relpath(fp,raiz);ext=f.rsplit(".",1)[-1].lower()
++            if ext not in ("py","js","mjs") or f.endswith(".min.js") or de_terceiro(rel) or os.path.islink(fp):continue
++            if not found:
++                if rel==cursor:found=True
++                if time.monotonic()-t0>limite_s:raise ValueError("Cursor seek budget exhausted; use smaller authorized root")
++                continue
++            if count>=max_arquivos or time.monotonic()-t0>limite_s:
++                return {"scope":"exploratory static observation","modulos":mods,"skipped":skipped,"visited":count,"next":last,"complete":False}
++            count+=1;last=rel
++            try:
++                if os.path.getsize(fp)>MAX_BYTES:skipped.append({"arquivo":rel,"reason":"source size"});continue
++                info=_py(fp) if ext=="py" else _js(fp)
++                if info is None:skipped.append({"arquivo":rel,"reason":"parse error"});continue
++                info.update({"arquivo":rel,"lingua":"Python" if ext=="py" else "JavaScript","nota":nota_modulo(f,info),"promotion_authorized":False});mods.append(info)
++            except (OSError,ValueError):skipped.append({"arquivo":rel,"reason":"read/parse error"})
++    if not found:raise ValueError("Cursor not present; inventory changed")
++    return {"scope":"exploratory static observation","modulos":mods,"skipped":skipped,"visited":count,"next":None,"complete":True}
