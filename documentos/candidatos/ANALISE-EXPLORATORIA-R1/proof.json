@@ -1,0 +1,23 @@
+{
+  "program": "MOTRIZ",
+  "checks": {
+    "all_31_methods": true,
+    "95_functions_31_classes": true,
+    "all_42_low_and_high_in_analysis": true,
+    "old_promotion_gate_preserved": true,
+    "never_promoted": true,
+    "resumable_scan_43_no_loss": true,
+    "changed_cursor_refused": true
+  },
+  "passed": 7,
+  "total": 7,
+  "source_pins": {
+    "extrator.py": {
+      "before": "e310202b05778901d422d8e455acade0baf3c893d7eb44eb8c3c4a74c93502a7",
+      "after": "ef78c7b8ba40307226f9a0e8f4520af7adf1883b75dbffada318335fc67d15c4"
+    }
+  },
+  "original_files_unchanged": true,
+  "candidate_only": true,
+  "no_promotion": true
+}
