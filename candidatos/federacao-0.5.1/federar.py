@@ -2,7 +2,7 @@
 import json,sqlite3,tempfile,os
 from contextlib import closing
 from pathlib import Path
-from reconcile import SOURCES,rows,build
+from reconcile import SOURCES,rows,build,validate_index_policy
 def stage(base):
  report=build(base)
  joint={}
@@ -12,6 +12,7 @@ def stage(base):
  target=base/'federacao-candidata.sqlite'
  if target.exists():
   with closing(sqlite3.connect(target.as_uri()+'?mode=ro',uri=True)) as c:
+   validate_index_policy(c)
    if c.execute('select count(*) from contratos').fetchone()[0]!=report['distinct_contracts']:raise RuntimeError('índice existente diverge; não sobrescrever')
    actual=c.execute('select slug,versao,contrato_sha256,origens from contratos order by slug,versao,contrato_sha256').fetchall()
    expected=sorted((s,v,h,json.dumps(names)) for (s,v),variants in joint.items() for h,names in variants.items())

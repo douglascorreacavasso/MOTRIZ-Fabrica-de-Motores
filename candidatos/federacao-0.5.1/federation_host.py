@@ -3,6 +3,8 @@ import json,re,secrets,sqlite3,subprocess,sys,threading
 from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlparse,parse_qs
+from reconcile import validate_index_policy
+from runtime import read_selection
 BASE=(Path.home()/'Documents'/'GitHub'/'MOTRIZ-fusao-staging-20261222') if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
 lock=threading.Lock()
 SOURCES=('lab-checkout','teste-2')
@@ -25,7 +27,7 @@ def attach(handler,web):
   def local(self):return self.headers.get('Host')==f'127.0.0.1:{self.server.server_port}'
   def select_state(self):
    p=BASE/'runtime-selection.json'
-   return json.loads(p.read_text()) if p.exists() else {'current':'lab-checkout','previous':None}
+   return read_selection(p)
   def serve_file(self,path,mime,transform=lambda s:s):
    if not path.is_file():return self._env({'erro':'painel ainda não integrado'},404)
    b=transform(path.read_text(encoding='utf-8-sig')).encode()
@@ -33,16 +35,20 @@ def attach(handler,web):
   def do_GET(self):
    if not self.local():return self._env({'erro':'host local obrigatório'},403)
    u=urlparse(self.path)
-   if u.path=='/api/federacao/status':
-    with closing(sqlite3.connect((BASE/'federacao-candidata.sqlite').as_uri()+'?mode=ro',uri=True)) as c:
-     sl,co=c.execute('select count(distinct slug),count(*) from contratos').fetchone()
-    return self._env(dict(self.select_state(),version='0.5.1-fusao-candidato',mode='read-only-origins',counts={'slugs':sl,'contracts':co}))
-   if u.path=='/api/federacao/catalog':
-    q=parse_qs(u.query);values=q.get('slug',[])
-    if set(q)!={'slug'} or len(values)!=1 or not re.fullmatch(r'[a-z0-9_-]{1,80}',values[0]):return self._env({'erro':'slug inválido'},422)
-    with closing(sqlite3.connect((BASE/'federacao-candidata.sqlite').as_uri()+'?mode=ro',uri=True)) as c:
-     rows=c.execute('select versao,contrato_sha256,origens from contratos where slug=? order by versao,contrato_sha256',(values[0],)).fetchall()
-    return self._env({'selection':self.select_state(),'source_candidates':[[v,h,json.loads(s)] for v,h,s in rows]})
+   if u.path in ('/api/federacao/status','/api/federacao/catalog'):
+    try:
+     with lock, closing(sqlite3.connect((BASE/'federacao-candidata.sqlite').as_uri()+'?mode=ro',uri=True)) as c:
+      validate_index_policy(c)
+      selection=self.select_state()
+      if u.path=='/api/federacao/status':
+       sl,co=c.execute('select count(distinct slug),count(*) from contratos').fetchone()
+       return self._env(dict(selection,version='0.5.1-fusao-candidato',mode='read-only-origins',counts={'slugs':sl,'contracts':co}))
+      q=parse_qs(u.query);values=q.get('slug',[])
+      if set(q)!={'slug'} or len(values)!=1 or not re.fullmatch(r'[a-z0-9_-]{1,80}',values[0]):return self._env({'erro':'slug invalido'},422)
+      rows=c.execute('select versao,contrato_sha256,origens from contratos where slug=? order by versao,contrato_sha256',(values[0],)).fetchall()
+      return self._env({'selection':selection,'source_candidates':[[v,h,json.loads(origins)] for v,h,origins in rows]})
+    except (ValueError,sqlite3.Error,OSError,TypeError):
+     return self._env({'erro':'metadados de federacao indisponiveis ou invalidos'},409)
    if u.path=='/federacao.html':
     return self.serve_file(web/'federacao.html','text/html',lambda s:s.replace('name="motriz-federacao-token" content=""', 'name="motriz-federacao-token" content="'+token+'"'))
    if u.path in ('/federacao.mjs','/federacao.css'):
@@ -60,10 +66,14 @@ def attach(handler,web):
     if not 0<n<=1024:raise ValueError()
     d=json.loads(self.rfile.read(n))
     with lock:
+     with closing(sqlite3.connect((BASE/'federacao-candidata.sqlite').as_uri()+'?mode=ro',uri=True)) as c:
+      validate_index_policy(c)
+      self.select_state()
      if p=='/api/federacao/select' and isinstance(d,dict) and set(d)=={'source'} and d['source'] in SOURCES:r=cli('select',d['source'])
      elif p=='/api/federacao/rollback' and d=={}:r=cli('rollback')
      elif p=='/api/federacao/eco-fixture' and d=={}:r=cli('run-eco')
      else:raise ValueError()
     return self._env(r)
+   except (sqlite3.Error,OSError):return self._env({'erro':'metadados de federacao indisponiveis ou invalidos'},409)
    except (ValueError,subprocess.SubprocessError,TypeError):return self._env({'erro':'pedido inválido ou fixture indisponível'},422)
  return H,token

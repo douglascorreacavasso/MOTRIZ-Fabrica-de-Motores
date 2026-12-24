@@ -9,6 +9,14 @@ def digest(p):
 def rows(p):
  with closing(sqlite3.connect(p.as_uri()+'?mode=ro',uri=True)) as db:
   return { (s,v):hashlib.sha256(json.dumps(json.loads(c),sort_keys=True,separators=(',',':')).encode()).hexdigest() for s,v,c in db.execute('select slug,versao,contrato from versoes')}
+def validate_index_policy(db):
+ if db.execute('pragma user_version').fetchone() != (0,):
+  raise ValueError('schema de indice nao reconhecido')
+ if db.execute('pragma quick_check').fetchone() != ('ok',):
+  raise ValueError('indice corrompido')
+ if db.execute('select estado,ativa from politica').fetchall() != [('candidata-somente-leitura',0)]:
+  raise ValueError('politica de indice nao permite leitura candidata')
+
 def build(base):
  manifest=json.loads((base/'snapshot-manifest.json').read_text())
  versions={};preserved={}
