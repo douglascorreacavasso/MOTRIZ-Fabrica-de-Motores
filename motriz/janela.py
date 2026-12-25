@@ -35,7 +35,11 @@ def _nativa(url, pasta_dados=None, ao_abrir=None, oculta=False):
     import webview  # pywebview
     _identidade()
     webview.settings["ALLOW_DOWNLOADS"] = True  # documentos Word e exportações
-    _principal = webview.create_window(TITULO, url, width=1440, height=920, min_size=(1100, 700), hidden=oculta)
+    from .janela_integrada import ControlesJanela
+    controles = ControlesJanela()
+    _principal = webview.create_window(TITULO, url, width=1440, height=920, min_size=(1100, 700), hidden=oculta,
+                                       frameless=True, easy_drag=False, js_api=controles)
+    controles._bind(_principal)
     op = {"icon": icone()}
     if WIN: op["gui"] = "edgechromium"  # nunca o motor antigo do Internet Explorer
     if pasta_dados:

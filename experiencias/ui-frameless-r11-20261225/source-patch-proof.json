@@ -1,0 +1,11 @@
+{
+  "original_source_sha": "b323eead2ee3030db7a05498ec7def88ba8f79f790637cd8871fad38466e8efb",
+  "patched_source_sha": "63d3d443d28dc284a77b6ccb3e40d4cf40bc4822f51348096856dab9f8d36581",
+  "helper_sha": "5c773573109610b57f8c9698b8d8b9ed65ab07516d85fa76b81d95191b0724fd",
+  "compiled_installed_gui_fingerprint_match": true,
+  "ast_ok": true,
+  "source_only": true,
+  "installed_exe_unchanged": true,
+  "production_entrypoint_executed": false,
+  "theme_global_changed": false
+}
