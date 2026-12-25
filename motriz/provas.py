@@ -26,10 +26,20 @@ def exemplos(pasta, c):
         with open(f, encoding="utf-8") as h: ex += json.load(h)
     return ex
 def rodar_provas(pasta):
-    c = C.ler(pasta); par = C.parametros_padrao(c); res = []; t0 = time.time()
+    res = []; t0 = time.time()
+    try:
+        c = C.ler(pasta)
+    except (ValueError, UnicodeError, OSError) as exc:
+        res.append({"prova": "Contrato válido", "volume": "—", "ok": False,
+                    "detalhe": f"motor.json ilegível ({type(exc).__name__})"})
+        return _fecha(res, t0)
     prob = C.validar(c)
-    res.append({"prova": "Contrato válido", "volume": f"{len(c.get('entradas',[]))} entradas · {len(c.get('saidas',[]))} saídas",
+    volume = "—" if prob else f"{len(c.get('entradas', []))} entradas · {len(c.get('saidas', []))} saídas"
+    res.append({"prova": "Contrato válido", "volume": volume,
                 "ok": not prob, "detalhe": "; ".join(prob) or "motor.json completo"})
+    if prob:
+        return _fecha(res, t0)
+    par = C.parametros_padrao(c)
     if not C.arquivo_motor(pasta):
         res.append({"prova": "Executável", "volume": "—", "ok": None, "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."})
         return _fecha(res, t0)
