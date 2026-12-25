@@ -6,19 +6,46 @@ def slug(t):
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") or "motor"
 def validar(c):
-    """Devolve lista de problemas (vazia = contrato válido)."""
+    """Devolve problemas estruturais sem lançar exceção para documentos JSON inválidos."""
+    if not isinstance(c, dict):
+        return ["contrato deve ser um objeto JSON"]
     p = []
     for k in OBRIG:
         if k not in c: p.append(f"falta o campo '{k}'")
     for lado in ("entradas", "saidas"):
-        for i, e in enumerate(c.get(lado, [])):
-            if not isinstance(e, dict) or "nome" not in e: p.append(f"{lado}[{i}] sem nome"); continue
-            if e.get("tipo", "qualquer") not in TIPOS: p.append(f"{lado}.{e['nome']}: tipo '{e.get('tipo')}' desconhecido")
-    for pr in c.get("parametros", []):
-        if "nome" not in pr or "padrao" not in pr: p.append("parâmetro sem nome ou padrão")
-        elif "faixa" in pr and isinstance(pr["padrao"], (int, float)):
-            a, b = pr["faixa"]
-            if not (a <= pr["padrao"] <= b): p.append(f"parâmetro {pr['nome']}: padrão fora da faixa")
+        itens = c.get(lado, [])
+        if not isinstance(itens, list):
+            p.append(f"{lado} deve ser lista")
+            continue
+        nomes = set()
+        for i, e in enumerate(itens):
+            nome = e.get("nome") if isinstance(e, dict) else None
+            if not isinstance(nome, str) or not nome.strip():
+                p.append(f"{lado}[{i}] sem nome válido")
+                continue
+            if nome in nomes: p.append(f"{lado}.{nome}: nome duplicado")
+            nomes.add(nome)
+            tipo = e.get("tipo", "qualquer")
+            if not isinstance(tipo, str) or tipo not in TIPOS:
+                p.append(f"{lado}.{nome}: tipo '{tipo}' desconhecido")
+    parametros = c.get("parametros", [])
+    if not isinstance(parametros, list):
+        p.append("parametros deve ser lista")
+        parametros = []
+    nomes = set()
+    for pr in parametros:
+        nome = pr.get("nome") if isinstance(pr, dict) else None
+        if not isinstance(nome, str) or not nome.strip() or "padrao" not in pr:
+            p.append("parâmetro sem nome válido ou padrão")
+            continue
+        if nome in nomes: p.append(f"parâmetro {nome}: nome duplicado")
+        nomes.add(nome)
+        if "faixa" in pr and isinstance(pr["padrao"], (int, float)):
+            faixa = pr["faixa"]
+            if not isinstance(faixa, list) or len(faixa) != 2 or not all(isinstance(x, (int, float)) for x in faixa):
+                p.append(f"parâmetro {nome}: faixa inválida")
+            elif not (faixa[0] <= pr["padrao"] <= faixa[1]):
+                p.append(f"parâmetro {nome}: padrão fora da faixa")
     if not re.match(r"^\d+\.\d+\.\d+", str(c.get("versao", ""))): p.append("versão fora do padrão X.Y.Z")
     return p
 def ler(pasta):
