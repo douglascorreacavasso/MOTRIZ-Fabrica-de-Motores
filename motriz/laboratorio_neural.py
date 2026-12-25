@@ -77,6 +77,29 @@ def varrer_escopo(f,projeto):
     finally:
         inc._elegivel,inc._status_legado=original,legacy
 
+def cognitive_status(perfil):
+    path=ROOT/"perfis"/perfil/"dados"/"cognitive-r2.sqlite"
+    if not path.is_file() or path.is_symlink():
+        return {"estado":"sem_candidato","promovido":False,"executa_motores":False}
+    with sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True) as db:
+        summary={k:db.execute("SELECT count(*) FROM "+k).fetchone()[0] for k in ("ledger","nodes","edges","preflight","queue")}
+        updates=db.execute("SELECT updates FROM model WHERE id=1").fetchone()
+        return {**summary,"updates":updates[0] if updates else 0,"executa_motores":False,"promovido":False}
+
+def cognitive_pulse(perfil,limit,refresh=False):
+    from .cognitive import Cognitive
+    p=ROOT/"perfis"/perfil; scope=p/"cognitive-scope.json"
+    if not scope.is_file() or scope.is_symlink():raise ValueError("Escopo explicito revisado necessario.")
+    with sqlite3.connect((p/"dados"/"motriz.db").resolve().as_uri()+"?mode=ro",uri=True) as db:
+        db.execute("PRAGMA query_only=ON")
+        c=Cognitive(db,scope,p/"dados"/"cognitive-r2.sqlite")
+        try:
+            if refresh or c.status()["queue"]==0:
+                for k in c.scope:c.enqueue(c.request(k))
+            results=c.pulse(limit)
+            return {"results":results,"status":c.status(),"executa_motores":False}
+        finally:c.close()
+
 def serve(f,perfil,porta):
     Native=criar(f)
     class Handler(Native):
@@ -94,6 +117,10 @@ def serve(f,perfil,porta):
                 if parse_qs(u.query).get("experimental")!=["1"]:
                     return self._env({"erro":"Neural somente sob opt-in"},400)
                 return self._env(nn.avaliar(nn.extrair(f.b.con)))
+            if p=="/api/lab/cognitive":
+                if parse_qs(u.query).get("experimental")!=["1"]:
+                    return self._env({"erro":"Candidato somente sob opt-in"},400)
+                return self._env(cognitive_status(perfil))
             if p=="/api/lab/godot":
                 return self._env(config().get("godot",{"componentes":0,"motores_executaveis":0}))
             if p not in READ:return self._env({"erro":"Rota fora do laboratorio de leitura"},404)
@@ -131,9 +158,12 @@ def teste(f,perfil):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--perfil",choices=("checkout","instalado"),default="checkout")
-    p.add_argument("--modo",choices=("status","neural","varrer","servidor","testar"),default="status")
+    p.add_argument("--modo",choices=("status","neural","varrer","servidor","testar","cognitive"),default="status")
     p.add_argument("--projeto")
     p.add_argument("--porta",type=int,default=8876)
+    p.add_argument("--experimental",action="store_true")
+    p.add_argument("--limit",type=int,default=8)
+    p.add_argument("--refresh",action="store_true",help="Reobserva apenas recibos do escopo; não roda motores.")
     a=p.parse_args()
     f=abrir(a.perfil)
     try:
@@ -144,6 +174,9 @@ def main():
             return
         if a.modo=="testar":data=teste(f,a.perfil)
         elif a.modo=="neural":data=nn.avaliar(nn.extrair(f.b.con))
+        elif a.modo=="cognitive":
+            if not a.experimental:p.error("Candidato cognitive requer --experimental")
+            data=cognitive_pulse(a.perfil,a.limit,a.refresh)
         elif a.modo=="varrer":data=varrer_escopo(f,a.projeto)
         else:data=estado(f,a.perfil)
         print(json.dumps(data,ensure_ascii=True,sort_keys=True))

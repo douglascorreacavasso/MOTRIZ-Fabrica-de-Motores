@@ -1,0 +1,22 @@
+{
+  "cold_new_audit": {
+    "p50_ms": 13.4897285,
+    "p95_ms": 20.727324
+  },
+  "cold_to_warm_p50_speedup": 24.41584238161517,
+  "count": 24,
+  "equivalent_native_results": 24,
+  "native_snapshot": {
+    "p50_ms": 0.076711,
+    "p95_ms": 0.254294
+  },
+  "new_proof_updates": 24,
+  "real_native_engine_execution": 0,
+  "same_scope": true,
+  "synthetic_copy_only": true,
+  "warm_exact_audit": {
+    "p50_ms": 0.552499,
+    "p95_ms": 0.97369
+  },
+  "warm_updates": 0
+}

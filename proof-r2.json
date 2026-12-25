@@ -1,0 +1,72 @@
+{
+  "authority": "native read-only",
+  "brier_empirical": 0.25,
+  "brier_native_mlp": 0.2317389656009798,
+  "checks": [
+    "native fixture count receipt",
+    "holdout source frozen before learning",
+    "native lab CLI bounded pulse",
+    "complete 161 independent proof requests",
+    "native result receipts typed",
+    "all 80 positives native-exact only",
+    "80 negative native verdicts preserved",
+    "unknown not false",
+    "100 genuine MLP backprop updates only training",
+    "only 50 training positives graph nodes",
+    "restart no duplicate pulse/weight",
+    "all ten native tables content hashes unchanged",
+    "actual native MLP weights persisted",
+    "holdout independent two groups 40",
+    "holdout inference no writes",
+    "fresh native proof exact restart cache",
+    "stale source abstains",
+    "stale revision abstains",
+    "no unknown source reads",
+    "unregistered operation denied",
+    "persistent XYZ weighted retrieval",
+    "weighted exact exhaustive baseline equality",
+    "typed compatible graph relationships",
+    "canonical typed recipe proposal never executes",
+    "cycle refusal",
+    "unknown composition abstains",
+    "retrieval and composition no training or graph mutation",
+    "warm audit no work replay"
+  ],
+  "cold_pulse_wall_ms": [
+    1403.6452989998907,
+    631.282526999712,
+    650.5750100000114,
+    577.7290380001432,
+    940.9724639999695,
+    692.2231859998647,
+    722.8320300000632,
+    700.7335180001064,
+    572.5578240003415,
+    553.4998620000806,
+    377.37445399989156
+  ],
+  "engine_execution_count": 0,
+  "holdout_count": 40,
+  "model_sha": "d921629607a38193e9f04883183aad5a4cfafaba87cb5f11cd3afcab0468a459",
+  "native_baseline": {
+    "p50_ms": 0.051017,
+    "p95_ms": 0.148344
+  },
+  "native_source_unchanged": true,
+  "nn_promoted": false,
+  "status": {
+    "authority": "native read-only",
+    "edges": 1100,
+    "factory_revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+    "ledger": 161,
+    "nodes": 50,
+    "preflight": 161,
+    "promoted": false,
+    "queue": 161,
+    "updates": 100
+  },
+  "warm_audit": {
+    "p50_ms": 0.150838,
+    "p95_ms": 0.373985
+  }
+}
