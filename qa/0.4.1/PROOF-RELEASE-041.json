@@ -1,0 +1,132 @@
+{
+  "schema": "motriz.release-0.4.1/1",
+  "source_commit": "05f2e1d6aa778faf8479b69e961fa97bb0d07543",
+  "native_install_verified": true,
+  "live": {
+    "schema": "motriz-live-0.4.1/1",
+    "api_port": 8771,
+    "version_marker": "0.4.1",
+    "exe_sha256": "94366aaa12d72a67e9b3f55eaea87c11affff2c51f051ac534b8bad580443635",
+    "status_summary": {
+      "motores": 370,
+      "executaveis": 74,
+      "extraidos": 320,
+      "rodando": 0
+    },
+    "new_motors": {
+      "inspira": {
+        "active": true,
+        "contract_version": "0.1.0",
+        "factory_approved": true
+      },
+      "comparador-audio": {
+        "active": true,
+        "contract_version": "0.1.0",
+        "factory_approved": true
+      },
+      "separador-faixas": {
+        "active": true,
+        "contract_version": "0.1.0",
+        "factory_approved": true
+      },
+      "clone-fala": {
+        "active": true,
+        "contract_version": "0.1.0",
+        "factory_approved": true
+      },
+      "preparar-referencia-vocal": {
+        "active": true,
+        "contract_version": "0.1.0",
+        "factory_approved": true
+      },
+      "comparar-temporizacao-fala": {
+        "active": true,
+        "contract_version": "0.1.0",
+        "factory_approved": true
+      }
+    },
+    "old_rows_counts": {
+      "motores": [
+        370,
+        370
+      ],
+      "versoes": [
+        435,
+        435
+      ],
+      "provas": [
+        92,
+        92
+      ],
+      "treinos": [
+        1,
+        1
+      ],
+      "nos": [
+        3860,
+        3860
+      ],
+      "arestas": [
+        5180,
+        5180
+      ],
+      "programas": [
+        77,
+        77
+      ],
+      "consumo": [
+        466,
+        466
+      ],
+      "retorno": [
+        0,
+        0
+      ],
+      "diario": [
+        36,
+        36
+      ]
+    },
+    "missing_previous_rows": {
+      "motores": 0,
+      "versoes": 0,
+      "provas": 0,
+      "treinos": 0,
+      "nos": 0,
+      "arestas": 0,
+      "programas": 0,
+      "consumo": 0,
+      "retorno": 0,
+      "diario": 0
+    },
+    "db_integrity": "ok",
+    "native_caption_absent": true,
+    "corner_points": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "native_window_size": [
+      1424,
+      881
+    ],
+    "live_capture_sha256": "3e1c9c4820e441d19a1fe568cec527225cd6bd852723140f2fc1aea960619748",
+    "old_executor_compat_sha256": "9fbbfd44d880ee7e7e6a52103347a989c6c9e6f74d93cc4631b91ba4e182c57d",
+    "production_orfeu_untouched": true
+  },
+  "frozen_case_outputs_equal_previous_executor": 10,
+  "compat_postinstall_cases_equal": 10,
+  "compat_postinstall_bridge_receipts_equal": 5,
+  "installer_used_sha256": "f0c506a03eae26d43c8e25563e579af87db7576a2b819c2d519f61904078b4a5",
+  "final_installer_sha256": "3ee468f2efa98eb91b099b43c7e564fc72c3130a23ed76d78c7b91266735eaa8",
+  "final_installer_includes_version_marker": true,
+  "final_installer_not_reinstalled": true,
+  "marker_corrected_on_live_after_install": true,
+  "final_installer_bytes": 23111493,
+  "original_icon_sizes_exact": 7,
+  "private_rollback_backup_local_only": true,
+  "source_tests_passed": 5,
+  "catalog_integrity": "ok"
+}

@@ -16,7 +16,8 @@
       "motores;motores",
       "dados/base_aprendida.json;dados",
       "dados/motores_conhecidos.json;dados",
-      "dados/icones_motores.json;dados"
+      "dados/icones_motores.json;dados",
+      "versao.txt;."
     ],
     "coletar": [
       "webview"
