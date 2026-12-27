@@ -99,6 +99,14 @@ class Fabrica:
         json.dump(dados[6:], open(os.path.join(pasta, "dados_treino.json"), "w", encoding="utf-8"), ensure_ascii=False)
         c["exemplos"] = dados[:6]; c["descricao"] += " Vem com 60 exemplos rotulados (o limiar certo é 0,40; o padrão começa em 0,50 — o Treino precisa achar)."; C.gravar(pasta, c); self.registrar(sl, c, v, pasta, svg=svg)
     # ------------------------------------------------------------- consultas
+    def resumo_catalogo(self):
+        # Actual installed rows and files; independent from UI list load.
+        rows = self.b.q("SELECT m.origem, v.pasta FROM motores m LEFT JOIN versoes v ON v.slug=m.slug AND v.versao=m.versao_ativa")
+        jobs = list(self.trabalhos.values())
+        return {"motores": len(rows),
+                "executaveis": sum(bool(r["pasta"] and C.arquivo_motor(os.path.join(self.raiz, r["pasta"]))) for r in rows),
+                "extraidos": sum(r["origem"] == "extraido" for r in rows),
+                "rodando": sum(t["estado"] == "rodando" for t in jobs)}
     def motores(self):
         out = []
         for m in self.b.q("SELECT * FROM motores ORDER BY nome"):
@@ -582,7 +590,14 @@ def executar(entrada, parametros=None):
         return {"arquivo": arq, "motores": len(dados["motores"]), "nos": len(dados["nos"]), "arestas": len(dados["arestas"]), "programas": len(dados["programas"]), "deixados_de_fora": omit}
     def importar_base(self, arq):
         dados = json.load(open(arq, encoding="utf-8"))
-        for t in ("nos", "arestas", "motores", "versoes", "programas", "consumo", "provas", "treinos"):
-            for r in dados.get(t, []):
-                ks = list(r); self.b.x(f"INSERT OR REPLACE INTO {t}({','.join(ks)}) VALUES({','.join('?'*len(ks))})", [r[k] for k in ks])
+        from .banco import _trava
+        # A single transaction: no partially imported catalogue and no fsync per row.
+        with _trava, self.b.con:
+            for t in ("nos", "arestas", "motores", "versoes", "programas", "consumo", "provas", "treinos"):
+                colunas = {r[1] for r in self.b.con.execute(f"PRAGMA table_info({t})")}
+                for r in dados.get(t, []):
+                    ks = list(r)
+                    if not ks or not set(ks) <= colunas:
+                        raise ValueError(f"campos invalidos em {t}")
+                    self.b.con.execute(f"INSERT OR REPLACE INTO {t}({','.join(ks)}) VALUES({','.join('?'*len(ks))})", [r[k] for k in ks])
         return True

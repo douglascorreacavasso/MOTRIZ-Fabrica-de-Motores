@@ -1,0 +1,33 @@
+{
+  "app_loaded": true,
+  "single_header": true,
+  "no_windows_caption": true,
+  "top_round_bottom_straight": true,
+  "corner_points": [
+    false,
+    false,
+    true,
+    true,
+    true
+  ],
+  "actual_catalog_370": true,
+  "bridge_minimal": true,
+  "icon_original": true,
+  "width_1440_no_clipping": true,
+  "footer_actual": true,
+  "shot_real_1440": true,
+  "width_1100_really": true,
+  "width_1100_no_clipping": true,
+  "shot_real_1100": true,
+  "search_motor": true,
+  "bancada_works": true,
+  "maximize_real": true,
+  "max_no_region": true,
+  "restore_real": true,
+  "restore_shape": true,
+  "min_real": true,
+  "restore_min_real": true,
+  "controls_accessible": true,
+  "no_duplicate_after_nav": true,
+  "closed_real": true
+}

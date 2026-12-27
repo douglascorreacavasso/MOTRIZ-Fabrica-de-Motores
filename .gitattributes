@@ -1,0 +1,10 @@
+# Preserve exact audited bytes and portable proofs in added engine modules.
+motores/clone-fala/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/comparador-audio/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/comparar-temporizacao-fala/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/inspira/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/preparar-referencia-vocal/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/separador-faixas/** -text whitespace=cr-at-eol,-blank-at-eof
+qa/0.4.1/** -text whitespace=cr-at-eol,-blank-at-eof
+dados/base_aprendida.json -text whitespace=cr-at-eol,-blank-at-eof
+dados/catalogo-exportacao-0.4.1.json -text whitespace=cr-at-eol,-blank-at-eof

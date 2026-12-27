@@ -150,3 +150,27 @@ A função escolhida para o adaptador é um **palpite** (nome de motor/análise,
 ## Testes
 
 `python -m unittest discover -s testes -v` roda 23 testes, entre eles: semente, provas, treino achando o limiar, modo automático, extração com adaptador, clone, fusão, bloqueio de versão sem prova, paleta, crescimento do grafo e importação de código real (candidata, suíte do autor, adaptador de pacote, versão ativa intacta).
+
+## MOTRIZ 0.4.1 — moldura nativa, catálogo e operações de áudio
+
+- Janela WebView2 integrada, sem a barra de título duplicada do Windows; cantos superiores arredondados, base reta, ícone original preservado. Maximizar, restaurar, minimizar, redimensionar e fechar agem na janela nativa.
+- Resumo de fila e catálogo consulta o banco/arquivos reais; no erro mostra indisponibilidade, não 0 fictício. Importação do índice em uma transação com rollback.
+- Índice versionado: 370 motores, 435 versões, 92 recibos de provas, 3.860 nós, 5.180 relações, 77 programas e 466 vínculos. Estes números são do catálogo, não uma homologação de todos os motores. O Galpão distingue os que têm código executável e provas dos registros/fonte apenas.
+- Cinco motores de áudio v0.1.0 com implementação Python, contrato, exemplos e recibo de fábrica:
+  - **Comparador Audio:** correlação alinhada, duração, F0 e espectro (proxy de timbre); WER da transcrição ASR fornecida, não ASR próprio. Não certifica identidade.
+  - **Separador Faixas:** canais, mid/side e bandas FFT; recomposição verificada com ground truth. Separação semântica Demucs é um worker externo e produz estimativas.
+  - **Clone Fala:** prepara contratos de fala original autorizada para XTTS, Qwen3-TTS e VoxCPM2, avalia candidato e preserva negativos; **não executa inferência por si só** e não é prova de fidelidade.
+  - **Preparar Referencia Vocal:** bordas por energia, ganho limitado, silêncio/clipping, saída candidata; não identifica voz nem executa VAD.
+  - **Comparar Temporizacao Fala:** atividade energética, onset/final/duração e intervalos; não confirma palavras/fonemas.
+- INSPIRA v0.1.0 combina capacidades tipadas e dados de evidência; não executa sugestões nem inventa promoção.
+- 5×6 provas de fábrica + 1.500 chamadas de estresse nos cinco motores; testes unitários e testemunhas nativas independentes em QA. A separação real do worker Demucs obteve +9,14 dB SI-SDR numa fixture sintética não musical; não equivale a qualidade de música/fala real. Nenhuma voz foi homologada por este release.
+- O catálogo exportado preserva as linhas anteriores e incorpora exclusivamente novos registros associados a fontes públicas/código próprio. Dados e metadados locais de execução permanecem privados; sem banco SQLite bruto, áudios, pesos ou credenciais incluídos.
+
+### Reexecutar a verificação
+
+    python -m unittest discover -s testes -p test_motores_audio_r1_r2.py -v
+    python -m unittest discover -s testes -p test_catalogo_041.py -v
+
+Os contratos nos diretórios de cada motor contêm casos e resultados esperados, e o executor real da fábrica os reexecuta. Todos os sinais são sintéticos e não musicais. O script independente em qa/0.4.1/qa_executor_audio.py usa o executável instalado do MOTRIZ no Windows (requer numpy/psutil para a fixture); copie-o a uma pasta de QA antes de rodar, pois grava o comprovante ao lado. O comprovante original e os hashes dos estímulos/resultados estão em qa/0.4.1. O teste Demucs opcional exige o adaptador/worker compatível do ORFEU e o runtime autorizado local; não baixa modelos nem distribui pesos; use os argumentos --out, --adapter e --runtime.
+
+A licença de cada motor está no respectivo contrato; não há redistribuição de pesos/modelos externos nem gravações privadas.

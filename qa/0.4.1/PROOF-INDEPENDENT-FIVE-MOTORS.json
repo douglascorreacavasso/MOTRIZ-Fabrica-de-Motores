@@ -1,0 +1,190 @@
+{
+  "schema": "motriz-five-motors-independent-witness/1",
+  "executor_sha": "9fbbfd44d880ee7e7e6a52103347a989c6c9e6f74d93cc4631b91ba4e182c57d",
+  "test_count": 10,
+  "passed": 10,
+  "cases": [
+    {
+      "slug": "comparador-audio",
+      "case": "no_asr_must_not_approve",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+        "motor.json": "a729c127c5b4e05e09a91fa5d6418298b721c614a10c7385cdde2fe843e1dccd",
+        "motor.py": "1c78d7cd73197d628894510fd4439b8f1b973165a23896dd3d4de6a9cb976d1b",
+        "prova_de_fabrica.json": "d18e12ddd5b92d99ea06230fff01842bbb8caf08a823336a52cd8782e69e8288"
+      },
+      "input_sha256": "71e986b7c02f51d57934398e204474fa4e6f85fe5064cc9aa6b102ed8aa149d3",
+      "output_sha256": "2df3307d5594e4e0203a506590d1894c75e1d52a18a0308fba22701f8d84323a",
+      "status": "reprovado_ou_insuficiente",
+      "error": null,
+      "elapsed_ms": 529.58,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "comparador-audio",
+      "case": "authorization_refusal",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+        "motor.json": "a729c127c5b4e05e09a91fa5d6418298b721c614a10c7385cdde2fe843e1dccd",
+        "motor.py": "1c78d7cd73197d628894510fd4439b8f1b973165a23896dd3d4de6a9cb976d1b",
+        "prova_de_fabrica.json": "d18e12ddd5b92d99ea06230fff01842bbb8caf08a823336a52cd8782e69e8288"
+      },
+      "input_sha256": "9d4a75e312876e1463ced16fa7cf66204a70e9ae4f77b7726554aaefd86d3566",
+      "output_sha256": "3ff6e820f7f057115f58a9799a8cad00b049d26e64f9e29c445e0d2ca5c1bd1e",
+      "status": null,
+      "error": "entrada/autorizacao",
+      "elapsed_ms": 422.28,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "separador-faixas",
+      "case": "stereo_ground_truth",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+        "motor.json": "edcdec678587fcafbb97810aedc6cb9c17a6dcbd0f3bcb00e413e1530199c644",
+        "motor.py": "d98e1de5291c1a29e610d7feb7df6dcd4f49831a1a50392d010a7552ec5557e5",
+        "prova_de_fabrica.json": "c9710d78d4bea16e9109bb702ee8577d2256808bfdc32d1c33b9d73b4046afd5"
+      },
+      "input_sha256": "caf05e012622dcb22764221d4ba62ce519faebd46dfb2ae457f5fe679b31b6af",
+      "output_sha256": "3b982fd26cc3b471bbfcc11c48f141b1e9eaedd2321a4e609fd71ed71e7b78ae",
+      "status": null,
+      "error": null,
+      "elapsed_ms": 2336.84,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "separador-faixas",
+      "case": "invalid_mode",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+        "motor.json": "edcdec678587fcafbb97810aedc6cb9c17a6dcbd0f3bcb00e413e1530199c644",
+        "motor.py": "d98e1de5291c1a29e610d7feb7df6dcd4f49831a1a50392d010a7552ec5557e5",
+        "prova_de_fabrica.json": "c9710d78d4bea16e9109bb702ee8577d2256808bfdc32d1c33b9d73b4046afd5"
+      },
+      "input_sha256": "0a4d9b6161c6088fb6871ff5ab8b85167133103eaf50f8d1eef29cd65437c987",
+      "output_sha256": "a952e8d437b25747a5b7b334b896a7a706a596820178c2ee7eea3e8b1480f9a9",
+      "status": null,
+      "error": "modo/canais incompativeis; Demucs requer worker separado",
+      "elapsed_ms": 762.72,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "clone-fala",
+      "case": "contract_not_inference",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+        "motor.json": "8df5f2bfb7784e6e3100be95327b506231913bec5a67ed84753d27367481057a",
+        "motor.py": "1e33cc282f263dbfbf6e62dfa25f07131c43a3521f6370b785f6a9b752e429c2",
+        "prova_de_fabrica.json": "ebe2b45eca574f6dea6ef5610c14b449e985aa5aeaedfb7ba5b7eff39135a379"
+      },
+      "input_sha256": "ce5c4b577a11aa54873ba53b906d2583fe3ef6d8b0fb9b8daf1516ce0ddb0adf",
+      "output_sha256": "1a50e267fc2aad03127a5bd1394f9d7da0d5d98ea5521d936b33f601f4136358",
+      "status": "preparado_nao_executado",
+      "error": null,
+      "elapsed_ms": 3420.33,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "clone-fala",
+      "case": "reject_unknown_engine",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+        "motor.json": "8df5f2bfb7784e6e3100be95327b506231913bec5a67ed84753d27367481057a",
+        "motor.py": "1e33cc282f263dbfbf6e62dfa25f07131c43a3521f6370b785f6a9b752e429c2",
+        "prova_de_fabrica.json": "ebe2b45eca574f6dea6ef5610c14b449e985aa5aeaedfb7ba5b7eff39135a379"
+      },
+      "input_sha256": "8ec83732e127f591979a0ea661ad2ca4e68749cf18df7ee45c0f35197a1c29de",
+      "output_sha256": "47f547f88f62e9bd02d55047976cb5a45d81978566b07ac411b370ec6de884a1",
+      "status": null,
+      "error": "contrato de fala referenciada",
+      "elapsed_ms": 3450.06,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "preparar-referencia-vocal",
+      "case": "trim_silence_real",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "770cd02b3ffdec4d8a6cfcdf46ecae03a5799e43e6342531059401521176f791",
+        "motor.json": "b9c94e495a8c6c6d0a4bbafffbc6ccd677505531b081485d6c1c560323b4b812",
+        "motor.py": "ad81177f0eb04d649a4d8a97bae473e0961ddf289860661292d1709cf83c602d",
+        "prova_de_fabrica.json": "aca057cb9fdd7797724daf5b12c628fa9e6335cd1a1b7aee70b033db04731e98"
+      },
+      "input_sha256": "e6285fcd3fb1d8a9a8196e12ae5443840283505c0a29c8ac87d1eeb491cec11b",
+      "output_sha256": "eb10266e70b96f7dae3eb592a1b388dd53813be0e53bbcae40ffa0121bfa148f",
+      "status": "candidato_revisao_tecnica",
+      "error": null,
+      "elapsed_ms": 3470.15,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "preparar-referencia-vocal",
+      "case": "reject_silence",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "770cd02b3ffdec4d8a6cfcdf46ecae03a5799e43e6342531059401521176f791",
+        "motor.json": "b9c94e495a8c6c6d0a4bbafffbc6ccd677505531b081485d6c1c560323b4b812",
+        "motor.py": "ad81177f0eb04d649a4d8a97bae473e0961ddf289860661292d1709cf83c602d",
+        "prova_de_fabrica.json": "aca057cb9fdd7797724daf5b12c628fa9e6335cd1a1b7aee70b033db04731e98"
+      },
+      "input_sha256": "4346b69fe527f35853b3a964a79e50abfc7d260d1463a3449b53e362b1d77387",
+      "output_sha256": "e03dc0ed8196054ac0b114ff7b0645026c0d1f9ed56350aa7fecf1df86a11ba8",
+      "status": "reprovado_silencio",
+      "error": null,
+      "elapsed_ms": 3434.53,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "comparar-temporizacao-fala",
+      "case": "same_bursts",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "770cd02b3ffdec4d8a6cfcdf46ecae03a5799e43e6342531059401521176f791",
+        "motor.json": "3ceea652fa060e1b9731400589a0ec9fc3703da6fbd987d9625251f8621639ac",
+        "motor.py": "54fbc64fcef45e57a42c7625a598e578aef4eda1c69245edd749916a64fdce82",
+        "prova_de_fabrica.json": "c40ac3fce452a38781eb72c5e8819dbb178e765320dfb5e61b8200449c4b4eef"
+      },
+      "input_sha256": "1e4038558611b3e6ea7c7d94d504f17a42b184f73e1dad636443c74ece9fa665",
+      "output_sha256": "b21fa1a089945bbdc4d1382c93f670de573224febd4aa0dc70414eef5140002f",
+      "status": "temporizacao_proxima",
+      "error": null,
+      "elapsed_ms": 3912.15,
+      "actual_native_executor": true
+    },
+    {
+      "slug": "comparar-temporizacao-fala",
+      "case": "offset_150ms",
+      "passed": true,
+      "code_sha256": {
+        "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+        "icone.svg": "770cd02b3ffdec4d8a6cfcdf46ecae03a5799e43e6342531059401521176f791",
+        "motor.json": "3ceea652fa060e1b9731400589a0ec9fc3703da6fbd987d9625251f8621639ac",
+        "motor.py": "54fbc64fcef45e57a42c7625a598e578aef4eda1c69245edd749916a64fdce82",
+        "prova_de_fabrica.json": "c40ac3fce452a38781eb72c5e8819dbb178e765320dfb5e61b8200449c4b4eef"
+      },
+      "input_sha256": "c1ef70ecd5533ce0b9e45869bb6f6e67eae6be738d7ef41215f8e5830192bdba",
+      "output_sha256": "46651e44ebb866382d0016f6d37791b7443fb3081e9681a20c571e54a394688d",
+      "status": "temporizacao_distante",
+      "error": null,
+      "elapsed_ms": 3344.12,
+      "actual_native_executor": true
+    }
+  ],
+  "source": "independently generated non-musical chirps, energy bursts, and contract negatives",
+  "scope": "no speaker identity, no TTS inference, no training"
+}

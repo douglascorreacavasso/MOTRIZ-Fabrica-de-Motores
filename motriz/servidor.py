@@ -19,6 +19,7 @@ def criar(fab):
             u = urlparse(self.path); p = unquote(u.path)
             try:
                 if p == "/api/motores": return self._env(fab.motores())
+                if p == "/api/resumo-catalogo": return self._env(fab.resumo_catalogo())
                 if p.startswith("/api/motor/"): return self._env(fab.detalhe(p.split("/")[-1]))
                 if p == "/api/trabalhos": return self._env(list(fab.trabalhos.values())[-30:])
                 if p.startswith("/api/trabalho/"): return self._env(fab.trabalhos.get(p.split("/")[-1], {"erro": "não existe"}))

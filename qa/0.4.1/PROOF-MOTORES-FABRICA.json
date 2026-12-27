@@ -1,0 +1,85 @@
+{
+  "inspira": {
+    "versao": "0.1.0",
+    "exemplos": 4,
+    "provas_aprovadas": 6,
+    "provas_total": 6,
+    "estresse_300": true,
+    "hashes": {
+      "icone.svg": "48bb2d8feaad9cd253d75386e5c7fe5b79fa91aa7f61110024714ff63dde6e17",
+      "motor.json": "747bbd1320a4030856098ed036f46559d1ef4ba5fbc273183894aa9991abb251",
+      "motor.py": "ad67f3d6143d5d2fce75cb015c077406b4aff3b068c7608271fdd4488486dc5c",
+      "prova_de_fabrica.json": "4c9b9eb43fff412cc76574eee0b2ac139c0a139c6b2ff275b0f9ef8c99e07680"
+    }
+  },
+  "comparador-audio": {
+    "versao": "0.1.0",
+    "exemplos": 6,
+    "provas_aprovadas": 6,
+    "provas_total": 6,
+    "estresse_300": true,
+    "hashes": {
+      "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+      "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+      "motor.json": "a729c127c5b4e05e09a91fa5d6418298b721c614a10c7385cdde2fe843e1dccd",
+      "motor.py": "1c78d7cd73197d628894510fd4439b8f1b973165a23896dd3d4de6a9cb976d1b",
+      "prova_de_fabrica.json": "d18e12ddd5b92d99ea06230fff01842bbb8caf08a823336a52cd8782e69e8288"
+    }
+  },
+  "separador-faixas": {
+    "versao": "0.1.0",
+    "exemplos": 3,
+    "provas_aprovadas": 6,
+    "provas_total": 6,
+    "estresse_300": true,
+    "hashes": {
+      "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+      "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+      "motor.json": "edcdec678587fcafbb97810aedc6cb9c17a6dcbd0f3bcb00e413e1530199c644",
+      "motor.py": "d98e1de5291c1a29e610d7feb7df6dcd4f49831a1a50392d010a7552ec5557e5",
+      "prova_de_fabrica.json": "c9710d78d4bea16e9109bb702ee8577d2256808bfdc32d1c33b9d73b4046afd5"
+    }
+  },
+  "clone-fala": {
+    "versao": "0.1.0",
+    "exemplos": 4,
+    "provas_aprovadas": 6,
+    "provas_total": 6,
+    "estresse_300": true,
+    "hashes": {
+      "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+      "icone.svg": "e8dc14594695ed1703237ca19803b08e889cf826f4ad5fec45dc73dcdebbab73",
+      "motor.json": "8df5f2bfb7784e6e3100be95327b506231913bec5a67ed84753d27367481057a",
+      "motor.py": "1e33cc282f263dbfbf6e62dfa25f07131c43a3521f6370b785f6a9b752e429c2",
+      "prova_de_fabrica.json": "ebe2b45eca574f6dea6ef5610c14b449e985aa5aeaedfb7ba5b7eff39135a379"
+    }
+  },
+  "preparar-referencia-vocal": {
+    "versao": "0.1.0",
+    "exemplos": 3,
+    "provas_aprovadas": 6,
+    "provas_total": 6,
+    "estresse_300": true,
+    "hashes": {
+      "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+      "icone.svg": "770cd02b3ffdec4d8a6cfcdf46ecae03a5799e43e6342531059401521176f791",
+      "motor.json": "b9c94e495a8c6c6d0a4bbafffbc6ccd677505531b081485d6c1c560323b4b812",
+      "motor.py": "ad81177f0eb04d649a4d8a97bae473e0961ddf289860661292d1709cf83c602d",
+      "prova_de_fabrica.json": "aca057cb9fdd7797724daf5b12c628fa9e6335cd1a1b7aee70b033db04731e98"
+    }
+  },
+  "comparar-temporizacao-fala": {
+    "versao": "0.1.0",
+    "exemplos": 3,
+    "provas_aprovadas": 6,
+    "provas_total": 6,
+    "estresse_300": true,
+    "hashes": {
+      "audio_core.py": "c0e574c872aeafa58b5389c3542cb954638a90d5ee6d6fa4294e57b300d67fd2",
+      "icone.svg": "770cd02b3ffdec4d8a6cfcdf46ecae03a5799e43e6342531059401521176f791",
+      "motor.json": "3ceea652fa060e1b9731400589a0ec9fc3703da6fbd987d9625251f8621639ac",
+      "motor.py": "54fbc64fcef45e57a42c7625a598e578aef4eda1c69245edd749916a64fdce82",
+      "prova_de_fabrica.json": "c40ac3fce452a38781eb72c5e8819dbb178e765320dfb5e61b8200449c4b4eef"
+    }
+  }
+}

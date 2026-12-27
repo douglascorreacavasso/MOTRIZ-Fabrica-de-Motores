@@ -1,0 +1,371 @@
+{
+  "nome": "INSPIRA",
+  "versao": "0.1.0",
+  "categoria": "conhecimento",
+  "origem": "proprio",
+  "descricao": "Busca combinações novas de capacidades tipadas com evidência, evitando caminhos já conhecidos ou bloqueados. Entrega candidatos, não execução.",
+  "entradas": [
+    {
+      "nome": "inicio",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "objetivo",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "operacoes",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "existentes",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "bloqueadas",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "candidatas",
+      "tipo": "lista"
+    },
+    {
+      "nome": "total",
+      "tipo": "numero"
+    },
+    {
+      "nome": "abstencao",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "execucao",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "profundidade",
+      "padrao": 6,
+      "faixa": [
+        2,
+        8
+      ],
+      "efeito": "Limite de etapas"
+    }
+  ],
+  "capacidades": [
+    "composicao_tipificada",
+    "busca_bfs",
+    "novidade_por_sequencia",
+    "abstencao",
+    "proveniencia"
+  ],
+  "limites": {
+    "ms_por_chamada": 1000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "inicio": [
+          "bruto"
+        ],
+        "objetivo": [
+          "validado"
+        ],
+        "operacoes": [
+          {
+            "id": "A",
+            "requer": [
+              "bruto"
+            ],
+            "produz": [
+              "limpo"
+            ],
+            "recibo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "B",
+            "requer": [
+              "limpo"
+            ],
+            "produz": [
+              "validado"
+            ],
+            "recibo": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "C",
+            "requer": [
+              "bruto"
+            ],
+            "produz": [
+              "alternativo"
+            ],
+            "recibo": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "D",
+            "requer": [
+              "alternativo"
+            ],
+            "produz": [
+              "validado"
+            ],
+            "recibo": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "evidencia": "fixture"
+          }
+        ],
+        "existentes": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "bloqueadas": []
+      },
+      "esperado": {
+        "total": 1,
+        "abstencao": false,
+        "execucao": false,
+        "candidatas": [
+          {
+            "passos": [
+              "C",
+              "D"
+            ],
+            "situacao": "candidata_nao_executada"
+          }
+        ]
+      }
+    },
+    {
+      "entrada": {
+        "inicio": [
+          "bruto"
+        ],
+        "objetivo": [
+          "validado"
+        ],
+        "operacoes": [
+          {
+            "id": "A",
+            "requer": [
+              "bruto"
+            ],
+            "produz": [
+              "limpo"
+            ],
+            "recibo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "B",
+            "requer": [
+              "limpo"
+            ],
+            "produz": [
+              "validado"
+            ],
+            "recibo": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "C",
+            "requer": [
+              "bruto"
+            ],
+            "produz": [
+              "alternativo"
+            ],
+            "recibo": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "D",
+            "requer": [
+              "alternativo"
+            ],
+            "produz": [
+              "validado"
+            ],
+            "recibo": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "evidencia": "fixture"
+          }
+        ],
+        "existentes": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "bloqueadas": [
+          "C"
+        ]
+      },
+      "esperado": {
+        "total": 0,
+        "abstencao": true,
+        "execucao": false
+      }
+    },
+    {
+      "entrada": {
+        "inicio": [
+          "bruto"
+        ],
+        "objetivo": [
+          "validado"
+        ],
+        "operacoes": [
+          {
+            "id": "A",
+            "requer": [
+              "bruto"
+            ],
+            "produz": [
+              "limpo"
+            ],
+            "recibo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "B",
+            "requer": [
+              "limpo"
+            ],
+            "produz": [
+              "validado"
+            ],
+            "recibo": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "C",
+            "requer": [
+              "bruto"
+            ],
+            "produz": [
+              "alternativo"
+            ],
+            "recibo": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "D",
+            "requer": [
+              "alternativo"
+            ],
+            "produz": [
+              "validado"
+            ],
+            "recibo": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "evidencia": "fixture"
+          }
+        ],
+        "existentes": [],
+        "bloqueadas": []
+      },
+      "esperado": {
+        "total": 2,
+        "abstencao": false
+      }
+    },
+    {
+      "entrada": {
+        "inicio": [
+          "bruto"
+        ],
+        "objetivo": [
+          "impossivel"
+        ],
+        "operacoes": [
+          {
+            "id": "A",
+            "requer": [
+              "bruto"
+            ],
+            "produz": [
+              "limpo"
+            ],
+            "recibo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "B",
+            "requer": [
+              "limpo"
+            ],
+            "produz": [
+              "validado"
+            ],
+            "recibo": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "C",
+            "requer": [
+              "bruto"
+            ],
+            "produz": [
+              "alternativo"
+            ],
+            "recibo": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "evidencia": "fixture"
+          },
+          {
+            "id": "D",
+            "requer": [
+              "alternativo"
+            ],
+            "produz": [
+              "validado"
+            ],
+            "recibo": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "evidencia": "fixture"
+          }
+        ],
+        "existentes": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "bloqueadas": []
+      },
+      "esperado": {
+        "total": 0,
+        "abstencao": true
+      }
+    }
+  ],
+  "como_funciona": "Composição por pré-condições e tipos de saída; não roda programa nem promove motor.",
+  "licenca": "propria do autor",
+  "limites_honestos": [
+    "Evidência dos doadores precisa ser validada pelo adaptador de origem.",
+    "Novidade significa sequência ainda não catalogada, não invenção global.",
+    "Não é motor neural nem gerador de áudio."
+  ],
+  "paleta": {
+    "claro": "#9253ea",
+    "escuro": "#240c45",
+    "fundo": "#0e0a15",
+    "painel": "#1b1424",
+    "destaque": "#aae755",
+    "texto": "#eef2f7",
+    "matiz": 265,
+    "familia": "violeta-imaginacao",
+    "contraste_traco": 17.3
+  }
+}

@@ -362,12 +362,21 @@ TELAS.config = async () => {
     $("#expmsg").innerHTML = `<span class="ok">● ${r.motores} motores · ${r.nos} nós · ${r.arestas} ligações · ${r.programas} programas</span><br>De fora (privados): ${r.deixados_de_fora.motores || 0} motores, ${r.deixados_de_fora.programas || 0} programas, ${r.deixados_de_fora.nos || 0} nós.`; };
   $("#salvar").onclick = async () => { const r = await api("config", { raizes: $("#rz").value, raizes_publicas: $("#rpub").value, max_por_programa: $("#mpp").value, limite_s: $("#lim").value, max_arquivos: $("#maq").value });
     $("#cfgmsg").innerHTML = r.faltando && r.faltando.length ? `<span class="er">⚠ não encontrei: ${esc(r.faltando.join(", "))}</span>` : `<span class="ok">● ${r.raizes.length} pasta(s) salvas.</span>`; toast("Salvo."); };
-  $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.4.0 · Douglas Corrêa Cavasso · local, sem rede. O programa instalado já traz o Python e o numpy. Só os motores em JavaScript (hoje, o DOBRAS) precisam do Node.js 22.15 ou mais novo neste PC.</div>
+  $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.4.1 · Douglas Corrêa Cavasso · local, sem rede. O programa instalado já traz o Python e o numpy. Só os motores em JavaScript (hoje, o DOBRAS) precisam do Node.js 22.15 ou mais novo neste PC.</div>
     <h3>Dicas</h3><div class="mu" style="line-height:1.7">A própria pasta do MOTRIZ é sempre pulada. Pastas de mídia, cache, lixeira e ambientes virtuais também. Arquivo igual em dois programas vira um motor só (o segundo programa fica ligado a ele no grafo).</div>`;
 };
+let rodapeEmCurso = false;
 async function rodape() {
-  try { trabalhos = await api("trabalhos"); } catch (e) { return; }
-  const r = trabalhos.filter(t => t.estado == "rodando").length; $("#chipfila").textContent = `● ${r} trabalho${r == 1 ? "" : "s"} rodando`;
-  $("#foot").textContent = `Fila: ${r} em execução  ·  Registro: ${motores.length} motores · ${motores.filter(m => m.executavel).length} executáveis · ${motores.filter(m => m.origem == "extraido").length} extraídos  ·  local 127.0.0.1`;
+  if (rodapeEmCurso) return; rodapeEmCurso = true;
+  try {
+    const [fila, resumo] = await Promise.all([api("trabalhos"), api("resumo-catalogo")]);
+    trabalhos = fila;
+    const r = resumo.rodando;
+    $("#chipfila").textContent = r + " trabalho" + (r == 1 ? "" : "s") + " rodando";
+    $("#foot").textContent = "Fila: " + r + " em execução · Registro: " + resumo.motores + " motores · " + resumo.executaveis + " executáveis · " + resumo.extraidos + " extraídos · local 127.0.0.1";
+  } catch (e) {
+    $("#chipfila").textContent = "Estado da fila indisponível";
+    $("#foot").textContent = "Registro indisponível — aguarde reconexão local";
+  } finally { rodapeEmCurso = false; }
 }
 nav(); render(); rodape(); setInterval(rodape, 2500);
