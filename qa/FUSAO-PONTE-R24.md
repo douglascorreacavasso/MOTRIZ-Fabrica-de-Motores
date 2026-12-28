@@ -20,3 +20,8 @@ CI dedicada com checkout esparso de código, UI da ponte e duas fontes públicas
 
 A ponte só demonstra viabilidade de coexistir com o contrato funcional 0.4.2 em fixture. Para sucessor único real ainda é necessário avaliar paridade visual/rotas permitidas, proprietário do perfil e fechamento normal do processo ativo, backups SQLite consistentes/replay/restore, reconciliar deltas 0.4.2 versus fontes históricas, adapter de experiência compatível sem reprocessamento, homologação da instalação e autorização específica de troca de entrada. Preservar PR2 e 0.5.1; sem direcionar atalho ou criar segunda fábrica.
 
+
+
+## Recibo de CI concluída
+
+Commit de código `19b308819ae18878136c80730bd4bbfe90bd9eb6`, [run 52333763365](https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/actions/runs/52333763365), job 161859208695: SUCCESS, quatro grupos de teste em 2,730 s. Log FUSION-CI-NATIVE: dois candidatos, 24/24 verificações pelo executor nativo, pacote e feedback únicos, catálogo/grafo/provas/treinos do host sintético invariáveis, ledger federado sintético invariável. Dois recibos de validade, um ciclo, MLP cold-start, score desativado até aceitação independente. A prova usa medição de recursos simulada **somente no teste CI**, e recusa do guard foi testada separadamente. Nenhum resultado comprova migração de experiências reais, instalação ou janela nativa 0.5.1; esses gates permanecem pendentes.
