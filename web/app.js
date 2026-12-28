@@ -409,10 +409,22 @@ TELAS.cain_sugestao=async()=>{
   document.querySelectorAll("[data-cain-pick]").forEach(b=>b.onclick=()=>{cainProposal=out.proposals[Number(b.dataset.cainPick)];cainResult=null;ir("cain_construcao")});
  }
  if(cainLast)paint(cainLast);
+
+ const gen=document.createElement('section');gen.className='card';gen.style.marginTop='12px';
+ gen.innerHTML='<h3>Gerar novo motor — CAIN R24 (séries numéricas)</h3><p class="mu">Combina estágios puros de pais auditados, sem receitas fixas. Gera candidato separado e testa o contrato/executor real. Nenhuma inscrição automática.</p><label>Objetivo <select id="r24-mode"><option value="aleatorio">Aleatório</option><option value="ruido">Suavização de ruído</option><option value="robusto">Robustez a extremos</option></select></label><label>Semente opcional <input id="r24-seed" type="number" min="0" max="2147483647" placeholder="aleatória"></label><button class="btn pri" id="r24-generate">Gerar e testar candidato</button><label><input type="checkbox" id="r24-auto" checked> Se sugestão de séries não tiver solução, gerar candidato R24 testado automaticamente (sem ativar)</label><div class="mu" id="r24-status" role="status"></div><div id="r24-results"></div>';
+ main.append(gen);
+ $("#r24-generate").onclick=async()=>{
+  if(cainBusy)return;cainBusy=true;const b=$("#r24-generate"),o=$("#r24-status"),v=$("#r24-seed").value;b.disabled=true;o.textContent="Consultando catálogo e buscando sequência R24...";
+  try{const r=await cainApi("gerar-r24",{mode:$("#r24-mode").value,seed:v===""?null:Number(v),confirmed:true},j.token);o.textContent=r.results.length+" candidatos; semente "+r.seed+"; duplicatas ignoradas "+r.duplicates_skipped+". Nenhuma ativação.";$("#r24-results").innerHTML=r.results.map(x=>'<div class="card"><b>'+esc(x.path.join(" → "))+'</b><div>'+esc(JSON.stringify(x.params))+'</div><span>'+esc(x.status)+' '+esc(x.passed_checks)+'/'+esc(x.checks)+'</span>'+(x.status==="approved_fixture"?'<a class="btn" href="/api/cain/geracao-pacote?id='+encodeURIComponent(x.recipe_sha)+'" download>Baixar .motor</a> <button class="btn" data-r24-use="'+esc(x.recipe_sha)+'">Útil</button> <button class="btn" data-r24-not="'+esc(x.recipe_sha)+'">Não útil</button>':'')+'</div>').join("");
+   for(const [selector,rating] of [["[data-r24-use]","useful"],["[data-r24-not]","not_useful"]])for(const button of gen.querySelectorAll(selector))button.onclick=async()=>{try{const id=button.getAttribute(rating==="useful"?"data-r24-use":"data-r24-not");await cainApi("feedback-r24",{recipe_sha:id,rating},j.token);button.disabled=true;o.textContent="Feedback de preferência CAIN separado gravado.";}catch(e){o.textContent=e.message;}};
+  }catch(e){o.textContent=e.message;}finally{cainBusy=false;b.disabled=false;}
+ };
+
+
  $("#cain-suggest").disabled=cainBusy;
  $("#cain-suggest").onclick=async()=>{
   if(cainBusy)return;cainBusy=true;let b=$("#cain-suggest"),o=$("#cain-status");b.disabled=true;o.textContent="Consultando catálogo e sintetizando decisão CAIN...";
-  try{paint(await cainApi("sugerir",{scope:$("#cain-scope").value,goal:$("#cain-goal").value,limit:Number($("#cain-limit").value)},j.token));}
+  try{const scope=$("#cain-scope").value;const out=await cainApi("sugerir",{scope,goal:$("#cain-goal").value,limit:Number($("#cain-limit").value)},j.token);paint(out);if(out.status==="abstain"&&scope==="series"&&$("#r24-auto").checked)setTimeout(()=>$("#r24-generate")?.click(),0);}
   catch(e){o.textContent="Aguardando / recusado: "+e.message;}
   finally{cainBusy=false;b.disabled=false;}
  };

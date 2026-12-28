@@ -1,0 +1,35 @@
+name: MOTRIZ R24 generation source candidate
+on:
+  push:
+    branches: ['candidate/motriz-r24-geracao-integrada-20261228']
+  pull_request:
+    paths: ['motriz/geracao_r24.py','motriz/cain_r24_assets/**','motriz/servidor.py','web/app.js','testes/test_geracao_r24.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install numpy playwright
+      - run: python -B testes/test_geracao_r24.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MOTRIZ-R24-source-qa
+          path: |
+            PROOF-INTEGRATION-R24.json
+            QA-R24-GENERATION.png
+          if-no-files-found: warn
+
