@@ -45,6 +45,10 @@ def bridge(script,payload):
     try:
         r=subprocess.run([node,"--permission","--allow-fs-read="+str(CAIN),str(CAIN/script)],input=canonical(payload),text=True,encoding="utf8",capture_output=True,timeout=15,check=True,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0)|getattr(subprocess,"BELOW_NORMAL_PRIORITY_CLASS",0))
         return json.loads(r.stdout)
+    except subprocess.CalledProcessError as e:
+        try:msg=json.loads(e.stdout).get("error","recusado")
+        except (TypeError,ValueError):msg="recusado"
+        raise ValueError("CAIN recusou: "+str(msg)[:120]) from None
     except (OSError,ValueError,subprocess.SubprocessError):raise ValueError("CAIN não retornou resposta válida") from None
 
 def plan(seed,directed,catalog):
@@ -203,7 +207,7 @@ class Gerador:
         neural={"status":"cold_start","count":0,"score_use":"disabled"}
         if state["records"]:
             try:neural=self.neural_update(state)
-            except (ValueError,OSError,KeyError,TypeError):neural={"status":"abstain_integrity","score_use":"disabled"}
+            except (ValueError,OSError,KeyError,TypeError) as ex:neural={"status":"abstain_integrity","score_use":"disabled","note":str(ex)[:140]}
         return {"status":"ready" if results else "abstain","neural":neural,"mode":d["mode"],"seed":seed,"results":results,"duplicates_skipped":rejected,"catalog":cat,"resource":resources,"no_activation":True}
     def feedback(self,d):
         def work():
@@ -227,5 +231,6 @@ class Gerador:
         with zipfile.ZipFile(z) as f:
             if set(f.namelist())!={"motor.py","motor.json","proof.json"} or any(f.read(n)!=(p/n).read_bytes() for n in f.namelist()):raise ValueError("Pacote divergente")
         return z
+
 
 

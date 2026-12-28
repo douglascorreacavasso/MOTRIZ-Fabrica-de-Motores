@@ -48,7 +48,7 @@ def run():
                 for mode,seed in (("ruido",4381),("robusto",7853)):
                     status,o=post("/api/cain/gerar-r24",{"mode":mode,"seed":seed,"confirmed":True})
                     ck("actual engine candidate "+mode,status==200 and o["status"]=="ready" and all(x["status"]=="approved_fixture" and x["checks"]==x["passed_checks"]==12 for x in o["results"]))
-                    all_records.extend(o["results"])
+                    all_records.extend(o["results"]);print("NEURAL:",mode,o.get("neural"),flush=True)
                 with sync_playwright() as pw:
                     b=pw.chromium.launch(channel="msedge",headless=True);page=b.new_page(viewport={"width":1400,"height":900});errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                     page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base) else route.abort())
@@ -57,7 +57,7 @@ def run():
                     with page.expect_response(lambda r:r.url.endswith("/api/cain/gerar-r24"),timeout=90000) as rr:
                         page.locator("#r24-generate").click()
                     r=rr.value.json();ck("real UI random mode",r["status"]=="ready" and all(x["status"]=="approved_fixture" for x in r["results"]))
-                    all_records.extend(r["results"]);expect(page.locator("#r24-results [data-r24-use]").first).to_be_visible()
+                    all_records.extend(r["results"]);print("NEURAL random:",r.get("neural"),flush=True);expect(page.locator("#r24-results [data-r24-use]").first).to_be_visible()
                     rid=r["results"][0]["recipe_sha"]
                     with page.expect_response(lambda r:r.url.endswith("/api/cain/feedback-r24"),timeout=30000) as fr:
                         page.locator("#r24-results [data-r24-use]").first.click()
@@ -77,10 +77,12 @@ def run():
             g=json.loads(state["graph"]);ck("native CAIN separate graph",g["projeto"]=="cain24-motriz-series" and len(g["eventos"])==len(all_records)+1)
             ck("persistent feedback",state["feedback"][rid]=="useful")
             neural=json.loads((p/"dados"/"cain_r24_geracao"/"neural-cain-r24.json").read_text("utf8"))
+            print("NEURAL persisted",len(neural["receipts"]),[x["cycle"] for x in neural["state"]["functionalReplay"]],[x["y"] for x in neural["state"]["functionalReplay"]],len(all_records),flush=True)
             ck("real CAIN MLP cold-start, six honest validity labels",len(neural["receipts"])==len(all_records) and neural["state"]["functionalGuard"] is None and all(x["y"]==1 for x in neural["state"]["functionalReplay"]))
             ck("separate cycle data",len(set(x["cycle"] for x in neural["state"]["functionalReplay"]))==3)
             proof={"status":"PASS","tested":len(gates),"gates":gates,"candidate_count":len(all_records),"checks":sum(r["checks"] for r in all_records),"catalog":cat,"resource_measurement_mocked_in_CI":True,"runtime_guard_preserved":True,"no_install":True}
             (ROOT/"PROOF-INTEGRATION-R24.json").write_text(json.dumps(proof,indent=2),"utf8");print(json.dumps(proof))
         finally:server.shutdown();server.server_close();fab.b.con.close()
 if __name__=="__main__":run()
+
 
