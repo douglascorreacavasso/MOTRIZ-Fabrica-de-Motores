@@ -22,7 +22,7 @@ não registra nem ativa no catálogo, não modifica grafo/treinos/provas de MOTR
 O grafo CAIN R17 original mantém pesos separados de prova e preferência. Feedback humano
 único ordena propostas futuras; rejeições e candidatos não promovidos são preservados.
 Pacote exportável só após oráculo + executor e integridade da fonte, contrato e recibo.
-Não há treino neural, simulação de pulsos 3D, mídia, fontes arbitrárias ou execução externa.
+O receptor neural usa o MLP 8-8-1 real de R17/laboratory, adaptador dedicado e oito atributos derivados da receita (etapas, posição, comprimento, parâmetros normalizados). Recibos técnicos são recomputados ao reabrir estado, fonte/contrato preservados, ciclo por rodada com novos candidatos. Só observa rótulos de validade quando o executor independente terminou e catálogo não mudou; falhas de infraestrutura/abstenções não inventam negativos. Cold start requer no mínimo 20 exemplos, 5 ciclos e ambas as classes em treino e reserva fixa; eventual treino fica candidato consultivo, sem usar peso para seleção antes de aceitação independente no domínio. Não há prova de treinamento no domínio nesta rodada (somente 6 positivos genuínos), nem simulação de pulsos 3D, mídia, fontes arbitrárias ou execução externa.
 
 A guarda real de recursos (mínimo 10,5 GiB disponível, CPU <55%) permanece obrigatória.
 Na máquina física em 28/12 a pré-checagem recusou 10,0 GiB / CPU 63,2%.
@@ -31,3 +31,4 @@ CI usa exclusivamente uma bancada sintética e mock da medição de recursos no 
 com teste explícito da recusa e sem flag de bypass de produção. Fonte e provas de
 origem preservadas; candidato sem instalação, sem repositório adicional.
 
+receiver-neural.cjs SHA256 f164cc3c313c01825edbb300bd6d32657405b5c4c8b35492b36f89fe2b8b9d00

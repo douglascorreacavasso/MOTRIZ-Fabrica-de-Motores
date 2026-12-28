@@ -76,6 +76,9 @@ def run():
             state=json.loads((p/"dados"/"cain_r24_geracao"/"state.json").read_text("utf8"))
             g=json.loads(state["graph"]);ck("native CAIN separate graph",g["projeto"]=="cain24-motriz-series" and len(g["eventos"])==len(all_records)+1)
             ck("persistent feedback",state["feedback"][rid]=="useful")
+            neural=json.loads((p/"dados"/"cain_r24_geracao"/"neural-cain-r24.json").read_text("utf8"))
+            ck("real CAIN MLP cold-start, six honest validity labels",len(neural["receipts"])==len(all_records) and neural["state"]["functionalGuard"] is None and all(x["y"]==1 for x in neural["state"]["functionalReplay"]))
+            ck("separate cycle data",len(set(x["cycle"] for x in neural["state"]["functionalReplay"]))==3)
             proof={"status":"PASS","tested":len(gates),"gates":gates,"candidate_count":len(all_records),"checks":sum(r["checks"] for r in all_records),"catalog":cat,"resource_measurement_mocked_in_CI":True,"runtime_guard_preserved":True,"no_install":True}
             (ROOT/"PROOF-INTEGRATION-R24.json").write_text(json.dumps(proof,indent=2),"utf8");print(json.dumps(proof))
         finally:server.shutdown();server.server_close();fab.b.con.close()

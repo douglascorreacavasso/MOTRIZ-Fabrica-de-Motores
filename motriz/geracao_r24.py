@@ -120,14 +120,39 @@ class Gerador:
     def __init__(self,creative):
         self.creative=creative; self.fab=creative.fab
         self.root=pathlib.Path(self.fab.dir_dados)/"cain_r24_geracao"
-    def state(self):return read(self.root/"state.json",{"records":{},"graph":None,"feedback":{}})
+    def state(self):return read(self.root/"state.json",{"records":{},"graph":None,"feedback":{},"cycles":0})
+    def neural_update(self,state):
+        observations=[]
+        for rid,record in state["records"].items():
+            if record.get("cycle") is None:continue
+            p=self.root/"candidates"/rid;proof=read(p/"proof.json")
+            if not proof:raise ValueError("Não localizado recibo técnico CAIN.")
+            receipt=proof.pop("receipt")
+            if receipt!=record["receipt"] or h(proof)!=receipt or sha(p/"motor.py")!=proof["source_sha"] or sha(p/"motor.json")!=proof["contract_sha"]:
+                raise ValueError("Recibo técnico CAIN divergente.")
+            label=proof.get("validity_label")
+            if label not in (0,1):continue # no infrastructure/stale/ambiguous labels
+            if label!=int(all(x["pass"] for x in proof["checks"])):raise ValueError("Veredito técnico inconsistente")
+            recipe=proof["recipe"];path=recipe["path"];pr=recipe["params"]
+            fs="filtrar" in path;sm="suavizar" in path
+            x=[int(fs),int(sm),int(sm and path.index("suavizar")>path.index("normalizar")),len(path)/5,
+                (pr["desvios_corte"]-1.5) if fs else 0,(pr["janela"]-2)/2 if sm else 0,
+                round((pr["limiar"]-.35)/.30,8),int(fs and sm and path.index("filtrar")<path.index("suavizar"))]
+            if not all(0<=v<=1 for v in x):raise ValueError("Descritor inválido")
+            observations.append({"receipt":receipt,"cycle":record["cycle"],"x":x,"y":label})
+        observations.sort(key=lambda e:e["cycle"])
+        saved=read(self.root/"neural-cain-r24.json",None)
+        out=bridge("motriz-neural.cjs",{"observations":observations,"saved":saved})
+        if not isinstance(out.get("snapshot"),dict):raise ValueError("Estado CAIN neural não verificado")
+        write(self.root/"neural-cain-r24.json",out.pop("snapshot"))
+        return out
     def generate(self,d):
         return self.creative._guarded(lambda:self._generate(d))
     def _generate(self,d):
         if not isinstance(d,dict) or set(d)!={"mode","seed","confirmed"} or d["confirmed"] is not True or d["mode"] not in ("aleatorio","ruido","robusto") or (d["seed"] is not None and (type(d["seed"]) is not int or not 0<=d["seed"]<=2**31-1)):
             raise ValueError("Modo/confirmacao tipada obrigatória.")
         resources=guard();check_engine();state=self.state()
-        cat,src,known,slugs=current(self.fab);seed=d["seed"] if d["seed"] is not None else secrets.randbelow(2**31)
+        cat,src,known,slugs=current(self.fab);cycle=state.get("cycles",0)+1;seed=d["seed"] if d["seed"] is not None else secrets.randbelow(2**31)
         candidates=plan(seed,d["mode"],cat)
         if state["graph"]:
             ranked=bridge("motriz-graph.cjs",{"mode":"rank","origin":"preference","graph":state["graph"]})["rank"]
@@ -159,19 +184,26 @@ class Gerador:
             # Re-read only metadata, never change host; refuse if catalogue changed mid-proof.
             now=current(self.fab)[0]
             passed=passed and now==cat
+            # Validity labels only for fully observed independent evaluator outcomes
+            # in unchanged catalogue; never invent negatives from abstention/timeouts.
+            label=int(passed) if now==cat and len(outputs)==len(batch) and all(row.get("ok") for row in outputs) else None
             proof={"recipe":recipe,"parent_pins":PINS,"catalog":cat,"source_sha":sha(source),"contract_sha":sha(p/"motor.json"),"checks":checks,"passed":passed,"status":"candidate","no_activation":True,"scope":"pure numeric series only"}
             receipt=h(proof);proof["receipt"]=receipt
             write(p/"proof.json",proof)
-            record={"recipe_sha":rid,"receipt":receipt,"path":recipe["path"],"params":recipe["params"],"status":"approved_fixture" if passed else "rejected_fixture","mode":d["mode"],"passed_checks":sum(x["pass"] for x in checks),"checks":len(checks)}
+            record={"recipe_sha":rid,"receipt":receipt,"path":recipe["path"],"params":recipe["params"],"status":"approved_fixture" if passed else "rejected_fixture","mode":d["mode"],"cycle":cycle,"passed_checks":sum(x["pass"] for x in checks),"checks":len(checks)}
             # Genuine CAIN graph, separate from old CAIN and MOTRIZ native.
             g=bridge("motriz-graph.cjs",{"mode":"feedback","origin":"technical","signature":">".join(recipe["path"]),"receipt":receipt,"ok":passed,"graph":state["graph"]})
             if not isinstance(g.get("graph"),str):raise ValueError("CAIN graph receipt refused")
             if passed:
                 with zipfile.ZipFile(p/(rid+".motor"),"x",zipfile.ZIP_DEFLATED) as pkg:
                     for name in ("motor.py","motor.json","proof.json"):pkg.write(p/name,name)
-            state["graph"]=g["graph"];state["records"][rid]=record;write(self.root/"state.json",state)
+            state["graph"]=g["graph"];state["records"][rid]=record;state["cycles"]=cycle;write(self.root/"state.json",state)
             results.append(record)
-        return {"status":"ready" if results else "abstain","mode":d["mode"],"seed":seed,"results":results,"duplicates_skipped":rejected,"catalog":cat,"resource":resources,"no_activation":True}
+        neural={"status":"cold_start","count":0,"score_use":"disabled"}
+        if state["records"]:
+            try:neural=self.neural_update(state)
+            except (ValueError,OSError,KeyError,TypeError):neural={"status":"abstain_integrity","score_use":"disabled"}
+        return {"status":"ready" if results else "abstain","neural":neural,"mode":d["mode"],"seed":seed,"results":results,"duplicates_skipped":rejected,"catalog":cat,"resource":resources,"no_activation":True}
     def feedback(self,d):
         def work():
             if not isinstance(d,dict) or set(d)!={"recipe_sha","rating"} or d["rating"] not in ("useful","not_useful"):raise ValueError("Feedback inválido")
