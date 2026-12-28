@@ -1,0 +1,38 @@
+name: MOTRIZ Fusão R24 - isolated synthetic bridge
+on:
+  push:
+    branches: ['candidate/motriz-fusao-051-ponte-r24-20261228']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      MOTRIZ_CI_NATIVE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            motriz/
+            web/federacao-r24.html
+            web/federacao-r24.js
+            web/federacao-r24.css
+            motores/eco/0.1.0/motor.py
+            motores/eco/0.1.0/motor.json
+            motores/limiar/0.1.1/motor.py
+            motores/limiar/0.1.1/motor.json
+            testes/test_federacao_r24.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy==2.2.6
+      - run: node --check web/federacao-r24.js
+      - run: python -B -X utf8 testes/test_federacao_r24.py
+

@@ -5,7 +5,11 @@ from urllib.parse import urlparse, unquote
 from .servico import Fabrica
 from . import design as D, janela
 WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
-def criar(fab):
+def criar(fab, federacao_qa=None):
+    if federacao_qa is not None:
+        from .federacao_r24 import FederacaoQA
+        if type(federacao_qa) is not FederacaoQA:raise ValueError('perfil Federação QA explícito')
+        federacao_qa.assert_runtime(fab)
     from .criativo import Criativo
     creative = Criativo(fab)
     from .geracao_r24 import Gerador
@@ -113,6 +117,9 @@ def criar(fab):
             try: return self._env(R[p]())
             except Exception as e:
                 traceback.print_exc(); return self._env({"erro": f"{e}"}, 400)
+    if federacao_qa is not None:
+        from .federacao_r24 import attach
+        return attach(H, federacao_qa, WEB)
     return H
 def subir(raiz, porta=8765, raiz_programas=None):
     """Sobe o servidor local (só 127.0.0.1) numa thread e devolve (servidor, url, fabrica)."""
