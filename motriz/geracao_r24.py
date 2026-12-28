@@ -43,7 +43,7 @@ def bridge(script,payload):
     node,why=C._node()
     if not node:raise ValueError(why)
     try:
-        r=subprocess.run([node,"--permission","--allow-fs-read="+str(CAIN),str(CAIN/script)],input=canonical(payload),text=True,encoding="utf8",capture_output=True,timeout=15,check=True,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0)|getattr(subprocess,"BELOW_NORMAL_PRIORITY_CLASS",0))
+        r=subprocess.run([node,"--permission","--allow-fs-read="+str(CAIN),str(CAIN/script)],input=json.dumps(payload,ensure_ascii=False,separators=(",",":"),allow_nan=False),text=True,encoding="utf8",capture_output=True,timeout=15,check=True,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0)|getattr(subprocess,"BELOW_NORMAL_PRIORITY_CLASS",0))
         return json.loads(r.stdout)
     except subprocess.CalledProcessError as e:
         try:msg=json.loads(e.stdout).get("error","recusado")
@@ -231,6 +231,7 @@ class Gerador:
         with zipfile.ZipFile(z) as f:
             if set(f.namelist())!={"motor.py","motor.json","proof.json"} or any(f.read(n)!=(p/n).read_bytes() for n in f.namelist()):raise ValueError("Pacote divergente")
         return z
+
 
 
 
