@@ -8,3 +8,6 @@ motores/separador-faixas/** -text whitespace=cr-at-eol,-blank-at-eof
 qa/0.4.1/** -text whitespace=cr-at-eol,-blank-at-eof
 dados/base_aprendida.json -text whitespace=cr-at-eol,-blank-at-eof
 dados/catalogo-exportacao-0.4.1.json -text whitespace=cr-at-eol,-blank-at-eof
+
+motriz/cain_creative_assets/** -text whitespace=cr-at-eol,-blank-at-eof
+ferramentas_instalador/gerar_iss.py -text whitespace=cr-at-eol

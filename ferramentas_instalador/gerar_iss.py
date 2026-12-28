@@ -38,7 +38,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 UsePreviousAppDir=yes
 UsePreviousTasks=yes
 DisableDirPage=auto
-CloseApplications=yes
+CloseApplications=no
 RestartApplications=no
 WizardStyle=modern
 Compression=lzma2/max
@@ -58,7 +58,9 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "autoatualizar"; Description: "Verificar e instalar atualizações automaticamente (diariamente, só com o programa fechado)"; GroupDescription: "Atualizações:"
 
 [Files]
-Source: "$payload\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "$payload\*"; DestDir: "{app}"; Excludes: "dados\*,motores\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "$payload\dados\*"; DestDir: "{app}\dados"; Flags: onlyifdoesntexist recursesubdirs createallsubdirs; Check: InstalarSementes
+Source: "$payload\motores\*"; DestDir: "{app}\motores"; Flags: onlyifdoesntexist recursesubdirs createallsubdirs; Check: InstalarSementes
 Source: "$central\atualizador.ps1"; DestDir: "{app}\_atualizador"; Flags: ignoreversion
 Source: "$atualizacao_json"; DestDir: "{app}\_atualizador"; DestName: "atualizacao.json"; Flags: ignoreversion
 
@@ -84,6 +86,11 @@ const
 var
   EhAtualizacao: Boolean;
   VersaoAnterior: String;
+
+function InstalarSementes(): Boolean;
+begin
+  Result := not FileExists(ExpandConstant('{app}\dados\motriz.db'));
+end;
 
 function LerParte(var S: String; var Valor: Integer; PrecisaPonto: Boolean): Boolean;
 var P, I: Integer; Parte: String;

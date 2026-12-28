@@ -6,6 +6,8 @@ from .servico import Fabrica
 from . import design as D, janela
 WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
 def criar(fab):
+    from .criativo import Criativo
+    creative = Criativo(fab)
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def _env(self, obj, cod=200):
@@ -18,6 +20,14 @@ def criar(fab):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
             u = urlparse(self.path); p = unquote(u.path)
             try:
+                if p == "/api/cain/status": return self._env(creative.status())
+                if p == "/api/cain/pacote":
+                    from urllib.parse import parse_qs
+                    name = (parse_qs(u.query).get("id") or [""])[0]; arq = creative.package(name)
+                    b = arq.read_bytes(); self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Disposition", "attachment; filename="+arq.name)
+                    self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
                 if p == "/api/motores": return self._env(fab.motores())
                 if p == "/api/resumo-catalogo": return self._env(fab.resumo_catalogo())
                 if p.startswith("/api/motor/"): return self._env(fab.detalhe(p.split("/")[-1]))
@@ -53,6 +63,16 @@ def criar(fab):
         def do_POST(self):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
             p = urlparse(self.path).path; n = int(self.headers.get("Content-Length") or 0)
+            if p.startswith("/api/cain/"):
+                origem = "http://"+self.headers.get("Host", "")
+                if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token: return self._env({"erro":"origem/token inválidos"},403)
+                if not 0 < n <= 4096: return self._env({"erro":"entrada limitada"},400)
+                try:
+                    d=json.loads(self.rfile.read(n)); routes={"/api/cain/sugerir":creative.suggest,"/api/cain/construir":creative.build,"/api/cain/feedback":creative.feedback}
+                    if p not in routes: return self._env({"erro":"rota CAIN desconhecida"},404)
+                    return self._env(routes[p](d))
+                except Exception as e:return self._env({"erro":str(e)[:200]},400)
+
             try: d = json.loads(self.rfile.read(n) or b"{}")
             except Exception: return self._env({"erro": "JSON inválido"}, 400)
             R = {"/api/provar": lambda: fab.provar(d["slug"], d.get("versao")),

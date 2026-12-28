@@ -176,3 +176,38 @@ Os contratos nos diretórios de cada motor contêm casos e resultados esperados,
 A licença de cada motor está no respectivo contrato; não há redistribuição de pesos/modelos externos nem gravações privadas.
 
 Prova de entrega: qa/0.4.1/PROOF-RELEASE-041.json registra instalação 0.4.1 em Windows, 10 saídas idênticas no novo executável, 10/10 também no executor preservado e 5/5 recibos iguais na ponte compatível. O instalador final inclui versao.txt e foi recompilado após a instalação verificada; seu SHA-256 está no comprovante. A captura física é MOTRIZ-installed-live.png. O teste de janela qa_native_shell.py exige um checkout isolado sem banco e uma pasta de saída existente; não aponte para a instalação produtiva.
+
+
+## 0.4.2 — Bancada criativa CAIN
+
+Duas novas telas: **Sugestão de motor** consulta o catálogo local e os 216
+candidatos históricos R20/R21, compara tipos e nomes, classifica propostas por
+escopo/objetivo, exclui duplicações e explica finalidade, método e dependências.
+**Construção criativa** exige seleção e confirmação, gera pacote candidato
+com código revisado ou composição/adaptação de pais fixados por SHA-256 e
+executa os casos positivos e negativos pelo executor real MOTRIZ. Propostas
+simples de ligação por metadados exigem revisão semântica/fonte antes de
+qualquer construção. Um candidato com prova não é homologado automaticamente.
+
+CAIN R19 é um motor simbólico de síntese de regras booleanas (NAND), não uma
+rede neural. A gramática de propostas e os adaptadores foram escritos pela
+engenharia. O bridge verifica a AST nas oito linhas possíveis, usa consentimento,
+validade e contexto como condições de construção, registra memória simbólica
+somente após prova e mantém histórico/feedback em `dados/cain_criativo`. A
+preferência útil/não útil muda a classificação da próxima rodada, não o grafo
+principal ou pesos. Apenas artefatos de prova aprovados são exportáveis. Não
+há promessa de novidade global, geração arbitrária de programas ou execução
+de fontes não auditadas.
+
+Exemplos: ECO + LIMIAR (paralelo e resumo), adaptação por janelas, PRISMA +
+contraste, conversão amostra/tempo (sem gerar áudio). R20/R21 são candidatos
+históricos para reexecução, não novos motores. Dependência Node.js com suporte
+a --permission; sem disponibilidade ou recursos adequados, a bancada informa
+pendência e mantém o catálogo acessível. Guarda local de RAM 10,5 GiB e CPU
+abaixo de 55%; nenhum treinamento contínuo ou promoção automática.
+
+Validação de código em bancada isolada: 7 estruturas/candidatos, 22/22 checks,
+incluindo rejeição de entrada/consentimento, histórico, feedback e interface
+HTTP/Playwright de composição e adaptação. Nenhum registro de motor, versão,
+grafo ou prova da fábrica principal foi modificado durante esses testes.
+O instalador local preserva as sementes existentes quando encontra o banco local e desativa fechamento automático. O fluxo central externo deve reproduzir esta regra antes de publicar atualizações em main. A PR candidata não publica release.
