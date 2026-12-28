@@ -130,6 +130,7 @@ class Gerador:
             receipt=proof.pop("receipt")
             if receipt!=record["receipt"] or h(proof)!=receipt or sha(p/"motor.py")!=proof["source_sha"] or sha(p/"motor.json")!=proof["contract_sha"]:
                 raise ValueError("Recibo técnico CAIN divergente.")
+            if proof.get("cycle")!=record["cycle"]:raise ValueError("Ciclo técnico divergente")
             label=proof.get("validity_label")
             if label not in (0,1):continue # no infrastructure/stale/ambiguous labels
             if label!=int(all(x["pass"] for x in proof["checks"])):raise ValueError("Veredito técnico inconsistente")
@@ -187,7 +188,7 @@ class Gerador:
             # Validity labels only for fully observed independent evaluator outcomes
             # in unchanged catalogue; never invent negatives from abstention/timeouts.
             label=int(passed) if now==cat and len(outputs)==len(batch) and all(row.get("ok") for row in outputs) else None
-            proof={"recipe":recipe,"parent_pins":PINS,"catalog":cat,"source_sha":sha(source),"contract_sha":sha(p/"motor.json"),"checks":checks,"passed":passed,"status":"candidate","no_activation":True,"scope":"pure numeric series only"}
+            proof={"recipe":recipe,"parent_pins":PINS,"catalog":cat,"source_sha":sha(source),"contract_sha":sha(p/"motor.json"),"checks":checks,"passed":passed,"status":"candidate","no_activation":True,"scope":"pure numeric series only","validity_label":label,"cycle":cycle}
             receipt=h(proof);proof["receipt"]=receipt
             write(p/"proof.json",proof)
             record={"recipe_sha":rid,"receipt":receipt,"path":recipe["path"],"params":recipe["params"],"status":"approved_fixture" if passed else "rejected_fixture","mode":d["mode"],"cycle":cycle,"passed_checks":sum(x["pass"] for x in checks),"checks":len(checks)}
@@ -226,4 +227,5 @@ class Gerador:
         with zipfile.ZipFile(z) as f:
             if set(f.namelist())!={"motor.py","motor.json","proof.json"} or any(f.read(n)!=(p/n).read_bytes() for n in f.namelist()):raise ValueError("Pacote divergente")
         return z
+
 
