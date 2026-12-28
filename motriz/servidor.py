@@ -8,6 +8,8 @@ WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 def criar(fab):
     from .criativo import Criativo
     creative = Criativo(fab)
+    from .geracao_r24 import Gerador
+    gerador = Gerador(creative)
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def _env(self, obj, cod=200):
@@ -21,6 +23,10 @@ def criar(fab):
             u = urlparse(self.path); p = unquote(u.path)
             try:
                 if p == "/api/cain/status": return self._env(creative.status())
+                if p == "/api/cain/geracao-pacote":
+                    from urllib.parse import parse_qs
+                    name=(parse_qs(u.query).get("id") or [""])[0]; arq=gerador.package(name)
+                    b=arq.read_bytes();self.send_response(200);self.send_header("Content-Type","application/octet-stream");self.send_header("Content-Disposition",f'attachment; filename="{name}.motor"');self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b);return
                 if p == "/api/cain/pacote":
                     from urllib.parse import parse_qs
                     name = (parse_qs(u.query).get("id") or [""])[0]; arq = creative.package(name)
@@ -68,7 +74,7 @@ def criar(fab):
                 if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token: return self._env({"erro":"origem/token inválidos"},403)
                 if not 0 < n <= 4096: return self._env({"erro":"entrada limitada"},400)
                 try:
-                    d=json.loads(self.rfile.read(n)); routes={"/api/cain/sugerir":creative.suggest,"/api/cain/construir":creative.build,"/api/cain/feedback":creative.feedback}
+                    d=json.loads(self.rfile.read(n)); routes={"/api/cain/sugerir":creative.suggest,"/api/cain/construir":creative.build,"/api/cain/feedback":creative.feedback,"/api/cain/gerar-r24":gerador.generate,"/api/cain/feedback-r24":gerador.feedback}
                     if p not in routes: return self._env({"erro":"rota CAIN desconhecida"},404)
                     return self._env(routes[p](d))
                 except Exception as e:return self._env({"erro":str(e)[:200]},400)
