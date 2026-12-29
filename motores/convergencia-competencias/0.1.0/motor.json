@@ -1,0 +1,616 @@
+{
+  "nome": "CONVERGENCIA DE COMPETENCIAS",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "descricao": "Audita catalogo fornecido, correspondencias tipadas, negacao, escopo, evidencias declaradas e recomendacoes conservadoras para evitar duplicacao. Nao cria nem promove motores.",
+  "objetivo": "Identificar candidatos a reaproveitamento/complementacao antes de desenvolver novos motores, sem confundir semantica com lexical.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "triagem de competencia",
+    "correspondencia exata e sinonimos explicitos",
+    "diagnostico lexical separado",
+    "negacao e escopo",
+    "compatibilidade tipada direcional",
+    "evidencias declaradas e proveniencia",
+    "recomendacao de reaproveitamento complementaridade ou auditoria"
+  ],
+  "dependencias": [
+    "Python >=3.10 (stdlib)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "candidato-especialista",
+  "autor": "Douglas Correa Cavasso / MOTRIZ",
+  "licenca": "propria do autor",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              "harmonia cromatica"
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                "harmonia cromatica"
+              ],
+              "estado": "validado_nativo",
+              "evidencia": {
+                "recibo": "fixture-native-independent-1"
+              },
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "objeto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "reaproveitar",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false,
+          "candidatos": [
+            {
+              "cobertura": 1.0,
+              "recomendacao": "reaproveitar"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              "harmonia cromatica",
+              "medir contraste"
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                "harmonia cromatica"
+              ],
+              "estado": "validado_nativo",
+              "evidencia": {
+                "recibo": "fixture-native-independent-1"
+              },
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "objeto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "complementar",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false,
+          "candidatos": [
+            {
+              "cobertura": 0.5,
+              "recomendacao": "complementar"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              "grafo visual"
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                "grafo operacional"
+              ],
+              "estado": "validado_nativo",
+              "evidencia": {
+                "recibo": "fixture-native-independent-1"
+              },
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "objeto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "auditar",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false,
+          "candidatos": [
+            {
+              "cobertura": 0.0,
+              "recomendacao": "auditar"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              "medir contraste"
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                "medir contraste"
+              ],
+              "estado": "validado_nativo",
+              "evidencia": {
+                "recibo": "fixture-native-independent-1"
+              },
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "texto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "auditar",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false,
+          "candidatos": [
+            {
+              "cobertura": 1.0,
+              "recomendacao": "auditar"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              "medir contraste"
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                "medir contraste"
+              ],
+              "estado": "validado_nativo",
+              "evidencia": null,
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "objeto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "auditar",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false,
+          "candidatos": [
+            {
+              "cobertura": 1.0,
+              "recomendacao": "auditar"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              "medir contraste"
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                "projetar malha"
+              ],
+              "estado": "validado_nativo",
+              "evidencia": {
+                "recibo": "fixture-native-independent-1"
+              },
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "objeto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "possivel_lacuna",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              "medir contraste"
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                "nao medir contraste"
+              ],
+              "estado": "validado_nativo",
+              "evidencia": {
+                "recibo": "fixture-native-independent-1"
+              },
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "objeto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "auditar",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false,
+          "candidatos": [
+            {
+              "cobertura": 0.0,
+              "recomendacao": "auditar"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              {
+                "nome": "gerar paleta",
+                "escopo": "interface"
+              }
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                {
+                  "nome": "gerar paleta",
+                  "escopo": "fotografia"
+                }
+              ],
+              "estado": "validado_nativo",
+              "evidencia": {
+                "recibo": "fixture-native-independent-1"
+              },
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "objeto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "auditar",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false,
+          "candidatos": [
+            {
+              "cobertura": 0.0,
+              "recomendacao": "auditar"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "proposta": {
+            "nome": "Proposta teste",
+            "capacidades": [
+              "cores harmonicas"
+            ],
+            "entradas": [
+              {
+                "nome": "dados",
+                "tipo": "objeto"
+              }
+            ],
+            "saidas": [
+              {
+                "nome": "resultado",
+                "tipo": "lista"
+              }
+            ]
+          },
+          "catalogo": [
+            {
+              "id": "m1",
+              "nome": "motor A",
+              "capacidades": [
+                "harmonia cromatica"
+              ],
+              "estado": "validado_nativo",
+              "evidencia": {
+                "recibo": "fixture-native-independent-1"
+              },
+              "entradas": [
+                {
+                  "nome": "dados",
+                  "tipo": "objeto"
+                }
+              ],
+              "saidas": [
+                {
+                  "nome": "resultado",
+                  "tipo": "lista"
+                }
+              ]
+            }
+          ],
+          "sinonimos": {
+            "cores harmonicas": "harmonia cromatica"
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recomendacao": "reaproveitar",
+          "ausencia_global_declarada": false,
+          "criacao_automatica_autorizada": false,
+          "candidatos": [
+            {
+              "cobertura": 1.0,
+              "recomendacao": "reaproveitar"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo por contrato independente"
+    }
+  ]
+}

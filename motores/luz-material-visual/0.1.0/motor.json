@@ -1,0 +1,126 @@
+{
+  "nome": "Luz e Material Visual",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Fotometria visual, exposição, contraste, gradientes, coocorrência, entropia e mapa regional sobre amostras RGB.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "motriz-candidato-visual-r1",
+  "autor": "Douglas Corrêa Cavasso",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              "#000000",
+              "#000000"
+            ],
+            [
+              "#000000",
+              "#000000"
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 2,
+          "altura": 2,
+          "luminancia": {
+            "media": 0
+          },
+          "contraste": {
+            "razao_extremos": 1
+          },
+          "exposicao": {
+            "sombras": 1
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              "#FFFFFF",
+              "#FFFFFF"
+            ],
+            [
+              "#FFFFFF",
+              "#FFFFFF"
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "luminancia": {
+            "media": 1
+          },
+          "exposicao": {
+            "altas_luzes": 1
+          },
+          "contraste": {
+            "razao_extremos": 1
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              "#000000",
+              "#FFFFFF"
+            ],
+            [
+              "#000000",
+              "#FFFFFF"
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "luminancia": {
+            "media": 0.5
+          },
+          "gradiente": {
+            "x": 1,
+            "y": 0
+          },
+          "contraste": {
+            "razao_extremos": 21
+          }
+        }
+      }
+    }
+  ]
+}

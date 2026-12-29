@@ -1,0 +1,211 @@
+{
+  "nome": "DIREÇÃO DE ESTILO CRIATIVO",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Seletor reproduzível de candidatos cromáticos externos com sete perfis pré-fixados e métricas OKLab/OKLCH, contraste sRGB, croma, matiz circular, diversidade e luz. Hard gate de texto e abstenção. Não gera candidatos nem certifica estética.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "min_contraste",
+      "padrao": 4.5,
+      "faixa": [
+        1,
+        21
+      ],
+      "efeito": "Limiar de contraste exigido quando houver texto obrigatório"
+    }
+  ],
+  "capacidades": [
+    "ranking_explicavel",
+    "oklab_oklch",
+    "contraste_porta_dura",
+    "matiz_circular",
+    "croma",
+    "luminancia",
+    "saturacao_hsl",
+    "diversidade_perceptual",
+    "perfil_neon_luxo_natureza_pastel_retro_glitch_livre",
+    "abstencao"
+  ],
+  "dependencias": [
+    "Python >=3.10 (stdlib)"
+  ],
+  "limites": {
+    "ms_por_chamada": 1000,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "candidato-especialista",
+  "autor": "Douglas Corrêa Cavasso / MOTRIZ",
+  "licenca": "própria do autor",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "estilo": "neon_futuro",
+          "candidatos": [
+            {
+              "id": "inviavel",
+              "cores": [
+                "#00E5FF",
+                "#FF00F6"
+              ],
+              "fundo": "#FFFFFF",
+              "texto": "#FFFFFF"
+            },
+            {
+              "id": "viavel",
+              "cores": [
+                "#00E5FF",
+                "#FF00F6"
+              ],
+              "fundo": "#081325",
+              "texto": "#FFFFFF"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "selecionado",
+          "id_escolhido": "viavel",
+          "candidatos_recebidos": 2,
+          "candidatos_elegiveis": 1,
+          "candidatos_rejeitados": 1,
+          "ranking": [
+            {
+              "id": "viavel",
+              "ordem": 1
+            }
+          ]
+        }
+      },
+      "tipo": "controle analítico independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "estilo": "livre",
+          "candidatos": [
+            {
+              "id": "igual",
+              "cores": [
+                "#00FF00"
+              ],
+              "fundo": "#FFFFFF",
+              "texto": "#FFFFFF"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "id_escolhido": null,
+          "candidatos_elegiveis": 0,
+          "candidatos_rejeitados": 1,
+          "ranking": []
+        }
+      },
+      "tipo": "controle analítico independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "estilo": "pastel",
+          "candidatos": [
+            {
+              "id": "b",
+              "cores": [
+                "#C9B4FF",
+                "#FFB6C1",
+                "#B5EAD7"
+              ],
+              "fundo": "#FFFFFF",
+              "texto": "#000000"
+            },
+            {
+              "id": "a",
+              "cores": [
+                "#C9B4FF",
+                "#FFB6C1",
+                "#B5EAD7"
+              ],
+              "fundo": "#FFFFFF",
+              "texto": "#000000"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "selecionado",
+          "id_escolhido": "a",
+          "candidatos_elegiveis": 2,
+          "ranking": [
+            {
+              "id": "a",
+              "ordem": 1
+            },
+            {
+              "id": "b",
+              "ordem": 2
+            }
+          ]
+        }
+      },
+      "tipo": "controle analítico independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "estilo": "retro",
+          "exigir_texto": false,
+          "candidatos": [
+            {
+              "id": "semtexto",
+              "cores": [
+                "#E65B2D",
+                "#137F80",
+                "#FEC64B"
+              ],
+              "fundo": "#222334",
+              "texto": null
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "selecionado",
+          "id_escolhido": "semtexto",
+          "candidatos_elegiveis": 1,
+          "selecionado": {
+            "porta_contraste": {
+              "obrigatoria": false,
+              "razao": null
+            },
+            "peso_contraste_redistribuido": 0.2
+          }
+        }
+      },
+      "tipo": "controle analítico independente"
+    }
+  ]
+}

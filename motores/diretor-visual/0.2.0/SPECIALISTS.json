@@ -1,0 +1,37 @@
+{
+  "harmonia": {
+    "slug": "harmonia-cromatica",
+    "version": "0.1.0",
+    "sha256": "269ccd91dcd00f74c4cb8c080d0b50cb5da1961bf44927a8d0440b1da6b2023d"
+  },
+  "composicao": {
+    "slug": "composicao-visual",
+    "version": "0.1.0",
+    "sha256": "f58acffa495f1bdc4f823fceb673e3151f9940dee2c300df6668580659db3769"
+  },
+  "luz": {
+    "slug": "luz-material-visual",
+    "version": "0.1.0",
+    "sha256": "4662f2e551b273790f84269c4bbc978c32646a6c42ebe9cbdb159710bb4d8c19"
+  },
+  "textura": {
+    "slug": "texturas-procedurais",
+    "version": "0.1.0",
+    "sha256": "4a3f0210f881883323d9d36b5dbc67d4832747b5a6763f4c42b907c4e0cdf4be"
+  },
+  "critica": {
+    "slug": "critica-visual",
+    "version": "0.1.0",
+    "sha256": "6f87c7937f38dbd40e50d0556249c610885f4e96be4dc63a6f9c2b39d65698ec"
+  },
+  "exportacao": {
+    "slug": "interoperabilidade-visual",
+    "version": "0.1.0",
+    "sha256": "83b719159c6ebe6bbcefbec83fbd1e3fba4ffdd96a74c1bdb803b43bc2d02dad"
+  },
+  "ilustracao": {
+    "slug": "ilustracao-procedural",
+    "version": "0.1.0",
+    "sha256": "83dfcd5c263d9767e9f74337e817e346039655289eccf9e5bef78aaddac7876c"
+  }
+}

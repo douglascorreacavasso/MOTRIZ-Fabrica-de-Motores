@@ -1,0 +1,40 @@
+name: MOTRIZ - biblioteca visual candidata
+on:
+  push:
+    branches: ['candidate/motriz-biblioteca-completa-20261229']
+  pull_request:
+    branches: ['candidate/motriz-fusao-051-ponte-r24-20261228']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-contracts:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            motriz/
+            qa/catalogo-candidatos-visuais-20261229.json
+            testes/test_biblioteca_visual_candidata.py
+            motores/blackboard-operacional/
+            motores/composicao-visual/
+            motores/convergencia-competencias/
+            motores/critica-visual/
+            motores/desenho-estruturado/
+            motores/direcao-estilo-criativo/
+            motores/diretor-visual/
+            motores/harmonia-cromatica/
+            motores/identidade-visual/
+            motores/ilustracao-procedural/
+            motores/interoperabilidade-visual/
+            motores/luz-material-visual/
+            motores/perspectiva-artistica/
+            motores/texturas-procedurais/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_biblioteca_visual_candidata.py

@@ -1,0 +1,18 @@
+{
+  "direcao-estilo-criativo": {
+    "sha256": "b45507d4727bca3bbfad1016a1d135e27b8c1459543e6df10cc2c5cb4c62a158",
+    "version": "0.1.0"
+  },
+  "perspectiva-artistica": {
+    "sha256": "2eb1cb944ba0be52f5949c231b9249d31f2ee02bcb0b775225a855a786b0d536",
+    "version": "0.1.0"
+  },
+  "desenho-estruturado": {
+    "sha256": "8b0db56af7014966758b987d36c7c5e33dbe1d3e4b9c079f2832fee1be2f54b7",
+    "version": "0.1.0"
+  },
+  "identidade-visual": {
+    "sha256": "42b6cce6fb626e6cc994ad8a4358a7f41fbbbe218024bc4430133fcda77fa378",
+    "version": "0.1.0"
+  }
+}

@@ -39,7 +39,7 @@ class Fabrica:
                     c = C.ler(pasta)
                     with open(os.path.join(pasta, "prova_de_fabrica.json"), encoding="utf-8") as h: pr = json.load(h)
                     ja = self.b.q("SELECT versao_ativa FROM motores WHERE slug=?", (sl,))
-                    self.registrar(sl, c, v, pasta, estado="candidata" if ja else "ativa")
+                    self.registrar(sl, c, v, pasta, estado="candidata" if (ja or pr.get("estado_distribuicao") == "candidata") else "ativa")
                     self.b.x("INSERT INTO provas(slug,versao,quando,resultado,aprovado) VALUES(?,?,?,?,?)", (sl, v, pr.get("quando", time.time()), json.dumps(pr, ensure_ascii=False), int(pr["aprovado"])))
                     mm = self.b.no("motor", c["nome"], {"slug": sl}); self.b.liga(mm, self.b.no("conceito", c.get("categoria", "geral")), "é_do_conceito")
                     for pai in c.get("pais", []):

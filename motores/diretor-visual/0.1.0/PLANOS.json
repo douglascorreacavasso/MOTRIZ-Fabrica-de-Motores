@@ -1,0 +1,180 @@
+{
+  "interface": [
+    {
+      "path": [
+        "harmonia-analoga",
+        "composicao-grade",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "9c8e04ff22ff51ca6f12a370cc8e6352e3e61256ad33060aded8fec7723aa090",
+      "id": "visual-interface"
+    },
+    {
+      "path": [
+        "harmonia-complementar",
+        "composicao-grade",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "d235e89a6ebeec1a5dc7145b8441fefd271080fd1564df5241f1868820efced5",
+      "id": "visual-interface-variante-1"
+    },
+    {
+      "path": [
+        "harmonia-triadica",
+        "composicao-grade",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "d235e89a6ebeec1a5dc7145b8441fefd271080fd1564df5241f1868820efced5",
+      "id": "visual-interface-variante-2"
+    }
+  ],
+  "textura": [
+    {
+      "path": [
+        "harmonia-analoga",
+        "luz-contraste",
+        "textura-organica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "9c8e04ff22ff51ca6f12a370cc8e6352e3e61256ad33060aded8fec7723aa090",
+      "id": "visual-textura"
+    },
+    {
+      "path": [
+        "harmonia-complementar",
+        "luz-contraste",
+        "textura-organica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "d235e89a6ebeec1a5dc7145b8441fefd271080fd1564df5241f1868820efced5",
+      "id": "visual-textura-variante-1"
+    },
+    {
+      "path": [
+        "harmonia-triadica",
+        "luz-contraste",
+        "textura-organica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "d235e89a6ebeec1a5dc7145b8441fefd271080fd1564df5241f1868820efced5",
+      "id": "visual-textura-variante-2"
+    }
+  ],
+  "fotografia": [
+    {
+      "path": [
+        "harmonia-analoga",
+        "luz-contraste",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "9c8e04ff22ff51ca6f12a370cc8e6352e3e61256ad33060aded8fec7723aa090",
+      "id": "visual-fotografia"
+    },
+    {
+      "path": [
+        "harmonia-complementar",
+        "luz-contraste",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "d235e89a6ebeec1a5dc7145b8441fefd271080fd1564df5241f1868820efced5",
+      "id": "visual-fotografia-variante-1"
+    },
+    {
+      "path": [
+        "harmonia-triadica",
+        "luz-contraste",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "d235e89a6ebeec1a5dc7145b8441fefd271080fd1564df5241f1868820efced5",
+      "id": "visual-fotografia-variante-2"
+    }
+  ],
+  "ilustracao": [
+    {
+      "path": [
+        "harmonia-analoga",
+        "composicao-grade",
+        "luz-contraste",
+        "ilustracao-geometrica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "36f008793da4fdd5e566efc33d1789667bd01e9a684f43b72761d3d4d41427bd",
+      "id": "visual-procedural-ilustracao-0"
+    },
+    {
+      "path": [
+        "harmonia-complementar",
+        "composicao-grade",
+        "luz-contraste",
+        "ilustracao-geometrica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "36f008793da4fdd5e566efc33d1789667bd01e9a684f43b72761d3d4d41427bd",
+      "id": "visual-procedural-ilustracao-1"
+    },
+    {
+      "path": [
+        "harmonia-triadica",
+        "composicao-grade",
+        "luz-contraste",
+        "ilustracao-geometrica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "36f008793da4fdd5e566efc33d1789667bd01e9a684f43b72761d3d4d41427bd",
+      "id": "visual-procedural-ilustracao-2"
+    }
+  ],
+  "jogo": [
+    {
+      "path": [
+        "harmonia-analoga",
+        "composicao-grade",
+        "luz-contraste",
+        "textura-organica",
+        "ilustracao-geometrica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "36f008793da4fdd5e566efc33d1789667bd01e9a684f43b72761d3d4d41427bd",
+      "id": "visual-procedural-jogo-0"
+    },
+    {
+      "path": [
+        "harmonia-complementar",
+        "composicao-grade",
+        "luz-contraste",
+        "textura-organica",
+        "ilustracao-geometrica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "36f008793da4fdd5e566efc33d1789667bd01e9a684f43b72761d3d4d41427bd",
+      "id": "visual-procedural-jogo-1"
+    },
+    {
+      "path": [
+        "harmonia-triadica",
+        "composicao-grade",
+        "luz-contraste",
+        "textura-organica",
+        "ilustracao-geometrica",
+        "critica",
+        "exportacao"
+      ],
+      "receipt_sha256": "36f008793da4fdd5e566efc33d1789667bd01e9a684f43b72761d3d4d41427bd",
+      "id": "visual-procedural-jogo-2"
+    }
+  ]
+}

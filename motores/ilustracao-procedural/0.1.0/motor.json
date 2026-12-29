@@ -1,0 +1,132 @@
+{
+  "nome": "Ilustração Procedural Original",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Quatro famílias de ilustrações vetoriais originais com composição, paletas, profundidade, foco, gradientes, camadas, sementes e validação estrutural. Não é fotorrealismo nem avaliação estética.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 1500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "motriz-candidato-visual-r1",
+  "autor": "Douglas Corrêa Cavasso",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "modo": "botanica",
+          "semente": 1,
+          "largura": 960,
+          "altura": 640,
+          "densidade": 1
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-illustration-v1",
+          "modo": "botanica",
+          "semente": 1,
+          "largura": 960,
+          "altura": 640,
+          "metricas": {
+            "paleta_cores": 6
+          }
+        }
+      },
+      "tipo": "contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "modo": "paisagem",
+          "semente": 2,
+          "largura": 960,
+          "altura": 640,
+          "densidade": 1
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-illustration-v1",
+          "modo": "paisagem",
+          "semente": 2,
+          "largura": 960,
+          "altura": 640,
+          "metricas": {
+            "paleta_cores": 6
+          }
+        }
+      },
+      "tipo": "contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "modo": "editorial",
+          "semente": 3,
+          "largura": 960,
+          "altura": 640,
+          "densidade": 1
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-illustration-v1",
+          "modo": "editorial",
+          "semente": 3,
+          "largura": 960,
+          "altura": 640,
+          "metricas": {
+            "paleta_cores": 6
+          }
+        }
+      },
+      "tipo": "contrato independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "modo": "noturna",
+          "semente": 4,
+          "largura": 960,
+          "altura": 640,
+          "densidade": 1
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-illustration-v1",
+          "modo": "noturna",
+          "semente": 4,
+          "largura": 960,
+          "altura": 640,
+          "metricas": {
+            "paleta_cores": 6
+          }
+        }
+      },
+      "tipo": "contrato independente"
+    }
+  ]
+}

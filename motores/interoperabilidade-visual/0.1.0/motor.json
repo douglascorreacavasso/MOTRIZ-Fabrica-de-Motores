@@ -1,0 +1,299 @@
+{
+  "nome": "INTEROPERABILIDADE VISUAL",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Receitas e manifestos de colorimetria validados para CROMAVEU, FOTON, CIS e intermediarios PLAYER/RIP; sem despacho.",
+  "objetivo": "Receitas e manifestos de colorimetria validados para CROMAVEU, FOTON, CIS e intermediarios PLAYER/RIP; sem despacho.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "schema_percepcao",
+    "lut_rgb",
+    "receita_cis",
+    "manifesto_de_origem",
+    "intermediario_nao_nativo"
+  ],
+  "dependencias": [
+    "Python >=3.10; biblioteca padrao"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "candidato_especializado_motriz",
+  "autor": "Douglas Correa Cavasso / MOTRIZ bancada assistida",
+  "licenca": "candidato local, nao redistribuir sem revisao",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "sourceSha256": "abababababababababababababababababababababababababababababababab",
+          "width": 2,
+          "height": 2,
+          "targets": [
+            "FOTON"
+          ],
+          "foton": {
+            "curve": [
+              64,
+              128,
+              192
+            ],
+            "intensidade": 0
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "manifest": {
+            "sourceSha256": "abababababababababababababababababababababababababababababababab",
+            "targets": {
+              "FOTON": {
+                "status": "schema_compativel"
+              }
+            }
+          },
+          "recipes": {
+            "FOTON": {
+              "payload": {
+                "formato": "foton-lut",
+                "versao": 1,
+                "intensidade": 0
+              }
+            }
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "sourceSha256": "abababababababababababababababababababababababababababababababab",
+          "width": 2,
+          "height": 2,
+          "targets": [
+            "CIS"
+          ],
+          "cis": {
+            "mode": "color",
+            "color": "#ABCDEF",
+            "force": 0
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recipes": {
+            "CIS": {
+              "payload": {
+                "element": {
+                  "tipo": "paleta",
+                  "paleta": {
+                    "cor": "#ABCDEF",
+                    "forca": 0,
+                    "fonte": "cor",
+                    "onde": "tudo"
+                  }
+                },
+                "assets": []
+              }
+            }
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "sourceSha256": "abababababababababababababababababababababababababababababababab",
+          "width": 2,
+          "height": 2,
+          "targets": [
+            "CROMAVEU"
+          ],
+          "rgba": [
+            255,
+            0,
+            0,
+            255,
+            0,
+            255,
+            0,
+            255,
+            0,
+            0,
+            255,
+            255,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rgba_width": 2,
+          "rgba_height": 2
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recipes": {
+            "CROMAVEU": {
+              "status": "schema_compativel",
+              "payload": {
+                "schema": "cromaveu.perception/v1",
+                "engine": "LOCAL-RGBA",
+                "sourceSha256": "abababababababababababababababababababababababababababababababab",
+                "width": 2,
+                "height": 2
+              }
+            }
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "sourceSha256": "abababababababababababababababababababababababababababababababab",
+          "width": 2,
+          "height": 2,
+          "targets": [
+            "CROMAVEU"
+          ],
+          "palette": [
+            "#111111",
+            "#222222"
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recipes": {
+            "CROMAVEU": {
+              "status": "faltam_dados"
+            }
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "sourceSha256": "abababababababababababababababababababababababababababababababab",
+          "width": 2,
+          "height": 2,
+          "targets": [
+            "PLAYER",
+            "RIP"
+          ],
+          "palette": [
+            "#FFF000"
+          ],
+          "identity": {
+            "project_id": "fixture",
+            "locked_tokens": {
+              "surface": "#FFF000"
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "manifest": {
+            "identity": {
+              "project_id": "fixture",
+              "locked_tokens": {
+                "surface": "#FFF000"
+              }
+            }
+          },
+          "recipes": {
+            "PLAYER": {
+              "status": "intermediario_nao_nativo"
+            },
+            "RIP": {
+              "status": "intermediario_nao_nativo"
+            }
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "sourceSha256": "abababababababababababababababababababababababababababababababab",
+          "width": 2,
+          "height": 2,
+          "targets": [
+            "CIS"
+          ],
+          "palette": [
+            "#000000",
+            "#FFFFFF"
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recipes": {
+            "CIS": {
+              "status": "receita_compativel_materializar_assets_se_houver",
+              "payload": {
+                "element": {
+                  "tipo": "paleta",
+                  "paleta": {
+                    "fonte": "imagem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "sourceSha256": "abababababababababababababababababababababababababababababababab",
+          "width": 2,
+          "height": 2,
+          "targets": [
+            "FOTON"
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "recipes": {
+            "FOTON": {
+              "status": "faltam_dados"
+            }
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    }
+  ]
+}

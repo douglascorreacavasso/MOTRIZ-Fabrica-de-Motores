@@ -1,0 +1,612 @@
+{
+  "nome": "DIRETOR VISUAL",
+  "versao": "0.2.0",
+  "categoria": "design",
+  "descricao": "Diretor Visual R2: seleção de estilo pré-registrada, exploração CAIN de seis famílias, preservação de baseline, reparo de contraste opcional e desenho/perspectiva/identidade independentes.",
+  "origem": "candidato_motriz_cain",
+  "pais": [
+    "diretor-visual 0.1.0",
+    "direcao-estilo-criativo",
+    "perspectiva-artistica",
+    "desenho-estruturado",
+    "identidade-visual"
+  ],
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 3000,
+    "memoria_mb": 384,
+    "rede": false
+  },
+  "capacidades": [
+    "avaliacao de estilo",
+    "exploracao criativa visual",
+    "harmonia cromatica",
+    "composicao",
+    "ilustracao",
+    "textura",
+    "perspectiva artistica",
+    "desenho vetorial",
+    "identidade visual",
+    "recuperacao de contraste",
+    "direcao artistica"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "brief": "interface",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#0B0D25",
+                "#06B6F0",
+                "#D000FF",
+                "#F5F5FC"
+              ],
+              "fundo": "#0B0D25",
+              "texto": "#F5F5FC",
+              "semente": 29
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "texto",
+                  "x": 0.1,
+                  "y": 0.12,
+                  "w": 0.68,
+                  "h": 0.12,
+                  "cor": "#F7F4FF",
+                  "papel": "texto"
+                },
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.34,
+                  "w": 0.6,
+                  "h": 0.45,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1.6
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          },
+          "estilo": "neon_futuro",
+          "explorar": "comparar_todas",
+          "exigir_texto": true,
+          "min_contraste": 4.5,
+          "case_id": "neon_futuro-1"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-diretor-visual-r2/v1",
+          "estado": "executado",
+          "familia_selecionada": "monocromatico",
+          "arte_final_certificada": false,
+          "dispatch_real": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "interface",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#F6EFE8",
+                "#BDA9F1",
+                "#F4A7C4",
+                "#568A78"
+              ],
+              "fundo": "#F6EFE8",
+              "texto": "#568A78",
+              "semente": 29
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "texto",
+                  "x": 0.1,
+                  "y": 0.12,
+                  "w": 0.68,
+                  "h": 0.12,
+                  "cor": "#F7F4FF",
+                  "papel": "texto"
+                },
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.34,
+                  "w": 0.6,
+                  "h": 0.45,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1.6
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          },
+          "estilo": "pastel",
+          "explorar": "comparar_todas",
+          "exigir_texto": true,
+          "min_contraste": 4.5,
+          "case_id": "pastel-1"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "novo_motor_ativo": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "interface",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#F6EFE8",
+                "#BDA9F1",
+                "#F4A7C4",
+                "#568A78"
+              ],
+              "fundo": "#F6EFE8",
+              "texto": "#568A78",
+              "semente": 29
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "texto",
+                  "x": 0.1,
+                  "y": 0.12,
+                  "w": 0.68,
+                  "h": 0.12,
+                  "cor": "#F7F4FF",
+                  "papel": "texto"
+                },
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.34,
+                  "w": 0.6,
+                  "h": 0.45,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1.6
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          },
+          "estilo": "pastel",
+          "explorar": "comparar_todas",
+          "exigir_texto": true,
+          "min_contraste": 4.5,
+          "case_id": "pastel-1",
+          "permitir_reparo_texto": true,
+          "texto_bloqueado": false
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "executado",
+          "reparo_tentado": true
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "interface",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#F6EFE8",
+                "#BDA9F1",
+                "#F4A7C4",
+                "#568A78"
+              ],
+              "fundo": "#F6EFE8",
+              "texto": "#568A78",
+              "semente": 29
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "texto",
+                  "x": 0.1,
+                  "y": 0.12,
+                  "w": 0.68,
+                  "h": 0.12,
+                  "cor": "#F7F4FF",
+                  "papel": "texto"
+                },
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.34,
+                  "w": 0.6,
+                  "h": 0.45,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1.6
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          },
+          "estilo": "pastel",
+          "explorar": "comparar_todas",
+          "exigir_texto": true,
+          "min_contraste": 4.5,
+          "case_id": "pastel-1",
+          "permitir_reparo_texto": true,
+          "texto_bloqueado": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "texto_bloqueado": true,
+          "reparo_tentado": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "interface",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#0B0D25",
+                "#06B6F0",
+                "#D000FF",
+                "#F5F5FC"
+              ],
+              "fundo": "#0B0D25",
+              "texto": "#F5F5FC",
+              "semente": 29
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "texto",
+                  "x": 0.1,
+                  "y": 0.12,
+                  "w": 0.68,
+                  "h": 0.12,
+                  "cor": "#F7F4FF",
+                  "papel": "texto"
+                },
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.34,
+                  "w": 0.6,
+                  "h": 0.45,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1.6
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          },
+          "estilo": "neon_futuro",
+          "explorar": "comparar_todas",
+          "exigir_texto": true,
+          "min_contraste": 4.5,
+          "case_id": "neon_futuro-1",
+          "usar_guias_perspectiva": true,
+          "extensoes": {
+            "perspectiva": {
+              "modo": 2,
+              "horizonte": 0.42,
+              "grade_n": 3
+            },
+            "desenho": {
+              "largura": 640,
+              "altura": 400,
+              "tracos": []
+            },
+            "identidade": {
+              "operation": "profile",
+              "profile": {
+                "schema": "motriz.identidade-visual/v1",
+                "identity_id": "AUTH-01",
+                "revision": 1,
+                "parent_sha256": null,
+                "source_sha256": "abababababababababababababababababababababababababababababababab",
+                "palette": {
+                  "surface": "#112233",
+                  "ink": "#FFFFFF",
+                  "accent": "#FFCC00"
+                },
+                "typography": {
+                  "body": {
+                    "family": "Inter",
+                    "size": 16.0,
+                    "weight": 500,
+                    "line_height": 1.5,
+                    "tracking": 0.0,
+                    "style": "normal"
+                  }
+                },
+                "geometry": {
+                  "radius": 12.0,
+                  "stroke_width": 2.0,
+                  "motifs": [
+                    "circles",
+                    "lines"
+                  ]
+                },
+                "locked_tokens": [
+                  "geometry.motifs",
+                  "palette.surface",
+                  "typography.body.family"
+                ]
+              },
+              "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7"
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "executado",
+          "extensoes_pendentes": []
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "interface",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#0B0D25",
+                "#06B6F0",
+                "#D000FF",
+                "#F5F5FC"
+              ],
+              "fundo": "#0B0D25",
+              "texto": "#F5F5FC",
+              "semente": 29
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "texto",
+                  "x": 0.1,
+                  "y": 0.12,
+                  "w": 0.68,
+                  "h": 0.12,
+                  "cor": "#F7F4FF",
+                  "papel": "texto"
+                },
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.34,
+                  "w": 0.6,
+                  "h": 0.45,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1.6
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          },
+          "estilo": "neon_futuro",
+          "explorar": "se_insuficiente",
+          "exigir_texto": true,
+          "min_contraste": 4.5,
+          "case_id": "neon_futuro-1",
+          "meta_score": 0
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "novas_familias_avaliadas": 0
+        }
+      }
+    }
+  ],
+  "consumidores": [
+    "CROMAVEU",
+    "FOTON",
+    "CIS",
+    "PLAYER",
+    "RIP"
+  ],
+  "nota": "Nenhum treino ou promoção; métricas de aderência não garantem julgamento artístico."
+}

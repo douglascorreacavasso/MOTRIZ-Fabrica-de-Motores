@@ -11,3 +11,19 @@ dados/catalogo-exportacao-0.4.1.json -text whitespace=cr-at-eol,-blank-at-eof
 
 motriz/cain_creative_assets/** -text whitespace=cr-at-eol,-blank-at-eof
 ferramentas_instalador/gerar_iss.py -text whitespace=cr-at-eol
+
+# Preserve verified candidate hashes across checkouts.
+motores/blackboard-operacional/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/composicao-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/convergencia-competencias/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/critica-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/desenho-estruturado/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/direcao-estilo-criativo/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diretor-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/harmonia-cromatica/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/identidade-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/ilustracao-procedural/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/interoperabilidade-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/luz-material-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/perspectiva-artistica/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/texturas-procedurais/** -text whitespace=cr-at-eol,-blank-at-eof

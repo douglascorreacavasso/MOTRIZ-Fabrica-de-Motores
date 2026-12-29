@@ -1,0 +1,183 @@
+{
+  "nome": "HARMONIA CROMÁTICA",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Análise cromática sRGB/OKLab/OKLCH, contraste, papéis, aproximação CVD e variantes harmônicas com gamut mapping. Métricas e heurísticas, não garantia estética.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "limiar",
+      "padrao": 4.5,
+      "faixa": [
+        1,
+        21
+      ],
+      "efeito": "Contraste mínimo configurável"
+    }
+  ],
+  "capacidades": [
+    "srgb-linear",
+    "OKLab",
+    "OKLCH",
+    "contraste",
+    "contraste-texto-superficie",
+    "gamut-mapping",
+    "diagnostico-protanopia-deuteranopia-tritanopia",
+    "papeis",
+    "harmonias",
+    "variantes-deterministicas"
+  ],
+  "dependencias": [
+    "Python >=3.10 (stdlib)"
+  ],
+  "limites": {
+    "ms_por_chamada": 1000,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "candidato-especialista",
+  "autor": "Douglas Corrêa Cavasso / MOTRIZ",
+  "licenca": "própria do autor",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "cores": [
+            "#000000",
+            "#FFFFFF"
+          ],
+          "fundo": "#000000",
+          "texto": "#FFFFFF",
+          "modo": "complementar"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "cores": [
+            "#000000",
+            "#FFFFFF"
+          ],
+          "papeis": {
+            "contraste_texto_fundo": 21,
+            "legivel_limiar": true
+          },
+          "metricas": {
+            "cores_unicas": 2,
+            "amplitude_luminancia": 1
+          }
+        }
+      },
+      "tipo": "oráculo matemático independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cores": [
+            "#777777",
+            "#FFFFFF"
+          ],
+          "fundo": "#FFFFFF",
+          "texto": "#777777",
+          "modo": "auto"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "papeis": {
+            "legivel_limiar": false
+          },
+          "metricas": {
+            "cores_unicas": 2
+          },
+          "base": {
+            "matiz": null
+          }
+        }
+      },
+      "tipo": "oráculo matemático independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cores": [
+            "#ff0000",
+            "#FF0000",
+            "#00ff00"
+          ],
+          "fundo": "#FFFFFF",
+          "texto": "#FF0000",
+          "modo": "triadico"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "cores": [
+            "#FF0000",
+            "#00FF00"
+          ],
+          "papeis": {
+            "legivel_limiar": false
+          },
+          "harmonias": {
+            "triadico": [
+              0,
+              120,
+              240
+            ]
+          }
+        }
+      },
+      "tipo": "oráculo matemático independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cores": [
+            {
+              "cor": "#FFFFFF",
+              "peso": 3
+            },
+            {
+              "cor": "#000000",
+              "peso": 1
+            }
+          ],
+          "modo": "monocromatico"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "cores": [
+            "#FFFFFF",
+            "#000000"
+          ],
+          "papeis": {
+            "fundo": "#FFFFFF",
+            "texto": "#000000",
+            "contraste_texto_fundo": 21
+          },
+          "metricas": {
+            "cores_unicas": 2
+          }
+        }
+      },
+      "tipo": "oráculo matemático independente"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "nome": "Texturas Procedurais",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Texturas originais em toro, ruído multiescala, seis padrões, paleta por luz linear, altura artística, normais opcionais e análise real de emendas raster.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "motriz-candidato-visual-r1",
+  "autor": "Douglas Corrêa Cavasso",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "largura": 16,
+          "altura": 16,
+          "semente": 9,
+          "modo": "pedra",
+          "intensidade": 0,
+          "paleta": [
+            "#000000",
+            "#FFFFFF"
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 16,
+          "altura": 16,
+          "modo": "pedra",
+          "semente": 9,
+          "estatisticas": {
+            "media": 0.5,
+            "desvio": 0,
+            "cores_distintas": 1
+          },
+          "periodicidade": {
+            "periodica": true,
+            "erro_borda_continua": 0
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "largura": 16,
+          "altura": 20,
+          "semente": 5,
+          "modo": "ondas",
+          "intensidade": 0,
+          "paleta": [
+            "#000000",
+            "#FFFFFF"
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 16,
+          "altura": 20,
+          "modo": "ondas",
+          "estatisticas": {
+            "media": 0.5,
+            "cores_distintas": 1
+          },
+          "periodicidade": {
+            "periodica": true,
+            "erro_borda_continua": 0
+          }
+        }
+      }
+    }
+  ]
+}
