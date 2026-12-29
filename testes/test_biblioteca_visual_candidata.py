@@ -106,5 +106,27 @@ class VisualCandidates(unittest.TestCase):
                     self.assertTrue(r0['ok'])
                     self.assertIn('erro', r0['saida'])
 
+    def test_startup_allowlist_blocks_unlisted_candidate(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / 'dados').mkdir()
+            (root / 'dados/motores_conhecidos.json').write_text('[]', encoding='utf-8')
+            # Fixture only: valid contract/proof for an explicitly unauthorized slug.
+            template = ROOT / 'motores/harmonia-cromatica/0.1.0'
+            for slug in ('harmonia-cromatica', 'nao-autorizado-teste'):
+                shutil.copytree(template, root / 'motores' / slug / '0.1.0')
+            fab = Fabrica(str(root))
+            try:
+                permitted = fab.b.q("SELECT estado FROM versoes WHERE slug='harmonia-cromatica'")
+                self.assertEqual(permitted, [{'estado':'candidata'}])
+                self.assertEqual(fab.b.q("SELECT slug FROM motores WHERE slug='nao-autorizado-teste'"), [])
+                fab.cfg['motores_embarcados_autorizados'] = [{'slug':'../escape','versao':'0.1.0'}]
+                self.assertEqual(fab.registrar_embarcados(), [])
+                fab.cfg['motores_embarcados_autorizados'] = []
+                self.assertEqual(fab.registrar_embarcados(), [])
+                self.assertEqual(fab.b.q("SELECT versao_ativa FROM motores WHERE slug='harmonia-cromatica'"), [{'versao_ativa': None}])
+            finally:
+                fab.b.con.close()
+
 if __name__ == '__main__':
     unittest.main()

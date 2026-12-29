@@ -7,6 +7,32 @@ SISTEMA = {"del", "System Volume Information", "Recovery", "Boot", "Config.Msi",
            "Cookies", "Recent", "SendTo", "Menu Iniciar", "Modelos", "Ambiente de Impressão", "Ambiente de Rede", "Meus Documentos", "Favorites", "Links",
            "Contacts", "Searches", "Saved Games", "3D Objects", "Music", "Pictures", "OneDrive", "npm-cache", "Windows", "Program Files", "Program Files (x86)",
            "ProgramData", "PerfLogs", "Intel", "AMD", "NVIDIA", "MSOCache", "Microsoft"}
+EMBARCADOS_CANDIDATOS = [
+    {'slug': 'ariadne', 'versao': '0.1.1'},
+    {'slug': 'blackboard-operacional', 'versao': '0.1.0'},
+    {'slug': 'composicao-visual', 'versao': '0.1.0'},
+    {'slug': 'convergencia-competencias', 'versao': '0.1.0'},
+    {'slug': 'coreldraw-render-raster', 'versao': '0.1.0'},
+    {'slug': 'coreldraw-render-raster', 'versao': '0.1.1'},
+    {'slug': 'coreldraw-vetor-editavel', 'versao': '0.1.0'},
+    {'slug': 'coreldraw-vetor-editavel', 'versao': '0.1.1'},
+    {'slug': 'critica-visual', 'versao': '0.1.0'},
+    {'slug': 'desenho-estruturado', 'versao': '0.1.0'},
+    {'slug': 'direcao-estilo-criativo', 'versao': '0.1.0'},
+    {'slug': 'diretor-visual', 'versao': '0.1.0'},
+    {'slug': 'diretor-visual', 'versao': '0.2.0'},
+    {'slug': 'folha', 'versao': '0.1.1'},
+    {'slug': 'harmonia-cromatica', 'versao': '0.1.0'},
+    {'slug': 'identidade-visual', 'versao': '0.1.0'},
+    {'slug': 'ilustracao-procedural', 'versao': '0.1.0'},
+    {'slug': 'interoperabilidade-visual', 'versao': '0.1.0'},
+    {'slug': 'janus', 'versao': '0.1.1'},
+    {'slug': 'luz-material-visual', 'versao': '0.1.0'},
+    {'slug': 'perspectiva-artistica', 'versao': '0.1.0'},
+    {'slug': 'proteu', 'versao': '0.1.1'},
+    {'slug': 'texturas-procedurais', 'versao': '0.1.0'},
+]
+
 class Fabrica:
     def __init__(self, raiz, raiz_programas=None):
         self.raiz = raiz; self.dir_motores = os.path.join(raiz, "motores"); self.dir_dados = os.path.join(raiz, "dados")
@@ -26,27 +52,35 @@ class Fabrica:
             else: self._semear_motores()
         self.registrar_embarcados()
     def registrar_embarcados(self):
-        """Motores novos que vieram dentro do programa entram no banco sem apagar nada do que já existe. Quem atualiza o MOTRIZ
-        mantém o banco antigo, então a base aprendida não é lida de novo: é aqui que os motores da versão nova aparecem."""
-        tem = {(r["slug"], r["versao"]) for r in self.b.q("SELECT slug,versao FROM versoes")}; novos = []
-        for sl in sorted(os.listdir(self.dir_motores)):
-            d = os.path.join(self.dir_motores, sl)
-            if not os.path.isdir(d): continue
-            for v in sorted(os.listdir(d)):
-                pasta = os.path.join(d, v)
-                if (sl, v) in tem or not os.path.exists(os.path.join(pasta, "prova_de_fabrica.json")): continue
-                try:
-                    c = C.ler(pasta)
-                    with open(os.path.join(pasta, "prova_de_fabrica.json"), encoding="utf-8") as h: pr = json.load(h)
-                    ja = self.b.q("SELECT versao_ativa FROM motores WHERE slug=?", (sl,))
-                    self.registrar(sl, c, v, pasta, estado="candidata" if (ja or pr.get("estado_distribuicao") == "candidata") else "ativa")
-                    self.b.x("INSERT INTO provas(slug,versao,quando,resultado,aprovado) VALUES(?,?,?,?,?)", (sl, v, pr.get("quando", time.time()), json.dumps(pr, ensure_ascii=False), int(pr["aprovado"])))
-                    mm = self.b.no("motor", c["nome"], {"slug": sl}); self.b.liga(mm, self.b.no("conceito", c.get("categoria", "geral")), "é_do_conceito")
-                    for pai in c.get("pais", []):
-                        q = self.b.q("SELECT nome FROM motores WHERE slug=?", (pai,))
-                        if q: self.b.liga(mm, self.b.no("motor", q[0]["nome"]), "fundido_de")
-                    novos.append(sl)
-                except Exception: traceback.print_exc()
+        """Importacao de inicializacao opt-in; apenas contratos candidatos explicitamente autorizados.
+        A bancada/importacao manual continua independente. Sem lista valida, nao abre pastas embarcadas."""
+        itens = self.cfg.get("motores_embarcados_autorizados", EMBARCADOS_CANDIDATOS)
+        if not isinstance(itens, list) or len(itens) > 10000: return []
+        autorizados = set()
+        for item in itens:
+            if not isinstance(item, dict) or set(item) != {"slug", "versao"}: return []
+            sl, v = item["slug"], item["versao"]
+            if not isinstance(sl, str) or not re.fullmatch(r"[a-z0-9_-]{1,80}", sl): return []
+            if not isinstance(v, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", v): return []
+            autorizados.add((sl, v))
+        tem = {(r["slug"], r["versao"]) for r in self.b.q("SELECT slug,versao FROM versoes")}
+        novos = []
+        for sl, v in sorted(autorizados - tem):
+            pasta = os.path.join(self.dir_motores, sl, v)
+            if os.path.realpath(pasta) != os.path.abspath(pasta): continue
+            prova = os.path.join(pasta, "prova_de_fabrica.json")
+            contrato = os.path.join(pasta, "motor.json")
+            if not os.path.isfile(prova) or not os.path.isfile(contrato): continue
+            if any(os.path.realpath(x) != os.path.abspath(x) for x in (prova, contrato)): continue
+            try:
+                with open(prova, encoding="utf-8") as h: pr = json.load(h)
+                if pr.get("aprovado") is not True or pr.get("estado_distribuicao") != "candidata": continue
+                c = C.ler(pasta)
+                if c.get("versao") != v or C.validar(c): continue
+                self.registrar(sl, c, v, pasta, estado="candidata")
+                self.b.x("INSERT INTO provas(slug,versao,quando,resultado,aprovado) VALUES(?,?,?,?,?)", (sl, v, pr.get("quando", time.time()), json.dumps(pr, ensure_ascii=False), 1))
+                novos.append(sl)
+            except Exception: traceback.print_exc()
         return novos
     def _salvar_cfg(self):
         json.dump(self.cfg, open(self.cfg_arq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
