@@ -1,0 +1,79 @@
+name: MOTRIZ Fusão successor candidate (isolated)
+on:
+  push:
+    branches: ['candidate/motriz-fusao-successor-051-20261229']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-exe:
+    runs-on: windows-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fusao_successor/
+            motriz/
+            web/
+            requirements.txt
+            motores/ariadne/0.1.1/
+            motores/proteu/0.1.1/
+            motores/folha/0.1.1/
+            motores/janus/0.1.1/
+            motores/coreldraw-render-raster/0.1.0/
+            motores/coreldraw-render-raster/0.1.1/
+            motores/coreldraw-vetor-editavel/0.1.0/
+            motores/coreldraw-vetor-editavel/0.1.1/
+            motores/blackboard-operacional/
+            motores/composicao-visual/
+            motores/convergencia-competencias/
+            motores/critica-visual/
+            motores/desenho-estruturado/
+            motores/direcao-estilo-criativo/
+            motores/diretor-visual/
+            motores/harmonia-cromatica/
+            motores/identidade-visual/
+            motores/ilustracao-procedural/
+            motores/interoperabilidade-visual/
+            motores/luz-material-visual/
+            motores/perspectiva-artistica/
+            motores/texturas-procedurais/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pywebview==5.4 pyinstaller==6.12.0
+      - run: python -B fusao_successor/make_payload.py candidate_bundle
+      - run: python -B fusao_successor/qa_driver.py fusao_successor/runtime.py qa-source.json
+      - name: Build candidate onedir EXE (no installer, no publication)
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --name MOTRIZ-Fusao-Candidato --paths . --collect-all webview --hidden-import clr --add-data "web;web" --add-data "motriz/cain_creative_assets;motriz/cain_creative_assets" --add-data "motriz/cain_r24_assets;motriz/cain_r24_assets" --add-data "motriz/glifos.json;motriz" --add-data "motriz/executor.mjs;motriz" --add-data "candidate_bundle;candidate_bundle" fusao_successor/runtime.py
+      - name: Frozen EXE upgrade fixture, native HTTP and executor, rollback
+        run: python -B fusao_successor/qa_driver.py dist/MOTRIZ-Fusao-Candidato/MOTRIZ-Fusao-Candidato.exe qa-exe.json
+      - name: Native WebView2 GUI smoke (runner environment)
+        id: gui
+        continue-on-error: true
+        run: python -B fusao_successor/qa_driver.py dist/MOTRIZ-Fusao-Candidato/MOTRIZ-Fusao-Candidato.exe qa-gui.json --gui
+      - name: Candidate artifact and proof
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path -LiteralPath 'dist/MOTRIZ-Fusao-Candidato/MOTRIZ-Fusao-Candidato.exe') {
+            Get-FileHash -LiteralPath 'dist/MOTRIZ-Fusao-Candidato/MOTRIZ-Fusao-Candidato.exe' -Algorithm SHA256 | ConvertTo-Json | Set-Content -Encoding utf8NoBOM exe-sha.json
+          }
+          '{"gui_step":"${{ steps.gui.outcome }}","installed":false,"production_published":false}' | Set-Content -Encoding utf8NoBOM qa-environment.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motriz-fusao-successor-candidate-proof
+          path: |
+            qa-source.json
+            qa-exe.json
+            qa-gui.json
+            qa-environment.json
+            exe-sha.json
+            candidate_bundle/manifest.json
+            dist/MOTRIZ-Fusao-Candidato/
+          if-no-files-found: warn

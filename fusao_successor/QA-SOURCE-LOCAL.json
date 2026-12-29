@@ -1,0 +1,39 @@
+{
+  "seed": {
+    "seeded": true,
+    "state_sha": "c31e192f78f63c3f0f53022dac4bd2507900ef5ebe4c1bca53ecb5d4fecdf20e"
+  },
+  "prepare": {
+    "new": 23,
+    "before": "c31e192f78f63c3f0f53022dac4bd2507900ef5ebe4c1bca53ecb5d4fecdf20e",
+    "after": "0e1ce60dbb1ebc4f9e6abc6b23c90230d59c84bdf4f9e97552736709f8f13af4",
+    "backup_sha": "eba3d41f1bf63710c61a86c229dabcf33932302757ed04591b514089a7a1751b",
+    "source_pin": "0229ca8",
+    "activated": 0
+  },
+  "legacy_metadata_filtered": true,
+  "preserved_history": true,
+  "replay": {
+    "new": 0,
+    "replay": true
+  },
+  "smoke": {
+    "http": true,
+    "native_catalog": 20,
+    "candidate_versions": 23,
+    "native_executor": true,
+    "cain_status": true,
+    "native_gui": null,
+    "frozen": false
+  },
+  "rollback": {
+    "restored": true,
+    "state_sha": "c31e192f78f63c3f0f53022dac4bd2507900ef5ebe4c1bca53ecb5d4fecdf20e"
+  },
+  "collision": {
+    "blocked": true
+  },
+  "unmarked_path": {
+    "blocked": true
+  }
+}
