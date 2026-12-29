@@ -26,6 +26,11 @@ def criar(fab, federacao_qa=None):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
             u = urlparse(self.path); p = unquote(u.path)
             try:
+                if p in ("/api/fusao/status", "/api/fusao/catalog"):
+                    from .fusao_unificada import CatalogoUnificado
+                    view = CatalogoUnificado(fab.dir_dados, os.path.join(WEB, "fusao-public-catalog.json"))
+                    try: return self._env(view.handle(p, u.query))
+                    except ValueError: return self._env({"erro": "consulta de federacao invalida"}, 400)
                 if p == "/api/cain/status": return self._env(creative.status())
                 if p == "/api/cain/geracao-pacote":
                     from urllib.parse import parse_qs
@@ -73,6 +78,17 @@ def criar(fab, federacao_qa=None):
         def do_POST(self):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
             p = urlparse(self.path).path; n = int(self.headers.get("Content-Length") or 0)
+            if p == "/api/fusao/eco-fixture":
+                origem = "http://"+self.headers.get("Host", "")
+                if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token:
+                    return self._env({"erro":"origem/token inválidos"},403)
+                if not 0 < n <= 64: return self._env({"erro":"entrada limitada"},400)
+                try:
+                    if json.loads(self.rfile.read(n)) != {"confirmed":True}: return self._env({"erro":"confirmação explícita exigida"},400)
+                    from .fusao_unificada import eco_fixture
+                    return self._env(eco_fixture(fab.raiz))
+                except Exception: return self._env({"erro":"prova pública ECO indisponível ou divergente"},409)
+            if p.startswith("/api/fusao/"): return self._env({"erro":"federacao somente leitura"}, 405)
             if p.startswith("/api/cain/"):
                 origem = "http://"+self.headers.get("Host", "")
                 if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token: return self._env({"erro":"origem/token inválidos"},403)
