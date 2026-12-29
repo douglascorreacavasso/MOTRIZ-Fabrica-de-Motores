@@ -1,0 +1,77 @@
+{
+  "schema": "motriz-catalog-export/0.4.1",
+  "public_source_allowlist_only": true,
+  "prior_catalog_sha256": "df36564443efcb55bb2ea0a098bd1bfaadc804e99b55ca51de294270375e1eb9",
+  "new_catalog_sha256": "6a444e8fb529a250234d90263ab7ff10faf57869ea718346cf7b85fc8287905a",
+  "prior_rows_preserved": true,
+  "old_new_counts": {
+    "motores": [
+      344,
+      370
+    ],
+    "versoes": [
+      409,
+      435
+    ],
+    "nos": [
+      3834,
+      3860
+    ],
+    "arestas": [
+      5122,
+      5180
+    ],
+    "programas": [
+      77,
+      77
+    ],
+    "consumo": [
+      466,
+      466
+    ],
+    "provas": [
+      57,
+      92
+    ],
+    "treinos": [
+      1,
+      1
+    ]
+  },
+  "new_motor_slugs": [
+    "aprendiz",
+    "ariadne",
+    "cadencia",
+    "charneira",
+    "clone-fala",
+    "comparador-audio",
+    "comparar-temporizacao-fala",
+    "dobras",
+    "esfinge",
+    "fiscal",
+    "fluido",
+    "folha",
+    "garimpo",
+    "inspira",
+    "janus",
+    "kairos",
+    "logos",
+    "metis",
+    "metron",
+    "preparar-referencia-vocal",
+    "proteu",
+    "quimera",
+    "rastro",
+    "separador-faixas",
+    "veredito",
+    "vinco"
+  ],
+  "private_programs_added": 0,
+  "raw_db_published": false,
+  "cached_examples_omitted_only_ariadne_garimpo_public_source_unchanged": true,
+  "fluido_cached_contract_reconciled_with_identical_repo_and_installed_files": true,
+  "local_host_field_omitted": 20,
+  "unsafe_details_omitted": 0,
+  "no_new_absolute_paths_or_credentials_detected": true,
+  "note": "Proof details sanitized; local SQLite backup remains private."
+}

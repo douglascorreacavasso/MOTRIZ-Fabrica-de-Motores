@@ -1,0 +1,32 @@
+{
+  "schema": "motriz-installed-audio-executor/1",
+  "checks": {
+    "amplitude_control": true,
+    "pitch_control": true,
+    "wer_negative": true,
+    "silence_negative": true,
+    "asr_absent": true,
+    "exact_channels": true,
+    "exact_mid_side": true,
+    "exact_bands_sum": true,
+    "bands_ground_truth": true,
+    "xtts_contract": true,
+    "qwen3_tts_contract": true,
+    "voxcpm2_contract": true,
+    "reject_unconfirmed": true,
+    "preserved_negative_receipts": true
+  },
+  "passed": 14,
+  "total": 14,
+  "actual_native_executor": true,
+  "no_actual_asr_or_voice_inference": true,
+  "fixture_only": true,
+  "negative_receipts_preserved": true,
+  "receipt_hashes": {
+    "0b4bfa96904fd636d30b78c9b8082b28cdeb63eb2602afb4876d34ace2012c15.json": "4202e9450a745a14102cbd301f6d746cfcb1dd6a17fda6a07b52d22647566947",
+    "2097c9dce0e26db552d4a253c63bcc30a398a05f4a4a6e3651d03091770a9f0d.json": "cee1f177a2b05d3bd268b904f9bb4adc63932767dd61cd90f2381f88c98e8acb",
+    "2d6d0ae6911f8f784a062e3f4d630f4f4eb88a94d6056d4663ec388dcfa98f42.json": "ddcaa9c17b5c06103b2421911bbfb47324d6ec27581560e955d9750615a8ba53",
+    "52bb690b4aa620acc732c821aa0633e17af6daf345aaf6c833d622353febfdb3.json": "2d043ef625ee5891cde88b90d367a43d4bb085a33e3c25a98bfc8cfbc5b284ec",
+    "98c82689901e945b67e990366b936b58cd8ee4111b88e5ae24774aff05c26ebd.json": "e17e5a1957bccbd3b67cbd73aeadd19adb629fc9367c681e3a562ea01dfcd49b"
+  }
+}

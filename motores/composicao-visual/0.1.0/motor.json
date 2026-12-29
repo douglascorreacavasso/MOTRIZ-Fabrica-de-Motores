@@ -1,0 +1,238 @@
+{
+  "nome": "COMPOSIÇÃO VISUAL",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Análise geométrica de caixas normalizadas: união, espaço livre, foco e hierarquia heurísticos, alinhamentos, sobreposições, simetria, contraste e propostas reversíveis. Não infere objetos de pixels nem gosto artístico.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "tolerancia",
+      "padrao": 0.015,
+      "faixa": [
+        0.001,
+        0.1
+      ],
+      "efeito": "Tolerância de alinhamento em coordenadas normalizadas"
+    },
+    {
+      "nome": "passo_grade",
+      "padrao": 0.025,
+      "faixa": [
+        0.005,
+        0.2
+      ],
+      "efeito": "Passo da grade para propostas de animação/layout"
+    }
+  ],
+  "capacidades": [
+    "uniao_exata_retangulos",
+    "espaco_negativo",
+    "contencao",
+    "sobreposicao_IoU",
+    "alinhamentos",
+    "simetria_IoU",
+    "foco_heuristico",
+    "contraste_texto",
+    "leitura_sugerida",
+    "variantes_reversiveis"
+  ],
+  "dependencias": [
+    "Python >=3.10 (stdlib)"
+  ],
+  "limites": {
+    "ms_por_chamada": 1000,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "candidato-especialista",
+  "autor": "Douglas Corrêa Cavasso / MOTRIZ",
+  "licenca": "própria do autor",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "fundo": "#FFFFFF",
+          "regioes": [
+            {
+              "id": "a",
+              "x": 0.25,
+              "y": 0.25,
+              "w": 0.5,
+              "h": 0.5,
+              "papel": "texto",
+              "cor": "#000000"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "metricas": {
+            "regioes": 1,
+            "ocupacao_conteudo": 0.25,
+            "espaco_livre": 0.75,
+            "centro_ponderado_heuristico": [
+              0.5,
+              0.5
+            ],
+            "simetria_geometrica_vertical_iou": 1,
+            "simetria_geometrica_horizontal_iou": 1,
+            "contraste_textos_4_5": {
+              "passam": 1,
+              "falham": 0,
+              "indeterminado": 0
+            }
+          },
+          "hierarquia": {
+            "primeiro_foco": "a"
+          }
+        }
+      },
+      "tipo": "oráculo analítico independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "regioes": [
+            {
+              "id": "a",
+              "x": 0.1,
+              "y": 0.1,
+              "w": 0.5,
+              "h": 0.5
+            },
+            {
+              "id": "b",
+              "x": 0.35,
+              "y": 0.35,
+              "w": 0.5,
+              "h": 0.5
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "metricas": {
+            "regioes": 2,
+            "ocupacao_conteudo": 0.4375,
+            "espaco_livre": 0.5625,
+            "intersecoes_nao_declaradas": 1,
+            "area_intersecao_nao_declarada": 0.0625
+          }
+        }
+      },
+      "tipo": "oráculo analítico independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "fundo": "#FFFFFF",
+          "regioes": [
+            {
+              "id": "p",
+              "x": 0.1,
+              "y": 0.1,
+              "w": 0.5,
+              "h": 0.5,
+              "papel": "painel",
+              "cor": "#000000"
+            },
+            {
+              "id": "t",
+              "x": 0.2,
+              "y": 0.2,
+              "w": 0.25,
+              "h": 0.25,
+              "papel": "texto",
+              "pai": "p",
+              "cor": "#FFFFFF"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "metricas": {
+            "regioes": 2,
+            "regioes_conteudo": 1,
+            "ocupacao_conteudo": 0.0625,
+            "ocupacao_sem_fundo": 0.25,
+            "intersecoes_nao_declaradas": 0,
+            "contraste_textos_4_5": {
+              "passam": 1
+            }
+          },
+          "sobreposicoes": [
+            {
+              "a": "p",
+              "b": "t",
+              "classe": "contencao_declarada"
+            }
+          ]
+        }
+      },
+      "tipo": "oráculo analítico independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "largura": 1920,
+          "altura": 1080,
+          "direcao": "rtl",
+          "regioes": [
+            {
+              "id": "esq",
+              "x": 0.1,
+              "y": 0.1,
+              "w": 0.2,
+              "h": 0.2,
+              "papel": "texto"
+            },
+            {
+              "id": "dir",
+              "x": 0.7,
+              "y": 0.1,
+              "w": 0.2,
+              "h": 0.2,
+              "papel": "texto"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "ordem_leitura_heuristica": [
+            "dir",
+            "esq"
+          ],
+          "metricas": {
+            "regioes": 2,
+            "contraste_textos_4_5": {
+              "indeterminado": 2
+            },
+            "regioes_com_alinhamento": 2,
+            "simetria_geometrica_vertical_iou": 1
+          }
+        }
+      },
+      "tipo": "oráculo analítico independente"
+    }
+  ]
+}

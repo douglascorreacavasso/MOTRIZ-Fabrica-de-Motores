@@ -1,0 +1,563 @@
+{
+  "nome": "DIRETOR VISUAL",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Orquestra sete especialistas visuais e rotas CAIN R24 validadas. Retorna propostas, métricas, ilustrações originais SVG, texturas, receitas e recibos, com abstenção e compatibilidade explícitas.",
+  "origem": "candidato_motriz_cain",
+  "pais": [
+    "harmonia",
+    "composicao",
+    "luz",
+    "textura",
+    "critica",
+    "exportacao",
+    "ilustracao"
+  ],
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 384,
+    "rede": false
+  },
+  "capacidades": [
+    "harmonia",
+    "composicao",
+    "luz",
+    "textura",
+    "ilustracao",
+    "critica",
+    "exportacao"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "brief": "interface",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#0B0F28",
+                "#00E5FF",
+                "#FF00F6",
+                "#F7F4FF",
+                "#FF3D00"
+              ],
+              "fundo": "#0B0F28",
+              "texto": "#F7F4FF",
+              "semente": 17
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "texto",
+                  "x": 0.1,
+                  "y": 0.12,
+                  "w": 0.68,
+                  "h": 0.12,
+                  "cor": "#F7F4FF",
+                  "papel": "texto"
+                },
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.34,
+                  "w": 0.6,
+                  "h": 0.45,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1.6
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-diretor-visual/v1",
+          "brief": "interface",
+          "estado": "executado",
+          "arte_final_certificada": false,
+          "dispatch_real": false,
+          "faltantes": []
+        }
+      },
+      "tipo": "oraculo de fluxo"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "ilustracao",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#0B0F28",
+                "#00E5FF",
+                "#FF00F6",
+                "#F7F4FF",
+                "#FF3D00"
+              ],
+              "fundo": "#0B0F28",
+              "texto": "#F7F4FF",
+              "semente": 17
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.12,
+                  "w": 0.7,
+                  "h": 0.66,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1
+            },
+            "luz": {
+              "grade": [
+                [
+                  "#0B0F28",
+                  "#00E5FF",
+                  "#FF00F6",
+                  "#F7F4FF"
+                ],
+                [
+                  "#00E5FF",
+                  "#FF00F6",
+                  "#F7F4FF",
+                  "#FF3D00"
+                ],
+                [
+                  "#FF00F6",
+                  "#F7F4FF",
+                  "#FF3D00",
+                  "#0B0F28"
+                ],
+                [
+                  "#F7F4FF",
+                  "#FF3D00",
+                  "#0B0F28",
+                  "#00E5FF"
+                ]
+              ]
+            },
+            "ilustracao": {
+              "largura": 320,
+              "altura": 320,
+              "semente": 13,
+              "densidade": 1
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-diretor-visual/v1",
+          "brief": "ilustracao",
+          "estado": "executado",
+          "arte_final_certificada": false,
+          "dispatch_real": false,
+          "faltantes": []
+        }
+      },
+      "tipo": "oraculo de fluxo"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "textura",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#0B0F28",
+                "#00E5FF",
+                "#FF00F6",
+                "#F7F4FF",
+                "#FF3D00"
+              ],
+              "fundo": "#0B0F28",
+              "texto": "#F7F4FF",
+              "semente": 17
+            },
+            "luz": {
+              "grade": [
+                [
+                  "#0B0F28",
+                  "#00E5FF",
+                  "#FF00F6",
+                  "#F7F4FF"
+                ],
+                [
+                  "#00E5FF",
+                  "#FF00F6",
+                  "#F7F4FF",
+                  "#FF3D00"
+                ],
+                [
+                  "#FF00F6",
+                  "#F7F4FF",
+                  "#FF3D00",
+                  "#0B0F28"
+                ],
+                [
+                  "#F7F4FF",
+                  "#FF3D00",
+                  "#0B0F28",
+                  "#00E5FF"
+                ]
+              ]
+            },
+            "textura": {
+              "largura": 16,
+              "altura": 16,
+              "semente": 9,
+              "escala": 4,
+              "oitavas": 2,
+              "normais": true
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "PLAYER"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-diretor-visual/v1",
+          "brief": "textura",
+          "estado": "executado_com_pendencias",
+          "arte_final_certificada": false,
+          "dispatch_real": false,
+          "faltantes": []
+        }
+      },
+      "tipo": "oraculo de fluxo"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "fotografia",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#0B0F28",
+                "#00E5FF",
+                "#FF00F6",
+                "#F7F4FF",
+                "#FF3D00"
+              ],
+              "fundo": "#0B0F28",
+              "texto": "#F7F4FF",
+              "semente": 17
+            },
+            "luz": {
+              "grade": [
+                [
+                  "#0B0F28",
+                  "#00E5FF",
+                  "#FF00F6",
+                  "#F7F4FF"
+                ],
+                [
+                  "#00E5FF",
+                  "#FF00F6",
+                  "#F7F4FF",
+                  "#FF3D00"
+                ],
+                [
+                  "#FF00F6",
+                  "#F7F4FF",
+                  "#FF3D00",
+                  "#0B0F28"
+                ],
+                [
+                  "#F7F4FF",
+                  "#FF3D00",
+                  "#0B0F28",
+                  "#00E5FF"
+                ]
+              ]
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "FOTON"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-diretor-visual/v1",
+          "brief": "fotografia",
+          "estado": "executado",
+          "arte_final_certificada": false,
+          "dispatch_real": false,
+          "faltantes": []
+        }
+      },
+      "tipo": "oraculo de fluxo"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "jogo",
+          "variante": 0,
+          "dados_por_motor": {
+            "harmonia": {
+              "cores": [
+                "#0B0F28",
+                "#00E5FF",
+                "#FF00F6",
+                "#F7F4FF",
+                "#FF3D00"
+              ],
+              "fundo": "#0B0F28",
+              "texto": "#F7F4FF",
+              "semente": 17
+            },
+            "composicao": {
+              "regioes": [
+                {
+                  "id": "figura",
+                  "x": 0.15,
+                  "y": 0.12,
+                  "w": 0.7,
+                  "h": 0.66,
+                  "cor": "#00E5FF",
+                  "papel": "imagem"
+                }
+              ],
+              "fundo": "#0B0F28",
+              "aspecto": 1
+            },
+            "luz": {
+              "grade": [
+                [
+                  "#0B0F28",
+                  "#00E5FF",
+                  "#FF00F6",
+                  "#F7F4FF"
+                ],
+                [
+                  "#00E5FF",
+                  "#FF00F6",
+                  "#F7F4FF",
+                  "#FF3D00"
+                ],
+                [
+                  "#FF00F6",
+                  "#F7F4FF",
+                  "#FF3D00",
+                  "#0B0F28"
+                ],
+                [
+                  "#F7F4FF",
+                  "#FF3D00",
+                  "#0B0F28",
+                  "#00E5FF"
+                ]
+              ]
+            },
+            "textura": {
+              "largura": 16,
+              "altura": 16,
+              "semente": 9,
+              "escala": 4,
+              "oitavas": 2,
+              "normais": true
+            },
+            "ilustracao": {
+              "largura": 320,
+              "altura": 320,
+              "semente": 13,
+              "densidade": 1
+            },
+            "exportacao": {
+              "sourceSha256": "9a303594ceea9bcfc920fc568aabe95c00c1ae9510c8488f494d7c0b742ffcea",
+              "width": 640,
+              "height": 400,
+              "targets": [
+                "CIS",
+                "PLAYER",
+                "RIP"
+              ],
+              "foton": {
+                "curve": [
+                  60,
+                  136,
+                  198
+                ],
+                "intensidade": 70
+              },
+              "cis": {
+                "box": [
+                  0.1,
+                  0.1,
+                  0.8,
+                  0.8
+                ],
+                "force": 7
+              }
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-diretor-visual/v1",
+          "brief": "jogo",
+          "estado": "executado_com_pendencias",
+          "arte_final_certificada": false,
+          "dispatch_real": false,
+          "faltantes": []
+        }
+      },
+      "tipo": "oraculo de fluxo"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "brief": "interface",
+          "dados_por_motor": {}
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "incompleto",
+          "arte_final_certificada": false
+        }
+      },
+      "tipo": "abstencao"
+    }
+  ],
+  "consumidores": [
+    "CROMAVEU",
+    "FOTON",
+    "CIS",
+    "PLAYER",
+    "RIP"
+  ],
+  "nota": "Candidato isolado; nenhuma instalação, nenhum treino neural e nenhuma certificação artística."
+}

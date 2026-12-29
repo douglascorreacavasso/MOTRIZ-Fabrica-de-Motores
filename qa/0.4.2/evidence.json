@@ -1,0 +1,129 @@
+{
+  "schema": "motriz-creative-candidate-20261228",
+  "scope": "isolated native exe and browser UI; no private data",
+  "creative_cases": [
+    {
+      "proposal_id": "cain-creative-paired-series-fcc4f320c4",
+      "family": "compose",
+      "checks": 3,
+      "passed_checks": 3,
+      "receipt": "2619e429fc84bdf01124b1d07b570c468a01555a31a486db2d0353024552fc72",
+      "promoted": false
+    },
+    {
+      "proposal_id": "cain-creative-window-limiar-3470603493",
+      "family": "adapt",
+      "checks": 3,
+      "passed_checks": 3,
+      "receipt": "c969ee422d0df1636954a7f484d8e4cee4e8d288058178885d0fa8b2c0d45ccc",
+      "promoted": false
+    },
+    {
+      "proposal_id": "cain-creative-series-summary-threshold-4b4869c2d5",
+      "family": "compose",
+      "checks": 3,
+      "passed_checks": 3,
+      "receipt": "6c95b8857900fae8ee1727691a75482c3cf970f1b58a38dab00a48f6e049de85",
+      "promoted": false
+    },
+    {
+      "proposal_id": "cain-creative-palette-contrast-35d7b7ef9b",
+      "family": "compose",
+      "checks": 3,
+      "passed_checks": 3,
+      "receipt": "5248f12f83afed66ea594a1793a848adab4073313df699177c59709350174492",
+      "promoted": false
+    },
+    {
+      "proposal_id": "cain-creative-audio-roundtrip-ac76226be7",
+      "family": "compose",
+      "checks": 3,
+      "passed_checks": 3,
+      "receipt": "24e63bc1cd6a60369a699c73af92ee62f85213a5f37102cf4752a5cbb12d46f8",
+      "promoted": false
+    },
+    {
+      "proposal_id": "cain-r20-audio-sample-to-ms",
+      "family": "reuse",
+      "checks": 3,
+      "passed_checks": 3,
+      "receipt": "e76b98466fa52e420aca97e2e0c62362abea8ab96968893644877183d9bdcbc7",
+      "promoted": false
+    },
+    {
+      "proposal_id": "cain-r21-global-match",
+      "family": "reuse",
+      "checks": 4,
+      "passed_checks": 4,
+      "receipt": "18bd740fd6620be02a6258e198e142708e2dcc7e2d1d417ece7d01e20eb7fc63",
+      "promoted": false
+    }
+  ],
+  "creative_checks": 22,
+  "executor_sha256": "47750186b69081926165bc431def66c4e00b84037a7903fffe72f74e0792df44",
+  "native_catalog_unchanged": true,
+  "old_motor_regression_count": 10,
+  "old_motor_output_hashes": [
+    {
+      "case": "no_asr_must_not_approve",
+      "input_sha256": "71e986b7c02f51d57934398e204474fa4e6f85fe5064cc9aa6b102ed8aa149d3",
+      "output_sha256": "2df3307d5594e4e0203a506590d1894c75e1d52a18a0308fba22701f8d84323a"
+    },
+    {
+      "case": "authorization_refusal",
+      "input_sha256": "9d4a75e312876e1463ced16fa7cf66204a70e9ae4f77b7726554aaefd86d3566",
+      "output_sha256": "3ff6e820f7f057115f58a9799a8cad00b049d26e64f9e29c445e0d2ca5c1bd1e"
+    },
+    {
+      "case": "stereo_ground_truth",
+      "input_sha256": "caf05e012622dcb22764221d4ba62ce519faebd46dfb2ae457f5fe679b31b6af",
+      "output_sha256": "3b982fd26cc3b471bbfcc11c48f141b1e9eaedd2321a4e609fd71ed71e7b78ae"
+    },
+    {
+      "case": "invalid_mode",
+      "input_sha256": "0a4d9b6161c6088fb6871ff5ab8b85167133103eaf50f8d1eef29cd65437c987",
+      "output_sha256": "a952e8d437b25747a5b7b334b896a7a706a596820178c2ee7eea3e8b1480f9a9"
+    },
+    {
+      "case": "contract_not_inference",
+      "input_sha256": "ce5c4b577a11aa54873ba53b906d2583fe3ef6d8b0fb9b8daf1516ce0ddb0adf",
+      "output_sha256": "1a50e267fc2aad03127a5bd1394f9d7da0d5d98ea5521d936b33f601f4136358"
+    },
+    {
+      "case": "reject_unknown_engine",
+      "input_sha256": "8ec83732e127f591979a0ea661ad2ca4e68749cf18df7ee45c0f35197a1c29de",
+      "output_sha256": "47f547f88f62e9bd02d55047976cb5a45d81978566b07ac411b370ec6de884a1"
+    },
+    {
+      "case": "trim_silence_real",
+      "input_sha256": "e6285fcd3fb1d8a9a8196e12ae5443840283505c0a29c8ac87d1eeb491cec11b",
+      "output_sha256": "eb10266e70b96f7dae3eb592a1b388dd53813be0e53bbcae40ffa0121bfa148f"
+    },
+    {
+      "case": "reject_silence",
+      "input_sha256": "4346b69fe527f35853b3a964a79e50abfc7d260d1463a3449b53e362b1d77387",
+      "output_sha256": "e03dc0ed8196054ac0b114ff7b0645026c0d1f9ed56350aa7fecf1df86a11ba8"
+    },
+    {
+      "case": "same_bursts",
+      "input_sha256": "1e4038558611b3e6ea7c7d94d504f17a42b184f73e1dad636443c74ece9fa665",
+      "output_sha256": "b21fa1a089945bbdc4d1382c93f670de573224febd4aa0dc70414eef5140002f"
+    },
+    {
+      "case": "offset_150ms",
+      "input_sha256": "c1ef70ecd5533ce0b9e45869bb6f6e67eae6be738d7ef41215f8e5830192bdba",
+      "output_sha256": "46651e44ebb866382d0016f6d37791b7443fb3081e9681a20c571e54a394688d"
+    }
+  ],
+  "ui": {
+    "check_count": 6,
+    "csrf_blocked": true,
+    "duplicate_blocked": true,
+    "invalid_payload_blocked": true,
+    "candidate_zip": true,
+    "native_catalog_unchanged": true,
+    "js_errors": []
+  },
+  "runtime": "native Windows PyInstaller and source HTTP Playwright",
+  "no_release_claim": true
+}

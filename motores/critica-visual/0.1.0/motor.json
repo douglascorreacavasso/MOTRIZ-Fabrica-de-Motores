@@ -1,0 +1,502 @@
+{
+  "nome": "CRITICA VISUAL",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Portoes de legibilidade, intersecao normalizada, diversidade OKLab, complexidade contextual, Pareto e feedback limitado.",
+  "objetivo": "Portoes de legibilidade, intersecao normalizada, diversidade OKLab, complexidade contextual, Pareto e feedback limitado.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "contraste_srgb",
+    "portoes_objetivos",
+    "pareto",
+    "feedback_limitado"
+  ],
+  "dependencias": [
+    "Python >=3.10; biblioteca padrao"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "candidato_especializado_motriz",
+  "autor": "Douglas Correa Cavasso / MOTRIZ bancada assistida",
+  "licenca": "candidato local, nao redistribuir sem revisao",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "claro",
+              "palette": [
+                "#000000",
+                "#FFFFFF"
+              ],
+              "background": "#000000",
+              "elements": [
+                {
+                  "id": "headline",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.45,
+                    0.2
+                  ],
+                  "foreground": "#FFFFFF"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": "claro",
+          "abstain": false,
+          "pareto": [
+            "claro"
+          ]
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "passa",
+              "palette": [
+                "#000000",
+                "#FFFFFF"
+              ],
+              "background": "#000000",
+              "elements": [
+                {
+                  "id": "headline",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.45,
+                    0.2
+                  ],
+                  "foreground": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "id": "falha",
+              "palette": [
+                "#FFFFFF",
+                "#777777"
+              ],
+              "background": "#FFFFFF",
+              "elements": [
+                {
+                  "id": "headline",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.45,
+                    0.2
+                  ],
+                  "foreground": "#777777"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": "passa",
+          "ranking": [
+            "passa",
+            "falha"
+          ]
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "sombreado",
+              "palette": [
+                "#111111",
+                "#111111"
+              ],
+              "background": "#111111",
+              "elements": [
+                {
+                  "id": "headline",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.45,
+                    0.2
+                  ],
+                  "foreground": "#111111"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": null,
+          "abstain": true,
+          "pareto": []
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "colisao",
+              "palette": [
+                "#000000",
+                "#FFFFFF"
+              ],
+              "background": "#000000",
+              "elements": [
+                {
+                  "id": "headline",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.45,
+                    0.2
+                  ],
+                  "foreground": "#FFFFFF"
+                },
+                {
+                  "id": "panel",
+                  "role": "card",
+                  "box": [
+                    0,
+                    0,
+                    0.4,
+                    0.18
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": null,
+          "abstain": true
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "passa",
+              "palette": [
+                "#000000",
+                "#FFFFFF"
+              ],
+              "background": "#000000",
+              "elements": [
+                {
+                  "id": "headline",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.45,
+                    0.2
+                  ],
+                  "foreground": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "id": "falha",
+              "palette": [
+                "#EEEEEE",
+                "#FFFFFF"
+              ],
+              "background": "#EEEEEE",
+              "elements": [
+                {
+                  "id": "headline",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.45,
+                    0.2
+                  ],
+                  "foreground": "#FFFFFF"
+                }
+              ]
+            }
+          ],
+          "feedback": {
+            "falha": 1,
+            "passa": -1
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": "passa",
+          "abstain": false
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "sem-target",
+              "palette": [
+                "#000000",
+                "#FFFFFF"
+              ],
+              "background": "#000000",
+              "elements": [
+                {
+                  "id": "headline",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.45,
+                    0.2
+                  ],
+                  "foreground": "#FFFFFF"
+                }
+              ]
+            }
+          ],
+          "context": {
+            "required_roles": [
+              "text",
+              "logo"
+            ]
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": null,
+          "abstain": true
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "sem-texto",
+              "palette": [
+                "#001234"
+              ],
+              "background": "#001234",
+              "elements": []
+            }
+          ],
+          "context": {
+            "required_roles": []
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": null,
+          "abstain": true
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "arte",
+              "palette": [
+                "#112233",
+                "#445566"
+              ],
+              "background": "#112233",
+              "elements": [
+                {
+                  "id": "painel",
+                  "role": "illustration",
+                  "box": [
+                    0,
+                    0,
+                    0.8,
+                    0.8
+                  ]
+                }
+              ]
+            }
+          ],
+          "context": {
+            "contrast_required": false,
+            "required_roles": []
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": "arte",
+          "abstain": false,
+          "candidates": [
+            {
+              "gates": {
+                "contrast": null
+              },
+              "metrics": {
+                "contrast": null
+              },
+              "diagnostics": {
+                "contrast_applicability": "not_applicable"
+              }
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente_non_text"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "texto_ruim",
+              "palette": [
+                "#FFFFFF",
+                "#EEEEEE"
+              ],
+              "background": "#FFFFFF",
+              "elements": [
+                {
+                  "id": "t",
+                  "role": "text",
+                  "box": [
+                    0,
+                    0,
+                    0.8,
+                    0.2
+                  ],
+                  "foreground": "#EEEEEE"
+                }
+              ]
+            }
+          ],
+          "context": {
+            "contrast_required": false,
+            "required_roles": []
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": null,
+          "abstain": true,
+          "candidates": [
+            {
+              "gates": {
+                "contrast": false
+              },
+              "diagnostics": {
+                "contrast_applicability": "measured"
+              }
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente_non_text"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "candidates": [
+            {
+              "id": "arte",
+              "palette": [
+                "#112233",
+                "#445566"
+              ],
+              "background": "#112233",
+              "elements": [
+                {
+                  "id": "painel",
+                  "role": "illustration",
+                  "box": [
+                    0,
+                    0,
+                    0.8,
+                    0.8
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": null,
+          "abstain": true,
+          "candidates": [
+            {
+              "gates": {
+                "contrast": null
+              },
+              "diagnostics": {
+                "contrast_applicability": "unknown_required"
+              }
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente_non_text"
+    }
+  ]
+}

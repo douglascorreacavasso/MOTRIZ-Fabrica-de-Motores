@@ -5,7 +5,15 @@ from urllib.parse import urlparse, unquote
 from .servico import Fabrica
 from . import design as D, janela
 WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
-def criar(fab):
+def criar(fab, federacao_qa=None):
+    if federacao_qa is not None:
+        from .federacao_r24 import FederacaoQA
+        if type(federacao_qa) is not FederacaoQA:raise ValueError('perfil Federação QA explícito')
+        federacao_qa.assert_runtime(fab)
+    from .criativo import Criativo
+    creative = Criativo(fab)
+    from .geracao_r24 import Gerador
+    gerador = Gerador(creative)
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def _env(self, obj, cod=200):
@@ -18,7 +26,25 @@ def criar(fab):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
             u = urlparse(self.path); p = unquote(u.path)
             try:
+                if p in ("/api/fusao/status", "/api/fusao/catalog"):
+                    from .fusao_unificada import CatalogoUnificado
+                    view = CatalogoUnificado(fab.dir_dados, os.path.join(WEB, "fusao-public-catalog.json"))
+                    try: return self._env(view.handle(p, u.query))
+                    except ValueError: return self._env({"erro": "consulta de federacao invalida"}, 400)
+                if p == "/api/cain/status": return self._env(creative.status())
+                if p == "/api/cain/geracao-pacote":
+                    from urllib.parse import parse_qs
+                    name=(parse_qs(u.query).get("id") or [""])[0]; arq=gerador.package(name)
+                    b=arq.read_bytes();self.send_response(200);self.send_header("Content-Type","application/octet-stream");self.send_header("Content-Disposition",f'attachment; filename="{name}.motor"');self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b);return
+                if p == "/api/cain/pacote":
+                    from urllib.parse import parse_qs
+                    name = (parse_qs(u.query).get("id") or [""])[0]; arq = creative.package(name)
+                    b = arq.read_bytes(); self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Disposition", "attachment; filename="+arq.name)
+                    self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
                 if p == "/api/motores": return self._env(fab.motores())
+                if p == "/api/resumo-catalogo": return self._env(fab.resumo_catalogo())
                 if p.startswith("/api/motor/"): return self._env(fab.detalhe(p.split("/")[-1]))
                 if p == "/api/trabalhos": return self._env(list(fab.trabalhos.values())[-30:])
                 if p.startswith("/api/trabalho/"): return self._env(fab.trabalhos.get(p.split("/")[-1], {"erro": "não existe"}))
@@ -52,6 +78,27 @@ def criar(fab):
         def do_POST(self):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
             p = urlparse(self.path).path; n = int(self.headers.get("Content-Length") or 0)
+            if p == "/api/fusao/eco-fixture":
+                origem = "http://"+self.headers.get("Host", "")
+                if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token:
+                    return self._env({"erro":"origem/token inválidos"},403)
+                if not 0 < n <= 64: return self._env({"erro":"entrada limitada"},400)
+                try:
+                    if json.loads(self.rfile.read(n)) != {"confirmed":True}: return self._env({"erro":"confirmação explícita exigida"},400)
+                    from .fusao_unificada import eco_fixture
+                    return self._env(eco_fixture(fab.raiz))
+                except Exception: return self._env({"erro":"prova pública ECO indisponível ou divergente"},409)
+            if p.startswith("/api/fusao/"): return self._env({"erro":"federacao somente leitura"}, 405)
+            if p.startswith("/api/cain/"):
+                origem = "http://"+self.headers.get("Host", "")
+                if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token: return self._env({"erro":"origem/token inválidos"},403)
+                if not 0 < n <= 4096: return self._env({"erro":"entrada limitada"},400)
+                try:
+                    d=json.loads(self.rfile.read(n)); routes={"/api/cain/sugerir":creative.suggest,"/api/cain/construir":creative.build,"/api/cain/feedback":creative.feedback,"/api/cain/gerar-r24":gerador.generate,"/api/cain/feedback-r24":gerador.feedback}
+                    if p not in routes: return self._env({"erro":"rota CAIN desconhecida"},404)
+                    return self._env(routes[p](d))
+                except Exception as e:return self._env({"erro":str(e)[:200]},400)
+
             try: d = json.loads(self.rfile.read(n) or b"{}")
             except Exception: return self._env({"erro": "JSON inválido"}, 400)
             R = {"/api/provar": lambda: fab.provar(d["slug"], d.get("versao")),
@@ -86,6 +133,9 @@ def criar(fab):
             try: return self._env(R[p]())
             except Exception as e:
                 traceback.print_exc(); return self._env({"erro": f"{e}"}, 400)
+    if federacao_qa is not None:
+        from .federacao_r24 import attach
+        return attach(H, federacao_qa, WEB)
     return H
 def subir(raiz, porta=8765, raiz_programas=None):
     """Sobe o servidor local (só 127.0.0.1) numa thread e devolve (servidor, url, fabrica)."""

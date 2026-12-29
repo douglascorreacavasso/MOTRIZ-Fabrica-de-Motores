@@ -1,0 +1,200 @@
+{
+  "schema": "motriz.direcao-estilo-criativo.pre-registro/v1",
+  "estado": "pesos_fixados_antes_do_teste",
+  "data_utc": "2026-12-29T02:53:00Z",
+  "perfis": {
+    "neon_futuro": {
+      "pesos": {
+        "contraste": 0.2,
+        "fundo": 0.16,
+        "croma": 0.23,
+        "matiz": 0.18,
+        "diversidade": 0.14,
+        "luz": 0.09
+      },
+      "fundo": [
+        0.12,
+        0.28
+      ],
+      "croma": [
+        0.13,
+        0.26
+      ],
+      "luz": [
+        0.55,
+        0.85
+      ],
+      "matiz": [
+        195,
+        328
+      ]
+    },
+    "luxo_real": {
+      "pesos": {
+        "contraste": 0.22,
+        "fundo": 0.18,
+        "croma": 0.16,
+        "matiz": 0.2,
+        "diversidade": 0.1,
+        "luz": 0.14
+      },
+      "fundo": [
+        0.12,
+        0.36
+      ],
+      "croma": [
+        0.06,
+        0.15
+      ],
+      "luz": [
+        0.5,
+        0.85
+      ],
+      "matiz": [
+        90,
+        295
+      ]
+    },
+    "natureza": {
+      "pesos": {
+        "contraste": 0.2,
+        "fundo": 0.1,
+        "croma": 0.2,
+        "matiz": 0.23,
+        "diversidade": 0.12,
+        "luz": 0.15
+      },
+      "fundo": [
+        0.3,
+        0.9
+      ],
+      "croma": [
+        0.045,
+        0.16
+      ],
+      "luz": [
+        0.35,
+        0.8
+      ],
+      "matiz": [
+        135,
+        80
+      ]
+    },
+    "pastel": {
+      "pesos": {
+        "contraste": 0.2,
+        "fundo": 0.18,
+        "croma": 0.18,
+        "matiz": 0.12,
+        "diversidade": 0.12,
+        "luz": 0.2
+      },
+      "fundo": [
+        0.78,
+        0.99
+      ],
+      "croma": [
+        0.03,
+        0.14
+      ],
+      "luz": [
+        0.72,
+        0.95
+      ],
+      "matiz": [
+        340,
+        80,
+        160,
+        250
+      ]
+    },
+    "retro": {
+      "pesos": {
+        "contraste": 0.2,
+        "fundo": 0.1,
+        "croma": 0.18,
+        "matiz": 0.24,
+        "diversidade": 0.14,
+        "luz": 0.14
+      },
+      "fundo": [
+        0.25,
+        0.9
+      ],
+      "croma": [
+        0.06,
+        0.23
+      ],
+      "luz": [
+        0.48,
+        0.85
+      ],
+      "matiz": [
+        55,
+        190,
+        10
+      ]
+    },
+    "glitch": {
+      "pesos": {
+        "contraste": 0.19,
+        "fundo": 0.15,
+        "croma": 0.25,
+        "matiz": 0.17,
+        "diversidade": 0.17,
+        "luz": 0.07
+      },
+      "fundo": [
+        0.08,
+        0.27
+      ],
+      "croma": [
+        0.14,
+        0.28
+      ],
+      "luz": [
+        0.5,
+        0.82
+      ],
+      "matiz": [
+        25,
+        195,
+        325
+      ]
+    },
+    "livre": {
+      "pesos": {
+        "contraste": 0.28,
+        "fundo": 0.06,
+        "croma": 0.12,
+        "matiz": 0,
+        "diversidade": 0.36,
+        "luz": 0.18
+      },
+      "fundo": [
+        0,
+        1
+      ],
+      "croma": [
+        0.04,
+        0.25
+      ],
+      "luz": [
+        0,
+        1
+      ],
+      "matiz": []
+    }
+  },
+  "criterios": {
+    "contraste": "min(1,razao/7); sRGB opaco; se exigir_texto true e ausente ou inferior a min_contraste, rejeitar sem ranking. Texto opcional ausente: remover peso de contraste e renormalizar.",
+    "fundo": "OKLab L do fundo; 1 na faixa, decai linearmente fora com tolerancia 0.25",
+    "croma": "OKLab C médio dos acentos; 1 na faixa, decai linearmente fora com tolerancia 0.12",
+    "matiz": "0.6*media melhor aderencia de cada acento cromatico +0.4*media melhor cobertura de cada alvo; f(delta)=exp(-(delta_circular/50)^2); C<0.025 sem matiz",
+    "diversidade": "0.4*min(1,n_acentos_distintos/3)+0.6*min(1,mediana_delta_OKLab/0.22), mediana 0 quando nao existe par",
+    "luz": "OKLab L medio dos acentos; 1 na faixa, decai linearmente fora com tolerancia 0.25"
+  },
+  "normalizacao": "Acentos: cores distintas não iguais ao fundo ou texto; sem acentos, croma/matiz/diversidade/luz zero. IDs não repetidos considerando casefold. Ranking score decrescente, id lexicográfico como desempate; nenhum elegivel -> abstencao. Cores #RRGGBB.",
+  "limites": "Métricas objetivas de cor e aderência a perfis heurísticos predefinidos; sem estética comprovada, treino ou geração."
+}

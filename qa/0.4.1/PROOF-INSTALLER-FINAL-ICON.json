@@ -1,0 +1,44 @@
+{
+  "installer_sha256": "3ee468f2efa98eb91b099b43c7e564fc72c3130a23ed76d78c7b91266735eaa8",
+  "ico_sha256": "30f8754fefd818fc152ce47d6443633f96d9db58b1ba84396f1ac5bf8ccd6f9f",
+  "official_group_matches": [
+    {
+      "group": null,
+      "language": 1033,
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "all_exact": true
+    }
+  ],
+  "groups_total": 1,
+  "all_setup_main_icon_sizes_equal": true,
+  "setup_not_run": true
+}

@@ -1,0 +1,67 @@
+{
+  "provas": [
+    {
+      "prova": "Contrato válido",
+      "volume": "2 entradas · 1 saídas",
+      "ok": true,
+      "detalhe": "motor.json completo"
+    },
+    {
+      "prova": "Exemplos do contrato",
+      "volume": "2 casos",
+      "ok": true,
+      "detalhe": "acerto médio 100.0% (mínimo 100%)",
+      "valor": 1.0
+    },
+    {
+      "prova": "Saída reprodutível (mesma entrada)",
+      "volume": "2 × 2",
+      "ok": true,
+      "detalhe": "idêntica nas duas rodadas"
+    },
+    {
+      "prova": "Dados inválidos e vazios",
+      "volume": "3 casos",
+      "ok": true,
+      "detalhe": "respondeu com erro explicado"
+    },
+    {
+      "prova": "Desempenho (tempo e memória)",
+      "volume": "limite 2000 ms · 512 MB",
+      "ok": true,
+      "alerta": false,
+      "detalhe": "49.74 ms por chamada · pico 0.5 MB"
+    },
+    {
+      "prova": "Estresse (300 chamadas seguidas)",
+      "volume": "300",
+      "ok": true,
+      "detalhe": "sem falha"
+    }
+  ],
+  "aprovado": true,
+  "segundos": 14.29,
+  "portoes": {
+    "contrato": true,
+    "executavel": true,
+    "reprodutivel": true,
+    "sem_quebra": true
+  },
+  "estado_distribuicao": "candidata",
+  "holdout": {
+    "total": 28,
+    "baseline": 12,
+    "candidate": 28,
+    "regressions": 0,
+    "exhaustive_oracle": 50,
+    "native_invalid": 9,
+    "native_max_boundary": true
+  },
+  "cain": {
+    "transicoes": 35,
+    "alternativas": 1,
+    "treino_neural": false
+  },
+  "motor_sha256": "2f1d2992c698508964965101f9c90fa14a184fdc6ad792bcbb62ba818d09655f",
+  "contract_sha256": "f7a8d2a541200fb56ab032b31ef56e0c9099396efad8ea70526c3ed78f133b44"
+}

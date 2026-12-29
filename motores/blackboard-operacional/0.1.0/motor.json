@@ -1,0 +1,616 @@
+{
+  "nome": "BLACKBOARD OPERACIONAL",
+  "versao": "0.1.0",
+  "categoria": "coordenacao",
+  "descricao": "Contexto operacional transitório, segregado por missão e projeto, com ACL declarada, CAS, TTL lógico e cadeia de recibos. Função pura; host autenticado é responsável por persistir a CAS.",
+  "objetivo": "Propor transições de estado e consultas/recibos filtrados sem unir bases de aprendizado e sem executar ações.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "estado_explicito",
+    "namespace_acl",
+    "cas_global_e_fato",
+    "ttl_logico",
+    "idempotencia_por_ator",
+    "cadeia_sha256",
+    "encerramento",
+    "recibos_filtrados"
+  ],
+  "dependencias": [
+    "Python 3.10+; biblioteca padrão"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "candidato_especializado_motriz",
+  "autor": "Douglas Correa Cavasso / MOTRIZ bancada assistida",
+  "licenca": "candidato local, não redistribuir sem revisão",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "op": "iniciar",
+          "projeto": "p1",
+          "missao": "m1",
+          "papel": "coord",
+          "autorizacao": {
+            "projeto": "p1",
+            "missao": "m1",
+            "papel": "coord",
+            "escopos": [
+              "iniciar"
+            ],
+            "referencia": "auth-demo-coord"
+          },
+          "politica": {
+            "design": {
+              "leitura": [
+                "coord",
+                "artista",
+                "revisor"
+              ],
+              "escrita": [
+                "artista"
+              ]
+            },
+            "qa": {
+              "leitura": [
+                "revisor"
+              ],
+              "escrita": [
+                "revisor"
+              ]
+            }
+          },
+          "idempotencia": "init"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "iniciado",
+          "revisao": 0,
+          "tick": 0,
+          "digest_estado": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005",
+          "mudanca": true
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "op": "ler",
+          "projeto": "p1",
+          "missao": "m1",
+          "papel": "revisor",
+          "autorizacao": {
+            "projeto": "p1",
+            "missao": "m1",
+            "papel": "revisor",
+            "escopos": [
+              "ler"
+            ],
+            "referencia": "auth-demo-revisor"
+          },
+          "estado": {
+            "schema": "motriz.blackboard-operacional/v1",
+            "projeto": "p1",
+            "missao": "m1",
+            "dono": "coord",
+            "politica": {
+              "design": {
+                "leitura": [
+                  "artista",
+                  "coord",
+                  "revisor"
+                ],
+                "escrita": [
+                  "artista"
+                ]
+              },
+              "qa": {
+                "leitura": [
+                  "revisor"
+                ],
+                "escrita": [
+                  "revisor"
+                ]
+              }
+            },
+            "revisao": 0,
+            "tick": 0,
+            "encerrado": false,
+            "fatos": {},
+            "eventos": [
+              {
+                "revisao": 0,
+                "tick": 0,
+                "op": "iniciar",
+                "papel": "coord",
+                "autorizacao_ref": "auth-demo-coord",
+                "idempotencia": "init",
+                "digest_comando": "83551b3f0f71b170207d26093cec1ce76825f8fd2f5678d1edc965cd1ae5e619",
+                "namespace": null,
+                "chave": null,
+                "digest_fato": null,
+                "removidos": [],
+                "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+                "digest": "56734cacd82f8bf21dff18e6a69bdf02caca54ffe67d8ac6a794cf0acf76d990"
+              }
+            ],
+            "digest": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005"
+          },
+          "namespace": "design",
+          "chave": "x"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "ausente",
+          "fato": null,
+          "digest_estado": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005",
+          "mudanca": false
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "op": "publicar",
+          "projeto": "p1",
+          "missao": "m1",
+          "papel": "artista",
+          "autorizacao": {
+            "projeto": "p1",
+            "missao": "m1",
+            "papel": "artista",
+            "escopos": [
+              "publicar"
+            ],
+            "referencia": "auth-demo-artista"
+          },
+          "estado": {
+            "schema": "motriz.blackboard-operacional/v1",
+            "projeto": "p1",
+            "missao": "m1",
+            "dono": "coord",
+            "politica": {
+              "design": {
+                "leitura": [
+                  "artista",
+                  "coord",
+                  "revisor"
+                ],
+                "escrita": [
+                  "artista"
+                ]
+              },
+              "qa": {
+                "leitura": [
+                  "revisor"
+                ],
+                "escrita": [
+                  "revisor"
+                ]
+              }
+            },
+            "revisao": 0,
+            "tick": 0,
+            "encerrado": false,
+            "fatos": {},
+            "eventos": [
+              {
+                "revisao": 0,
+                "tick": 0,
+                "op": "iniciar",
+                "papel": "coord",
+                "autorizacao_ref": "auth-demo-coord",
+                "idempotencia": "init",
+                "digest_comando": "83551b3f0f71b170207d26093cec1ce76825f8fd2f5678d1edc965cd1ae5e619",
+                "namespace": null,
+                "chave": null,
+                "digest_fato": null,
+                "removidos": [],
+                "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+                "digest": "56734cacd82f8bf21dff18e6a69bdf02caca54ffe67d8ac6a794cf0acf76d990"
+              }
+            ],
+            "digest": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005"
+          },
+          "revisao_esperada": 0,
+          "idempotencia": "w1",
+          "namespace": "design",
+          "chave": "paleta",
+          "valor": {
+            "cores": [
+              "#101010",
+              "#EEEEEE"
+            ]
+          },
+          "ttl": 2,
+          "origem": {
+            "motor": "CIS",
+            "recibo_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "publicado",
+          "revisao": 1,
+          "tick": 0,
+          "mudanca": true,
+          "estado": {
+            "fatos": {
+              "design": {
+                "paleta": {
+                  "namespace": "design",
+                  "chave": "paleta",
+                  "valor": {
+                    "cores": [
+                      "#101010",
+                      "#EEEEEE"
+                    ]
+                  },
+                  "autor": "artista",
+                  "origem": {
+                    "motor": "CIS",
+                    "recibo_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "expira_em": 2,
+                  "digest": "1e526d4fcdc2af642538f9eab685df7f0cef49e723ec8f63491393e3cbe2a5a0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "op": "publicar",
+          "projeto": "p1",
+          "missao": "m1",
+          "papel": "artista",
+          "autorizacao": {
+            "projeto": "p1",
+            "missao": "m1",
+            "papel": "artista",
+            "escopos": [
+              "publicar"
+            ],
+            "referencia": "auth-demo-artista"
+          },
+          "estado": {
+            "schema": "motriz.blackboard-operacional/v1",
+            "projeto": "p1",
+            "missao": "m1",
+            "dono": "coord",
+            "politica": {
+              "design": {
+                "leitura": [
+                  "artista",
+                  "coord",
+                  "revisor"
+                ],
+                "escrita": [
+                  "artista"
+                ]
+              },
+              "qa": {
+                "leitura": [
+                  "revisor"
+                ],
+                "escrita": [
+                  "revisor"
+                ]
+              }
+            },
+            "revisao": 0,
+            "tick": 0,
+            "encerrado": false,
+            "fatos": {},
+            "eventos": [
+              {
+                "revisao": 0,
+                "tick": 0,
+                "op": "iniciar",
+                "papel": "coord",
+                "autorizacao_ref": "auth-demo-coord",
+                "idempotencia": "init",
+                "digest_comando": "83551b3f0f71b170207d26093cec1ce76825f8fd2f5678d1edc965cd1ae5e619",
+                "namespace": null,
+                "chave": null,
+                "digest_fato": null,
+                "removidos": [],
+                "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+                "digest": "56734cacd82f8bf21dff18e6a69bdf02caca54ffe67d8ac6a794cf0acf76d990"
+              }
+            ],
+            "digest": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005"
+          },
+          "revisao_esperada": 1,
+          "idempotencia": "w1",
+          "namespace": "design",
+          "chave": "paleta",
+          "valor": {
+            "cores": [
+              "#101010",
+              "#EEEEEE"
+            ]
+          },
+          "ttl": 2,
+          "origem": {
+            "motor": "CIS",
+            "recibo_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "conflito_revisao",
+          "revisao": 0,
+          "mudanca": false,
+          "digest_estado": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005"
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "op": "avancar",
+          "projeto": "p1",
+          "missao": "m1",
+          "papel": "coord",
+          "autorizacao": {
+            "projeto": "p1",
+            "missao": "m1",
+            "papel": "coord",
+            "escopos": [
+              "avancar"
+            ],
+            "referencia": "auth-demo-coord"
+          },
+          "estado": {
+            "schema": "motriz.blackboard-operacional/v1",
+            "projeto": "p1",
+            "missao": "m1",
+            "dono": "coord",
+            "politica": {
+              "design": {
+                "leitura": [
+                  "artista",
+                  "coord",
+                  "revisor"
+                ],
+                "escrita": [
+                  "artista"
+                ]
+              },
+              "qa": {
+                "leitura": [
+                  "revisor"
+                ],
+                "escrita": [
+                  "revisor"
+                ]
+              }
+            },
+            "revisao": 0,
+            "tick": 0,
+            "encerrado": false,
+            "fatos": {},
+            "eventos": [
+              {
+                "revisao": 0,
+                "tick": 0,
+                "op": "iniciar",
+                "papel": "coord",
+                "autorizacao_ref": "auth-demo-coord",
+                "idempotencia": "init",
+                "digest_comando": "83551b3f0f71b170207d26093cec1ce76825f8fd2f5678d1edc965cd1ae5e619",
+                "namespace": null,
+                "chave": null,
+                "digest_fato": null,
+                "removidos": [],
+                "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+                "digest": "56734cacd82f8bf21dff18e6a69bdf02caca54ffe67d8ac6a794cf0acf76d990"
+              }
+            ],
+            "digest": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005"
+          },
+          "revisao_esperada": 0,
+          "idempotencia": "t1",
+          "delta": 2
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "avancado",
+          "revisao": 1,
+          "tick": 2,
+          "removidos": 0
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "op": "encerrar",
+          "projeto": "p1",
+          "missao": "m1",
+          "papel": "coord",
+          "autorizacao": {
+            "projeto": "p1",
+            "missao": "m1",
+            "papel": "coord",
+            "escopos": [
+              "encerrar"
+            ],
+            "referencia": "auth-demo-coord"
+          },
+          "estado": {
+            "schema": "motriz.blackboard-operacional/v1",
+            "projeto": "p1",
+            "missao": "m1",
+            "dono": "coord",
+            "politica": {
+              "design": {
+                "leitura": [
+                  "artista",
+                  "coord",
+                  "revisor"
+                ],
+                "escrita": [
+                  "artista"
+                ]
+              },
+              "qa": {
+                "leitura": [
+                  "revisor"
+                ],
+                "escrita": [
+                  "revisor"
+                ]
+              }
+            },
+            "revisao": 0,
+            "tick": 0,
+            "encerrado": false,
+            "fatos": {},
+            "eventos": [
+              {
+                "revisao": 0,
+                "tick": 0,
+                "op": "iniciar",
+                "papel": "coord",
+                "autorizacao_ref": "auth-demo-coord",
+                "idempotencia": "init",
+                "digest_comando": "83551b3f0f71b170207d26093cec1ce76825f8fd2f5678d1edc965cd1ae5e619",
+                "namespace": null,
+                "chave": null,
+                "digest_fato": null,
+                "removidos": [],
+                "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+                "digest": "56734cacd82f8bf21dff18e6a69bdf02caca54ffe67d8ac6a794cf0acf76d990"
+              }
+            ],
+            "digest": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005"
+          },
+          "revisao_esperada": 0,
+          "idempotencia": "close"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "encerrado",
+          "revisao": 1,
+          "encerrado": true,
+          "estado": {
+            "fatos": {}
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "op": "recibos",
+          "projeto": "p1",
+          "missao": "m1",
+          "papel": "revisor",
+          "autorizacao": {
+            "projeto": "p1",
+            "missao": "m1",
+            "papel": "revisor",
+            "escopos": [
+              "recibos"
+            ],
+            "referencia": "auth-demo-revisor"
+          },
+          "estado": {
+            "schema": "motriz.blackboard-operacional/v1",
+            "projeto": "p1",
+            "missao": "m1",
+            "dono": "coord",
+            "politica": {
+              "design": {
+                "leitura": [
+                  "artista",
+                  "coord",
+                  "revisor"
+                ],
+                "escrita": [
+                  "artista"
+                ]
+              },
+              "qa": {
+                "leitura": [
+                  "revisor"
+                ],
+                "escrita": [
+                  "revisor"
+                ]
+              }
+            },
+            "revisao": 0,
+            "tick": 0,
+            "encerrado": false,
+            "fatos": {},
+            "eventos": [
+              {
+                "revisao": 0,
+                "tick": 0,
+                "op": "iniciar",
+                "papel": "coord",
+                "autorizacao_ref": "auth-demo-coord",
+                "idempotencia": "init",
+                "digest_comando": "83551b3f0f71b170207d26093cec1ce76825f8fd2f5678d1edc965cd1ae5e619",
+                "namespace": null,
+                "chave": null,
+                "digest_fato": null,
+                "removidos": [],
+                "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+                "digest": "56734cacd82f8bf21dff18e6a69bdf02caca54ffe67d8ac6a794cf0acf76d990"
+              }
+            ],
+            "digest": "adec5c75e99c167a6c4bcfb8600afc70cff0117963e1bd84841f2c41cd70f005"
+          },
+          "namespace": "design"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "recibos",
+          "recibos": [],
+          "mudanca": false
+        }
+      },
+      "tipo": "oraculo_independente"
+    }
+  ]
+}

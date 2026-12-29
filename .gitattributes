@@ -1,0 +1,47 @@
+# Preserve exact audited bytes and portable proofs in added engine modules.
+motores/clone-fala/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/comparador-audio/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/comparar-temporizacao-fala/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/inspira/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/preparar-referencia-vocal/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/separador-faixas/** -text whitespace=cr-at-eol,-blank-at-eof
+qa/0.4.1/** -text whitespace=cr-at-eol,-blank-at-eof
+dados/base_aprendida.json -text whitespace=cr-at-eol,-blank-at-eof
+dados/catalogo-exportacao-0.4.1.json -text whitespace=cr-at-eol,-blank-at-eof
+
+motriz/cain_creative_assets/** -text whitespace=cr-at-eol,-blank-at-eof
+ferramentas_instalador/gerar_iss.py -text whitespace=cr-at-eol
+
+# Preserve verified candidate hashes across checkouts.
+motores/blackboard-operacional/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/composicao-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/convergencia-competencias/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/critica-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/desenho-estruturado/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/direcao-estilo-criativo/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diretor-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/harmonia-cromatica/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/identidade-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/ilustracao-procedural/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/interoperabilidade-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/luz-material-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/perspectiva-artistica/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/texturas-procedurais/** -text whitespace=cr-at-eol,-blank-at-eof
+# Preserve exact hashes for document candidates and frozen holdout.
+motores/ariadne/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/proteu/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof
+qa/holdout-documental-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
+# Preserve exact host-tested adapter source.
+motores/coreldraw-vetor-editavel/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/coreldraw-render-raster/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/coreldraw-vetor-editavel/0.1.0/README.md -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-render-raster/0.1.0/README.md -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-vetor-editavel/0.1.0/motor.py -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-render-raster/0.1.0/motor.py -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+# Verified candidate bytes, including literal original whitespace.
+motores/janus/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/folha/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-vetor-editavel/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-render-raster/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+qa/holdout-janus-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
+qa/holdout-folha-20261229.json -text whitespace=cr-at-eol,-blank-at-eof

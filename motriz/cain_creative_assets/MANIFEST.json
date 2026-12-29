@@ -1,0 +1,22 @@
+{
+  "bridge.cjs": "8bc5cd3808b8a9c6086ae3614ee72778434b5b6cbee6947ed244d1d0f15cc985",
+  "parents/eco.py": "0b010667df0fe4e2b41e6fc8fec7315f7af16af1206eb94fb4a2237ba37cc2de",
+  "parents/limiar.py": "7c53c482d3296a6c5730372b4510e24ce395dea2d48fc47cfa28346981061fc6",
+  "parents/pins.json": "6fe934b28c2f338e949db24b214d307df54eae3d5c410edf18710387160b6f41",
+  "parents/prisma.py": "e0a4e9e0fdba4b03eecc2432aaaf94b6d4725d1e363ed55a39307e974f1e81e6",
+  "R20/bridge_runtime.py": "ac0a39a328b4d68e4760ade5f8867c4a5c45ef57584b903e4e45b37322a774e0",
+  "R20/catalog.json": "ea8f418c2fd144eb917866d8b9986da88d055d33e43c7c4d8716ff2342418de5",
+  "R20/engine.py": "f3ec8c876b2704c2d81b3edf509a9e3a77b95eb292bc5a688561f794e95bb161",
+  "R21/catalog.json": "d13f20704d2b2a82f2054dd0540ac4e04661da9a0663196d57a92ca957eb87a7",
+  "R21/engine_r21.py": "84c6f32c0ae4ee90c33e3a1d8229ffef58f63882cb6dfc305a25c0ecfc60129c",
+  "R21/runtime_r21.py": "9aea206e8f3d6187455f5eded1918bef5bb7175864b200bb2c3273e1254aa62a",
+  "cain/R19/engine/contract.js": "59f4b0bc42d8b42200a9d29c955283917bea2951ecff56ed8a622fa154efde08",
+  "cain/R18/engine/contract.js": "2c97fde2928b5cb6d2c1a0918c3d886ff6f9be7609805ffc0ec80d635b9c464e",
+  "cain/R17/engine/cain.js": "070f123f1e424a2afd3c643cab36394a209b2190b6ab6a03802d5b74d8da99d4",
+  "cain/R17/engine/contract.js": "8f909f7306be89284aaa9753c7c568377b8e693a509690b0af4953503f941cae",
+  "cain/R17/engine/goal.js": "45734f8c657b793bf17305d0d8512cf02e9d2e4388ce984a95ff570fb4a9950c",
+  "cain/R17/engine/invent.js": "0c8d981101b779a6c9d50cf308c21f4d57cf0d01933d0ace1c2992cc327e44d4",
+  "cain/R17/engine/pattern.js": "05ece5687eae2409edbe0f014ec85df12d50c9a2ea8802996f59959c43b6ced4",
+  "cain/R17/engine/recombine.js": "80e1110f8c9b9a9c790a129d3686a2426318c7a6a66ebcfbeb06f5010338babf",
+  "cain/R17/engine/translate.js": "74e482f3ead0b13440cd1c863eadf080524e3ac5518e06cf64c453b167979c2b"
+}

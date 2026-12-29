@@ -1,0 +1,49 @@
+{
+  "schema": "motriz-demucs-real-fixture/1",
+  "native_worker_executed": true,
+  "fixture": "procedural non-musical harmonic excitation and random filtered noise, not human speech",
+  "source_sha256": "21941414affab7ab5f5ac321d57848540c961f6b0a62bb5bcadfebbc9d35122d",
+  "native_worker_sha256": "d66ea38949370e84a73f5af1d3677734ed6680bf66a7e984e25af97ec434f09c",
+  "adapter_sha256": "af4435dbda90a69da3a39978329d4f30eb6c275d729c3af00f59f7d0936ca1ec",
+  "native_receipt_sha256": "8ddfcbe5591ee48b5f4a1784dc2fdadb6422827aa2364634e0fc2a80830051a1",
+  "source_preserved": true,
+  "estimate_hashes": {
+    "bass.wav": "e9e2524f7a4cf6385ff02a5abcbf9bd053edf8feb5b2282b5f9e64692de5df8e",
+    "drums.wav": "89b0cc9f779964928ff59056c1c05d4ad7a41d45d51f00340f1c4f88e0b5fc92",
+    "guitar.wav": "dfa62f5aef2ba83484949d61e7a8b7cd01a82924ffe1c439621c1ce7318dce20",
+    "other.wav": "f918461541d1832a4e4f1a078975d0d3147a971643e9544ac35cec89ae858ad2",
+    "piano.wav": "b8c22580d59ca55e77378047c856fa035ff0164589fba913771ed781bbfab493",
+    "vocals.wav": "e07a7d0d7dfd4d87d21c5c9b88a03c74e9b1885fc2d338b4f1a5b8db12f2a5f2"
+  },
+  "state_history": [
+    {
+      "actual_worker_alive": false,
+      "job": "7e979dae3966ff3202ebb2f10436530367a04e866ab7bc0f5f08d60448885a1e",
+      "operation": "demucs",
+      "state": "queued"
+    },
+    {
+      "actual_worker_alive": true,
+      "elapsed_s": 0.324,
+      "job": "7e979dae3966ff3202ebb2f10436530367a04e866ab7bc0f5f08d60448885a1e",
+      "operation": "demucs",
+      "state": "running"
+    },
+    {
+      "actual_worker_alive": false,
+      "elapsed_s": 27.203,
+      "job": "7e979dae3966ff3202ebb2f10436530367a04e866ab7bc0f5f08d60448885a1e",
+      "operation": "demucs",
+      "receipt_verified": true,
+      "state": "completed"
+    }
+  ],
+  "mixture_si_sdr_db": 6.529905077578373,
+  "vocals_estimate_si_sdr_db": 15.672441509713424,
+  "gain_si_sdr_db": 9.142536432135051,
+  "synthetic_gate_3db_pass": true,
+  "source_identity_certified": false,
+  "real_speech_or_music_quality_certified": false,
+  "reused_no_new_worker": true,
+  "original_private_proof_sha256": "e086f12824c005a96083413e8e5c7371ec0f38fac66e6318e922964f7f0089f1"
+}

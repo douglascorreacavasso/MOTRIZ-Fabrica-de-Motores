@@ -1,0 +1,180 @@
+{
+  "nome": "Perspectiva Artística",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Guia projetiva de ilustração em um, dois ou três pontos de fuga, horizonte, grade, recorte de segmentos e visibilidade de arestas de caixas convexas.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "motriz-candidato-visual-r1",
+  "autor": "Douglas Corrêa Cavasso",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "modo": 1,
+          "horizonte": 0.4,
+          "origem": [
+            0.5,
+            0.7
+          ],
+          "escala": 0.1,
+          "pontos": [
+            {
+              "id": "o",
+              "xyz": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "x",
+              "xyz": [
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "modo": 1,
+          "horizonte": 0.4,
+          "origem": [
+            0.5,
+            0.7
+          ],
+          "pontos_projetados": [
+            {
+              "id": "o",
+              "estado": "visivel",
+              "xy": [
+                0.5,
+                0.7
+              ]
+            },
+            {
+              "id": "x",
+              "estado": "visivel",
+              "xy": [
+                0.6,
+                0.7
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "modo": 2,
+          "horizonte": 0.4,
+          "origem": [
+            0.5,
+            0.7
+          ],
+          "escala": 0.1,
+          "pontos_fuga": {
+            "x": [
+              -0.5,
+              0.4
+            ],
+            "z": [
+              1.5,
+              0.4
+            ]
+          },
+          "pontos": [
+            {
+              "id": "o",
+              "xyz": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "z",
+              "xyz": [
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "modo": 2,
+          "pontos_projetados": [
+            {
+              "id": "o",
+              "xy": [
+                0.5,
+                0.7
+              ]
+            },
+            {
+              "id": "z",
+              "xy": [
+                0.590909,
+                0.672727
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "modo": 3
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "modo": 3,
+          "pontos_fuga": {
+            "x": {
+              "tipo": "finito"
+            },
+            "y": {
+              "tipo": "finito"
+            },
+            "z": {
+              "tipo": "finito"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

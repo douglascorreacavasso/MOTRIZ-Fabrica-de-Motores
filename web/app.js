@@ -362,12 +362,98 @@ TELAS.config = async () => {
     $("#expmsg").innerHTML = `<span class="ok">● ${r.motores} motores · ${r.nos} nós · ${r.arestas} ligações · ${r.programas} programas</span><br>De fora (privados): ${r.deixados_de_fora.motores || 0} motores, ${r.deixados_de_fora.programas || 0} programas, ${r.deixados_de_fora.nos || 0} nós.`; };
   $("#salvar").onclick = async () => { const r = await api("config", { raizes: $("#rz").value, raizes_publicas: $("#rpub").value, max_por_programa: $("#mpp").value, limite_s: $("#lim").value, max_arquivos: $("#maq").value });
     $("#cfgmsg").innerHTML = r.faltando && r.faltando.length ? `<span class="er">⚠ não encontrei: ${esc(r.faltando.join(", "))}</span>` : `<span class="ok">● ${r.raizes.length} pasta(s) salvas.</span>`; toast("Salvo."); };
-  $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.4.0 · Douglas Corrêa Cavasso · local, sem rede. O programa instalado já traz o Python e o numpy. Só os motores em JavaScript (hoje, o DOBRAS) precisam do Node.js 22.15 ou mais novo neste PC.</div>
+  $("#insp").innerHTML = `<h3 style="margin-top:0">Sobre</h3><div class="mu">MOTRIZ 0.4.2 · Douglas Corrêa Cavasso · local, sem rede. O programa instalado já traz o Python e o numpy. Só os motores em JavaScript (hoje, o DOBRAS) precisam do Node.js 22.15 ou mais novo neste PC.</div>
     <h3>Dicas</h3><div class="mu" style="line-height:1.7">A própria pasta do MOTRIZ é sempre pulada. Pastas de mídia, cache, lixeira e ambientes virtuais também. Arquivo igual em dois programas vira um motor só (o segundo programa fica ligado a ele no grafo).</div>`;
 };
+let rodapeEmCurso = false;
 async function rodape() {
-  try { trabalhos = await api("trabalhos"); } catch (e) { return; }
-  const r = trabalhos.filter(t => t.estado == "rodando").length; $("#chipfila").textContent = `● ${r} trabalho${r == 1 ? "" : "s"} rodando`;
-  $("#foot").textContent = `Fila: ${r} em execução  ·  Registro: ${motores.length} motores · ${motores.filter(m => m.executavel).length} executáveis · ${motores.filter(m => m.origem == "extraido").length} extraídos  ·  local 127.0.0.1`;
+  if (rodapeEmCurso) return; rodapeEmCurso = true;
+  try {
+    const [fila, resumo] = await Promise.all([api("trabalhos"), api("resumo-catalogo")]);
+    trabalhos = fila;
+    const r = resumo.rodando;
+    $("#chipfila").textContent = r + " trabalho" + (r == 1 ? "" : "s") + " rodando";
+    $("#foot").textContent = "Fila: " + r + " em execução · Registro: " + resumo.motores + " motores · " + resumo.executaveis + " executáveis · " + resumo.extraidos + " extraídos · local 127.0.0.1";
+  } catch (e) {
+    $("#chipfila").textContent = "Estado da fila indisponível";
+    $("#foot").textContent = "Registro indisponível — aguarde reconexão local";
+  } finally { rodapeEmCurso = false; }
 }
+/* CAIN Creative Workshop 0.4.2 — additive routes; no automatic activation. */
+NAV.push(["cain_sugestao","◇","Sugestão de motor"],["cain_construcao","✦","Construção criativa"]);
+AULA.cain_sugestao="Cruza metadados tipados de todos os motores, verifica pais auditados e seleciona propostas por objetivo, escopo e feedback. O CAIN sintetiza a decisão simbólica; a gramática de construção é limitada.";
+AULA.cain_construcao="Cria candidato fora do catálogo ativo e executa fixtures e recusas no executor MOTRIZ. A aprovação de fixture não equivale à homologação da fábrica.";
+let cainProposal=null,cainLast=null,cainResult=null,cainBusy=false;
+async function cainApi(route,d,nonce){
+  const r=await fetch("/api/cain/"+route,d===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-CAIN-CSRF":nonce},body:JSON.stringify(d)});
+  const j=await r.json();if(!r.ok||j.erro)throw Error(j.erro||"Resposta inválida");
+  return j;
+}
+function cainHeader(j){
+ const i=j.inventory;
+ return '<div class="card"><b>Catálogo consultado (somente leitura)</b><div class="kv"><div>Motores</div><div>'+esc(i.motor_count)+'</div><div>Versões</div><div>'+esc(i.version_count)+'</div><div>Versões com metadados tipados</div><div>'+esc(i.typed_versions)+'</div><div>Repertório histórico R20/R21</div><div>'+esc(i.candidate_pool_count)+'</div><div>CAIN Node</div><div>'+ (j.node_ready?'disponível':'indisponível, instalar Node 22.15+')+'</div><div>Memória própria CAIN</div><div>'+esc(j.memory.accepted)+' AST / '+esc(j.memory.metaPlans)+' planos</div></div><div class="mu">Snapshot SHA '+esc(i.catalog_sha256.slice(0,16))+'… · dados do grafo preservados · sem pesos neurais.</div></div>';
+}
+function cainHistory(j){
+ return '<div class="card" style="margin-top:12px"><h3>Histórico de candidatos (separado)</h3>'+ (j.history.length?j.history.slice().reverse().map(x=>'<div class="row" style="margin-top:6px"><b>'+esc(x.name)+'</b><span class="tag">'+esc(x.status)+'</span><span>'+esc(x.passed_checks)+'/'+esc(x.checks)+' fixtures</span><span class="mu">'+esc(x.path)+'</span></div>').join(""):'<div class="mu">Nenhuma construção ainda</div>')+'</div>';
+}
+TELAS.cain_sugestao=async()=>{
+ const j=await cainApi("status"),main=$("#main");
+ main.innerHTML=cabeca("Sugestão de motor · CAIN","Escopo e objetivo → análise do catálogo → propostas por compatibilidade, utilidade e deduplicação. Nenhum motor é ativado.")+cainHeader(j)+
+ '<div class="card" style="margin-top:12px"><label>Escopo <select id="cain-scope"><option value="all">Todos</option><option value="series">Séries / dados</option><option value="design">Design</option><option value="audio">Áudio analítico</option><option value="general">Geral</option></select></label><label style="display:block;margin-top:8px">Objetivo / palavras de interesse <input id="cain-goal" maxlength="160" style="width:100%" placeholder="Opcional: série, paleta, sample, validação..."></label><label>Quantidade <input id="cain-limit" type="number" min="1" max="12" value="8"></label><button class="btn pri" id="cain-suggest">Analisar e sugerir</button><div id="cain-status" class="mu" role="status"></div></div><div id="cain-list"></div>'+cainHistory(j);
+ $("#insp").innerHTML='<h3>Como funciona</h3><div class="mu">A gramática de composição usa somente pais puros aprovados para inspeção. O repertório R20/R21 é reuso explícito. A novidade semântica universal não é certificada. Feedback humano afeta ordenação de propostas; memória técnica permanece CAIN, não grafo.</div>';
+ function paint(out){
+  cainLast=out;
+  if(out.status==="abstain"){$("#cain-status").textContent="Abstenção: nenhuma proposta compatível e distinta com esta consulta.";$("#cain-list").innerHTML="";return;}
+  $("#cain-status").textContent=out.proposals.length+" sugestões de "+out.eligible_count+" elegíveis, "+out.queried_count+" analisadas; colisões "+out.rejections.exact_collision+", já construídas "+out.rejections.already_built+", fora escopo/objetivo "+out.rejections.scope_or_goal+", pais indisponíveis "+out.rejections.unavailable_parent+".";
+  $("#cain-list").innerHTML='<div class="mu" style="margin-top:8px">CAIN: '+esc(out.cain.strategy)+' · '+esc(out.cain.used)+' unidades internas · recibo '+esc(out.cain.receipt.slice(0,12))+'… · Feedback de ordenação '+esc(JSON.stringify(out.feedback_rank))+'</div>'+out.proposals.map((p,i)=>'<div class="card" style="margin-top:10px"><h3>'+esc(p.name)+' <span class="tag">'+esc(p.family)+'</span></h3><div><b>Por quê / para quê:</b> '+esc(p.why)+'</div><div><b>Como:</b> '+esc(p.how)+'</div><div><b>Pais:</b> '+esc(p.parents.map(a=>a.slug+' v'+a.version+' ('+a.source+')').join(', ')||'repertório próprio '+p.provenance)+'</div><div class="mu">'+esc(p.reason)+' · maior similaridade lexical '+esc(p.max_catalog_lexical_similarity)+' · '+esc(p.novelty)+'</div><button class="btn" data-cain-pick="'+i+'" '+(p.buildable===false?'disabled':'')+'>'+(p.buildable===false?'Requer revisão de fonte':'Selecionar para construção')+'</button></div>').join("");
+  document.querySelectorAll("[data-cain-pick]").forEach(b=>b.onclick=()=>{cainProposal=out.proposals[Number(b.dataset.cainPick)];cainResult=null;ir("cain_construcao")});
+ }
+ if(cainLast)paint(cainLast);
+
+ const gen=document.createElement('section');gen.className='card';gen.style.marginTop='12px';
+ gen.innerHTML='<h3>Gerar novo motor — CAIN R24 (séries numéricas)</h3><p class="mu">Combina estágios puros de pais auditados, sem receitas fixas. Gera candidato separado e testa o contrato/executor real. Nenhuma inscrição automática.</p><label>Objetivo <select id="r24-mode"><option value="aleatorio">Aleatório</option><option value="ruido">Suavização de ruído</option><option value="robusto">Robustez a extremos</option></select></label><label>Semente opcional <input id="r24-seed" type="number" min="0" max="2147483647" placeholder="aleatória"></label><button class="btn pri" id="r24-generate">Gerar e testar candidato</button><label><input type="checkbox" id="r24-auto" checked> Se sugestão de séries não tiver solução, gerar candidato R24 testado automaticamente (sem ativar)</label><div class="mu" id="r24-status" role="status"></div><div id="r24-results"></div>';
+ main.append(gen);
+ $("#r24-generate").onclick=async()=>{
+  if(cainBusy)return;cainBusy=true;const b=$("#r24-generate"),o=$("#r24-status"),v=$("#r24-seed").value;b.disabled=true;o.textContent="Consultando catálogo e buscando sequência R24...";
+  try{const r=await cainApi("gerar-r24",{mode:$("#r24-mode").value,seed:v===""?null:Number(v),confirmed:true},j.token);o.textContent=r.results.length+" candidatos; semente "+r.seed+"; duplicatas ignoradas "+r.duplicates_skipped+". Nenhuma ativação.";$("#r24-results").innerHTML=r.results.map(x=>'<div class="card"><b>'+esc(x.path.join(" → "))+'</b><div>'+esc(JSON.stringify(x.params))+'</div><span>'+esc(x.status)+' '+esc(x.passed_checks)+'/'+esc(x.checks)+'</span>'+(x.status==="approved_fixture"?'<a class="btn" href="/api/cain/geracao-pacote?id='+encodeURIComponent(x.recipe_sha)+'" download>Baixar .motor</a> <button class="btn" data-r24-use="'+esc(x.recipe_sha)+'">Útil</button> <button class="btn" data-r24-not="'+esc(x.recipe_sha)+'">Não útil</button>':'')+'</div>').join("");
+   for(const [selector,rating] of [["[data-r24-use]","useful"],["[data-r24-not]","not_useful"]])for(const button of gen.querySelectorAll(selector))button.onclick=async()=>{try{const id=button.getAttribute(rating==="useful"?"data-r24-use":"data-r24-not");await cainApi("feedback-r24",{recipe_sha:id,rating},j.token);button.disabled=true;o.textContent="Feedback de preferência CAIN separado gravado.";}catch(e){o.textContent=e.message;}};
+  }catch(e){o.textContent=e.message;}finally{cainBusy=false;b.disabled=false;}
+ };
+
+
+ $("#cain-suggest").disabled=cainBusy;
+ $("#cain-suggest").onclick=async()=>{
+  if(cainBusy)return;cainBusy=true;let b=$("#cain-suggest"),o=$("#cain-status");b.disabled=true;o.textContent="Consultando catálogo e sintetizando decisão CAIN...";
+  try{const scope=$("#cain-scope").value;const out=await cainApi("sugerir",{scope,goal:$("#cain-goal").value,limit:Number($("#cain-limit").value)},j.token);paint(out);if(out.status==="abstain"&&scope==="series"&&$("#r24-auto").checked)setTimeout(()=>$("#r24-generate")?.click(),0);}
+  catch(e){o.textContent="Aguardando / recusado: "+e.message;}
+  finally{cainBusy=false;b.disabled=false;}
+ };
+};
+TELAS.cain_construcao=async()=>{
+ const j=await cainApi("status"),main=$("#main");
+ main.innerHTML=cabeca("Construção criativa · CAIN","Somente códigos gerados a partir de gramática auditada ou repertório comprovado. Teste real de fixture e casos negativos. Sem inscrição/ativação automática.")+cainHeader(j)+
+ (cainProposal?'<div class="card" style="margin-top:12px"><h3 id="cain-selected">'+esc(cainProposal.name)+'</h3><p>'+esc(cainProposal.why)+'</p><p>'+esc(cainProposal.how)+'</p><label><input type="checkbox" id="cain-confirm"> Confirmo construir candidato isolado e executar fixtures sintéticas</label><div><button class="btn pri" id="cain-build" disabled>Construir candidato e provar</button> <button class="btn" id="cain-back">Voltar às sugestões</button></div><div id="cain-build-status" class="mu" role="status"></div></div>':'<div class="card" style="margin-top:12px">Selecione primeiro uma proposta. <button class="btn pri" id="cain-back">Ir para sugestões</button></div>')+
+ '<div id="cain-build-result"></div>'+cainHistory(j);
+ $("#insp").innerHTML='<h3>Segurança</h3><div class="mu">Nenhum código de origem não auditada, nenhum acesso à rede, sem clonagem de mídia, sem registrar automaticamente candidatos. Modo separado em dados/cain_criativo. Estado de fixture não substitui Banco de Provas.</div>';
+ $("#cain-back").onclick=()=>ir("cain_sugestao");
+ function paint(x){
+  cainResult=x;let r=x.record,p=x.proof;
+  $("#cain-build-result").innerHTML='<div class="card" style="margin-top:12px"><h3>Prova local: '+esc(r.status)+'</h3><div><b>'+esc(r.passed_checks)+'/'+esc(r.checks)+'</b> fixtures; não homologado, não ativado.</div><div class="mu">Recibo '+esc(r.receipt)+' · candidato '+esc(r.path)+'</div><pre class="code">'+esc(JSON.stringify(p.checks,null,2))+'</pre>'+
+  (x.download_ready?'<a class="btn" id="cain-download" href="/api/cain/pacote?id='+encodeURIComponent(r.proposal_id)+'" download>Baixar candidato .motor</a> ':'')+
+  '<button class="btn" id="cain-useful">Útil</button> <button class="btn" id="cain-not-useful">Não útil</button><div id="cain-feedback-status" class="mu" role="status"></div></div>';
+  for(const [id,val] of [["cain-useful","useful"],["cain-not-useful","not_useful"]]){
+   $("#"+id).onclick=async()=>{try{await cainApi("feedback",{proposal_id:r.proposal_id,rating:val},j.token);$("#cain-feedback-status").textContent="Feedback gravado apenas para ordenação posterior.";$("#cain-useful").disabled=true;$("#cain-not-useful").disabled=true;}catch(e){$("#cain-feedback-status").textContent=e.message;}};
+  }
+ }
+ if(cainResult)paint(cainResult);
+ if(!cainProposal)return;
+ const b=$("#cain-build"),check=$("#cain-confirm");
+ check.onchange=()=>b.disabled=!check.checked||cainBusy;
+ b.onclick=async()=>{if(!check.checked||cainBusy)return;cainBusy=true;b.disabled=true;$("#cain-build-status").textContent="Construindo pacote isolado e testando com executor MOTRIZ...";
+  try{paint(await cainApi("construir",{proposal_id:cainProposal.id,confirmed:true},j.token));$("#cain-build-status").textContent="Prova concluída.";}
+  catch(e){$("#cain-build-status").textContent="Aguardando / recusado: "+e.message;}
+  finally{cainBusy=false;b.disabled=!check.checked;}
+ };
+};
+
 nav(); render(); rodape(); setInterval(rodape, 2500);

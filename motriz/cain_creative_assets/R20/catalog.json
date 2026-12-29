@@ -1,0 +1,8180 @@
+[
+  {
+    "id": "cain-r20-audio-sample-to-ms",
+    "operation": "sample_to_ms",
+    "domain": "audio",
+    "name": "Sample To Ms",
+    "fields": [
+      "sample",
+      "sr"
+    ],
+    "purpose": "1000*sample/sr",
+    "fixtures": [
+      {
+        "args": {
+          "sample": 480,
+          "sr": 48000
+        },
+        "expected": 10
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-ms-to-sample",
+    "operation": "ms_to_sample",
+    "domain": "audio",
+    "name": "Ms To Sample",
+    "fields": [
+      "ms",
+      "sr"
+    ],
+    "purpose": "round(ms*sr/1000)",
+    "fixtures": [
+      {
+        "args": {
+          "ms": 10,
+          "sr": 48000
+        },
+        "expected": 480
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-frame-count",
+    "operation": "frame_count",
+    "domain": "audio",
+    "name": "Frame Count",
+    "fields": [
+      "n",
+      "frame",
+      "hop"
+    ],
+    "purpose": "full frames max(0,1+floor((n-frame)/hop))",
+    "fixtures": [
+      {
+        "args": {
+          "n": 10,
+          "frame": 4,
+          "hop": 3
+        },
+        "expected": 3
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-tail-pad",
+    "operation": "tail_pad",
+    "domain": "audio",
+    "name": "Tail Pad",
+    "fields": [
+      "n",
+      "frame",
+      "hop"
+    ],
+    "purpose": "minimal terminal padding for full frames",
+    "fixtures": [
+      {
+        "args": {
+          "n": 11,
+          "frame": 4,
+          "hop": 3
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-rational-resample",
+    "operation": "rational_resample",
+    "domain": "audio",
+    "name": "Rational Resample",
+    "fields": [
+      "sr_in",
+      "sr_out"
+    ],
+    "purpose": "reduced output/input ratio",
+    "fixtures": [
+      {
+        "args": {
+          "sr_in": 44100,
+          "sr_out": 48000
+        },
+        "expected": [
+          160,
+          147
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-nyquist-guard",
+    "operation": "nyquist_guard",
+    "domain": "audio",
+    "name": "Nyquist Guard",
+    "fields": [
+      "freq",
+      "sr"
+    ],
+    "purpose": "0<=freq<sr/2",
+    "fixtures": [
+      {
+        "args": {
+          "freq": 24000,
+          "sr": 48000
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-bin-to-hz",
+    "operation": "bin_to_hz",
+    "domain": "audio",
+    "name": "Bin To Hz",
+    "fields": [
+      "bin",
+      "nfft",
+      "sr"
+    ],
+    "purpose": "bin*sr/nfft",
+    "fixtures": [
+      {
+        "args": {
+          "bin": 2,
+          "nfft": 8,
+          "sr": 8000
+        },
+        "expected": 2000
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-hz-to-bin",
+    "operation": "hz_to_bin",
+    "domain": "audio",
+    "name": "Hz To Bin",
+    "fields": [
+      "freq",
+      "nfft",
+      "sr"
+    ],
+    "purpose": "round(freq*nfft/sr)",
+    "fixtures": [
+      {
+        "args": {
+          "freq": 2100,
+          "nfft": 8,
+          "sr": 8000
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-window-cola",
+    "operation": "window_cola",
+    "domain": "audio",
+    "name": "Window Cola",
+    "fields": [
+      "window",
+      "hop"
+    ],
+    "purpose": "sum coefficients per residue class hop",
+    "fixtures": [
+      {
+        "args": {
+          "window": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "hop": 2
+        },
+        "expected": {
+          "sums": [
+            2,
+            2
+          ],
+          "constant": true
+        }
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fir-symmetry",
+    "operation": "fir_symmetry",
+    "domain": "audio",
+    "name": "Fir Symmetry",
+    "fields": [
+      "taps"
+    ],
+    "purpose": "max absolute reflected coefficient mismatch",
+    "fixtures": [
+      {
+        "args": {
+          "taps": [
+            1,
+            2,
+            1
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fir-dc-gain",
+    "operation": "fir_dc_gain",
+    "domain": "audio",
+    "name": "Fir Dc Gain",
+    "fields": [
+      "taps"
+    ],
+    "purpose": "sum(taps)",
+    "fixtures": [
+      {
+        "args": {
+          "taps": [
+            0.25,
+            0.5,
+            0.25
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fir-group-delay",
+    "operation": "fir_group_delay",
+    "domain": "audio",
+    "name": "Fir Group Delay",
+    "fields": [
+      "taps"
+    ],
+    "purpose": "symmetric FIR group delay (N-1)/2",
+    "fixtures": [
+      {
+        "args": {
+          "taps": [
+            1,
+            2,
+            1
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-quant-error-bound",
+    "operation": "quant_error_bound",
+    "domain": "audio",
+    "name": "Quant Error Bound",
+    "fields": [
+      "bits",
+      "peak"
+    ],
+    "purpose": "peak/2^bits ideal quantizer error",
+    "fixtures": [
+      {
+        "args": {
+          "bits": 8,
+          "peak": 1
+        },
+        "expected": 0.00390625
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-gain-db-linear",
+    "operation": "gain_db_linear",
+    "domain": "audio",
+    "name": "Gain Db Linear",
+    "fields": [
+      "db"
+    ],
+    "purpose": "10^(db/20) amplitude gain",
+    "fixtures": [
+      {
+        "args": {
+          "db": 0
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-amplitude-ratio-db",
+    "operation": "amplitude_ratio_db",
+    "domain": "audio",
+    "name": "Amplitude Ratio Db",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "20log10(a/b) using stable logs for extreme ratio",
+    "fixtures": [
+      {
+        "args": {
+          "a": 2,
+          "b": 1
+        },
+        "expected": 6.020599913279624
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": {
+      "op": "nand",
+      "a": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-power-ratio-db",
+    "operation": "power_ratio_db",
+    "domain": "audio",
+    "name": "Power Ratio Db",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "10log10(a/b)",
+    "fixtures": [
+      {
+        "args": {
+          "a": 10,
+          "b": 1
+        },
+        "expected": 10
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": {
+      "op": "nand",
+      "a": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-combine-uncorrelated-db",
+    "operation": "combine_uncorrelated_db",
+    "domain": "audio",
+    "name": "Combine Uncorrelated Db",
+    "fields": [
+      "levels"
+    ],
+    "purpose": "10log10(sum(10^(Li/10))) stable max-shift",
+    "fixtures": [
+      {
+        "args": {
+          "levels": [
+            0,
+            0
+          ]
+        },
+        "expected": 3.010299956639812
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": {
+      "op": "nand",
+      "a": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-calibrated-snr-db",
+    "operation": "calibrated_snr_db",
+    "domain": "audio",
+    "name": "Calibrated Snr Db",
+    "fields": [
+      "signal",
+      "noise"
+    ],
+    "purpose": "10log10 known signal/noise power",
+    "fixtures": [
+      {
+        "args": {
+          "signal": 100,
+          "noise": 1
+        },
+        "expected": 20
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-peak-headroom-gain",
+    "operation": "peak_headroom_gain",
+    "domain": "audio",
+    "name": "Peak Headroom Gain",
+    "fields": [
+      "peak",
+      "ceiling"
+    ],
+    "purpose": "ceiling/peak maximum gain without clipping",
+    "fixtures": [
+      {
+        "args": {
+          "peak": 0.25,
+          "ceiling": 1
+        },
+        "expected": 4
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-constant-power-pan-gain",
+    "operation": "constant_power_pan_gain",
+    "domain": "audio",
+    "name": "Constant Power Pan Gain",
+    "fields": [
+      "pan"
+    ],
+    "purpose": "cos,sin of angle (pan+1)*pi/4",
+    "fixtures": [
+      {
+        "args": {
+          "pan": 0
+        },
+        "expected": [
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-channel-frame-integrity",
+    "operation": "channel_frame_integrity",
+    "domain": "audio",
+    "name": "Channel Frame Integrity",
+    "fields": [
+      "channels"
+    ],
+    "purpose": "positive equal channel lengths",
+    "fixtures": [
+      {
+        "args": {
+          "channels": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fold-mono",
+    "operation": "fold_mono",
+    "domain": "audio",
+    "name": "Fold Mono",
+    "fields": [
+      "left",
+      "right"
+    ],
+    "purpose": "per-sample average authorized inputs",
+    "fixtures": [
+      {
+        "args": {
+          "left": [
+            1,
+            0
+          ],
+          "right": [
+            0,
+            1
+          ]
+        },
+        "expected": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-swap-channels",
+    "operation": "swap_channels",
+    "domain": "audio",
+    "name": "Swap Channels",
+    "fields": [
+      "left",
+      "right"
+    ],
+    "purpose": "swap channels exactly",
+    "fixtures": [
+      {
+        "args": {
+          "left": [
+            1
+          ],
+          "right": [
+            0
+          ]
+        },
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-silence-pad",
+    "operation": "silence_pad",
+    "domain": "audio",
+    "name": "Silence Pad",
+    "fields": [
+      "x",
+      "before",
+      "after"
+    ],
+    "purpose": "zeros before/after existing input",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            1
+          ],
+          "before": 1,
+          "after": 2
+        },
+        "expected": [
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-trim-interval",
+    "operation": "trim_interval",
+    "domain": "audio",
+    "name": "Trim Interval",
+    "fields": [
+      "x",
+      "start",
+      "end"
+    ],
+    "purpose": "authorized exact slice x[start:end]",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            1,
+            2,
+            3
+          ],
+          "start": 1,
+          "end": 2
+        },
+        "expected": [
+          2
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-remove-mean",
+    "operation": "remove_mean",
+    "domain": "audio",
+    "name": "Remove Mean",
+    "fields": [
+      "x"
+    ],
+    "purpose": "subtract sample mean, stable compensated sum",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            1,
+            3
+          ]
+        },
+        "expected": [
+          -1,
+          1
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": {
+      "op": "nand",
+      "a": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-linear-fade-in",
+    "operation": "linear_fade_in",
+    "domain": "audio",
+    "name": "Linear Fade In",
+    "fields": [
+      "x"
+    ],
+    "purpose": "x[i]*i/(N-1)",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            1,
+            1,
+            1
+          ]
+        },
+        "expected": [
+          0,
+          0.5,
+          1
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-linear-fade-out",
+    "operation": "linear_fade_out",
+    "domain": "audio",
+    "name": "Linear Fade Out",
+    "fields": [
+      "x"
+    ],
+    "purpose": "x[i]*(N-1-i)/(N-1)",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            1,
+            1,
+            1
+          ]
+        },
+        "expected": [
+          1,
+          0.5,
+          0
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-equal-power-join",
+    "operation": "equal_power_join",
+    "domain": "audio",
+    "name": "Equal Power Join",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "authorized local crossfade cos and sin",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            0,
+            0
+          ]
+        },
+        "expected": [
+          1,
+          0
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fractional-delay",
+    "operation": "fractional_delay",
+    "domain": "audio",
+    "name": "Fractional Delay",
+    "fields": [
+      "x",
+      "delay"
+    ],
+    "purpose": "linear delayed interpolation, zero outside",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            0,
+            1,
+            0
+          ],
+          "delay": 0.5
+        },
+        "expected": [
+          0,
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-attack-threshold",
+    "operation": "attack_threshold",
+    "domain": "audio",
+    "name": "Attack Threshold",
+    "fields": [
+      "envelope",
+      "threshold"
+    ],
+    "purpose": "first index >= threshold",
+    "fixtures": [
+      {
+        "args": {
+          "envelope": [
+            0,
+            0.1,
+            0.8
+          ],
+          "threshold": 0.5
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-release-threshold",
+    "operation": "release_threshold",
+    "domain": "audio",
+    "name": "Release Threshold",
+    "fields": [
+      "envelope",
+      "threshold"
+    ],
+    "purpose": "first after peak <= threshold",
+    "fixtures": [
+      {
+        "args": {
+          "envelope": [
+            0,
+            1,
+            0.2
+          ],
+          "threshold": 0.25
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-noise-mad",
+    "operation": "noise_mad",
+    "domain": "audio",
+    "name": "Noise Mad",
+    "fields": [
+      "x"
+    ],
+    "purpose": "median absolute deviation",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            1,
+            1,
+            3,
+            100
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-winsor-mean",
+    "operation": "winsor_mean",
+    "domain": "audio",
+    "name": "Winsor Mean",
+    "fields": [
+      "x",
+      "k"
+    ],
+    "purpose": "clamp extremes then mean",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            0,
+            1,
+            2,
+            100
+          ],
+          "k": 1
+        },
+        "expected": 1.5
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-quantization-step",
+    "operation": "quantization_step",
+    "domain": "audio",
+    "name": "Quantization Step",
+    "fields": [
+      "bits",
+      "peak"
+    ],
+    "purpose": "2*peak/2^bits",
+    "fixtures": [
+      {
+        "args": {
+          "bits": 8,
+          "peak": 1
+        },
+        "expected": 0.0078125
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-phase-to-delay",
+    "operation": "phase_to_delay",
+    "domain": "audio",
+    "name": "Phase To Delay",
+    "fields": [
+      "degrees",
+      "freq"
+    ],
+    "purpose": "degrees/(360*freq)",
+    "fixtures": [
+      {
+        "args": {
+          "degrees": 90,
+          "freq": 1000
+        },
+        "expected": 0.00025
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-acoustic-wavelength",
+    "operation": "acoustic_wavelength",
+    "domain": "audio",
+    "name": "Acoustic Wavelength",
+    "fields": [
+      "speed",
+      "freq"
+    ],
+    "purpose": "speed/freq",
+    "fixtures": [
+      {
+        "args": {
+          "speed": 340,
+          "freq": 340
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-propagation-time",
+    "operation": "propagation_time",
+    "domain": "audio",
+    "name": "Propagation Time",
+    "fields": [
+      "distance",
+      "speed"
+    ],
+    "purpose": "distance/speed",
+    "fixtures": [
+      {
+        "args": {
+          "distance": 340,
+          "speed": 340
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-free-field-attenuation",
+    "operation": "free_field_attenuation",
+    "domain": "audio",
+    "name": "Free Field Attenuation",
+    "fields": [
+      "r1",
+      "r2"
+    ],
+    "purpose": "20log10(r1/r2)",
+    "fixtures": [
+      {
+        "args": {
+          "r1": 1,
+          "r2": 2
+        },
+        "expected": -6.020599913279624
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-sabine-prediction",
+    "operation": "sabine_prediction",
+    "domain": "audio",
+    "name": "Sabine Prediction",
+    "fields": [
+      "volume",
+      "absorption"
+    ],
+    "purpose": ".161*volume/absorption ideal model",
+    "fixtures": [
+      {
+        "args": {
+          "volume": 100,
+          "absorption": 10
+        },
+        "expected": 1.61
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "nand",
+          "a": {
+            "op": "const",
+            "v": 1
+          },
+          "b": {
+            "op": "nand",
+            "a": {
+              "op": "var",
+              "i": 1
+            },
+            "b": {
+              "op": "var",
+              "i": 2
+            }
+          }
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-riff-chunk-bounds",
+    "operation": "riff_chunk_bounds",
+    "domain": "audio",
+    "name": "Riff Chunk Bounds",
+    "fields": [
+      "chunks",
+      "size"
+    ],
+    "purpose": "all offsets plus padding within declared file size",
+    "fixtures": [
+      {
+        "args": {
+          "chunks": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "size": 10
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-pcm-frame-bytes",
+    "operation": "pcm_frame_bytes",
+    "domain": "audio",
+    "name": "Pcm Frame Bytes",
+    "fields": [
+      "channels",
+      "bits"
+    ],
+    "purpose": "channels*ceil(bits/8)",
+    "fixtures": [
+      {
+        "args": {
+          "channels": 2,
+          "bits": 24
+        },
+        "expected": 6
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-pcm-duration-contract",
+    "operation": "pcm_duration_contract",
+    "domain": "audio",
+    "name": "Pcm Duration Contract",
+    "fields": [
+      "bytes",
+      "block_align",
+      "sr"
+    ],
+    "purpose": "divisible block align then frames/rate",
+    "fixtures": [
+      {
+        "args": {
+          "bytes": 48000,
+          "block_align": 2,
+          "sr": 24000
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-pcm-endianness-probe",
+    "operation": "pcm_endianness_probe",
+    "domain": "audio",
+    "name": "Pcm Endianness Probe",
+    "fields": [
+      "bytes",
+      "expected"
+    ],
+    "purpose": "decode signed16 LE/BE and compare calibrated values",
+    "fixtures": [
+      {
+        "args": {
+          "bytes": [
+            1,
+            0,
+            255,
+            255
+          ],
+          "expected": [
+            1,
+            -1
+          ]
+        },
+        "expected": {
+          "le": true,
+          "be": false
+        }
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-pcm-sign-extend24",
+    "operation": "pcm_sign_extend24",
+    "domain": "audio",
+    "name": "Pcm Sign Extend24",
+    "fields": [
+      "bytes"
+    ],
+    "purpose": "group 3 bytes little-endian sign extension",
+    "fixtures": [
+      {
+        "args": {
+          "bytes": [
+            255,
+            255,
+            255
+          ]
+        },
+        "expected": [
+          -1
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-pcm-float-finite",
+    "operation": "pcm_float_finite",
+    "domain": "audio",
+    "name": "Pcm Float Finite",
+    "fields": [
+      "samples"
+    ],
+    "purpose": "all numeric finite",
+    "fixtures": [
+      {
+        "args": {
+          "samples": [
+            1,
+            2
+          ]
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-audio-header-declared-duration",
+    "operation": "audio_header_declared_duration",
+    "domain": "audio",
+    "name": "Audio Header Declared Duration",
+    "fields": [
+      "frames",
+      "sr",
+      "duration"
+    ],
+    "purpose": "difference <=1/sr",
+    "fixtures": [
+      {
+        "args": {
+          "frames": 48000,
+          "sr": 48000,
+          "duration": 1
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-cue-bounds",
+    "operation": "cue_bounds",
+    "domain": "audio",
+    "name": "Cue Bounds",
+    "fields": [
+      "cues",
+      "duration"
+    ],
+    "purpose": "all intervals within source and increasing",
+    "fixtures": [
+      {
+        "args": {
+          "cues": [
+            [
+              -1,
+              2
+            ]
+          ],
+          "duration": 5
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-cue-overlap",
+    "operation": "cue_overlap",
+    "domain": "audio",
+    "name": "Cue Overlap",
+    "fields": [
+      "cues"
+    ],
+    "purpose": "count intersecting pairs (positive length)",
+    "fixtures": [
+      {
+        "args": {
+          "cues": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-cue-gaps",
+    "operation": "cue_gaps",
+    "domain": "audio",
+    "name": "Cue Gaps",
+    "fields": [
+      "cues",
+      "duration"
+    ],
+    "purpose": "complement of interval union",
+    "fixtures": [
+      {
+        "args": {
+          "cues": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "duration": 4
+        },
+        "expected": [
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-timestamp-monotonic",
+    "operation": "timestamp_monotonic",
+    "domain": "audio",
+    "name": "Timestamp Monotonic",
+    "fields": [
+      "events"
+    ],
+    "purpose": "adjacent nondecreasing",
+    "fixtures": [
+      {
+        "args": {
+          "events": [
+            2,
+            1
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-clock-drift-ppm",
+    "operation": "clock_drift_ppm",
+    "domain": "audio",
+    "name": "Clock Drift Ppm",
+    "fields": [
+      "real",
+      "nominal"
+    ],
+    "purpose": "(real/nominal-1)*1e6",
+    "fixtures": [
+      {
+        "args": {
+          "real": 1.0001,
+          "nominal": 1
+        },
+        "expected": 100
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-latency-budget",
+    "operation": "latency_budget",
+    "domain": "audio",
+    "name": "Latency Budget",
+    "fields": [
+      "latencies",
+      "ceiling"
+    ],
+    "purpose": "ceiling-sum stages",
+    "fixtures": [
+      {
+        "args": {
+          "latencies": [
+            3,
+            5
+          ],
+          "ceiling": 10
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-buffer-underrun-count",
+    "operation": "buffer_underrun_count",
+    "domain": "audio",
+    "name": "Buffer Underrun Count",
+    "fields": [
+      "capacity",
+      "demand"
+    ],
+    "purpose": "count demand>capacity by block",
+    "fixtures": [
+      {
+        "args": {
+          "capacity": [
+            1,
+            2
+          ],
+          "demand": [
+            2,
+            1
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-buffer-minimum",
+    "operation": "buffer_minimum",
+    "domain": "audio",
+    "name": "Buffer Minimum",
+    "fields": [
+      "arrivals",
+      "consumption"
+    ],
+    "purpose": "max cumulative backlog clamped >=0",
+    "fixtures": [
+      {
+        "args": {
+          "arrivals": [
+            2,
+            2
+          ],
+          "consumption": [
+            1,
+            1
+          ]
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-block-jitter-median",
+    "operation": "block_jitter_median",
+    "domain": "audio",
+    "name": "Block Jitter Median",
+    "fields": [
+      "timestamps"
+    ],
+    "purpose": "MAD inter-block intervals",
+    "fixtures": [
+      {
+        "args": {
+          "timestamps": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-zero-padding-audit",
+    "operation": "zero_padding_audit",
+    "domain": "audio",
+    "name": "Zero Padding Audit",
+    "fields": [
+      "original",
+      "output",
+      "before",
+      "after"
+    ],
+    "purpose": "exact original unchanged and extra areas zero",
+    "fixtures": [
+      {
+        "args": {
+          "original": [
+            1
+          ],
+          "output": [
+            0,
+            1,
+            0
+          ],
+          "before": 1,
+          "after": 1
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-edit-boundary-discontinuity",
+    "operation": "edit_boundary_discontinuity",
+    "domain": "audio",
+    "name": "Edit Boundary Discontinuity",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "absolute signal jump at supplied edit boundary",
+    "fixtures": [
+      {
+        "args": {
+          "a": 0.5,
+          "b": -0.5
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fade-monotonic-audit",
+    "operation": "fade_monotonic_audit",
+    "domain": "audio",
+    "name": "Fade Monotonic Audit",
+    "fields": [
+      "envelope",
+      "direction"
+    ],
+    "purpose": "monotonic coefficients in declared direction",
+    "fixtures": [
+      {
+        "args": {
+          "envelope": [
+            0,
+            0.5,
+            0.4
+          ],
+          "direction": "up"
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-crossfade-power-audit",
+    "operation": "crossfade_power_audit",
+    "domain": "audio",
+    "name": "Crossfade Power Audit",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "max absolute a²+b²-1",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fir-step-response-bounds",
+    "operation": "fir_step_response_bounds",
+    "domain": "audio",
+    "name": "Fir Step Response Bounds",
+    "fields": [
+      "taps"
+    ],
+    "purpose": "max overshoot of cumulative step vs final DC",
+    "fixtures": [
+      {
+        "args": {
+          "taps": [
+            0.25,
+            0.5,
+            0.25
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fir-impulse-energy",
+    "operation": "fir_impulse_energy",
+    "domain": "audio",
+    "name": "Fir Impulse Energy",
+    "fields": [
+      "taps"
+    ],
+    "purpose": "sum squared coefficients",
+    "fixtures": [
+      {
+        "args": {
+          "taps": [
+            0.5,
+            0.5
+          ]
+        },
+        "expected": 0.5
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fir-convolution-cost",
+    "operation": "fir_convolution_cost",
+    "domain": "audio",
+    "name": "Fir Convolution Cost",
+    "fields": [
+      "taps",
+      "frames"
+    ],
+    "purpose": "taps*frames direct operation count",
+    "fixtures": [
+      {
+        "args": {
+          "taps": 10,
+          "frames": 100
+        },
+        "expected": 1000
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fir-stopband-sampled",
+    "operation": "fir_stopband_sampled",
+    "domain": "audio",
+    "name": "Fir Stopband Sampled",
+    "fields": [
+      "taps",
+      "freq"
+    ],
+    "purpose": "maximum magnitude at specified normalized frequencies",
+    "fixtures": [
+      {
+        "args": {
+          "taps": [
+            1
+          ],
+          "freq": [
+            0,
+            0.5
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-fir-passband-ripple",
+    "operation": "fir_passband_ripple",
+    "domain": "audio",
+    "name": "Fir Passband Ripple",
+    "fields": [
+      "taps",
+      "freq"
+    ],
+    "purpose": "max-min dB sampled gain",
+    "fixtures": [
+      {
+        "args": {
+          "taps": [
+            1
+          ],
+          "freq": [
+            0,
+            0.5
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-biquad-pole-stability",
+    "operation": "biquad_pole_stability",
+    "domain": "audio",
+    "name": "Biquad Pole Stability",
+    "fields": [
+      "a1",
+      "a2"
+    ],
+    "purpose": "complex roots of z²+a1z+a2 inside unit disk",
+    "fixtures": [
+      {
+        "args": {
+          "a1": 0,
+          "a2": 1.2
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-biquad-zero-response",
+    "operation": "biquad_zero_response",
+    "domain": "audio",
+    "name": "Biquad Zero Response",
+    "fields": [
+      "b0",
+      "b1",
+      "b2"
+    ],
+    "purpose": "roots of numerator polynomial",
+    "fixtures": [
+      {
+        "args": {
+          "b0": 1,
+          "b1": -2,
+          "b2": 1
+        },
+        "expected": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-onepole-time-constant",
+    "operation": "onepole_time_constant",
+    "domain": "audio",
+    "name": "Onepole Time Constant",
+    "fields": [
+      "alpha",
+      "sr"
+    ],
+    "purpose": "-1/(sr ln(alpha))",
+    "fixtures": [
+      {
+        "args": {
+          "alpha": 0.36787944117144233,
+          "sr": 100
+        },
+        "expected": 0.01
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-envelope-plateau-duration",
+    "operation": "envelope_plateau_duration",
+    "domain": "audio",
+    "name": "Envelope Plateau Duration",
+    "fields": [
+      "envelope",
+      "threshold",
+      "tolerance"
+    ],
+    "purpose": "longest contiguous stable run above threshold",
+    "fixtures": [
+      {
+        "args": {
+          "envelope": [
+            0,
+            0.8,
+            0.8,
+            0
+          ],
+          "threshold": 0.7,
+          "tolerance": 0.01
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-envelope-rise-slope",
+    "operation": "envelope_rise_slope",
+    "domain": "audio",
+    "name": "Envelope Rise Slope",
+    "fields": [
+      "initial",
+      "final",
+      "seconds"
+    ],
+    "purpose": "(final-initial)/seconds",
+    "fixtures": [
+      {
+        "args": {
+          "initial": 0,
+          "final": 1,
+          "seconds": 0.5
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-envelope-decay-ratio",
+    "operation": "envelope_decay_ratio",
+    "domain": "audio",
+    "name": "Envelope Decay Ratio",
+    "fields": [
+      "initial",
+      "final"
+    ],
+    "purpose": "final/initial",
+    "fixtures": [
+      {
+        "args": {
+          "initial": 0.5,
+          "final": 0.1
+        },
+        "expected": 0.2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-crest-history-delta",
+    "operation": "crest_history_delta",
+    "domain": "audio",
+    "name": "Crest History Delta",
+    "fields": [
+      "levels"
+    ],
+    "purpose": "adjacent differences of supplied crest levels",
+    "fixtures": [
+      {
+        "args": {
+          "levels": [
+            3,
+            5
+          ]
+        },
+        "expected": [
+          2
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-level-percentile-envelope",
+    "operation": "level_percentile_envelope",
+    "domain": "audio",
+    "name": "Level Percentile Envelope",
+    "fields": [
+      "levels",
+      "p"
+    ],
+    "purpose": "nearest-rank percentiles measured levels",
+    "fixtures": [
+      {
+        "args": {
+          "levels": [
+            1,
+            2,
+            3
+          ],
+          "p": 0.5
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-quiet-run-duration",
+    "operation": "quiet_run_duration",
+    "domain": "audio",
+    "name": "Quiet Run Duration",
+    "fields": [
+      "envelope",
+      "threshold"
+    ],
+    "purpose": "largest run below supplied threshold",
+    "fixtures": [
+      {
+        "args": {
+          "envelope": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "threshold": 0.5
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-impulse-peak-width",
+    "operation": "impulse_peak_width",
+    "domain": "audio",
+    "name": "Impulse Peak Width",
+    "fields": [
+      "x",
+      "threshold"
+    ],
+    "purpose": "contiguous region at peak above threshold",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            0,
+            1,
+            0
+          ],
+          "threshold": 0.5
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-impulse-centroid-time",
+    "operation": "impulse_centroid_time",
+    "domain": "audio",
+    "name": "Impulse Centroid Time",
+    "fields": [
+      "x"
+    ],
+    "purpose": "sum(i*x²)/sum(x²)",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-window-energy-enbw",
+    "operation": "window_energy_enbw",
+    "domain": "audio",
+    "name": "Window Energy Enbw",
+    "fields": [
+      "window"
+    ],
+    "purpose": "N sum(w²)/sum(w)^2",
+    "fixtures": [
+      {
+        "args": {
+          "window": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-window-coherent-gain",
+    "operation": "window_coherent_gain",
+    "domain": "audio",
+    "name": "Window Coherent Gain",
+    "fields": [
+      "window"
+    ],
+    "purpose": "sum(w)/N",
+    "fixtures": [
+      {
+        "args": {
+          "window": [
+            1,
+            1
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-window-scalloping-estimate",
+    "operation": "window_scalloping_estimate",
+    "domain": "audio",
+    "name": "Window Scalloping Estimate",
+    "fields": [
+      "window"
+    ],
+    "purpose": "relative DFT magnitude at half bin vs DC",
+    "fixtures": [
+      {
+        "args": {
+          "window": [
+            1,
+            1
+          ]
+        },
+        "expected": -3.010299956639812
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-spectral-contrast-subband",
+    "operation": "spectral_contrast_subband",
+    "domain": "audio",
+    "name": "Spectral Contrast Subband",
+    "fields": [
+      "magnitudes",
+      "p_low",
+      "p_high"
+    ],
+    "purpose": "ratio quantile magnitudes in supplied band",
+    "fixtures": [
+      {
+        "args": {
+          "magnitudes": [
+            1,
+            1,
+            1
+          ],
+          "p_low": 0.25,
+          "p_high": 0.75
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-spectral-notch-depth",
+    "operation": "spectral_notch_depth",
+    "domain": "audio",
+    "name": "Spectral Notch Depth",
+    "fields": [
+      "reference",
+      "notch"
+    ],
+    "purpose": "20log10(notch/reference)",
+    "fixtures": [
+      {
+        "args": {
+          "reference": 1,
+          "notch": 0.1
+        },
+        "expected": -20
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-spectral-phase-unwrap",
+    "operation": "spectral_phase_unwrap",
+    "domain": "audio",
+    "name": "Spectral Phase Unwrap",
+    "fields": [
+      "phases"
+    ],
+    "purpose": "unwrap differences >pi by multiples of 2pi",
+    "fixtures": [
+      {
+        "args": {
+          "phases": [
+            0,
+            3,
+            -3
+          ]
+        },
+        "expected": [
+          0,
+          3,
+          3.283185307179586
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-spectral-group-delay-grid",
+    "operation": "spectral_group_delay_grid",
+    "domain": "audio",
+    "name": "Spectral Group Delay Grid",
+    "fields": [
+      "phases",
+      "omega"
+    ],
+    "purpose": "negative finite derivative of supplied phase",
+    "fixtures": [
+      {
+        "args": {
+          "phases": [
+            0,
+            -0.2,
+            -0.4
+          ],
+          "omega": [
+            0,
+            0.1,
+            0.2
+          ]
+        },
+        "expected": [
+          2,
+          2
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-harmonic-fold-index",
+    "operation": "harmonic_fold_index",
+    "domain": "audio",
+    "name": "Harmonic Fold Index",
+    "fields": [
+      "freq",
+      "sr"
+    ],
+    "purpose": "min(f mod sr,sr-f mod sr)",
+    "fixtures": [
+      {
+        "args": {
+          "freq": 6000,
+          "sr": 8000
+        },
+        "expected": 2000
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-spectral-band-fraction",
+    "operation": "spectral_band_fraction",
+    "domain": "audio",
+    "name": "Spectral Band Fraction",
+    "fields": [
+      "power",
+      "start",
+      "end"
+    ],
+    "purpose": "slice power/sum total",
+    "fixtures": [
+      {
+        "args": {
+          "power": [
+            1,
+            3
+          ],
+          "start": 1,
+          "end": 2
+        },
+        "expected": 0.75
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-autocov-lag-unbiased",
+    "operation": "autocov_lag_unbiased",
+    "domain": "audio",
+    "name": "Autocov Lag Unbiased",
+    "fields": [
+      "x",
+      "lag"
+    ],
+    "purpose": "sum((x-mean)*(xlag-mean))/(N-lag)",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            1,
+            1,
+            1
+          ],
+          "lag": 1
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-autocov-lag-confidence",
+    "operation": "autocov_lag_confidence",
+    "domain": "audio",
+    "name": "Autocov Lag Confidence",
+    "fields": [
+      "variance",
+      "n"
+    ],
+    "purpose": "white-noise approximation variance/sqrt(n)",
+    "fixtures": [
+      {
+        "args": {
+          "variance": 1,
+          "n": 100
+        },
+        "expected": 0.1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-polarity-consistency",
+    "operation": "polarity_consistency",
+    "domain": "audio",
+    "name": "Polarity Consistency",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "fraction matching nonzero signs",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            1,
+            -1
+          ],
+          "b": [
+            1,
+            1
+          ]
+        },
+        "expected": 0.5
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-crossfade-alignment-slack",
+    "operation": "crossfade_alignment_slack",
+    "domain": "audio",
+    "name": "Crossfade Alignment Slack",
+    "fields": [
+      "delta",
+      "tolerance"
+    ],
+    "purpose": "tolerance-abs(delta)",
+    "fixtures": [
+      {
+        "args": {
+          "delta": 2,
+          "tolerance": 3
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-anchor-offset-consensus",
+    "operation": "anchor_offset_consensus",
+    "domain": "audio",
+    "name": "Anchor Offset Consensus",
+    "fields": [
+      "anchors"
+    ],
+    "purpose": "median pair differences and MAD",
+    "fixtures": [
+      {
+        "args": {
+          "anchors": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        "expected": {
+          "median": 1,
+          "mad": 0
+        }
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-event-density-interval",
+    "operation": "event_density_interval",
+    "domain": "audio",
+    "name": "Event Density Interval",
+    "fields": [
+      "count",
+      "duration"
+    ],
+    "purpose": "count/duration",
+    "fixtures": [
+      {
+        "args": {
+          "count": 4,
+          "duration": 2
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-event-interval-cv",
+    "operation": "event_interval_cv",
+    "domain": "audio",
+    "name": "Event Interval Cv",
+    "fields": [
+      "timestamps"
+    ],
+    "purpose": "sd of intervals / mean interval",
+    "fixtures": [
+      {
+        "args": {
+          "timestamps": [
+            0,
+            1,
+            2
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-event-tolerance-count",
+    "operation": "event_tolerance_count",
+    "domain": "audio",
+    "name": "Event Tolerance Count",
+    "fields": [
+      "a",
+      "b",
+      "tolerance"
+    ],
+    "purpose": "one-to-one ordered tolerance matching",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            0,
+            1
+          ],
+          "tolerance": 0.01
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-provenance-chain-check",
+    "operation": "provenance_chain_check",
+    "domain": "audio",
+    "name": "Provenance Chain Check",
+    "fields": [
+      "edges",
+      "nodes"
+    ],
+    "purpose": "all parents exist and no dependency cycles",
+    "fixtures": [
+      {
+        "args": {
+          "edges": [
+            [
+              "a",
+              "z"
+            ]
+          ],
+          "nodes": [
+            "a",
+            "b"
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-audio-manifest-channels",
+    "operation": "audio_manifest_channels",
+    "domain": "audio",
+    "name": "Audio Manifest Channels",
+    "fields": [
+      "channels"
+    ],
+    "purpose": "unique contiguous integer indices",
+    "fixtures": [
+      {
+        "args": {
+          "channels": [
+            0,
+            0
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-sample-format-compat",
+    "operation": "sample_format_compat",
+    "domain": "audio",
+    "name": "Sample Format Compat",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "same sample rate/format/channels for direct compare",
+    "fixtures": [
+      {
+        "args": {
+          "a": {
+            "sr": 1,
+            "channels": 1,
+            "format": "pcm"
+          },
+          "b": {
+            "sr": 2,
+            "channels": 1,
+            "format": "pcm"
+          }
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-loop-boundary-score",
+    "operation": "loop_boundary_score",
+    "domain": "audio",
+    "name": "Loop Boundary Score",
+    "fields": [
+      "x"
+    ],
+    "purpose": "delta value+delta derivative at supplied loop endpoints",
+    "fixtures": [
+      {
+        "args": {
+          "x": [
+            1,
+            1,
+            1
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-source-coverage-set",
+    "operation": "source_coverage_set",
+    "domain": "audio",
+    "name": "Source Coverage Set",
+    "fields": [
+      "intervals",
+      "total"
+    ],
+    "purpose": "union covered length / total",
+    "fixtures": [
+      {
+        "args": {
+          "intervals": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "total": 4
+        },
+        "expected": 0.75
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-timestamp-roundtrip-error",
+    "operation": "timestamp_roundtrip_error",
+    "domain": "audio",
+    "name": "Timestamp Roundtrip Error",
+    "fields": [
+      "ms",
+      "sr"
+    ],
+    "purpose": "absolute ms minus quantized sample roundtrip",
+    "fixtures": [
+      {
+        "args": {
+          "ms": 10,
+          "sr": 48000
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-audio-audio-annotation-schema",
+    "operation": "audio_annotation_schema",
+    "domain": "audio",
+    "name": "Audio Annotation Schema",
+    "fields": [
+      "annotation"
+    ],
+    "purpose": "valid interval, label, optional confidence range without identity",
+    "fixtures": [
+      {
+        "args": {
+          "annotation": {
+            "label": "diagnostic",
+            "start": 0,
+            "end": 1
+          }
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-rect-intersection",
+    "operation": "rect_intersection",
+    "domain": "general",
+    "name": "Rect Intersection",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "intersection area xyxy",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "b": [
+            1,
+            1,
+            3,
+            3
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-bbox-iou",
+    "operation": "bbox_iou",
+    "domain": "general",
+    "name": "Bbox Iou",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "intersection over union area",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "b": [
+            1,
+            1,
+            3,
+            3
+          ]
+        },
+        "expected": 0.14285714285714285
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-safe-area-rect",
+    "operation": "safe_area_rect",
+    "domain": "general",
+    "name": "Safe Area Rect",
+    "fields": [
+      "width",
+      "height",
+      "insets"
+    ],
+    "purpose": "area remaining after insets",
+    "fixtures": [
+      {
+        "args": {
+          "width": 100,
+          "height": 100,
+          "insets": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "expected": 6400
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-grid-column-width",
+    "operation": "grid_column_width",
+    "domain": "general",
+    "name": "Grid Column Width",
+    "fields": [
+      "width",
+      "n",
+      "gap"
+    ],
+    "purpose": "(width-(n-1)*gap)/n",
+    "fixtures": [
+      {
+        "args": {
+          "width": 100,
+          "n": 3,
+          "gap": 5
+        },
+        "expected": 30
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-aspect-fit",
+    "operation": "aspect_fit",
+    "domain": "general",
+    "name": "Aspect Fit",
+    "fields": [
+      "src",
+      "dst"
+    ],
+    "purpose": "scale min dimension ratios",
+    "fixtures": [
+      {
+        "args": {
+          "src": [
+            100,
+            50
+          ],
+          "dst": [
+            50,
+            50
+          ]
+        },
+        "expected": [
+          50,
+          25
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-aspect-fill",
+    "operation": "aspect_fill",
+    "domain": "general",
+    "name": "Aspect Fill",
+    "fields": [
+      "src",
+      "dst"
+    ],
+    "purpose": "scale max dimension ratios",
+    "fixtures": [
+      {
+        "args": {
+          "src": [
+            100,
+            50
+          ],
+          "dst": [
+            50,
+            50
+          ]
+        },
+        "expected": [
+          100,
+          50
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-tap-target-size",
+    "operation": "tap_target_size",
+    "domain": "general",
+    "name": "Tap Target Size",
+    "fields": [
+      "w",
+      "h",
+      "min"
+    ],
+    "purpose": "both dimensions >= min",
+    "fixtures": [
+      {
+        "args": {
+          "w": 40,
+          "h": 50,
+          "min": 44
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-focus-cycle",
+    "operation": "focus_cycle",
+    "domain": "general",
+    "name": "Focus Cycle",
+    "fields": [
+      "next"
+    ],
+    "purpose": "follow links until repeat or end",
+    "fixtures": [
+      {
+        "args": {
+          "next": [
+            1,
+            0
+          ]
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 1
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-wcag-contrast",
+    "operation": "wcag_contrast",
+    "domain": "general",
+    "name": "Wcag Contrast",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "linearized sRGB luminance ratio",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ]
+        },
+        "expected": 21
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-alpha-composite",
+    "operation": "alpha_composite",
+    "domain": "general",
+    "name": "Alpha Composite",
+    "fields": [
+      "fg",
+      "bg",
+      "alpha"
+    ],
+    "purpose": "alpha fg+(1-alpha)bg for opaque backdrop",
+    "fixtures": [
+      {
+        "args": {
+          "fg": [
+            1,
+            0,
+            0
+          ],
+          "bg": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.5
+        },
+        "expected": [
+          0.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-hex-rgb-parse",
+    "operation": "hex_rgb_parse",
+    "domain": "general",
+    "name": "Hex Rgb Parse",
+    "fields": [
+      "text"
+    ],
+    "purpose": "strict #RRGGBB hex parse",
+    "fixtures": [
+      {
+        "args": {
+          "text": "#ff0000"
+        },
+        "expected": [
+          255,
+          0,
+          0
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-palette-luminance-order",
+    "operation": "palette_luminance_order",
+    "domain": "general",
+    "name": "Palette Luminance Order",
+    "fields": [
+      "colors"
+    ],
+    "purpose": "sort colors by relative luminance",
+    "fixtures": [
+      {
+        "args": {
+          "colors": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "expected": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-layout-overlap-count",
+    "operation": "layout_overlap_count",
+    "domain": "general",
+    "name": "Layout Overlap Count",
+    "fields": [
+      "rects"
+    ],
+    "purpose": "count rect-pairs with positive area overlap",
+    "fixtures": [
+      {
+        "args": {
+          "rects": [
+            [
+              0,
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              1,
+              3,
+              3
+            ]
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-scale-point-2d",
+    "operation": "scale_point_2d",
+    "domain": "general",
+    "name": "Scale Point 2D",
+    "fields": [
+      "point",
+      "scale"
+    ],
+    "purpose": "componentwise multiplication",
+    "fixtures": [
+      {
+        "args": {
+          "point": [
+            2,
+            3
+          ],
+          "scale": [
+            2,
+            4
+          ]
+        },
+        "expected": [
+          4,
+          12
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-translate-point-2d",
+    "operation": "translate_point_2d",
+    "domain": "general",
+    "name": "Translate Point 2D",
+    "fields": [
+      "point",
+      "delta"
+    ],
+    "purpose": "componentwise addition",
+    "fixtures": [
+      {
+        "args": {
+          "point": [
+            2,
+            3
+          ],
+          "delta": [
+            1,
+            -2
+          ]
+        },
+        "expected": [
+          3,
+          1
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-polygon-shoelace",
+    "operation": "polygon_shoelace",
+    "domain": "general",
+    "name": "Polygon Shoelace",
+    "fields": [
+      "points"
+    ],
+    "purpose": "shoelace area for simple polygon",
+    "fixtures": [
+      {
+        "args": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-polyline-length",
+    "operation": "polyline_length",
+    "domain": "general",
+    "name": "Polyline Length",
+    "fields": [
+      "points"
+    ],
+    "purpose": "sum Euclidean adjacent distances",
+    "fixtures": [
+      {
+        "args": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        "expected": 5
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-manhattan-grid-distance",
+    "operation": "manhattan_grid_distance",
+    "domain": "general",
+    "name": "Manhattan Grid Distance",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "abs dx+abs dy",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            4
+          ]
+        },
+        "expected": 7
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-grid-path-valid",
+    "operation": "grid_path_valid",
+    "domain": "general",
+    "name": "Grid Path Valid",
+    "fields": [
+      "points"
+    ],
+    "purpose": "each step Manhattan distance1",
+    "fixtures": [
+      {
+        "args": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 1
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-topological-layers",
+    "operation": "topological_layers",
+    "domain": "general",
+    "name": "Topological Layers",
+    "fields": [
+      "n",
+      "edges"
+    ],
+    "purpose": "Kahn level decomposition DAG",
+    "fixtures": [
+      {
+        "args": {
+          "n": 3,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 1
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-dependency-cycle",
+    "operation": "dependency_cycle",
+    "domain": "general",
+    "name": "Dependency Cycle",
+    "fields": [
+      "n",
+      "edges"
+    ],
+    "purpose": "Kahn leftovers cycle",
+    "fixtures": [
+      {
+        "args": {
+          "n": 2,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 1
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-dag-longest-path",
+    "operation": "dag_longest_path",
+    "domain": "general",
+    "name": "Dag Longest Path",
+    "fields": [
+      "n",
+      "edges"
+    ],
+    "purpose": "DP longest unweighted DAG path",
+    "fixtures": [
+      {
+        "args": {
+          "n": 3,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 1
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-stable-unique-keys",
+    "operation": "stable_unique_keys",
+    "domain": "general",
+    "name": "Stable Unique Keys",
+    "fields": [
+      "records",
+      "key"
+    ],
+    "purpose": "first occurrence of key retained",
+    "fixtures": [
+      {
+        "args": {
+          "records": [
+            {
+              "id": 1
+            },
+            {
+              "id": 1,
+              "other": true
+            }
+          ],
+          "key": "id"
+        },
+        "expected": [
+          {
+            "id": 1
+          }
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-required-schema-fields",
+    "operation": "required_schema_fields",
+    "domain": "general",
+    "name": "Required Schema Fields",
+    "fields": [
+      "obj",
+      "required"
+    ],
+    "purpose": "missing keys set",
+    "fixtures": [
+      {
+        "args": {
+          "obj": {},
+          "required": [
+            "a"
+          ]
+        },
+        "expected": [
+          "a"
+        ]
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 1
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-merge-disjoint-conflict",
+    "operation": "merge_disjoint_conflict",
+    "domain": "general",
+    "name": "Merge Disjoint Conflict",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "merge identical/disjoint keys, report conflicting",
+    "fixtures": [
+      {
+        "args": {
+          "a": {
+            "a": "x"
+          },
+          "b": {
+            "a": "y",
+            "b": 1
+          }
+        },
+        "expected": {
+          "merged": {
+            "a": "x",
+            "b": 1
+          },
+          "conflicts": [
+            "a"
+          ]
+        }
+      }
+    ],
+    "gate": {
+      "op": "nand",
+      "a": {
+        "op": "const",
+        "v": 1
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 1
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-natural-sort-strings",
+    "operation": "natural_sort_strings",
+    "domain": "general",
+    "name": "Natural Sort Strings",
+    "fields": [
+      "strings"
+    ],
+    "purpose": "split integer tokens, stable sort",
+    "fixtures": [
+      {
+        "args": {
+          "strings": [
+            "item10",
+            "item2"
+          ]
+        },
+        "expected": [
+          "item2",
+          "item10"
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-pagination-counts",
+    "operation": "pagination_counts",
+    "domain": "general",
+    "name": "Pagination Counts",
+    "fields": [
+      "count",
+      "size"
+    ],
+    "purpose": "ceil count/size",
+    "fixtures": [
+      {
+        "args": {
+          "count": 101,
+          "size": 20
+        },
+        "expected": 6
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-utf8-byte-count",
+    "operation": "utf8_byte_count",
+    "domain": "general",
+    "name": "Utf8 Byte Count",
+    "fields": [
+      "text"
+    ],
+    "purpose": "length UTF8 bytes",
+    "fixtures": [
+      {
+        "args": {
+          "text": "á"
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-csv-quote-field",
+    "operation": "csv_quote_field",
+    "domain": "general",
+    "name": "Csv Quote Field",
+    "fields": [
+      "text"
+    ],
+    "purpose": "quote CSV comma/newline/double-quotes",
+    "fixtures": [
+      {
+        "args": {
+          "text": "a,b"
+        },
+        "expected": "\"a,b\""
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-markdown-pipe-escape",
+    "operation": "markdown_pipe_escape",
+    "domain": "general",
+    "name": "Markdown Pipe Escape",
+    "fields": [
+      "text"
+    ],
+    "purpose": "escape pipe and newline within markdown cell",
+    "fixtures": [
+      {
+        "args": {
+          "text": "a|b"
+        },
+        "expected": "a\\|b"
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-outline-level-valid",
+    "operation": "outline_level_valid",
+    "domain": "general",
+    "name": "Outline Level Valid",
+    "fields": [
+      "levels"
+    ],
+    "purpose": "start1, no jumps upward >1",
+    "fixtures": [
+      {
+        "args": {
+          "levels": [
+            1,
+            3
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-range-difference",
+    "operation": "range_difference",
+    "domain": "general",
+    "name": "Range Difference",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "A minus B semiopen intervals",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            10
+          ],
+          "b": [
+            3,
+            7
+          ]
+        },
+        "expected": [
+          [
+            0,
+            3
+          ],
+          [
+            7,
+            10
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-interval-union",
+    "operation": "interval_union",
+    "domain": "general",
+    "name": "Interval Union",
+    "fields": [
+      "intervals"
+    ],
+    "purpose": "sort merge touching intervals",
+    "fixtures": [
+      {
+        "args": {
+          "intervals": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "expected": [
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-weighted-median",
+    "operation": "weighted_median",
+    "domain": "general",
+    "name": "Weighted Median",
+    "fields": [
+      "values",
+      "weights"
+    ],
+    "purpose": "first cumulative >=50%",
+    "fixtures": [
+      {
+        "args": {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "weights": [
+            1,
+            5,
+            1
+          ]
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-wilson-interval",
+    "operation": "wilson_interval",
+    "domain": "general",
+    "name": "Wilson Interval",
+    "fields": [
+      "success",
+      "n",
+      "z"
+    ],
+    "purpose": "Wilson proportion CI",
+    "fixtures": [
+      {
+        "args": {
+          "success": 0,
+          "n": 1,
+          "z": 1
+        },
+        "expected": [
+          0,
+          0.5
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-mae-arrays",
+    "operation": "mae_arrays",
+    "domain": "general",
+    "name": "Mae Arrays",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "mean abs errors",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            4
+          ]
+        },
+        "expected": 1.5
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": {
+      "op": "nand",
+      "a": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-cosine-similarity",
+    "operation": "cosine_similarity",
+    "domain": "general",
+    "name": "Cosine Similarity",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "dot/norms with stable scaling for huge values",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": {
+      "op": "nand",
+      "a": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-largest-remainder",
+    "operation": "largest_remainder",
+    "domain": "general",
+    "name": "Largest Remainder",
+    "fields": [
+      "weights",
+      "total"
+    ],
+    "purpose": "Hamilton allocation, stable index tie-break",
+    "fixtures": [
+      {
+        "args": {
+          "weights": [
+            1,
+            1,
+            1
+          ],
+          "total": 5
+        },
+        "expected": [
+          2,
+          2,
+          1
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-grid-occupancy",
+    "operation": "grid_occupancy",
+    "domain": "general",
+    "name": "Grid Occupancy",
+    "fields": [
+      "cells",
+      "capacity"
+    ],
+    "purpose": "distinct count/capacity",
+    "fixtures": [
+      {
+        "args": {
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "capacity": 4
+        },
+        "expected": 0.5
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-row-pack-capacity",
+    "operation": "row_pack_capacity",
+    "domain": "general",
+    "name": "Row Pack Capacity",
+    "fields": [
+      "width",
+      "item",
+      "gap"
+    ],
+    "purpose": "floor((width+gap)/(item+gap))",
+    "fixtures": [
+      {
+        "args": {
+          "width": 100,
+          "item": 30,
+          "gap": 5
+        },
+        "expected": 3
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-responsive-width-bounds",
+    "operation": "responsive_width_bounds",
+    "domain": "general",
+    "name": "Responsive Width Bounds",
+    "fields": [
+      "width",
+      "min",
+      "max"
+    ],
+    "purpose": "inclusive width interval",
+    "fixtures": [
+      {
+        "args": {
+          "width": 400,
+          "min": 500,
+          "max": 800
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-scroll-overflow-ratio",
+    "operation": "scroll_overflow_ratio",
+    "domain": "general",
+    "name": "Scroll Overflow Ratio",
+    "fields": [
+      "scroll",
+      "client"
+    ],
+    "purpose": "max(0,scroll-client)/client",
+    "fixtures": [
+      {
+        "args": {
+          "scroll": 100,
+          "client": 80
+        },
+        "expected": 0.25
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-focusable-visibility-audit",
+    "operation": "focusable_visibility_audit",
+    "domain": "general",
+    "name": "Focusable Visibility Audit",
+    "fields": [
+      "elements"
+    ],
+    "purpose": "indices hidden with nonnegative tabindex",
+    "fixtures": [
+      {
+        "args": {
+          "elements": [
+            {
+              "visible": false,
+              "tabindex": 0
+            },
+            {
+              "visible": true,
+              "tabindex": 0
+            }
+          ]
+        },
+        "expected": [
+          0
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-modal-stack-depth",
+    "operation": "modal_stack_depth",
+    "domain": "general",
+    "name": "Modal Stack Depth",
+    "fields": [
+      "events"
+    ],
+    "purpose": "track open/close stack, nonnegative and final zero",
+    "fixtures": [
+      {
+        "args": {
+          "events": [
+            "close"
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-button-state-consistency",
+    "operation": "button_state_consistency",
+    "domain": "general",
+    "name": "Button State Consistency",
+    "fields": [
+      "enabled",
+      "aria_disabled"
+    ],
+    "purpose": "flags contradictory?",
+    "fixtures": [
+      {
+        "args": {
+          "enabled": true,
+          "aria_disabled": true
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-animation-motion-budget",
+    "operation": "animation_motion_budget",
+    "domain": "general",
+    "name": "Animation Motion Budget",
+    "fields": [
+      "ms",
+      "ceiling"
+    ],
+    "purpose": "count excessive frames and percentile",
+    "fixtures": [
+      {
+        "args": {
+          "ms": [
+            16,
+            33
+          ],
+          "ceiling": 20
+        },
+        "expected": {
+          "excess": 1,
+          "p95": 33
+        }
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-layout-shift-rect-delta",
+    "operation": "layout_shift_rect_delta",
+    "domain": "general",
+    "name": "Layout Shift Rect Delta",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "distance positions plus relative area change",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "b": [
+            0,
+            0,
+            2,
+            2
+          ]
+        },
+        "expected": {
+          "distance": 0,
+          "relative_area": 0
+        }
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-image-crop-bounds",
+    "operation": "image_crop_bounds",
+    "domain": "general",
+    "name": "Image Crop Bounds",
+    "fields": [
+      "width",
+      "height",
+      "rect"
+    ],
+    "purpose": "rectangle contained in image",
+    "fixtures": [
+      {
+        "args": {
+          "width": 10,
+          "height": 10,
+          "rect": [
+            -1,
+            0,
+            2,
+            2
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-image-alpha-coverage",
+    "operation": "image_alpha_coverage",
+    "domain": "general",
+    "name": "Image Alpha Coverage",
+    "fields": [
+      "alpha",
+      "threshold"
+    ],
+    "purpose": "fraction alpha above threshold",
+    "fixtures": [
+      {
+        "args": {
+          "alpha": [
+            0,
+            1
+          ],
+          "threshold": 0.5
+        },
+        "expected": 0.5
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-image-border-color-median",
+    "operation": "image_border_color_median",
+    "domain": "general",
+    "name": "Image Border Color Median",
+    "fields": [
+      "pixels"
+    ],
+    "purpose": "median by RGB channel on supplied border pixels",
+    "fixtures": [
+      {
+        "args": {
+          "pixels": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-image-color-histogram-bins",
+    "operation": "image_color_histogram_bins",
+    "domain": "general",
+    "name": "Image Color Histogram Bins",
+    "fields": [
+      "pixels",
+      "bins"
+    ],
+    "purpose": "quantize RGB and count bins per channel",
+    "fixtures": [
+      {
+        "args": {
+          "pixels": [
+            [
+              0,
+              255,
+              0
+            ]
+          ],
+          "bins": 2
+        },
+        "expected": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-image-resize-integer-ratio",
+    "operation": "image_resize_integer_ratio",
+    "domain": "general",
+    "name": "Image Resize Integer Ratio",
+    "fields": [
+      "src",
+      "dst"
+    ],
+    "purpose": "cross multiply aspect ratios",
+    "fixtures": [
+      {
+        "args": {
+          "src": [
+            100,
+            50
+          ],
+          "dst": [
+            200,
+            100
+          ]
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-polygon-convexity",
+    "operation": "polygon_convexity",
+    "domain": "general",
+    "name": "Polygon Convexity",
+    "fields": [
+      "points"
+    ],
+    "purpose": "cross product sign consistency for simple polygon",
+    "fixtures": [
+      {
+        "args": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-polygon-perimeter",
+    "operation": "polygon_perimeter",
+    "domain": "general",
+    "name": "Polygon Perimeter",
+    "fields": [
+      "points"
+    ],
+    "purpose": "cyclic sum Euclidean edge lengths",
+    "fixtures": [
+      {
+        "args": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "expected": 4
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-point-segment-distance",
+    "operation": "point_segment_distance",
+    "domain": "general",
+    "name": "Point Segment Distance",
+    "fields": [
+      "p",
+      "a",
+      "b"
+    ],
+    "purpose": "distance to clamped projection",
+    "fixtures": [
+      {
+        "args": {
+          "p": [
+            0,
+            1
+          ],
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-segment-intersection",
+    "operation": "segment_intersection",
+    "domain": "general",
+    "name": "Segment Intersection",
+    "fields": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "purpose": "orientations including collinear endpoints",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "c": [
+            0,
+            2
+          ],
+          "d": [
+            2,
+            0
+          ]
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-line-bearing",
+    "operation": "line_bearing",
+    "domain": "general",
+    "name": "Line Bearing",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "atan2 delta",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-matrix2-inverse",
+    "operation": "matrix2_inverse",
+    "domain": "general",
+    "name": "Matrix2 Inverse",
+    "fields": [
+      "matrix"
+    ],
+    "purpose": "inverse 2x2 with stable scaling for extremes",
+    "fixtures": [
+      {
+        "args": {
+          "matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "expected": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": {
+      "op": "nand",
+      "a": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-affine-transform-audit",
+    "operation": "affine_transform_audit",
+    "domain": "general",
+    "name": "Affine Transform Audit",
+    "fields": [
+      "matrix",
+      "pairs"
+    ],
+    "purpose": "apply transform and max residual",
+    "fixtures": [
+      {
+        "args": {
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "pairs": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-bounding-box-union",
+    "operation": "bounding_box_union",
+    "domain": "general",
+    "name": "Bounding Box Union",
+    "fields": [
+      "rects"
+    ],
+    "purpose": "min/max enclosing rectangle",
+    "fixtures": [
+      {
+        "args": {
+          "rects": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              3,
+              3
+            ]
+          ]
+        },
+        "expected": [
+          0,
+          0,
+          3,
+          3
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-grid-connected-components",
+    "operation": "grid_connected_components",
+    "domain": "general",
+    "name": "Grid Connected Components",
+    "fields": [
+      "cells"
+    ],
+    "purpose": "BFS 4-neighbor occupied cells",
+    "fixtures": [
+      {
+        "args": {
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-grid-reachable-count",
+    "operation": "grid_reachable_count",
+    "domain": "general",
+    "name": "Grid Reachable Count",
+    "fields": [
+      "width",
+      "height",
+      "blocked",
+      "start"
+    ],
+    "purpose": "BFS reachable cells excluding obstacles",
+    "fixtures": [
+      {
+        "args": {
+          "width": 2,
+          "height": 2,
+          "blocked": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "expected": 1
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-path-budget-cost",
+    "operation": "path_budget_cost",
+    "domain": "general",
+    "name": "Path Budget Cost",
+    "fields": [
+      "costs"
+    ],
+    "purpose": "sum path-step costs",
+    "fixtures": [
+      {
+        "args": {
+          "costs": [
+            1,
+            1,
+            1
+          ]
+        },
+        "expected": 3
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-graph-isolated-nodes",
+    "operation": "graph_isolated_nodes",
+    "domain": "general",
+    "name": "Graph Isolated Nodes",
+    "fields": [
+      "n",
+      "edges"
+    ],
+    "purpose": "nodes with degree0",
+    "fixtures": [
+      {
+        "args": {
+          "n": 3,
+          "edges": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "expected": [
+          2
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-dag-critical-nodes",
+    "operation": "dag_critical_nodes",
+    "domain": "general",
+    "name": "Dag Critical Nodes",
+    "fields": [
+      "weights",
+      "edges"
+    ],
+    "purpose": "forward/backward max weighted critical paths",
+    "fixtures": [
+      {
+        "args": {
+          "weights": [
+            1,
+            1,
+            1
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "expected": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-deadline-slack",
+    "operation": "deadline_slack",
+    "domain": "general",
+    "name": "Deadline Slack",
+    "fields": [
+      "deadline",
+      "current",
+      "remaining"
+    ],
+    "purpose": "deadline-current-remaining",
+    "fixtures": [
+      {
+        "args": {
+          "deadline": 10,
+          "current": 3,
+          "remaining": 5
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-task-priority-stable",
+    "operation": "task_priority_stable",
+    "domain": "general",
+    "name": "Task Priority Stable",
+    "fields": [
+      "tasks"
+    ],
+    "purpose": "stable priority ordering",
+    "fixtures": [
+      {
+        "args": {
+          "tasks": [
+            {
+              "priority": 2,
+              "name": "x"
+            },
+            {
+              "priority": 1,
+              "name": "a"
+            },
+            {
+              "priority": 1,
+              "name": "b"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "priority": 1,
+            "name": "a"
+          },
+          {
+            "priority": 1,
+            "name": "b"
+          },
+          {
+            "priority": 2,
+            "name": "x"
+          }
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-resource-capacity-margin",
+    "operation": "resource_capacity_margin",
+    "domain": "general",
+    "name": "Resource Capacity Margin",
+    "fields": [
+      "capacity",
+      "demand"
+    ],
+    "purpose": "componentwise subtraction",
+    "fixtures": [
+      {
+        "args": {
+          "capacity": [
+            10
+          ],
+          "demand": [
+            7
+          ]
+        },
+        "expected": [
+          3
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-budget-weighted-error",
+    "operation": "budget_weighted_error",
+    "domain": "general",
+    "name": "Budget Weighted Error",
+    "fields": [
+      "alloc",
+      "weights"
+    ],
+    "purpose": "sum abs actual share-target share",
+    "fixtures": [
+      {
+        "args": {
+          "alloc": [
+            2,
+            2
+          ],
+          "weights": [
+            1,
+            1
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-inventory-duplicate-keys",
+    "operation": "inventory_duplicate_keys",
+    "domain": "general",
+    "name": "Inventory Duplicate Keys",
+    "fields": [
+      "records",
+      "key"
+    ],
+    "purpose": "counts >1 by key",
+    "fixtures": [
+      {
+        "args": {
+          "records": [
+            {
+              "id": "a"
+            },
+            {
+              "id": "a"
+            },
+            {
+              "id": "b"
+            }
+          ],
+          "key": "id"
+        },
+        "expected": [
+          "a"
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-inventory-missing-keys",
+    "operation": "inventory_missing_keys",
+    "domain": "general",
+    "name": "Inventory Missing Keys",
+    "fields": [
+      "expected",
+      "actual"
+    ],
+    "purpose": "set difference",
+    "fixtures": [
+      {
+        "args": {
+          "expected": [
+            "a",
+            "b"
+          ],
+          "actual": [
+            "a"
+          ]
+        },
+        "expected": [
+          "b"
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-inventory-version-order",
+    "operation": "inventory_version_order",
+    "domain": "general",
+    "name": "Inventory Version Order",
+    "fields": [
+      "versions"
+    ],
+    "purpose": "sort restricted SemVer tuples",
+    "fixtures": [
+      {
+        "args": {
+          "versions": [
+            "1.10.0",
+            "1.2.0"
+          ]
+        },
+        "expected": [
+          "1.2.0",
+          "1.10.0"
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-schema-type-checks",
+    "operation": "schema_type_checks",
+    "domain": "general",
+    "name": "Schema Type Checks",
+    "fields": [
+      "obj",
+      "schema"
+    ],
+    "purpose": "exact primitive type checks",
+    "fixtures": [
+      {
+        "args": {
+          "obj": {
+            "a": "2"
+          },
+          "schema": {
+            "a": "integer"
+          }
+        },
+        "expected": [
+          "a"
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-schema-unknown-fields",
+    "operation": "schema_unknown_fields",
+    "domain": "general",
+    "name": "Schema Unknown Fields",
+    "fields": [
+      "obj",
+      "allowed"
+    ],
+    "purpose": "unknown keys set difference",
+    "fixtures": [
+      {
+        "args": {
+          "obj": {
+            "a": 1,
+            "b": 2
+          },
+          "allowed": [
+            "a"
+          ]
+        },
+        "expected": [
+          "b"
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-canonical-json-digest",
+    "operation": "canonical_json_digest",
+    "domain": "general",
+    "name": "Canonical Json Digest",
+    "fields": [
+      "obj"
+    ],
+    "purpose": "canonical sorted UTF8 JSON SHA256",
+    "fixtures": [
+      {
+        "args": {
+          "obj": {
+            "b": 2,
+            "a": 1
+          }
+        },
+        "expected": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-document-heading-paths",
+    "operation": "document_heading_paths",
+    "domain": "general",
+    "name": "Document Heading Paths",
+    "fields": [
+      "levels",
+      "titles"
+    ],
+    "purpose": "hierarchical heading path stack",
+    "fixtures": [
+      {
+        "args": {
+          "levels": [
+            1,
+            2
+          ],
+          "titles": [
+            "A",
+            "B"
+          ]
+        },
+        "expected": [
+          [
+            "A"
+          ],
+          [
+            "A",
+            "B"
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-document-missing-refs",
+    "operation": "document_missing_refs",
+    "domain": "general",
+    "name": "Document Missing Refs",
+    "fields": [
+      "ids",
+      "refs"
+    ],
+    "purpose": "refs not in ids",
+    "fixtures": [
+      {
+        "args": {
+          "ids": [
+            "a"
+          ],
+          "refs": [
+            "b"
+          ]
+        },
+        "expected": [
+          "b"
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-document-table-width",
+    "operation": "document_table_width",
+    "domain": "general",
+    "name": "Document Table Width",
+    "fields": [
+      "rows"
+    ],
+    "purpose": "columns equal length",
+    "fixtures": [
+      {
+        "args": {
+          "rows": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-document-page-budget",
+    "operation": "document_page_budget",
+    "domain": "general",
+    "name": "Document Page Budget",
+    "fields": [
+      "lines",
+      "limit"
+    ],
+    "purpose": "ceil lines/limit",
+    "fixtures": [
+      {
+        "args": {
+          "lines": 101,
+          "limit": 50
+        },
+        "expected": 3
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-text-unicode-normalization",
+    "operation": "text_unicode_normalization",
+    "domain": "general",
+    "name": "Text Unicode Normalization",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "NFC equivalence",
+    "fixtures": [
+      {
+        "args": {
+          "a": "á",
+          "b": "á"
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-text-token-frequency",
+    "operation": "text_token_frequency",
+    "domain": "general",
+    "name": "Text Token Frequency",
+    "fields": [
+      "tokens"
+    ],
+    "purpose": "count tokens",
+    "fixtures": [
+      {
+        "args": {
+          "tokens": [
+            "a",
+            "a",
+            "b"
+          ]
+        },
+        "expected": {
+          "a": 2,
+          "b": 1
+        }
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-text-sentence-length-stats",
+    "operation": "text_sentence_length_stats",
+    "domain": "general",
+    "name": "Text Sentence Length Stats",
+    "fields": [
+      "sentences"
+    ],
+    "purpose": "median word counts",
+    "fixtures": [
+      {
+        "args": {
+          "sentences": [
+            "one two"
+          ]
+        },
+        "expected": 2
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-text-prefix-conflicts",
+    "operation": "text_prefix_conflicts",
+    "domain": "general",
+    "name": "Text Prefix Conflicts",
+    "fields": [
+      "strings"
+    ],
+    "purpose": "strict prefix pairs",
+    "fixtures": [
+      {
+        "args": {
+          "strings": [
+            "ab",
+            "abc"
+          ]
+        },
+        "expected": [
+          [
+            "ab",
+            "abc"
+          ]
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-text-whitespace-audit",
+    "operation": "text_whitespace_audit",
+    "domain": "general",
+    "name": "Text Whitespace Audit",
+    "fields": [
+      "lines"
+    ],
+    "purpose": "report trailing whitespace/tab",
+    "fixtures": [
+      {
+        "args": {
+          "lines": [
+            "bad ",
+            "good"
+          ]
+        },
+        "expected": [
+          0
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-text-safe-filename-local",
+    "operation": "text_safe_filename_local",
+    "domain": "general",
+    "name": "Text Safe Filename Local",
+    "fields": [
+      "name"
+    ],
+    "purpose": "reject separators, reserved and dot paths",
+    "fixtures": [
+      {
+        "args": {
+          "name": "../"
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-isbn10-checksum",
+    "operation": "isbn10_checksum",
+    "domain": "general",
+    "name": "Isbn10 Checksum",
+    "fields": [
+      "text"
+    ],
+    "purpose": "weighted mod11 with X final",
+    "fixtures": [
+      {
+        "args": {
+          "text": "0306406152"
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-luhn-checksum",
+    "operation": "luhn_checksum",
+    "domain": "general",
+    "name": "Luhn Checksum",
+    "fields": [
+      "digits"
+    ],
+    "purpose": "alternating doubled digit modulo10",
+    "fixtures": [
+      {
+        "args": {
+          "digits": "79927398713"
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-numeric-iqr-outliers",
+    "operation": "numeric_iqr_outliers",
+    "domain": "general",
+    "name": "Numeric Iqr Outliers",
+    "fields": [
+      "values"
+    ],
+    "purpose": "Q1 Q3 1.5 IQR fences",
+    "fixtures": [
+      {
+        "args": {
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            100
+          ]
+        },
+        "expected": [
+          4
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-numeric-rmse",
+    "operation": "numeric_rmse",
+    "domain": "general",
+    "name": "Numeric Rmse",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "purpose": "sqrt mean squared error",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            1,
+            2
+          ]
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-numeric-mape-guarded",
+    "operation": "numeric_mape_guarded",
+    "domain": "general",
+    "name": "Numeric Mape Guarded",
+    "fields": [
+      "actual",
+      "pred"
+    ],
+    "purpose": "mean relative error excluding denominator zero and coverage",
+    "fixtures": [
+      {
+        "args": {
+          "actual": [
+            0,
+            2
+          ],
+          "pred": [
+            10,
+            2
+          ]
+        },
+        "expected": {
+          "mape": 0,
+          "coverage": 0.5
+        }
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-numeric-softmax-stable",
+    "operation": "numeric_softmax_stable",
+    "domain": "general",
+    "name": "Numeric Softmax Stable",
+    "fields": [
+      "logits"
+    ],
+    "purpose": "max-shift exp normalized",
+    "fixtures": [
+      {
+        "args": {
+          "logits": [
+            0,
+            0
+          ]
+        },
+        "expected": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": {
+      "op": "nand",
+      "a": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 1
+        }
+      },
+      "b": {
+        "op": "nand",
+        "a": {
+          "op": "var",
+          "i": 0
+        },
+        "b": {
+          "op": "var",
+          "i": 2
+        }
+      }
+    },
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-numeric-simplex-check",
+    "operation": "numeric_simplex_check",
+    "domain": "general",
+    "name": "Numeric Simplex Check",
+    "fields": [
+      "weights",
+      "tol"
+    ],
+    "purpose": "nonnegative and sum1 within tolerance",
+    "fixtures": [
+      {
+        "args": {
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "tol": 0.001
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-housing-perimeter-trim",
+    "operation": "housing_perimeter_trim",
+    "domain": "general",
+    "name": "Housing Perimeter Trim",
+    "fields": [
+      "length",
+      "width",
+      "openings"
+    ],
+    "purpose": "2(l+w)-sum openings",
+    "fixtures": [
+      {
+        "args": {
+          "length": 3,
+          "width": 4,
+          "openings": [
+            1
+          ]
+        },
+        "expected": 13
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-generic-tile-cut-allowance",
+    "operation": "generic_tile_cut_allowance",
+    "domain": "general",
+    "name": "Generic Tile Cut Allowance",
+    "fields": [
+      "area",
+      "tile",
+      "margin"
+    ],
+    "purpose": "ceil area*(1+margin)/tile",
+    "fixtures": [
+      {
+        "args": {
+          "area": 10,
+          "tile": 1,
+          "margin": 0.1
+        },
+        "expected": 11
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-generic-wall-opening-area",
+    "operation": "generic_wall_opening_area",
+    "domain": "general",
+    "name": "Generic Wall Opening Area",
+    "fields": [
+      "area",
+      "openings"
+    ],
+    "purpose": "area-sum openings",
+    "fixtures": [
+      {
+        "args": {
+          "area": 10,
+          "openings": [
+            2
+          ]
+        },
+        "expected": 8
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-game-board-bounds",
+    "operation": "game_board_bounds",
+    "domain": "general",
+    "name": "Game Board Bounds",
+    "fields": [
+      "coords",
+      "width",
+      "height"
+    ],
+    "purpose": "inside discrete grid",
+    "fixtures": [
+      {
+        "args": {
+          "coords": [
+            [
+              3,
+              3
+            ]
+          ],
+          "width": 3,
+          "height": 3
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-game-turn-cycle",
+    "operation": "game_turn_cycle",
+    "domain": "general",
+    "name": "Game Turn Cycle",
+    "fields": [
+      "current",
+      "n"
+    ],
+    "purpose": "(current+1)%n",
+    "fixtures": [
+      {
+        "args": {
+          "current": 2,
+          "n": 3
+        },
+        "expected": 0
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-game-spawn-spacing",
+    "operation": "game_spawn_spacing",
+    "domain": "general",
+    "name": "Game Spawn Spacing",
+    "fields": [
+      "points",
+      "min"
+    ],
+    "purpose": "all pair distances>=min",
+    "fixtures": [
+      {
+        "args": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "min": 1
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-game-collision-circle",
+    "operation": "game_collision_circle",
+    "domain": "general",
+    "name": "Game Collision Circle",
+    "fields": [
+      "a",
+      "b",
+      "r1",
+      "r2"
+    ],
+    "purpose": "distance <= sum radii",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "r1": 1,
+          "r2": 1
+        },
+        "expected": true
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  },
+  {
+    "id": "cain-r20-general-game-grid-line-of-sight",
+    "operation": "game_grid_line_of_sight",
+    "domain": "general",
+    "name": "Game Grid Line Of Sight",
+    "fields": [
+      "a",
+      "b",
+      "blocked"
+    ],
+    "purpose": "Bresenham cells excluding obstruction",
+    "fixtures": [
+      {
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "blocked": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "expected": false
+      }
+    ],
+    "gate": {
+      "op": "var",
+      "i": 1
+    },
+    "route": null,
+    "round": "R20"
+  }
+]

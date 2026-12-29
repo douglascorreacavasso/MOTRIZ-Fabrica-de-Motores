@@ -1,0 +1,164 @@
+{
+  "nome": "Desenho Estruturado",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Motor vetorial de baixo nível: traços, Bézier cúbica, polilinhas, contornos, escala/rotação/translação, medidas geométricas e guias estilizadas. Não gera cenas ilustrativas nem anatomia realista.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 1500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "motriz-candidato-visual-r1",
+  "autor": "Douglas Corrêa Cavasso",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "largura": 200,
+          "altura": 200,
+          "tracos": [
+            {
+              "tipo": "linha",
+              "pontos": [
+                [
+                  20,
+                  20
+                ],
+                [
+                  50,
+                  60
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "schema": "motriz-structured-drawing-v1",
+          "metricas": {
+            "tracos": 1,
+            "segmentos": 1,
+            "comprimento_total_estimado": 50,
+            "limites_geometricos": [
+              20,
+              20,
+              50,
+              60
+            ]
+          }
+        }
+      },
+      "tipo": "teorema pitagórico"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "largura": 200,
+          "altura": 200,
+          "tracos": [
+            {
+              "tipo": "retangulo",
+              "pontos": [
+                [
+                  20,
+                  20
+                ],
+                [
+                  80,
+                  50
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "metricas": {
+            "segmentos": 4,
+            "comprimento_total_estimado": 180,
+            "limites_geometricos": [
+              20,
+              20,
+              80,
+              50
+            ]
+          }
+        }
+      },
+      "tipo": "perímetro retangular"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "largura": 200,
+          "altura": 200,
+          "tracos": [
+            {
+              "tipo": "bezier",
+              "pontos": [
+                [
+                  40,
+                  40
+                ],
+                [
+                  40,
+                  100
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  100,
+                  40
+                ]
+              ]
+            }
+          ],
+          "guia": "tercos"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "metricas": {
+            "tracos": 1,
+            "limites_geometricos": [
+              40,
+              40,
+              100,
+              85
+            ]
+          },
+          "guia": {
+            "modo": "tercos",
+            "incluido_no_svg": false
+          }
+        }
+      },
+      "tipo": "extremo de cúbica simétrica"
+    }
+  ]
+}

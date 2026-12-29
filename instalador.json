@@ -1,7 +1,7 @@
 {
   "app_id": "DouglasCorreaCavasso.MOTRIZ",
   "nome": "MOTRIZ",
-  "versao": "0.4.0",
+  "versao": "0.5.1",
   "modo": "python",
   "executavel": "MOTRIZ.exe",
   "icone": "web/icone.ico",
@@ -16,7 +16,9 @@
       "motores;motores",
       "dados/base_aprendida.json;dados",
       "dados/motores_conhecidos.json;dados",
-      "dados/icones_motores.json;dados"
+      "dados/icones_motores.json;dados",
+      "versao.txt;.",
+      "motriz/cain_creative_assets;motriz/cain_creative_assets"
     ],
     "coletar": [
       "webview"

@@ -1,0 +1,8 @@
+{
+  "compat_manifest_all_files_intact": 175,
+  "old_executor_sha256": "9fbbfd44d880ee7e7e6a52103347a989c6c9e6f74d93cc4631b91ba4e182c57d",
+  "postinstall_native_cases_identical": 10,
+  "postinstall_bridge_receipts_identical": 5,
+  "compat_bridge_sha256": "5478588de8e0a512cc8549992ae441fe08c58176c1a7175c1f6467958dee3ff1",
+  "production_orfeu_untouched": true
+}

@@ -1,0 +1,16 @@
+name: MOTRIZ 0.5.1 - Unificacao funcional
+on:
+  push:
+    branches: ['candidate/motriz-unificado-051-20261229']
+  pull_request:
+    paths: ['motriz/fusao_unificada.py','motriz/servidor.py','web/fusao-*','testes/test_fusao_unificada.py','instalador.json']
+jobs:
+  native-source:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python -m unittest discover -s testes -p test_fusao_unificada.py -v
