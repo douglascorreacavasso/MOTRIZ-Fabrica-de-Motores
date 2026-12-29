@@ -66,12 +66,15 @@ class Fabrica:
         tem = {(r["slug"], r["versao"]) for r in self.b.q("SELECT slug,versao FROM versoes")}
         novos = []
         for sl, v in sorted(autorizados - tem):
-            pasta = os.path.join(self.dir_motores, sl, v)
-            if os.path.realpath(pasta) != os.path.abspath(pasta): continue
+            # Canonicalize the trusted root first (Windows temp paths can have 8.3 aliases).
+            # Only a direct child of the resolved root is allowed; a redirected motor is refused.
+            raiz_motores = os.path.realpath(self.dir_motores)
+            pasta = os.path.join(raiz_motores, sl, v)
+            if os.path.normcase(os.path.realpath(pasta)) != os.path.normcase(pasta): continue
             prova = os.path.join(pasta, "prova_de_fabrica.json")
             contrato = os.path.join(pasta, "motor.json")
             if not os.path.isfile(prova) or not os.path.isfile(contrato): continue
-            if any(os.path.realpath(x) != os.path.abspath(x) for x in (prova, contrato)): continue
+            if any(os.path.normcase(os.path.realpath(x)) != os.path.normcase(x) for x in (prova, contrato)): continue
             try:
                 with open(prova, encoding="utf-8") as h: pr = json.load(h)
                 if pr.get("aprovado") is not True or pr.get("estado_distribuicao") != "candidata": continue

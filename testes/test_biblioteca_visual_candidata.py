@@ -24,19 +24,18 @@ class VisualCandidates(unittest.TestCase):
                     self.assertEqual(hashlib.sha256((ROOT / rel / filename).read_bytes()).hexdigest(), digest)
                 shutil.copytree(ROOT / rel, root / rel)
             fabrica = Fabrica(str(root))
-            slugs = {r['slug'] for r in records}
-            versions = [r for r in fabrica.b.q('SELECT slug,versao,estado FROM versoes') if r['slug'] in slugs]
-            self.assertEqual(len(versions), 15)
-            self.assertTrue(all(r['estado'] == 'candidata' for r in versions))
-            self.assertTrue(all(r['versao_ativa'] is None for r in fabrica.b.q('SELECT slug,versao_ativa FROM motores') if r['slug'] in slugs))
-            self.assertEqual(len([r for r in fabrica.motores() if r['slug'] in slugs]), 14)
-            self.assertEqual(fabrica.versao_pasta('diretor-visual')[0], '0.2.0')
-            self.assertEqual(len(fabrica.registrar_embarcados()), 0)
-            self.assertEqual(len(fabrica.b.q('SELECT aprovado FROM provas WHERE aprovado=1')), 15)
             try:
+                slugs = {r['slug'] for r in records}
+                versions = [r for r in fabrica.b.q('SELECT slug,versao,estado FROM versoes') if r['slug'] in slugs]
+                self.assertEqual(len(versions), 15)
+                self.assertTrue(all(r['estado'] == 'candidata' for r in versions))
+                self.assertTrue(all(r['versao_ativa'] is None for r in fabrica.b.q('SELECT slug,versao_ativa FROM motores') if r['slug'] in slugs))
+                self.assertEqual(len([r for r in fabrica.motores() if r['slug'] in slugs]), 14)
+                self.assertEqual(fabrica.versao_pasta('diretor-visual')[0], '0.2.0')
+                self.assertEqual(len(fabrica.registrar_embarcados()), 0)
+                self.assertEqual(len(fabrica.b.q('SELECT aprovado FROM provas WHERE aprovado=1')), 15)
+            finally:
                 fabrica.b.con.close()
-            except AttributeError:
-                pass
 
     def test_documental_candidates(self):
         from motriz import contrato as C, provas as P
