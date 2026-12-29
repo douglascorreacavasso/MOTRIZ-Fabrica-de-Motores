@@ -60,5 +60,17 @@ class VisualCandidates(unittest.TestCase):
             self.assertTrue(proof['aprovado'])
             self.assertEqual(len(proof['provas']), 6)
 
+    def test_corel_planning_only(self):
+        from motriz import provas as P
+        manifest = json.loads((ROOT / 'qa/catalogo-coreldraw-20261229.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(manifest['candidatos']), 2)
+        for r in manifest['candidatos']:
+            folder = ROOT / 'motores' / r['slug'] / r['versao']
+            for name, digest in r['arquivos'].items():
+                self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), digest)
+            proof = P.rodar_provas(str(folder))
+            self.assertTrue(proof['aprovado'])
+            self.assertEqual(len(proof['provas']), 6)
+
 if __name__ == '__main__':
     unittest.main()

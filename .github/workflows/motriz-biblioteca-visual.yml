@@ -19,6 +19,9 @@ jobs:
             qa/catalogo-candidatos-visuais-20261229.json
             testes/test_biblioteca_visual_candidata.py
             qa/catalogo-evolucao-documental-20261229.json
+            qa/catalogo-coreldraw-20261229.json
+            motores/coreldraw-vetor-editavel/0.1.0/
+            motores/coreldraw-render-raster/0.1.0/
             qa/holdout-documental-20261229.json
             motores/ariadne/0.1.1/
             motores/proteu/0.1.1/

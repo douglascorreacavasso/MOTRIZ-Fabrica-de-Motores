@@ -1,0 +1,155 @@
+{
+  "provas": [
+    {
+      "prova": "Contrato válido",
+      "volume": "1 entradas · 2 saídas",
+      "ok": true,
+      "detalhe": "motor.json completo"
+    },
+    {
+      "prova": "Exemplos do contrato",
+      "volume": "1 casos",
+      "ok": true,
+      "detalhe": "acerto médio 100.0% (mínimo 100%)",
+      "valor": 1.0
+    },
+    {
+      "prova": "Saída reprodutível (mesma entrada)",
+      "volume": "1 × 2",
+      "ok": true,
+      "detalhe": "idêntica nas duas rodadas"
+    },
+    {
+      "prova": "Dados inválidos e vazios",
+      "volume": "3 casos",
+      "ok": true,
+      "detalhe": "respondeu com erro explicado"
+    },
+    {
+      "prova": "Desempenho (tempo e memória)",
+      "volume": "limite 500 ms · 128 MB",
+      "ok": true,
+      "alerta": false,
+      "detalhe": "0.64 ms por chamada · pico 1.2 MB"
+    },
+    {
+      "prova": "Estresse (300 chamadas seguidas)",
+      "volume": "300",
+      "ok": true,
+      "detalhe": "sem falha"
+    }
+  ],
+  "aprovado": true,
+  "segundos": 0.51,
+  "portoes": {
+    "contrato": true,
+    "executavel": true,
+    "reprodutivel": true,
+    "sem_quebra": true
+  },
+  "estado_distribuicao": "candidata",
+  "avaliacao_artistica": "nao_homologada",
+  "escopo_portoes": "modo planejar, sem iniciar COM",
+  "com_host_local": {
+    "backend": "CorelDRAW.Application.26",
+    "dimensoes_origem": [
+      320,
+      192
+    ],
+    "formatos": [
+      "PNG"
+    ],
+    "status": "EXECUTADO_COM",
+    "elementos_svg": 4,
+    "versao": "Versão 26.1.0.143",
+    "tipos_formas": [
+      3,
+      3,
+      2,
+      1
+    ],
+    "arquivos": [
+      {
+        "arquivo": "prova-final-com.png",
+        "bytes": 114496,
+        "sha256": "38e7ce1e4856cd40d33e55765d15a8392eb6c73a50182c6ade5b0af77de784f6",
+        "dimensoes": [
+          3840,
+          2304
+        ]
+      }
+    ],
+    "fidelidade": {
+      "baseline_renderer": "Edge headless local (original SVG); no Corel aesthetic claim",
+      "metric": {
+        "mae_rgb_0_255": 0.1293697781032986,
+        "same_color_samples": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "color_samples_base": [
+          [
+            16,
+            24,
+            44
+          ],
+          [
+            0,
+            184,
+            206
+          ],
+          [
+            249,
+            195,
+            89
+          ],
+          [
+            231,
+            245,
+            247
+          ]
+        ],
+        "color_samples_actual": [
+          [
+            16,
+            24,
+            44
+          ],
+          [
+            0,
+            184,
+            206
+          ],
+          [
+            249,
+            195,
+            89
+          ],
+          [
+            231,
+            245,
+            247
+          ]
+        ]
+      },
+      "render_resolution": [
+        3840,
+        2304
+      ],
+      "actual_png_dpi": [
+        299.9994,
+        299.9994
+      ],
+      "normalized_resolution": [
+        1280,
+        768
+      ]
+    },
+    "medicao_ms": 5223.390199942514,
+    "escopo": "host Windows local com instalação licenciada; não executado na CI; prova técnica, não estética."
+  },
+  "motor_sha256": "5b0761bae9332c8745e99c3e491cc6f034a55d0c6f2e3acd1a5e76406d1daa16",
+  "contract_sha256": "028f3571b0de39fdae25d13d746bd865bfb63eda573e663fae9ff0237a883ca1"
+}
