@@ -27,3 +27,7 @@ motores/interoperabilidade-visual/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/luz-material-visual/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/perspectiva-artistica/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/texturas-procedurais/** -text whitespace=cr-at-eol,-blank-at-eof
+# Preserve exact hashes for document candidates and frozen holdout.
+motores/ariadne/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/proteu/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof
+qa/holdout-documental-20261229.json -text whitespace=cr-at-eol,-blank-at-eof

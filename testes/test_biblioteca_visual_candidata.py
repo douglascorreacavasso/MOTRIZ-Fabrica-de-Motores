@@ -38,5 +38,27 @@ class VisualCandidates(unittest.TestCase):
             except AttributeError:
                 pass
 
+    def test_documental_candidates(self):
+        from motriz import contrato as C, provas as P
+        manifest = json.loads((ROOT / 'qa/catalogo-evolucao-documental-20261229.json').read_text(encoding='utf-8'))
+        frozen = ROOT / 'qa/holdout-documental-20261229.json'
+        self.assertEqual(hashlib.sha256(frozen.read_bytes()).hexdigest(), manifest['holdout_sha256'])
+        holdout = json.loads(frozen.read_text(encoding='utf-8-sig'))
+        for record in manifest['candidatos']:
+            slug = record['slug']
+            folder = ROOT / 'motores' / slug / record['versao']
+            for name, digest in record['arquivos'].items():
+                self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), digest)
+            rows = [r for r in holdout if r['motor'] == slug]
+            result = C.rodar(str(folder), [{'entrada': r['input'], 'parametros': {}} for r in rows])
+            outs = result.get('saidas', result.get('resultados'))
+            self.assertEqual(len(outs), record['holdout']['total'])
+            key = 'pode_publicar' if slug == 'ariadne' else 'transferiu'
+            actual = sum(bool(x.get('saida', x).get(key)) == row['expected'] for row, x in zip(rows, outs))
+            self.assertEqual(actual, record['holdout']['candidate'])
+            proof = P.rodar_provas(str(folder))
+            self.assertTrue(proof['aprovado'])
+            self.assertEqual(len(proof['provas']), 6)
+
 if __name__ == '__main__':
     unittest.main()

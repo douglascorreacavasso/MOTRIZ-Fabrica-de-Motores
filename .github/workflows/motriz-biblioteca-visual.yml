@@ -18,6 +18,10 @@ jobs:
             motriz/
             qa/catalogo-candidatos-visuais-20261229.json
             testes/test_biblioteca_visual_candidata.py
+            qa/catalogo-evolucao-documental-20261229.json
+            qa/holdout-documental-20261229.json
+            motores/ariadne/0.1.1/
+            motores/proteu/0.1.1/
             motores/blackboard-operacional/
             motores/composicao-visual/
             motores/convergencia-competencias/

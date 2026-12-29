@@ -1,0 +1,58 @@
+{
+  "schema": "motriz-evolucao-documental-v1",
+  "candidatos": [
+    {
+      "slug": "ariadne",
+      "versao": "0.1.1",
+      "arquivos": {
+        "motor.json": "1b979e542a816fd90d8412f3c66cf33f1bfa4fd9f988338ffb1e6910dda4e935",
+        "motor.py": "50fccd9e0f058d44e1d0dbf3e4d9e3a3ee67dab0a65cec2fdcbfb5a47c2727f2",
+        "baseline.py": "cdcf80db9b1c126560eb820bb2be908eafccb8a3b1a81192678a1c732db7f311",
+        "p_base.py": "2b80c2bd7d722d62cb783cf8d09909cec95b3473ec4cbef7a28025d5fab8b17f",
+        "p_v31.py": "70c44f1f1ea0db2cd42d018d7e1f0d99f82c7fb29a83efe1f6fd383e9a39385c",
+        "p_grafo.py": "1c413b000a0f658d225f9a6e4f8ace7d54a719b73b75b1454ebb7357017bbf3c",
+        "p_url.py": "08592b28f233b5bbe912193ff28aa7b8717eb4f82f45d6e021909f6219989d06",
+        "prova_de_fabrica.json": "f6ba391635958ddf28d641ee32fb0fa0239d479a2559efc5b0e477aff3435213"
+      },
+      "holdout": {
+        "total": 16,
+        "baseline": 10,
+        "candidate": 16,
+        "regressions": 0
+      },
+      "portoes": 6
+    },
+    {
+      "slug": "proteu",
+      "versao": "0.1.1",
+      "arquivos": {
+        "motor.json": "1db6da655a1e9fa0f679932697b89672de4fd10c46af9252c027d428a1082103",
+        "motor.py": "dc240b1b2cacffd8b0ef22b7f8de631479b35824d84747439bd453524a2927c6",
+        "baseline.py": "491644c543d667cad5427cbadfd66b735cbab9eb5ea8315d5c3ad24d7af0a3c9",
+        "p_base.py": "2b80c2bd7d722d62cb783cf8d09909cec95b3473ec4cbef7a28025d5fab8b17f",
+        "p_v31.py": "ddd886854c3b568a3b63b745ae04b7443d7e2a773597c6496f3c2766838cb524",
+        "p_par.py": "3d145139ebad8e7d3f14c726d00e216a9854da8ccfd79d39deaaa129af499eee",
+        "prova_de_fabrica.json": "4a2fa3c1f9a51b408df363824cea35da4ecbda6cb1b7bfff4dab6ad3ac3e54ae"
+      },
+      "holdout": {
+        "total": 11,
+        "baseline": 4,
+        "candidate": 10,
+        "regressions": 0
+      },
+      "portoes": 6
+    }
+  ],
+  "baseline": 14,
+  "candidate": 26,
+  "total": 27,
+  "regressions": 0,
+  "holdout_sha256": "139b93ea16cb72aa30390158b16e248d2b60f72a4a11b2583e2435112bd21d99",
+  "cain": {
+    "transicoes_por_motor": 63,
+    "propostas_por_motor": 3,
+    "aprovadas_por_motor": 1,
+    "rejeitadas_por_motor": 2,
+    "treino_neural": false
+  }
+}
