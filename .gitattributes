@@ -38,3 +38,10 @@ motores/coreldraw-vetor-editavel/0.1.0/README.md -text whitespace=cr-at-eol,-bla
 motores/coreldraw-render-raster/0.1.0/README.md -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
 motores/coreldraw-vetor-editavel/0.1.0/motor.py -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
 motores/coreldraw-render-raster/0.1.0/motor.py -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+# Verified candidate bytes, including literal original whitespace.
+motores/janus/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/folha/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-vetor-editavel/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-render-raster/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+qa/holdout-janus-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
+qa/holdout-folha-20261229.json -text whitespace=cr-at-eol,-blank-at-eof

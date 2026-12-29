@@ -1,0 +1,137 @@
+{
+  "schema": "motriz-evolucao-r3-v1",
+  "biblioteca_publica_apos_entrega": {
+    "motores": 386,
+    "versoes": 458
+  },
+  "candidatos": [
+    {
+      "slug": "janus",
+      "versao": "0.1.1",
+      "arquivos": {
+        "motor.py": "2f1d2992c698508964965101f9c90fa14a184fdc6ad792bcbb62ba818d09655f",
+        "motor.json": "f7a8d2a541200fb56ab032b31ef56e0c9099396efad8ea70526c3ed78f133b44",
+        "baseline.py": "3482a34611370be54365febef19c727c706569a046a5366ca956b46bc1c6271e",
+        "p_caixa.py": "26fae8f12a49134245f3beba9130ee667b2611573200b3ebcb817e3cea1e9861",
+        "p_txt.py": "874275a79ab425247b8d5f9a3ca54d11a3ba0b7ca9419ccb33508880a6f41327",
+        "prova_de_fabrica.json": "32dee7f2fa419a0872ada95a1a2522291cf63d37af1220609f1b5549aa8fd896"
+      },
+      "portoes": 6,
+      "holdout": {
+        "total": 28,
+        "baseline": 12,
+        "candidate": 28,
+        "regressions": 0,
+        "exhaustive_oracle": 50,
+        "native_invalid": 9,
+        "native_max_boundary": true
+      },
+      "cain": {
+        "transicoes": 35,
+        "alternativas": 1,
+        "treino_neural": false
+      }
+    },
+    {
+      "slug": "folha",
+      "versao": "0.1.1",
+      "arquivos": {
+        "motor.py": "37378581648da8c29f230d7e3831e1dd5eaccffe68021751307b6c2552501db7",
+        "motor.json": "8cce027ccd85774f060ab84f351ec5c757e65a30f0daff2c5ac000cefa75abc3",
+        "prova_de_fabrica.json": "008072bc80200fc19f7ad7cc036a9b4eb416be55dbcdca495a1810b79f5c5e87"
+      },
+      "portoes": 6,
+      "holdout": {
+        "validos": 24,
+        "baseline_validos": 0,
+        "candidato_validos": 24,
+        "invalidos": 5,
+        "baseline_invalidos": 0,
+        "candidato_invalidos": 5,
+        "baseline_max_relative_edge": 0.3152186130069776,
+        "candidate_max_relative_edge": 4.292815421649763e-15,
+        "baseline_max_css_px": 0.3929107958113959,
+        "candidate_max_css_px": 9.822542779147625e-11
+      },
+      "cain": {
+        "unidades": 27,
+        "precisao_escolhida": 15,
+        "treino_neural": false
+      }
+    },
+    {
+      "slug": "coreldraw-vetor-editavel",
+      "versao": "0.1.1",
+      "arquivos": {
+        "motor.py": "4eb00f5cb3ab714292c57e921263c354ef0ac5d17d23da12507a65aa3368e9d0",
+        "motor.json": "5555dd7cefa3e4b0f78ae50006203dbfdf674b55098265d6c523ca1f1e67dc10",
+        "README.md": "44c036cb7600fa1054329bbe065c4f27c317a87139af8bfd89ed49008b9a8af2",
+        "ENTRADA-ORIGINAL.svg": "fe855ed0e911ae0399605e32afabcfae4b6020c7c156c76ed0253da58ba9ac11",
+        "prova_de_fabrica.json": "5c28c063860d2c65221072971f4c807a1a70d1049f1f034e6b57cbc181b82aec"
+      },
+      "portoes": 6,
+      "com_host_configurado": {
+        "fixture": "sys.frozen=True host-equivalent; not installed EXE",
+        "negativos": 5,
+        "status": "EXECUTADO_COM",
+        "backend": "CorelDRAW.Application.26",
+        "versao": "Versão 26.1.0.143",
+        "formatos": [
+          "CDR",
+          "SVG"
+        ],
+        "arquivos": [
+          {
+            "arquivo": "host-configurado-real.cdr",
+            "bytes": 20227,
+            "sha256": "fccea0cb5a9079a203e3a93964c1d3e9a15701832980625c3b35f04416cd9b90"
+          },
+          {
+            "arquivo": "host-configurado-real.svg",
+            "bytes": 1377,
+            "sha256": "3a10c92335828cde82cd1d22360dd1ed561f34b9c291835d8404fd48a1fa3285"
+          }
+        ],
+        "launcher": "python-local-configurado-verificado",
+        "exe_empacotado_real_testado": false
+      }
+    },
+    {
+      "slug": "coreldraw-render-raster",
+      "versao": "0.1.1",
+      "arquivos": {
+        "motor.py": "b16e66a665f64ebe2d412e54fe36ede5d0cb4256d7c43b80ad13aee32768403e",
+        "motor.json": "5b6b02a43e55926c8d255487497dc9eaa2181243d33b41e98e9af06dbf50a89b",
+        "README.md": "bce282a862fc6e694815802651872cab79ac05b670ab938fb709397ba5c0c5f9",
+        "ENTRADA-ORIGINAL.svg": "fe855ed0e911ae0399605e32afabcfae4b6020c7c156c76ed0253da58ba9ac11",
+        "prova_de_fabrica.json": "3318207cb9018786a08f40a75517e210a4bf4aaf12464cc74f3389ed90da8485"
+      },
+      "portoes": 6,
+      "com_host_configurado": {
+        "fixture": "sys.frozen=True host-equivalent; not installed EXE",
+        "negativos": 5,
+        "status": "EXECUTADO_COM",
+        "backend": "CorelDRAW.Application.26",
+        "versao": "Versão 26.1.0.143",
+        "formatos": [
+          "PNG"
+        ],
+        "arquivos": [
+          {
+            "arquivo": "host-configurado-real.png",
+            "bytes": 28681,
+            "sha256": "3ba8f07f6778393510b70021a3da949289e0a1a264a8f28d2de056b99485c4f4",
+            "dimensoes": [
+              1280,
+              768
+            ]
+          }
+        ],
+        "launcher": "python-local-configurado-verificado",
+        "exe_empacotado_real_testado": false
+      }
+    }
+  ],
+  "janus_holdout_sha256": "5ca429b38654795117c3a6c04d2442446b7d20ac1793eaf85854ecaa69d5a5cf",
+  "folha_holdout_sha256": "3ad98ee0066f6e3447e14506e3919ade8c0380b161ba1e399b79fe0f85f91642"
+}

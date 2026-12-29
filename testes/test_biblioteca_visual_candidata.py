@@ -72,5 +72,39 @@ class VisualCandidates(unittest.TestCase):
             self.assertTrue(proof['aprovado'])
             self.assertEqual(len(proof['provas']), 6)
 
+    def test_evolution_r3(self):
+        from motriz import contrato as C, provas as P
+        from oracle_folha_visual import oracle
+        manifest = json.loads((ROOT / 'qa/catalogo-evolucao-r3-20261229.json').read_text(encoding='utf-8'))
+        for r in manifest['candidatos']:
+            slug = r['slug']
+            folder = ROOT / 'motores' / slug / r['versao']
+            for name, digest in r['arquivos'].items():
+                self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), digest)
+            proof = P.rodar_provas(str(folder))
+            self.assertTrue(proof['aprovado'])
+            self.assertEqual(len(proof['provas']), 6)
+            if slug not in ('janus', 'folha'):
+                continue
+            frozen = ROOT / ('qa/holdout-' + slug + '-20261229.json')
+            self.assertEqual(hashlib.sha256(frozen.read_bytes()).hexdigest(), manifest[slug + '_holdout_sha256'])
+            hold = json.loads(frozen.read_text(encoding='utf-8-sig'))
+            if slug == 'janus':
+                batch = [{'entrada': row['input'], 'parametros': row['params']} for row in hold]
+                result = C.rodar(str(folder), batch, limite_s=90)['resultados']
+                self.assertEqual(len(result), 28)
+                for r0, row in zip(result, hold):
+                    self.assertTrue(r0['ok'])
+                    self.assertEqual(sorted([x['peca'], x['erro']] for x in r0['saida']['diferencas']), row['expected'])
+            else:
+                for case in hold['cases']:
+                    r0 = C.rodar(str(folder), [case])['resultados'][0]
+                    self.assertTrue(r0['ok'])
+                    self.assertTrue(oracle(r0['saida'], case)['pass'])
+                for case in hold['bad']:
+                    r0 = C.rodar(str(folder), [case])['resultados'][0]
+                    self.assertTrue(r0['ok'])
+                    self.assertIn('erro', r0['saida'])
+
 if __name__ == '__main__':
     unittest.main()

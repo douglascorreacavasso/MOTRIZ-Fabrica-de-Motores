@@ -1,0 +1,59 @@
+{
+  "nome": "CorelDRAW Vetor Editável",
+  "versao": "0.1.1",
+  "categoria": "design",
+  "descricao": "Candidato de automacao COM oficial CorelDRAW 26. Plano validado sem COM; modo executar explicito, nao acessa documento existente. Validacao real requer OEM operacional. Host empacotado usa Python local explicitamente configurado e verificado por SHA256.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "Python 3.10+",
+    "Windows + CorelDRAW 26 OEM + pywin32 (execucao COM)"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "MOTRIZ candidato visual R1 CorelDRAW",
+  "autor": "Douglas Corrêa Cavasso",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"192\" viewBox=\"0 0 320 192\"><rect width=\"320\" height=\"192\" fill=\"#10182C\"/><circle cx=\"78\" cy=\"96\" r=\"44\" fill=\"#00B8CE\"/><path d=\"M 135 144 L 195 48 L 255 144 Z\" fill=\"#F9C359\"/><rect x=\"36\" y=\"158\" width=\"248\" height=\"8\" rx=\"4\" fill=\"#E7F5F7\"/></svg>",
+          "nome_saida": "teste"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "PLANEJADO_SEM_COM",
+          "dimensoes_origem": [
+            320,
+            192
+          ],
+          "elementos_svg": 4,
+          "formatos": [
+            "CDR",
+            "SVG"
+          ]
+        }
+      }
+    }
+  ]
+}
