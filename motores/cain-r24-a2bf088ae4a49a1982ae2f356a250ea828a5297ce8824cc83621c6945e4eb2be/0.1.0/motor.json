@@ -1,0 +1,149 @@
+{
+  "nome": "cain-r24-a2bf088ae4a49a1982ae2f356a250ea828a5297ce8824cc83621c6945e4eb2be",
+  "versao": "0.1.0",
+  "categoria": "CAIN series",
+  "descricao": "Composição de operações puras verificadas, sem promoção",
+  "origem": "cain_r24_candidata",
+  "entradas": [
+    {
+      "nome": "valores",
+      "tipo": "lista_numeros"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "cain_recipe_sha": "a2bf088ae4a49a1982ae2f356a250ea828a5297ce8824cc83621c6945e4eb2be",
+  "pais": [
+    {
+      "slug": "eco",
+      "versao": "0.1.0",
+      "sha256": "0b010667df0fe4e2b41e6fc8fec7315f7af16af1206eb94fb4a2237ba37cc2de"
+    },
+    {
+      "slug": "limiar",
+      "versao": "0.1.1",
+      "sha256": "7c53c482d3296a6c5730372b4510e24ce395dea2d48fc47cfa28346981061fc6"
+    }
+  ],
+  "estado_registro": "candidata",
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "valores": [
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "media": 0.5,
+          "minimo": 0.0,
+          "maximo": 1.0,
+          "desvio": 0.372678,
+          "n": 4,
+          "classe": "alto",
+          "classes": [
+            "baixo",
+            "baixo",
+            "alto",
+            "alto"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "valores": [
+          1,
+          1,
+          9,
+          1,
+          1
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "media": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0,
+          "desvio": 0.0,
+          "n": 4,
+          "classe": "baixo",
+          "classes": [
+            "baixo",
+            "baixo",
+            "baixo",
+            "baixo"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "valores": [
+          -8,
+          3,
+          11,
+          -2,
+          7
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "media": 0.519231,
+          "minimo": 0.0,
+          "maximo": 1.0,
+          "desvio": 0.370411,
+          "n": 4,
+          "classe": "alto",
+          "classes": [
+            "alto",
+            "alto",
+            "baixo",
+            "alto"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "valores": [
+          0.125,
+          0.25,
+          0.375,
+          9.0
+        ]
+      },
+      "esperado": {
+        "resultado": {
+          "media": 0.5,
+          "minimo": 0.0,
+          "maximo": 1.0,
+          "desvio": 0.408248,
+          "n": 3,
+          "classe": "alto",
+          "classes": [
+            "baixo",
+            "alto",
+            "alto"
+          ]
+        }
+      }
+    }
+  ]
+}
