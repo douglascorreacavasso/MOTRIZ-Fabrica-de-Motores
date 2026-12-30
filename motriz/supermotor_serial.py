@@ -48,9 +48,9 @@ class Workshop:
     def status(self):
         stages=[]
         for i,s in enumerate(STAGES):
-            try:self._verify(self._folder(self.bundle,s),s);bundle=True
-            except (ValueError,OSError):bundle=False
-            rows=self._rows(s);stages.append({"slug":s,"version":"0.1.0","input":TYPES[i],"output":TYPES[i+1],"bundle_verified":bundle,"registered":any(x["versao"]=="0.1.0" for x in rows),"proved":bool(self.fab.b.q("SELECT 1 FROM provas WHERE slug=? AND versao=? AND aprovado=1",(s,"0.1.0")))})
+            try:self._verify(self._folder(self.bundle,s),s);bundle=True;bundle_error=None
+            except (ValueError,OSError) as e:bundle=False;bundle_error=str(e)
+            rows=self._rows(s);stages.append({"slug":s,"version":"0.1.0","input":TYPES[i],"output":TYPES[i+1],"bundle_verified":bundle,"bundle_error":bundle_error,"registered":any(x["versao"]=="0.1.0" for x in rows),"proved":bool(self.fab.b.q("SELECT 1 FROM provas WHERE slug=? AND versao=? AND aprovado=1",(s,"0.1.0")))})
         return {"profile":"proveniencia-r1","stages":stages,"candidate":SUPER,"registered":bool(self._rows(SUPER)),"queue":self.fila.status(),"limits":{"min_stages":3,"max_stages":3,"activation":False,"network":False,"profile_scope":"single audited R1; future profiles require explicit contracts"}}
     def _check_order(self,stages):
         if stages!=STAGES:raise ValueError("três estágios tipados em ordem compatível obrigatórios")
