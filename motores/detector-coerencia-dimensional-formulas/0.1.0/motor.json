@@ -1,0 +1,151 @@
+{
+  "nome": "Detector · coerência dimensional e escala de fórmulas",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "autor": "Douglas Corrêa Cavasso",
+  "licenca": "própria do autor",
+  "descricao": "Valida dimensões SI e escalas de expressões matemáticas sem executar valores. Identifica conversões obrigatórias e incompatibilidade, abstém-se de fórmulas ou unidades não reconhecidas. Não certifica física, magnitude ou projeto real.",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "referencia_conceitual": "Metadados consultivos E: formulas.py/meta.py. Código novo independente, sem conteúdo legado.",
+  "lacuna": "fabricade-formula-engine cobre sintaxe/avaliação; não comprova coerência dimensional.",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "expressao": "massa*dist/tempo**2",
+          "variaveis": {
+            "massa": "kg",
+            "dist": "m",
+            "tempo": "s"
+          },
+          "esperada": "N"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "compatível",
+          "fator_para_unidade_esperada": 1,
+          "dimensao": [
+            1,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "expressao": "a",
+          "variaveis": {
+            "a": "mm"
+          },
+          "esperada": "m"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "converter",
+          "fator_para_unidade_esperada": 0.001
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "expressao": "a+b",
+          "variaveis": {
+            "a": "m",
+            "b": "s"
+          },
+          "esperada": "m"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "incompatível",
+          "motivo": "soma_subtracao_dimensoes_distintas"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "expressao": "a+b",
+          "variaveis": {
+            "a": "mm",
+            "b": "cm"
+          },
+          "esperada": "m"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "converter",
+          "avisos": [
+            "converter_escalas_antes_da_soma"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "expressao": "__import__('os')",
+          "variaveis": {},
+          "esperada": "1"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "motivo": "operacao_nao_suportada"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "expressao": "a",
+          "variaveis": {
+            "a": "C"
+          },
+          "esperada": "K"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "motivo": "unidade_nao_suportada"
+        }
+      }
+    }
+  ]
+}
