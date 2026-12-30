@@ -1,0 +1,65 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "mapa-de-calor-e-bordas",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "ota.surface_observation",
+    "ota.qualidade3d",
+    "nitidez3d",
+    "iris.core"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "opencv-python"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-01-calor-bordas/receipt-l2-01.json",
+      "gate_direct": true,
+      "gate_native": false,
+      "native_metrics_only": false,
+      "scope": "L2-01 OTA local source + OCROTA pinned source, CPU geometric synthetic visual evidence, no semantics or personal/camera data",
+      "proof_previous": null
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-01-calor-bordas/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-01-calor-bordas/README.md",
+        "sha": "24b9e9f709d90f7836743d0c45f2c38a318f76ef",
+        "size": 869
+      },
+      {
+        "path": "experiencias/l2-01-calor-bordas/motor.json",
+        "sha": "eef385a76c03ee465449cfeada0f0a859b5cb64a",
+        "size": 3913
+      },
+      {
+        "path": "experiencias/l2-01-calor-bordas/motor.py",
+        "sha": "5cdcb2d486b82378c0d7ced0a69bf43ddd71373d",
+        "size": 1712
+      },
+      {
+        "path": "experiencias/l2-01-calor-bordas/provar.py",
+        "sha": "38ac4fa410176e29c08fca83224c0c7fee7ca42f",
+        "size": 3753
+      },
+      {
+        "path": "experiencias/l2-01-calor-bordas/receipt-l2-01.json",
+        "sha": "d5f5fd47bdfcfcea0876c6f344f9afaaf91eab54",
+        "size": 1316
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

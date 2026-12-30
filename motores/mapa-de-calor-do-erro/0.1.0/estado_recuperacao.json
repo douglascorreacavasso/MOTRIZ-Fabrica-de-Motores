@@ -1,0 +1,67 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "mapa-de-calor-do-erro",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "comparar_capturas"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "Pillow"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-02-cis-calor-erro/receipt-l2-02.json",
+      "gate_direct": true,
+      "gate_native": true,
+      "native_metrics_only": false,
+      "scope": "CIS _medir actual local source; synthetic aligned arrays only",
+      "proof_previous": true
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-02-cis-calor-erro/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-02-cis-calor-erro/README.md",
+        "sha": "d9a956463430e5bb7a082b0703eb3b2530f11d46",
+        "size": 744
+      },
+      {
+        "path": "experiencias/l2-02-cis-calor-erro/motor.json",
+        "sha": "2b82990f5f6e468285e1a622f192183b4cbbdfe1",
+        "size": 832
+      },
+      {
+        "path": "experiencias/l2-02-cis-calor-erro/motor.py",
+        "sha": "ddb50fefa9145bd934cd5821f3e1c1a05a1a3446",
+        "size": 813
+      },
+      {
+        "path": "experiencias/l2-02-cis-calor-erro/provar.py",
+        "sha": "5d46fab8ba7489b4559c92f26e6064c4126dbdb4",
+        "size": 2869
+      },
+      {
+        "path": "experiencias/l2-02-cis-calor-erro/receipt-l2-02.json",
+        "sha": "40c0dd8d1193c5e81e4f94bdc7642ec4a79d2d8f",
+        "size": 1993
+      },
+      {
+        "path": "experiencias/l2-02-cis-calor-erro/recuperar_receipt.py",
+        "sha": "ee773bcde45753ba43e8f49876c0e6887a705b82",
+        "size": 2130
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

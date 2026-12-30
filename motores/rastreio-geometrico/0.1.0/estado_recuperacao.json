@@ -1,0 +1,64 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "rastreio-geometrico",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "linhas",
+    "modelagem",
+    "metric_rules_v18"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "opencv-python"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-05-geometria/receipt-l2-05.json",
+      "gate_direct": true,
+      "gate_native": false,
+      "native_metrics_only": false,
+      "scope": "actual OTA and SCAN3D geometric supplied cube/shape; line/mesh feature only, not full curvature/tracking or reconstruction",
+      "proof_previous": null
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-05-geometria/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-05-geometria/README.md",
+        "sha": "87f43f18ff2864b12079b46d4e81f330d84a62be",
+        "size": 642
+      },
+      {
+        "path": "experiencias/l2-05-geometria/motor.json",
+        "sha": "f83cfdbf9843df8b73715f661b2987003e0b9209",
+        "size": 860
+      },
+      {
+        "path": "experiencias/l2-05-geometria/motor.py",
+        "sha": "e19937b82e81fedeed627812252de5ba7c33c4f0",
+        "size": 1534
+      },
+      {
+        "path": "experiencias/l2-05-geometria/provar.py",
+        "sha": "fad1677742423b921452f46e420ab3e62bb897c1",
+        "size": 2701
+      },
+      {
+        "path": "experiencias/l2-05-geometria/receipt-l2-05.json",
+        "sha": "784c67dc87c5478d9a295edc5b09c9c4a53a8210",
+        "size": 869
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

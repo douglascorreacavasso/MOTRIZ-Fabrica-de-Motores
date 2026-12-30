@@ -1,0 +1,23 @@
+{
+  "scope": "actual OTA and SCAN3D geometric supplied cube/shape; line/mesh feature only, not full curvature/tracking or reconstruction",
+  "checks": {
+    "cube_12_sharp_edges": true,
+    "label_boundary_12": true,
+    "closed_manifold": true,
+    "raster_detects_segments": true,
+    "degenerate_rejected": true,
+    "bad_index_rejected": true
+  },
+  "edge_length": 12.0,
+  "boundary_length": 12.0,
+  "segments_2d": 8,
+  "gate_direct": true,
+  "native_single_ok": false,
+  "active": null,
+  "source_hashes": {
+    "linhas.py": "d3d0311c123be20b671bf58d93b5e3148cf379315ca144f82211228e4d22df38",
+    "metric_rules_v18.py": "d000de741d8516563f0a4e5c03697a96669cdfe53d248ee4e805ffb46e811952",
+    "modelagem.py": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "motor.py": "bd817aa97e12f8cdab4cfa547f96597462a4e0dab5c71072e1c45a1246be4ac5"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "manequim-de-movimento",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "rastreio3d",
+    "linked ÂNIMA input as defined in source"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "scipy"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-08-manequim/receipt-l2-08-independent.json",
+      "gate_direct": true,
+      "gate_native": null,
+      "native_metrics_only": false,
+      "scope": null,
+      "proof_previous": null
+    },
+    {
+      "path": "experiencias/l2-08-manequim/receipt-l2-08-node.json",
+      "gate_direct": true,
+      "gate_native": null,
+      "native_metrics_only": false,
+      "scope": null,
+      "proof_previous": null
+    },
+    {
+      "path": "experiencias/l2-08-manequim/receipt-l2-08-python.json",
+      "gate_direct": null,
+      "gate_native": false,
+      "native_metrics_only": false,
+      "scope": "OTA real box association and ÂNIMA Rig L1-12 limited single-axis virtual linkage, no human pose/capture",
+      "proof_previous": null
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-08-manequim/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-08-manequim/README.md",
+        "sha": "9baa500fbb42ab7a05022374831dbe59d020fefe",
+        "size": 622
+      },
+      {
+        "path": "experiencias/l2-08-manequim/check.js",
+        "sha": "071d4383823498b31b35b2210e0408bc88198a98",
+        "size": 634
+      },
+      {
+        "path": "experiencias/l2-08-manequim/motor.json",
+        "sha": "19a5a24afdaaec5a578bbcab2ada3a3c5784f7f8",
+        "size": 688
+      },
+      {
+        "path": "experiencias/l2-08-manequim/motor.py",
+        "sha": "9b0050fc53df05cac443b63b63de3d6e9d9a3693",
+        "size": 1645
+      },
+      {
+        "path": "experiencias/l2-08-manequim/provar.py",
+        "sha": "41f99809f5d9f0f6499e874488637ebca2e70828",
+        "size": 2296
+      },
+      {
+        "path": "experiencias/l2-08-manequim/receipt-l2-08-independent.json",
+        "sha": "777be80fb123ad0b9b1510f68e222caa169a2a1b",
+        "size": 133
+      },
+      {
+        "path": "experiencias/l2-08-manequim/receipt-l2-08-node.json",
+        "sha": "918b128843b847a9078eed5d0d18c77b5450606f",
+        "size": 81
+      },
+      {
+        "path": "experiencias/l2-08-manequim/receipt-l2-08-python.json",
+        "sha": "9edd934ba058b44192c63c4e7a68d9e2c244d601",
+        "size": 463
+      },
+      {
+        "path": "experiencias/l2-08-manequim/verify-independent.js",
+        "sha": "89f5f5eb2c1d19be030bfc7a4f03d9c1ea6e1eab",
+        "size": 705
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

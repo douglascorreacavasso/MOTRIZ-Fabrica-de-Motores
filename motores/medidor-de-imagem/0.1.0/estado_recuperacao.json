@@ -1,0 +1,70 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "medidor-de-imagem",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "comparar_capturas",
+    "cis_cor_texto",
+    "nitidez3d"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "opencv-python",
+    "Pillow"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-14-medidor-imagem/receipt-l2-14.json",
+      "gate_direct": true,
+      "gate_native": false,
+      "native_metrics_only": false,
+      "scope": "CIS actual pure region/CIEDE2000/Dice supplied synthetic text and OCROTA sharpness, no OCR or private image",
+      "proof_previous": null
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-14-medidor-imagem/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-14-medidor-imagem/README.md",
+        "sha": "ff146bea65b7cd05aa99bfe374b321bb00b2ac47",
+        "size": 644
+      },
+      {
+        "path": "experiencias/l2-14-medidor-imagem/motor.json",
+        "sha": "a595239176673b7ab9b302805dc70dc4e0e5148b",
+        "size": 5035
+      },
+      {
+        "path": "experiencias/l2-14-medidor-imagem/motor.py",
+        "sha": "1376653f1798ce913a7fefb976875af79459c090",
+        "size": 1509
+      },
+      {
+        "path": "experiencias/l2-14-medidor-imagem/provar.py",
+        "sha": "b8e788f4363c044e481192c2643e7de2a4c6d5a6",
+        "size": 2903
+      },
+      {
+        "path": "experiencias/l2-14-medidor-imagem/receipt-l2-14.json",
+        "sha": "ebf568e37c8511f408ed0f4e17539c081b88173d",
+        "size": 935
+      },
+      {
+        "path": "experiencias/l2-14-medidor-imagem/source-manifest.json",
+        "sha": "0975703f2b9351856ad3875e69519134264f3aa0",
+        "size": 139
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

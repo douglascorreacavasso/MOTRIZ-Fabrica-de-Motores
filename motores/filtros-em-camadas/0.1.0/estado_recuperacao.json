@@ -1,0 +1,63 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "filtros-em-camadas",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "iris.core",
+    "background_v14"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "opencv-python"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-07-camadas/receipt-l2-07.json",
+      "gate_direct": true,
+      "gate_native": false,
+      "native_metrics_only": false,
+      "scope": "OTA background quadratic real + IRIS CPU actual mask, synthetic image; L1-20 limited scope, no hidden-object reconstruction",
+      "proof_previous": null
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-07-camadas/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-07-camadas/README.md",
+        "sha": "68b30acd2da13d43c954a8a6d3570014129bd592",
+        "size": 567
+      },
+      {
+        "path": "experiencias/l2-07-camadas/motor.json",
+        "sha": "7ed38efad8f3de9de775844976414cd0df4be153",
+        "size": 3510
+      },
+      {
+        "path": "experiencias/l2-07-camadas/motor.py",
+        "sha": "2952d613bd620082345f8e977956e4de90a856f1",
+        "size": 1144
+      },
+      {
+        "path": "experiencias/l2-07-camadas/provar.py",
+        "sha": "88f8d95ee919f2e706d8d8bb0a5fd8f1f99d8820",
+        "size": 2592
+      },
+      {
+        "path": "experiencias/l2-07-camadas/receipt-l2-07.json",
+        "sha": "bc1036634c0a8ec8f584a0774944eeebf6e6a071",
+        "size": 889
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

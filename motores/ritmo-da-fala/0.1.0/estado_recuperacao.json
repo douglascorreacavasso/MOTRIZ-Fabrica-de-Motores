@@ -1,0 +1,67 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "ritmo-da-fala",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "sinal_entonacao",
+    "orfeu_sinal"
+  ],
+  "dependencias_declaradas": [
+    "numpy"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-11-ritmo-sintetico/receipt-l2-11.json",
+      "gate_direct": true,
+      "gate_native": true,
+      "native_metrics_only": false,
+      "scope": "HEM pure timing + ORFEU pure compare/describe from original source; non-speech synthetic tone pulses only; no speech analysis or persuasion",
+      "proof_previous": true
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-11-ritmo-sintetico/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-11-ritmo-sintetico/README.md",
+        "sha": "2c02d9e55505c473ae2eb63ebc8ea5a2c02f7851",
+        "size": 563
+      },
+      {
+        "path": "experiencias/l2-11-ritmo-sintetico/motor.json",
+        "sha": "1a36580c1a346ee26bf906a3a4a7d9af32b269e7",
+        "size": 822
+      },
+      {
+        "path": "experiencias/l2-11-ritmo-sintetico/motor.py",
+        "sha": "43ec7fe7444183900f0b40f8729a55765e27a4c7",
+        "size": 1031
+      },
+      {
+        "path": "experiencias/l2-11-ritmo-sintetico/provar.py",
+        "sha": "452ad3e4eaaf6ac4d4484e6806741dfd3381aeed",
+        "size": 2595
+      },
+      {
+        "path": "experiencias/l2-11-ritmo-sintetico/receipt-l2-11.json",
+        "sha": "3a692bd0501534e8616fd420d42a036b36a7b690",
+        "size": 2832
+      },
+      {
+        "path": "experiencias/l2-11-ritmo-sintetico/source-manifest.json",
+        "sha": "c809011b17cfa3de90d4ae1057e53e9de5bebf7a",
+        "size": 141
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

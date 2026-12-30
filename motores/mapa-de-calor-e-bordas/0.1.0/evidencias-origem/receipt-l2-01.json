@@ -1,0 +1,30 @@
+{
+  "scope": "L2-01 OTA local source + OCROTA pinned source, CPU geometric synthetic visual evidence, no semantics or personal/camera data",
+  "checks": {
+    "edge_iou_ge_099": true,
+    "heat_peak_near_edge": true,
+    "flat_no_edge_heat": true,
+    "sharpness_declines_with_blur": true,
+    "orientation_horizontal_gradient": true,
+    "depth_edges_exact": true,
+    "invalid_rgb_rejected": true
+  },
+  "iou": 1.0,
+  "sharpness_original": 0.0357142873108387,
+  "sharpness_blur": 0.0003205381508450955,
+  "depth_edges": 128,
+  "native_single_ok": false,
+  "native_proof": null,
+  "active": null,
+  "gate_direct": true,
+  "gate_native": false,
+  "source_hashes_lf": {
+    "motor.py": "4c2299522694600e0bf9207bedae9a8c747a432e735429b0947f0809caa05dce",
+    "nitidez3d.py": "81360344930db2c6c00c9ae2342f6caa19972b74c5085d6f538db14dc41c9688",
+    "iris\\core.py": "8aa8e8fea2ca944fc7e34938f55f9a4025cbc0e5d26441dc7ed8feed3b275fad",
+    "iris\\__init__.py": "c24337173ab8aabf3a3973681c6c16a06c7dd73a5133f3279b3c14c3733da456",
+    "ota\\qualidade3d.py": "244a10e8f1d1a1989e76be86c783fcc063e1d335f6830faa479420a19e506975",
+    "ota\\surface_observation.py": "3619d4f06d75d40017a9caf5869c6260687db4949b50e3b641fa57e4e45e7f51",
+    "ota\\visao3d.py": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b"
+  }
+}
