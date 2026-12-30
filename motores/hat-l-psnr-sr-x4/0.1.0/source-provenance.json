@@ -1,0 +1,12 @@
+{
+  "repo": "XPixelGroup/HAT",
+  "path": "hat/archs/hat_arch.py",
+  "blob_sha": "9db9e465838825334dcd54aa9ca4489ac0aafced",
+  "source_url": "https://github.com/XPixelGroup/HAT/blob/main/hat/archs/hat_arch.py",
+  "license_blob": "64bbcdadcbc296bfb466e7e0c0281a99d38a03ff",
+  "adaptation": [
+    "replace BasicSR to_2tuple by PyTorch _pair",
+    "replace BasicSR trunc_normal_ by PyTorch torch.nn.init.trunc_normal_ (inference weights are loaded strictly)",
+    "remove registration decorator; architecture/forward unchanged"
+  ]
+}
