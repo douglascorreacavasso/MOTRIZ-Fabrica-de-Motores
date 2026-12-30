@@ -1,6 +1,6 @@
 """Run actual frozen app in disposable hosted profile, interact with native web UI through Edge.
 No user's DB, hardware, live app or install operation; central installer workflow separately tests setup."""
-import argparse,collections,json,os,pathlib,shutil,socket,sqlite3,subprocess,sys,tempfile,time,urllib.request
+import argparse,collections,json,os,pathlib,shutil,socket,sqlite3,subprocess,sys,tempfile,time,urllib.request,urllib.error
 from contextlib import closing
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from motriz.servico import Fabrica
@@ -75,11 +75,21 @@ def main():
       st=json.load(urllib.request.urlopen(base+"/api/supermotor/processor/status",timeout=5));assert st["campaign"]["pending"] and st["bim_authorized"]
       req=urllib.request.Request(base+"/api/supermotor/processor/start",data=json.dumps({"source":"bim","mode":"triagem","batch_size":1,"confirmed":True}).encode(),headers={"Content-Type":"application/json","Origin":base,"X-CAIN-CSRF":st["token"]},method="POST")
       urllib.request.urlopen(req,timeout=10).close()
-      page.wait_for_function("document.querySelector('#processor-status').textContent.includes('completed') || document.querySelector('#processor-status').textContent.includes('waiting_resources')",timeout=45000)
-      st=json.load(urllib.request.urlopen(base+"/api/supermotor/processor/status",timeout=5))
+      deadline=time.monotonic()+45
+      while time.monotonic()<deadline:
+       st=json.load(urllib.request.urlopen(base+"/api/supermotor/processor/status",timeout=5))
+       if st["processor"]["state"] in ("completed","waiting_resources","held","error"):break
+       time.sleep(.25)
+      else:raise AssertionError("campaign did not reach terminal or resource gate")
       if st["processor"]["state"]=="waiting_resources":
        page.locator("#processor-pause").click();page.wait_for_function("document.querySelector('#processor-status').textContent.includes('paused')",timeout=20000)
       st=json.load(urllib.request.urlopen(base+"/api/supermotor/processor/status",timeout=5));assert not st["campaign"]["pending"] and st["campaign"]["remaining"]==0
+      assert st["processor"]["state"] in ("completed","paused") and st["campaign"]["status"] in ("completed","held"),st
+      if st["processor"]["state"]=="completed":assert st["processor"]["completed"][0]["result"]=={"state":"hold","motor_created":False}
+      retry=urllib.request.Request(base+"/api/supermotor/processor/start",data=json.dumps({"source":"bim","mode":"triagem","batch_size":1,"confirmed":True}).encode(),headers={"Content-Type":"application/json","Origin":base,"X-CAIN-CSRF":st["token"]},method="POST")
+      try:
+       urllib.request.urlopen(retry,timeout=5).close();raise AssertionError("budget exhaustion bypass")
+      except urllib.error.HTTPError as e:assert e.code in (400,403,409),e.code
       result["campaign_ui_and_api"]=st["campaign"]["status"]
       page.locator("#serial-prepare").click()
       page.wait_for_function("document.querySelector('#serial-state') && !document.querySelector('#serial-prepare').disabled",timeout=180000)
