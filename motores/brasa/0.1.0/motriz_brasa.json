@@ -1,0 +1,108 @@
+{
+  "plano": [
+    "medir",
+    "calibrar",
+    "renderizar",
+    "comparar",
+    "verificar",
+    "guardar"
+  ],
+  "provas": [
+    "Contrato válido",
+    "Exemplos do contrato",
+    "Saída reprodutível (mesma entrada)",
+    "Dados inválidos e vazios",
+    "Desempenho (tempo e memória)",
+    "Estresse (300 chamadas seguidas)"
+  ],
+  "aprovacao_visual": false,
+  "referencia": {
+    "brilho": 0.161018,
+    "branco": 0.0,
+    "contraste": 0.053765
+  },
+  "formula": "0.74 + 0.46*sqrt(luz)",
+  "ensaios": [
+    {
+      "config": {},
+      "treino": 0.132746,
+      "reserva": 0.1217747,
+      "branco": 0.0498045
+    },
+    {
+      "config": {
+        "gain": 0.7212,
+        "illuminance": 16,
+        "halo": 0.14
+      },
+      "treino": 0.0234539,
+      "reserva": 0.0232507,
+      "branco": 0.0
+    },
+    {
+      "config": {
+        "gain": 0.9246,
+        "illuminance": 25,
+        "halo": 0.22
+      },
+      "treino": 0.0054184,
+      "reserva": 0.005625,
+      "branco": 0.0
+    },
+    {
+      "config": {
+        "gain": 1.1187,
+        "illuminance": 36,
+        "halo": 0.31
+      },
+      "treino": 0.0115772,
+      "reserva": 0.011973000000000001,
+      "branco": 0.0
+    }
+  ],
+  "regra": "SE (melhor_treino E melhor_reserva E sem_estouro_adicional) ENTÃO candidato",
+  "resultado": "verdadeiro",
+  "selecionado": {
+    "gain": 0.9246,
+    "illuminance": 25,
+    "halo": 0.22
+  },
+  "metacognicao": {
+    "nos": 6,
+    "nos_unicos": 6,
+    "ids_duplicados": 0,
+    "arestas": 5,
+    "arestas_orfas": 0,
+    "arestas_invalidas": 0,
+    "lacos": 0,
+    "arestas_repetidas": 0,
+    "isolados": 0,
+    "componentes_fracas": 1,
+    "graus_top": [
+      [
+        "calibrar",
+        2
+      ],
+      [
+        "comparar",
+        2
+      ],
+      [
+        "renderizar",
+        2
+      ],
+      [
+        "verificar",
+        2
+      ],
+      [
+        "guardar",
+        1
+      ],
+      [
+        "medir",
+        1
+      ]
+    ]
+  }
+}

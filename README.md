@@ -4,6 +4,17 @@
 É um programa só para **construir, manter, testar, treinar, clonar, extrair, fundir, alternar e melhorar** todos os motores do portfólio.
 O desenho completo está no DOCUMENTA-O-BASE, em `61 - MOTRIZ-Fabrica-de-Motores.docx`.
 
+## BRASA 0.1.0 · motor ativo
+
+O [BRASA](motores/brasa/0.1.0) compara duas regiões de imagem usando brilho, contraste local e excesso de branco. Recebe os perfis lineares de Luz e Material Visual. Quanto menor o desvio, mais próximas estão essas três características. O motor não mede fidelidade de uma cena inteira.
+
+O catálogo público inclui o contrato, a implementação e as [seis provas da fábrica](motores/brasa/0.1.0/prova_de_fabrica.json). O grafo associa o motor a dois experimentos do PLAYER.
+
+- A [receita de calibração](motores/brasa/0.1.0/motriz_brasa.json) registra o ensaio da fogueira, três configurações e a escolha por treino, seguida de verificação em dois quadros reservados da mesma cena. O desvio local caiu de 0,121775 para 0,005625. A configuração é uma referência inicial para essa cena.
+- As [regras de corpo e fogo](motores/brasa/0.1.0/regras_corpo_fogo.json) registram medidas dos personagens, marcha e o efeito virtual da água e do gelo. Esses ensaios pertencem ao jogo. O BRASA avalia a fotometria.
+
+A base pública leva as evidências estruturadas e os parâmetros selecionados, sem pesos neurais novos. Para conferir a importação em base isolada, execute `python -m unittest testes.test_catalogo_041`.
+
 ## Como abrir (programa local)
 
 O MOTRIZ é um **programa local**: abre numa **janela própria**, não numa página do navegador. O servidor interno só atende em 127.0.0.1 e fecha junto com a janela.

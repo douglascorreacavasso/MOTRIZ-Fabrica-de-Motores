@@ -12,7 +12,18 @@ class CatalogTests(unittest.TestCase):
    for t,rows in data.items():
     self.assertEqual(len(f.b.q('SELECT * FROM '+t)),len(rows))
    actual=f.resumo_catalogo()
-   self.assertEqual(actual['motores'],370);self.assertEqual(actual['extraidos'],320)
+   self.assertEqual(actual['motores'],371);self.assertEqual(actual['extraidos'],320)
+   version,folder=f.versao_pasta("brasa")
+   self.assertEqual(version,"0.1.0")
+   self.assertEqual(f.b.q("SELECT estado FROM versoes WHERE slug='brasa'"),[{"estado":"ativa"}])
+   self.assertEqual(f.b.q("SELECT versao_ativa FROM motores WHERE slug='brasa'"),[{"versao_ativa":"0.1.0"}])
+   from motriz import provas
+   self.assertTrue(provas.rodar_provas(folder)["aprovado"])
+   links=f.b.q("SELECT b.nome,b.dados FROM nos a JOIN arestas e ON e.origem=a.id JOIN nos b ON b.id=e.destino WHERE a.tipo='motor' AND a.nome='BRASA' AND e.tipo='evidencia'")
+   self.assertEqual({x['nome'] for x in links},{'PLAYER R7 · motriz_brasa','PLAYER R7 · regras_corpo_fogo'})
+   for link in links:
+    doc=pathlib.Path(folder)/(link['nome'].split(' · ')[1]+'.json')
+    self.assertEqual(json.loads(link['dados']),json.loads(doc.read_bytes()))
    self.assertEqual(actual['rodando'],0);self.assertGreater(actual['executaveis'],0)
    f.trabalhos={'teste':{'estado':'rodando','tipo':'teste','slug':'comparador-audio'}}
    self.assertEqual(f.resumo_catalogo()['rodando'],1)

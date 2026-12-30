@@ -1,0 +1,101 @@
+{
+  "fontes": {
+    "figura": "https://www.proko.com/course-lesson/human-proportions-average-figure",
+    "marcha": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10113840/",
+    "bracos": "https://pubmed.ncbi.nlm.nih.gov/21945656/",
+    "equino": "https://pubs.extension.wsu.edu/product/beginning-horsemanship-mm/",
+    "agua": "https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle",
+    "fumaca": "https://www.fs.usda.gov/pnw/pubs/pnw_gtr887.pdf#page=84"
+  },
+  "medidas": {
+    "alternating": true,
+    "water": {
+      "off": 39,
+      "evaporated": true,
+      "residual": true,
+      "ice": 0,
+      "intensity": 0
+    },
+    "ice": {
+      "off": 53,
+      "evaporated": true,
+      "residual": true,
+      "ice": 0,
+      "intensity": 0
+    },
+    "knight": {
+      "heads": 7.462546031692789,
+      "pelvis": 0.5192211336508143
+    },
+    "guardian": {
+      "heads": 7.462546031692786,
+      "pelvis": 0.5192211336508143
+    },
+    "runner": {
+      "heads": 7.462546031692789,
+      "pelvis": 0.5192211336508143
+    },
+    "stance": 60,
+    "horseWalk": 4,
+    "horseTrot": [
+      [
+        "LH",
+        "RF"
+      ],
+      [
+        "RH",
+        "LF"
+      ]
+    ]
+  },
+  "regras": [
+    {
+      "id": "knight",
+      "regra": "SE (proporcao_adulta E quadril_central E apoio_60 E bracos_alternados) ENTÃO passou_knight",
+      "fontes": [
+        "figura",
+        "marcha",
+        "bracos"
+      ],
+      "resultado": "verdadeiro"
+    },
+    {
+      "id": "guardian",
+      "regra": "SE (proporcao_adulta E quadril_central E apoio_60 E bracos_alternados) ENTÃO passou_guardian",
+      "fontes": [
+        "figura",
+        "marcha",
+        "bracos"
+      ],
+      "resultado": "verdadeiro"
+    },
+    {
+      "id": "runner",
+      "regra": "SE (proporcao_adulta E quadril_central E apoio_60 E bracos_alternados) ENTÃO passou_runner",
+      "fontes": [
+        "figura",
+        "marcha",
+        "bracos"
+      ],
+      "resultado": "verdadeiro"
+    },
+    {
+      "id": "equino",
+      "regra": "SE (passo_quatro E trote_diagonal) ENTÃO passou_equino",
+      "fontes": [
+        "equino"
+      ],
+      "resultado": "verdadeiro"
+    },
+    {
+      "id": "fogueira",
+      "regra": "SE (gelo_derrete E resposta_diferida E vapor_e_fumaca E luz_cessa) ENTÃO passou_fogueira",
+      "fontes": [
+        "agua",
+        "fumaca"
+      ],
+      "resultado": "verdadeiro"
+    }
+  ],
+  "escopo": "Heurísticas artísticas e unidades de simulação. Sem validação física ou biológica."
+}

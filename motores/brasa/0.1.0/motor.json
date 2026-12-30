@@ -1,0 +1,11 @@
+{
+ "nome":"BRASA", "categoria":"design", "versao":"0.1.0","origem":"proprio",
+ "descricao":"Compara exposição e contraste local de uma região emissiva entre referência e render. Menor desvio é melhor.",
+ "entradas":[{"nome":"alvo","tipo":"objeto","obrigatorio":true},{"nome":"quadro","tipo":"objeto","obrigatorio":true}],
+ "saidas":[{"nome":"desvio","tipo":"numero"},{"nome":"saturacao","tipo":"numero"}],
+ "parametros":[],"dependencias":[],"limites":{"ms_por_chamada":20,"memoria_mb":128,"rede":false},
+ "exemplos":[
+ {"entrada":{"alvo":{"brilho":0.2,"branco":0,"contraste":0.1},"quadro":{"brilho":0.2,"branco":0,"contraste":0.1}},"esperado":{"desvio":0,"saturacao":0}},
+ {"entrada":{"alvo":{"brilho":0.2,"branco":0,"contraste":0.1},"quadro":{"brilho":0.3,"branco":0.1,"contraste":0.1}},"esperado":{"desvio":0.14,"saturacao":0.1}}
+ ]
+}
