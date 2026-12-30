@@ -1,0 +1,112 @@
+{
+  "nome": "PLAYER · Complexidade · Economia",
+  "versao": "1.0.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Busca ciclos de recompensa líquida positiva alcançáveis antes do final.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "alerta",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 1500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "n": 4,
+          "edges": [
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "alerta": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "n": 4,
+          "edges": [
+            [
+              0,
+              1,
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "alerta": false
+      }
+    }
+  ]
+}

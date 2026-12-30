@@ -4,6 +4,45 @@
 É um programa só para **construir, manter, testar, treinar, clonar, extrair, fundir, alternar e melhorar** todos os motores do portfólio.
 O desenho completo está no DOCUMENTA-O-BASE, em `61 - MOTRIZ-Fabrica-de-Motores.docx`.
 
+## PLAYER · 30 motores de análise
+
+Os 30 motores 1.0.0 estão ativos na base pública. Cada diretório contém implementação Python, contrato com contraexemplo e caso de controle, e relatório do Banco de Provas. Para repetir as provas, execute `python ferramentas/provar_pilares.py`.
+
+O PLAYER fornece três formatos de entrada em `dados`. Textura recebe uma grade `rgb` de 4 a 64 pixels por eixo. Complexidade recebe `n` estados e `edges` na ordem origem, destino, custo, risco e recompensa. O estado zero é a origem e o último é terminal. História recebe `paths` com eventos anotados por ramo. Os alertas são heurísticas. Um detector de continuidade opera sobre os fatos anotados e não interpreta prosa livre.
+
+| Pilar | Motor | Detecção |
+|---|---|---|
+| textura | [costura](motores/player-textura-costura/1.0.0) | Compara transições de borda opostas com gradientes internos da textura repetida. |
+| textura | [periodicidade](motores/player-textura-periodicidade/1.0.0) | Busca translação periódica por autocorrelação normalizada nos dois eixos. |
+| textura | [direcao](motores/player-textura-direcao/1.0.0) | Estima direção predominante e coerência pelo tensor de estrutura dos gradientes. |
+| textura | [recorte-tonal](motores/player-textura-recorte-tonal/1.0.0) | Detecta manchas conectadas de altas luzes e sombras sem detalhe. |
+| textura | [microdetalhe](motores/player-textura-microdetalhe/1.0.0) | Separa o relevo fino e o contraste regional por duas escalas de vizinhança. |
+| textura | [bandas](motores/player-textura-bandas/1.0.0) | Localiza patamares tonais sucessivos em rampas de baixa amplitude. |
+| textura | [cromatismo](motores/player-textura-cromatismo/1.0.0) | Detecta desvios cromáticos locais com mediana e desvio absoluto mediano dos canais oponentes. |
+| textura | [subamostragem](motores/player-textura-subamostragem/1.0.0) | Mede perda relativa de energia em blocos após redução de resolução por média. |
+| textura | [rugosidade](motores/player-textura-rugosidade/1.0.0) | Distingue microvariação de superfícies lisas pela matriz de coocorrência de níveis de cinza. |
+| textura | [normais](motores/player-textura-normais/1.0.0) | Avalia inclinação extrema de relevo no mapa com gradientes de Sobel. |
+| complexidade | [becos](motores/player-complexidade-becos/1.0.0) | Cruza busca direta e inversa para detectar estados alcançáveis sem saída até a vitória. |
+| complexidade | [gargalos](motores/player-complexidade-gargalos/1.0.0) | Calcula gargalos obrigatórios por remoção contrafactual de cada estado intermediário. |
+| complexidade | [ciclos](motores/player-complexidade-ciclos/1.0.0) | Detecta componentes fortemente conexas, armadilhas cíclicas e retornos de estado. |
+| complexidade | [economia](motores/player-complexidade-economia/1.0.0) | Busca ciclos de recompensa líquida positiva alcançáveis antes do final. |
+| complexidade | [reserva](motores/player-complexidade-reserva/1.0.0) | Determina o capital inicial mínimo necessário para pagar cada ação antes da recompensa. |
+| complexidade | [dominancia](motores/player-complexidade-dominancia/1.0.0) | Localiza ações dominadas com o mesmo destino, considerando risco, custo e retorno. |
+| complexidade | [ramificacao](motores/player-complexidade-ramificacao/1.0.0) | Calcula diversidade efetiva das decisões por entropia de utilidades normalizadas. |
+| complexidade | [dificuldade](motores/player-complexidade-dificuldade/1.0.0) | Identifica saltos entre o menor risco de duas etapas sucessivas por profundidade de busca. |
+| complexidade | [risco](motores/player-complexidade-risco/1.0.0) | Calcula o menor risco máximo por caminho e reconstrói uma rota de menor exposição. |
+| complexidade | [redundancia](motores/player-complexidade-redundancia/1.0.0) | Mede a redundância de rotas até o fim com fluxo máximo por arestas independentes. |
+| historia | [elenco](motores/player-historia-elenco/1.0.0) | Detecta presença de personagens sem introdução na mesma linha de acontecimentos. |
+| historia | [causalidade](motores/player-historia-causalidade/1.0.0) | Reproduz aquisição e perda de fatos para detectar pré-condições ausentes por ramo. |
+| historia | [promessas](motores/player-historia-promessas/1.0.0) | Vincula promessas a resoluções posteriores e identifica encerramentos sem preparação. |
+| historia | [cronologia](motores/player-historia-cronologia/1.0.0) | Localiza regressões temporais e trocas de lugar instantâneas sem transição declarada. |
+| historia | [climax](motores/player-historia-climax/1.0.0) | Analisa amplitude, posição do clímax e queda de tensão no encerramento de cada caminho. |
+| historia | [eco-verbal](motores/player-historia-eco-verbal/1.0.0) | Identifica cenas diferentes com frases recicladas por sobreposição de trigramas lexicais. |
+| historia | [consequencias](motores/player-historia-consequencias/1.0.0) | Agrupa finais por fatos, local e resolução para medir escolhas que convergem ao mesmo efeito. |
+| historia | [protagonismo](motores/player-historia-protagonismo/1.0.0) | Mede concentração de presença pelo índice de Herfindahl e ausências longas dos protagonistas. |
+| historia | [objetivos](motores/player-historia-objetivos/1.0.0) | Detecta mudanças de objetivo sem conclusão, descoberta ou escolha que as justifique. |
+| historia | [exposicao](motores/player-historia-exposicao/1.0.0) | Estima sobrecarga de leitura por palavras, conceitos novos e distância entre decisões. |
+
 ## BRASA 0.1.0 · motor ativo
 
 O [BRASA](motores/brasa/0.1.0) compara duas regiões de imagem usando brilho, contraste local e excesso de branco. Recebe os perfis lineares de Luz e Material Visual. Quanto menor o desvio, mais próximas estão essas três características. O motor não mede fidelidade de uma cena inteira.

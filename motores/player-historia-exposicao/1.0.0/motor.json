@@ -1,0 +1,266 @@
+{
+  "nome": "PLAYER · Historia · Exposicao",
+  "versao": "1.0.0",
+  "categoria": "conhecimento",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Estima sobrecarga de leitura por palavras, conceitos novos e distância entre decisões.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "alerta",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 1500,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "paths": [
+            [
+              {
+                "id": "0",
+                "time": 3,
+                "tension": 4,
+                "place": "cais",
+                "goal": "g0",
+                "intro": [],
+                "cast": [
+                  "Eva"
+                ],
+                "needs": [
+                  "carta"
+                ],
+                "set": [],
+                "remove": [],
+                "promise": [
+                  "luz"
+                ],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar "
+              },
+              {
+                "id": "1",
+                "time": 2,
+                "tension": 4,
+                "place": "cais",
+                "goal": "g1",
+                "intro": [],
+                "cast": [
+                  "Eva"
+                ],
+                "needs": [
+                  "carta"
+                ],
+                "set": [],
+                "remove": [],
+                "promise": [
+                  "luz"
+                ],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar "
+              },
+              {
+                "id": "2",
+                "time": 1,
+                "tension": 4,
+                "place": "cais",
+                "goal": "g2",
+                "intro": [],
+                "cast": [
+                  "Eva"
+                ],
+                "needs": [
+                  "carta"
+                ],
+                "set": [],
+                "remove": [],
+                "promise": [
+                  "luz"
+                ],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar o barco se perdeu no mar "
+              }
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "alerta": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "paths": [
+            [
+              {
+                "id": "0",
+                "time": 0,
+                "tension": 1,
+                "place": "cais",
+                "goal": "farol",
+                "intro": [
+                  "Ana",
+                  "Lia"
+                ],
+                "cast": [
+                  "Ana",
+                  "Lia"
+                ],
+                "needs": [],
+                "set": [],
+                "remove": [],
+                "promise": [],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "Leve a chave para o farol"
+              },
+              {
+                "id": "1",
+                "time": 1,
+                "tension": 6,
+                "place": "cais",
+                "goal": "farol",
+                "intro": [],
+                "cast": [
+                  "Ana",
+                  "Lia"
+                ],
+                "needs": [],
+                "set": [],
+                "remove": [],
+                "promise": [],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "Alguém cortou a corda"
+              },
+              {
+                "id": "2",
+                "time": 2,
+                "tension": 2,
+                "place": "cais",
+                "goal": "farol",
+                "intro": [],
+                "cast": [
+                  "Ana",
+                  "Lia"
+                ],
+                "needs": [],
+                "set": [],
+                "remove": [],
+                "promise": [],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "O sino volta a tocar"
+              }
+            ],
+            [
+              {
+                "id": "0",
+                "time": 0,
+                "tension": 1,
+                "place": "cais",
+                "goal": "farol",
+                "intro": [
+                  "Ana",
+                  "Lia"
+                ],
+                "cast": [
+                  "Ana",
+                  "Lia"
+                ],
+                "needs": [],
+                "set": [],
+                "remove": [],
+                "promise": [],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "Leve a chave para o farol"
+              },
+              {
+                "id": "1",
+                "time": 1,
+                "tension": 6,
+                "place": "cais",
+                "goal": "farol",
+                "intro": [],
+                "cast": [
+                  "Ana",
+                  "Lia"
+                ],
+                "needs": [],
+                "set": [],
+                "remove": [],
+                "promise": [],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "Alguém cortou a corda"
+              },
+              {
+                "id": "2",
+                "time": 2,
+                "tension": 2,
+                "place": "cais",
+                "goal": "farol",
+                "intro": [],
+                "cast": [
+                  "Ana",
+                  "Lia"
+                ],
+                "needs": [],
+                "set": [
+                  "chave"
+                ],
+                "remove": [],
+                "promise": [],
+                "resolve": [],
+                "tags": [
+                  "acao"
+                ],
+                "text": "O sino volta a tocar"
+              }
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "alerta": false
+      }
+    }
+  ]
+}
