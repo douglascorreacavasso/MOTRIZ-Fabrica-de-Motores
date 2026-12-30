@@ -56,6 +56,13 @@ jobs:
             qa/catalogo-hat-experimental-20261230.json
             qa/catalogo-cinema-float32-20261230.json
             testes/test_cinema_fusao_candidatos.py
+            motores/geometria-evidenciada-raster/
+            motores/diagnostico-raster-estrutural-4k/
+            motores/hat-l-psnr-sr-x4/
+            qa/catalogo-geometria-evidenciada-20261230.json
+            qa/catalogo-diagnostico-raster-20261230.json
+            qa/catalogo-hat-l-psnr-20261230.json
+            testes/test_geometria_evidenciada.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -66,3 +73,5 @@ jobs:
       - run: python -B -X utf8 -m unittest discover -s testes -p test_realce_detalhes_raster.py
 
       - run: python -B -X utf8 -m unittest discover -s testes -p test_cinema_fusao_candidatos.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_geometria_evidenciada.py
