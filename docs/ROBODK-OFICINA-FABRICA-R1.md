@@ -21,3 +21,8 @@ Comparação: CAPACIDADES DÉDALO/PRÁXIS/CINÉTICA/ATLAS cobrem engenharia, cin
 Manifesto de 33 arquivos do CAIN Studio R24 instalado conferido. Preparados dois contratos tipados de composição das seis análises, incluindo ausência de reserva de medição. A guarda de recursos do CAIN recusou a execução com CPU 93%/88,3%, RAM >17 GiB. O recibo guarda essa recusa; **não houve proposta CAIN executada**, os seis motores são implementações independentes. Não contornar guarda. A execução da composição é pendência separada.
 
 Todos os candidatos ficam sem ativação automática; uso futuro no Roboficina/Oficina de Fábrica requer integração e teste de entrada/fonte nativos, avaliação de riscos físicos independente e aprovação explícita. Nenhuma alegação de clonagem ou homologação de RoboDK.
+
+
+### Reexecução CAIN — resultado homologado apenas como composição
+
+Após a primeira recusa, a guarda permitiu execução em 51,8% e 41,2% de CPU (RAM 18+ GiB). CAIN R24 instalado executou dois contratos abstratos: no cenário válido propôs `janela → alocacao → troca → custodia → holdout → inspecao → relatorio`, sete ações verificadas pelo replay independente e BFS. R24 usou 154 transições contabilizadas contra 147 do BFS (sem vantagem neste caso; rota fallback por ausência de evidência). O cenário sem holdout foi corretamente abstido, 42 transições, nenhuma proposta, concordando com BFS. Um plano válido, não três e não criação autônoma de seis algoritmos. Perfil e memória CAIN permanecem intocados. Ver recibo adicional em qa/robodk/oficina-r1/prova-cain-composicao-reexec.json.
