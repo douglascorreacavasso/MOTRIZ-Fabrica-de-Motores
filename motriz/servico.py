@@ -51,6 +51,8 @@ class Fabrica:
             if os.path.exists(base): self.importar_base(base)
             else: self._semear_motores()
         self.registrar_embarcados()
+        from .seed_robodk import bootstrap as seed_publico
+        self.experiencia_publica = seed_publico(self)
     def registrar_embarcados(self):
         """Importacao de inicializacao opt-in; apenas contratos candidatos explicitamente autorizados.
         A bancada/importacao manual continua independente. Sem lista valida, nao abre pastas embarcadas."""

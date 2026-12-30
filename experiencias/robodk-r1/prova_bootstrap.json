@@ -1,0 +1,68 @@
+{
+  "fresh": {
+    "first": {
+      "state": "ready",
+      "catalog": {
+        "registered": 6,
+        "already_present": 0,
+        "activated": 0
+      },
+      "graph": {
+        "nodes_added": 14,
+        "edges_added": 19
+      }
+    },
+    "replay": {
+      "state": "ready",
+      "catalog": {
+        "registered": 0,
+        "already_present": 6,
+        "activated": 0
+      },
+      "graph": {
+        "nodes_added": 0,
+        "edges_added": 0
+      }
+    },
+    "all_tables_exact": true
+  },
+  "upgrade": {
+    "before": {
+      "state": "not-bundled"
+    },
+    "first": {
+      "state": "ready",
+      "catalog": {
+        "registered": 6,
+        "already_present": 0,
+        "activated": 0
+      },
+      "graph": {
+        "nodes_added": 14,
+        "edges_added": 19
+      }
+    },
+    "replay": {
+      "catalog": {
+        "registered": 0,
+        "already_present": 6,
+        "activated": 0
+      },
+      "graph": {
+        "nodes_added": 0,
+        "edges_added": 0
+      }
+    },
+    "all_baseline_rows_preserved": true
+  },
+  "tamper": {
+    "state": "held",
+    "reason": "seed hash mismatch"
+  },
+  "opt_out": {
+    "state": "disabled"
+  },
+  "activation_added": 0,
+  "training_added": 0,
+  "scope": "source bootstrap smoke; no full installer binary build"
+}
