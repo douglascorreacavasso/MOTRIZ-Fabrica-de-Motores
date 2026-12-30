@@ -1,0 +1,447 @@
+{
+  "source_sha256": "1add6a8da2c79b31a1f21b626ebff735b781511213770ecfa9312ba3999bb227",
+  "testes": [
+    {
+      "test": "FFT DC/centro/sem wrap 193x255",
+      "pass": true
+    },
+    {
+      "test": "FFT DC/centro/sem wrap 192x256",
+      "pass": true
+    },
+    {
+      "test": "PSF controlada compatível",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "referencia_controlada",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "ruido_medido_mad_8bit": 0.0,
+        "amostras_ruido": 310703,
+        "auditoria": {
+          "mae": 0.3753,
+          "delta_max": 20,
+          "clipping_antes": 0.0,
+          "clipping_depois": 0.0,
+          "edge_recall_2px": 1.0,
+          "edge_precision_2px": 1.0
+        },
+        "status": "candidato",
+        "motivo": "evidencia_declarada_e_auditoria_compativeis; revisar A/B antes de aceitar",
+        "pixels_alterados": 25057
+      },
+      "psnr_before": 35.77229682652443,
+      "psnr_after": 38.617179342099746
+    },
+    {
+      "test": "evidência ausente",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "status": "abstido",
+        "motivo": "evidencia_calibracao_ausente",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "sigma mismatch",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 1.6,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "referencia_controlada",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "status": "abstido",
+        "motivo": "sigma_incompativel_com_calibracao",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "ruído declarado alto",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "referencia_controlada",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 2.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "status": "abstido",
+        "motivo": "ruido_declarado_alto_para_wiener",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "ruído medido alto",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "referencia_controlada",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "ruido_medido_mad_8bit": 2.136,
+        "amostras_ruido": 310171,
+        "status": "abstido",
+        "motivo": "ruido_medido_alto_para_wiener",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "intensidade zero",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.0,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "status": "abstido",
+        "motivo": "intensidade_zero",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "PSF medido sem diagnóstico",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "psf_medido",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "status": "abstido",
+        "motivo": "diagnostico_estrutural_ausente",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "bokeh protegido diagnóstico",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "psf_medido",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "classe_diagnostico": "preservar_desfoque_possivel",
+        "status": "abstido",
+        "motivo": "diagnostico_nao_justifica_deblur",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "PSF menor que bordas reais",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "psf_medido",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "classe_diagnostico": "estrutura_desfocada_candidata",
+        "status": "abstido",
+        "motivo": "bordas_muito_mais_largas_que_psf_declarada",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "PSF maior que bordas reais",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 1.6,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "psf_medido",
+          "sigma_px": 1.6,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "classe_diagnostico": "estrutura_desfocada_candidata",
+        "status": "abstido",
+        "motivo": "bordas_mais_estreitas_que_psf_declarada",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "diagnóstico independente, sigma1.6",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 1.6,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "psf_medido",
+          "sigma_px": 1.6,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "fixture controlada com sigma medido 1.6, teste do contrato psf_medido",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "classe_diagnostico": "estrutura_desfocada_candidata",
+        "ruido_medido_mad_8bit": 0.0,
+        "amostras_ruido": 303496,
+        "auditoria": {
+          "mae": 0.6739,
+          "delta_max": 20,
+          "clipping_antes": 0.0,
+          "clipping_depois": 0.0,
+          "edge_recall_2px": 1.0,
+          "edge_precision_2px": 1.0
+        },
+        "status": "candidato",
+        "motivo": "evidencia_declarada_e_auditoria_compativeis; revisar A/B antes de aceitar",
+        "pixels_alterados": 37161
+      },
+      "psnr_before": 29.20205120491488,
+      "psnr_after": 30.434702938390377
+    },
+    {
+      "test": "alpha e máscara preservados",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          704,
+          507
+        ],
+        "protegidos": 100386,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "referencia_controlada",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "ruido_medido_mad_8bit": 0.0,
+        "amostras_ruido": 220067,
+        "auditoria": {
+          "mae": 0.2855,
+          "delta_max": 20,
+          "clipping_antes": 0.0,
+          "clipping_depois": 0.0,
+          "edge_recall_2px": 1.0,
+          "edge_precision_2px": 1.0
+        },
+        "status": "candidato",
+        "motivo": "evidencia_declarada_e_auditoria_compativeis; revisar A/B antes de aceitar",
+        "pixels_alterados": 19226
+      }
+    },
+    {
+      "test": "gamut e saturados",
+      "pass": true,
+      "info": {
+        "motor": "wiener_calibrado",
+        "sigma_px": 0.7,
+        "K": 0.04,
+        "intensidade": 0.8,
+        "tamanho": [
+          320,
+          320
+        ],
+        "protegidos": 0,
+        "recuperacao_optica_comprovada": false,
+        "evidencia": {
+          "tipo": "referencia_controlada",
+          "sigma_px": 0.7,
+          "incerteza_sigma_px": 0.03,
+          "ruido_sigma_8bit": 0.0,
+          "fonte": "convolucao sintetica Gauss sigma .7 sobre referencia geometrica existente",
+          "autenticidade_declarada_nao_verificada_pelo_motor": true
+        },
+        "ruido_medido_mad_8bit": 0.0,
+        "amostras_ruido": 87439,
+        "auditoria": {
+          "mae": 0.2876,
+          "delta_max": 16,
+          "clipping_antes": 0.335296,
+          "clipping_depois": 0.337799,
+          "edge_recall_2px": 1.0,
+          "edge_precision_2px": 1.0
+        },
+        "status": "abstido",
+        "motivo": "candidato_reprovado_na_auditoria",
+        "pixels_alterados": 0
+      }
+    },
+    {
+      "test": "seam FFT",
+      "pass": true,
+      "max_abs": 1.4156103134155273e-07
+    },
+    {
+      "test": "curva circular preservada",
+      "pass": true,
+      "referencia": {
+        "center": [
+          105.00474117834509,
+          94.99993644881413
+        ],
+        "radius": 74.37099442282266,
+        "radial_median": 0.2545795335040921
+      },
+      "antes": {
+        "center": [
+          105.0094070760302,
+          95.0
+        ],
+        "radius": 74.58352921346487,
+        "radial_median": 0.2541895062720627
+      },
+      "depois": {
+        "center": [
+          105.01422107010262,
+          95.0000000000001
+        ],
+        "radius": 74.36934536016275,
+        "radial_median": 0.24794079275607572
+      },
+      "erro_antes": 0.21253479064220926,
+      "erro_depois": 0.0016490626599079405
+    },
+    {
+      "test": "sigma fora",
+      "pass": true
+    },
+    {
+      "test": "K invalido",
+      "pass": true
+    },
+    {
+      "test": "intensidade invalida",
+      "pass": true
+    }
+  ],
+  "passed": 20,
+  "scope": "prova controlada, calibracao fornecida pelo chamador nao autentificada pelo motor, nao prova recuperacao real"
+}

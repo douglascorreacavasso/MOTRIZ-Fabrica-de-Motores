@@ -1,0 +1,16 @@
+{
+  "executor_extra": 9,
+  "psnr_antes": 31.91738387661461,
+  "psnr_depois": 34.71869061593308,
+  "pixels_alterados": 2650,
+  "protege_mascara_e_alpha": true,
+  "diagnostico_independente": true,
+  "diagnostico_sem_imagem_alterada": true,
+  "identidade_zero": true,
+  "abstencoes_psf_incompativel_ausente_ruido": true,
+  "optin_obrigatorio": true,
+  "core_sha256": "1add6a8da2c79b31a1f21b626ebff735b781511213770ecfa9312ba3999bb227",
+  "psf_medido_diagnostico_independente_nao_forjavel": true,
+  "bokeh_area_lisa_abstencao": true,
+  "guard_adicional": "wrapper abstém desfoque_indeterminado com PSF medido não autenticado, core canônico intacto"
+}

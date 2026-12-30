@@ -76,6 +76,9 @@ jobs:
             motores/nucleo-luminoso-raster/
             qa/catalogo-nucleo-luminoso-20261230.json
             testes/test_nucleo_luminoso_raster.py
+            motores/wiener-calibrado-raster/
+            qa/catalogo-wiener-calibrado-20261230.json
+            testes/test_wiener_calibrado_raster.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -94,3 +97,5 @@ jobs:
       - run: python -B -X utf8 -m unittest discover -s testes -p test_diffusion_recriacao.py
 
       - run: python -B -X utf8 -m unittest discover -s testes -p test_nucleo_luminoso_raster.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_wiener_calibrado_raster.py
