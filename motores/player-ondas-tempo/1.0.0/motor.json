@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Cadência de cerco",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Ajusta intervalo, densidade e velocidade à pressão local, fase e vida.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "speed",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "thin",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "count": 0,
+          "life": 1,
+          "phase": 0
+        }
+      },
+      "esperado": {
+        "thin": true,
+        "speed": 101
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "count": 17,
+          "life": 3,
+          "phase": 2
+        }
+      },
+      "esperado": {
+        "thin": false,
+        "speed": 191
+      }
+    }
+  ]
+}

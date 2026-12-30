@@ -1,5 +1,15 @@
 # MOTRIZ · Fábrica de Motores
 
+## PLAYER · Oito marés
+
+O catálogo contém 407 motores. O [registro de ondas](dados/player_ondas.json) inclui quatro novos motores e dois supermotores, todos ativos na versão 1.0.0. As sequências ficam no registro e nas arestas do grafo. Cada supermotor incorpora os componentes para funcionar isolado sob a guarda do Node.
+
+* **Égide** calcula a distância mínima relativa no intervalo, separa impactos de rasantes e aplica a carga do capacitor. Um passo pode tirar no máximo uma vida.
+* **Farol** usa a varredura relativa para testar 16 direções e a espera. A cadência responde ao número de saídas, à fase e à vida. O PLAYER projeta 0,4 segundo em linha reta. Curvas, feixes e fragmentações futuras podem invalidar essa estimativa.
+
+A fonte comum está em [ondas.js](dados/ondas.js). Execute `python -B gerar_ondas.py` na raiz com Node 22.15 ou superior para montar os pacotes e refazer as provas. A importação limpa e os contratos são cobertos por `python -B -m unittest testes.test_catalogo_041`.
+
+
 **Motor bom é motor provado.** Programa nº 61 do portfólio de Douglas Corrêa Cavasso.
 É um programa só para **construir, manter, testar, treinar, clonar, extrair, fundir, alternar e melhorar** todos os motores do portfólio.
 O desenho completo está no DOCUMENTA-O-BASE, em `61 - MOTRIZ-Fabrica-de-Motores.docx`.

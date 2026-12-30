@@ -1,0 +1,166 @@
+{
+  "nome": "PLAYER · Rotas de evasão",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Testa dezesseis direções e repouso contra as trajetórias previstas e limites da arena.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "safe",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [
+            {
+              "x": 300,
+              "y": 310,
+              "dx": 400,
+              "dy": 0,
+              "r": 5
+            }
+          ],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "safe": []
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [],
+          "range": 0,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "safe": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "graze": 0
+          }
+        ]
+      }
+    }
+  ]
+}

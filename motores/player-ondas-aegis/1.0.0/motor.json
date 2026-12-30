@@ -1,0 +1,126 @@
+{
+  "nome": "PLAYER · Supermotor Égide",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Integra colisão contínua, rasantes e imunidade com teto de um dano por passo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "charge",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "damage",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "ready",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [
+            {
+              "x": 100,
+              "y": 310,
+              "dx": 400,
+              "dy": 0,
+              "r": 5
+            }
+          ],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "damage": 1,
+        "charge": 94
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [
+            {
+              "x": 100,
+              "y": 325,
+              "dx": 400,
+              "dy": 0,
+              "r": 5
+            }
+          ],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "damage": 0,
+        "ready": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [
+            {
+              "x": 100,
+              "y": 310,
+              "dx": 400,
+              "dy": 0,
+              "r": 5
+            }
+          ],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": true
+        }
+      },
+      "esperado": {
+        "damage": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "player-ondas-sweep",
+    "pilar": "ondas",
+    "tipo": "motor",
+    "sequencia": [
+      "sweep"
+    ]
+  },
+  {
+    "slug": "player-ondas-capacitor",
+    "pilar": "ondas",
+    "tipo": "motor",
+    "sequencia": [
+      "capacitor"
+    ]
+  },
+  {
+    "slug": "player-ondas-exits",
+    "pilar": "ondas",
+    "tipo": "motor",
+    "sequencia": [
+      "sweep",
+      "exits"
+    ]
+  },
+  {
+    "slug": "player-ondas-tempo",
+    "pilar": "ondas",
+    "tipo": "motor",
+    "sequencia": [
+      "tempo"
+    ]
+  },
+  {
+    "slug": "player-ondas-aegis",
+    "pilar": "ondas",
+    "tipo": "supermotor",
+    "sequencia": [
+      "sweep",
+      "capacitor",
+      "aegis"
+    ]
+  },
+  {
+    "slug": "player-ondas-lighthouse",
+    "pilar": "ondas",
+    "tipo": "supermotor",
+    "sequencia": [
+      "sweep",
+      "exits",
+      "tempo",
+      "lighthouse"
+    ]
+  }
+]

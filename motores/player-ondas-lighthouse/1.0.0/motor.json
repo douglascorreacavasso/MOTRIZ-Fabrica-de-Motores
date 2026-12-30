@@ -1,0 +1,86 @@
+{
+  "nome": "PLAYER · Supermotor Farol",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Projeta rotas, regula a próxima onda e recomenda uma direção com poucos rasantes.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "count",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "thin",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [
+            {
+              "x": 300,
+              "y": 310,
+              "dx": 400,
+              "dy": 0,
+              "r": 5
+            }
+          ],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "count": 0,
+        "thin": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "count": 17,
+        "thin": false
+      }
+    }
+  ]
+}

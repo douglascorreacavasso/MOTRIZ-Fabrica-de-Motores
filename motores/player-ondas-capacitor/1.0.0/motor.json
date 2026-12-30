@@ -1,0 +1,66 @@
+{
+  "nome": "PLAYER · Capacitor de passagem",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Converte rasantes inéditos em carga limitada e cancela o bônus em caso de impacto.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "gained",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "ready",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "charge": 94,
+          "hits": [],
+          "near": [
+            0
+          ]
+        }
+      },
+      "esperado": {
+        "ready": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "charge": 0,
+          "hits": [
+            1
+          ],
+          "near": [
+            0
+          ]
+        }
+      },
+      "esperado": {
+        "gained": 0
+      }
+    }
+  ]
+}

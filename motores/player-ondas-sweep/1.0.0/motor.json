@@ -1,0 +1,118 @@
+{
+  "nome": "PLAYER · Varredura relativa",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Testa o segmento relativo dos dois corpos para impedir atravessamento entre quadros.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "hits",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "near",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [
+            {
+              "x": 100,
+              "y": 310,
+              "dx": 400,
+              "dy": 0,
+              "r": 5
+            }
+          ],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "hits": [
+          0
+        ],
+        "near": []
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [
+            {
+              "x": 100,
+              "y": 325,
+              "dx": 400,
+              "dy": 0,
+              "r": 5
+            }
+          ],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "hits": [],
+        "near": [
+          0
+        ]
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 300,
+          "y": 310,
+          "dx": 0,
+          "dy": 0,
+          "r": 4,
+          "shots": [],
+          "range": 45,
+          "phase": 1,
+          "life": 3,
+          "charge": 94,
+          "immune": false
+        }
+      },
+      "esperado": {
+        "hits": []
+      }
+    }
+  ]
+}

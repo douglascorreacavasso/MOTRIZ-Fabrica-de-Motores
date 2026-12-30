@@ -12,7 +12,7 @@ class CatalogTests(unittest.TestCase):
    for t,rows in data.items():
     self.assertEqual(len(f.b.q('SELECT * FROM '+t)),len(rows))
    actual=f.resumo_catalogo()
-   self.assertEqual(actual['motores'],401);self.assertEqual(actual['extraidos'],320)
+   self.assertEqual(actual['motores'],407);self.assertEqual(actual['extraidos'],320)
    pillars=json.loads((R/'dados/player_pilares.json').read_bytes())
    self.assertEqual(len(set(r['slug'] for r in pillars)),30)
    for name in ['textura','complexidade','historia']:
@@ -22,6 +22,16 @@ class CatalogTests(unittest.TestCase):
     self.assertEqual(f.b.q('SELECT versao_ativa FROM motores WHERE slug=?',(slug,)),[{'versao_ativa':'1.0.0'}])
     self.assertEqual(f.b.q('SELECT aprovado FROM provas WHERE slug=?',(slug,)),[{'aprovado':1}])
     self.assertTrue((pathlib.Path(f.versao_pasta(slug)[1])/'motor.py').exists())
+   ondas=json.loads((R/'dados/player_ondas.json').read_bytes())
+   self.assertEqual(len(ondas),6)
+   self.assertEqual(sum(d['tipo']=='supermotor' for d in ondas),2)
+   from motriz import provas
+   for d in ondas:
+    slug=d['slug']
+    version,folder=f.versao_pasta(slug)
+    self.assertEqual(version,'1.0.0')
+    self.assertTrue(provas.rodar_provas(folder)['aprovado'],slug)
+    self.assertEqual(f.b.q('SELECT versao_ativa FROM motores WHERE slug=?',(slug,)),[{'versao_ativa':version}])
    version,folder=f.versao_pasta("brasa")
    self.assertEqual(version,"0.1.0")
    self.assertEqual(f.b.q("SELECT estado FROM versoes WHERE slug='brasa'"),[{"estado":"ativa"}])
