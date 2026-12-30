@@ -45,3 +45,16 @@ motores/coreldraw-vetor-editavel/0.1.1/** -text whitespace=cr-at-eol,-blank-at-e
 motores/coreldraw-render-raster/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
 qa/holdout-janus-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
 qa/holdout-folha-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve exact audited candidate bytes (LF and CRLF) across Windows and Linux checkouts.
+motores/realce-detalhes-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/cinema-float32-optico/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/hat-real-sr-x4/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/hat-fusao-residual-seletiva/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/geometria-evidenciada-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/hat-l-psnr-sr-x4/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diagnostico-raster-estrutural-4k/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/depth-anything-v2-small-relativo/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/scunet-real-psnr-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/nafnet-gopro-width32-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/ultrasharp-x4-privado-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
