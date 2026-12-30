@@ -1,0 +1,12 @@
+{
+  "additional_executor_tests": 6,
+  "protected_exact": true,
+  "zero_identity": true,
+  "same_dimensions": true,
+  "neon_stronger_than_suave": true,
+  "invalid_profile_intensity_optin_rejected": true,
+  "suave_mean_delta": 0.71337890625,
+  "neon_mean_delta": 1.5831705331802368,
+  "core_sha256": "58810131ea83f9c17ebfe026291bf57903ce6da12762a7b0b284c3e7909835a9",
+  "scope": "tratamento estetico SDR; sem recuperacao optica, sem ACES/AgX"
+}
