@@ -1,0 +1,7 @@
+{
+  "native_executor_passed": 3,
+  "factory_6_proofs": "not run: runtime candidate and fidelity failed, not promoted",
+  "seconds": 5.965582100005122,
+  "memory_tracemalloc_kb": 122354,
+  "scope": "16x16 to 64x64, explicit GAN opt-in, invalid input rejected; not active"
+}
