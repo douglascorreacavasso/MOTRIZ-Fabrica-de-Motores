@@ -2,7 +2,7 @@
 No upstream source is copied or executed; no installed catalog is opened.
 """
 from pathlib import Path
-import argparse, fnmatch, hashlib, json, subprocess, tempfile, sys
+import argparse, fnmatch, hashlib, json, subprocess, tempfile, sys, re
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from motriz.servico import Fabrica
@@ -109,7 +109,34 @@ def inventory(paths):
   if old or new:
    comparisons.append(dict(slug=item["slug"],iguais=sum(old[k]==new[k] for k in old.keys() & new.keys()),alterados=sum(old[k]!=new[k] for k in old.keys() & new.keys()),adicionados=len(new.keys()-old.keys()),removidos=len(old.keys()-new.keys())))
  return dict(schema="motriz.slicer.provenance.v1",comparacao_prusa=comparisons,origins={k:{x:y for x,y in v.items() if x!="tree"} for k,v in origins.items()},familias=out,limites=["A presença da fonte não prova extração executável.","Separar CLI do executor MOTRIZ; não relaxar guarda.","Licença raiz AGPL; confirmar avisos por arquivo e dependências antes de redistribuir.","Nenhum comando físico, envio, perfil real ou código proprietário."])
+def validate_manifest(manifest):
+ if not isinstance(manifest,dict) or manifest.get("schema")!="motriz.slicer.provenance.v1": raise ValueError("schema")
+ origins=manifest.get("origins",{})
+ if set(origins)!=set(PIN): raise ValueError("origens")
+ for k,pin in PIN.items():
+  if any(origins[k].get(field)!=v for field,v in pin.items()): raise ValueError("pin inválido")
+  if origins[k].get("licenca_raiz")!="AGPL-3.0" or not re.fullmatch("[0-9a-f]{64}",origins[k].get("licenca_sha256","")): raise ValueError("licença")
+ families=manifest.get("familias",[])
+ if not isinstance(families,list) or not 1<=len(families)<=len(FAMILIES): raise ValueError("famílias")
+ expected={"slicer-"+m[0] for m in FAMILIES}; seen=set()
+ for item in families:
+  slug=item.get("slug")
+  if slug not in expected or slug in seen or not re.fullmatch(r"[a-z0-9-]{1,80}",slug): raise ValueError("slug inválido ou repetido")
+  seen.add(slug)
+  if item.get("executavel") is not False or item.get("estado")!="fonte_identificada": raise ValueError("estado inválido")
+  keys=set()
+  for source in item["origens"]:
+   k=source["upstream"]
+   if k not in PIN or k in keys or source["commit"]!=PIN[k]["commit"]: raise ValueError("referência inválida")
+   keys.add(k)
+   if not source["arquivos"]: raise ValueError("arquivos ausentes")
+   for ref in source["arquivos"]:
+    path=ref["path"]
+    if not re.fullmatch(r"src/libslic3r/[a-zA-Z0-9_./+-]+\.(cpp|hpp|h|c)",path) or any(p in (".","..","") for p in path.split("/")) or not re.fullmatch("[0-9a-f]{40}",ref["git_blob"]): raise ValueError("blob/path inválido")
+  if not keys: raise ValueError("sem origem")
+ return True
 def catalogar(manifest):
+ validate_manifest(manifest)
  # Always fresh temporary sandbox; no options for installed paths.
  with tempfile.TemporaryDirectory(prefix="motriz-slicers-isolated-") as t:
   root=Path(t); dados=root/"dados"; dados.mkdir()
