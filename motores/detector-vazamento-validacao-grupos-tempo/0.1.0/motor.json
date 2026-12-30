@@ -1,0 +1,325 @@
+{
+  "nome": "Detector · vazamento de validação temporal e por grupo",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "autor": "Douglas Corrêa Cavasso",
+  "licenca": "própria do autor",
+  "descricao": "Audita split treino/holdout por IDs, grupos, família, rótulos e ordem temporal; abstém-se quando não há evidência. Não treina, acessa dados ou infere ausência total de vazamento.",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "referencia_conceitual": "assinatura consultiva regressao_e_validacao e necessidade constatada no holdout CAIN 25/40; código próprio novo",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "treino": [
+            {
+              "id": "1",
+              "grupo": "g1",
+              "familia": "A",
+              "tempo": 1,
+              "rotulo": true
+            },
+            {
+              "id": "2",
+              "grupo": "g2",
+              "familia": "B",
+              "tempo": 2,
+              "rotulo": true
+            }
+          ],
+          "holdout": [
+            {
+              "id": "3",
+              "grupo": "g3",
+              "familia": "A",
+              "tempo": 3,
+              "rotulo": true
+            },
+            {
+              "id": "4",
+              "grupo": "g4",
+              "familia": "B",
+              "tempo": 4,
+              "rotulo": true
+            }
+          ],
+          "temporal": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "sem_indicio",
+          "problemas": [],
+          "treinou": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "treino": [
+            {
+              "id": "1",
+              "grupo": "g1",
+              "familia": "A",
+              "tempo": 1,
+              "rotulo": true
+            },
+            {
+              "id": "2",
+              "grupo": "g2",
+              "familia": "B",
+              "tempo": 2,
+              "rotulo": true
+            }
+          ],
+          "holdout": [
+            {
+              "id": "1",
+              "grupo": "g1",
+              "familia": "A",
+              "tempo": 3,
+              "rotulo": true
+            },
+            {
+              "id": "4",
+              "grupo": "g4",
+              "familia": "B",
+              "tempo": 4,
+              "rotulo": true
+            }
+          ],
+          "temporal": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "revisar",
+          "problemas": [
+            {
+              "codigo": "id_cruzado",
+              "quantidade": 1
+            },
+            {
+              "codigo": "grupo_cruzado",
+              "quantidade": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "treino": [
+            {
+              "id": "1",
+              "grupo": "g1",
+              "familia": "A",
+              "tempo": 1,
+              "rotulo": true
+            },
+            {
+              "id": "2",
+              "grupo": "g2",
+              "familia": "B",
+              "tempo": 2,
+              "rotulo": true
+            }
+          ],
+          "holdout": [
+            {
+              "id": "3",
+              "grupo": "g3",
+              "familia": "A",
+              "tempo": 1,
+              "rotulo": true
+            },
+            {
+              "id": "4",
+              "grupo": "g4",
+              "familia": "B",
+              "tempo": 4,
+              "rotulo": true
+            }
+          ],
+          "temporal": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "revisar",
+          "problemas": [
+            {
+              "codigo": "ordem_temporal_invalida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "treino": [
+            {
+              "id": "1",
+              "grupo": "g1",
+              "familia": "A",
+              "tempo": 1,
+              "rotulo": true
+            },
+            {
+              "id": "2",
+              "grupo": "g2",
+              "familia": "B",
+              "tempo": 2,
+              "rotulo": true
+            }
+          ],
+          "holdout": [
+            {
+              "id": "3",
+              "grupo": "g3",
+              "familia": "C",
+              "tempo": 3,
+              "rotulo": null
+            },
+            {
+              "id": "4",
+              "grupo": "g4",
+              "familia": "B",
+              "tempo": 4,
+              "rotulo": true
+            }
+          ],
+          "temporal": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "revisar",
+          "problemas": [
+            {
+              "codigo": "rotulo_ausente",
+              "quantidade": 1
+            },
+            {
+              "codigo": "familia_sem_treino",
+              "quantidade": 1
+            },
+            {
+              "codigo": "familia_sem_holdout",
+              "quantidade": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "treino": [
+            {
+              "id": "1",
+              "grupo": "g1",
+              "familia": "A",
+              "tempo": 1,
+              "rotulo": true
+            }
+          ],
+          "holdout": [
+            {
+              "id": "3",
+              "grupo": "g3",
+              "familia": "A",
+              "tempo": 3,
+              "rotulo": true
+            },
+            {
+              "id": "4",
+              "grupo": "g4",
+              "familia": "B",
+              "tempo": 4,
+              "rotulo": true
+            }
+          ],
+          "temporal": false
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "motivo": "amostra_insuficiente"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "treino": [
+            {
+              "id": "1",
+              "grupo": "g1",
+              "familia": "A",
+              "tempo": 1,
+              "rotulo": true
+            },
+            {
+              "id": "2",
+              "grupo": "g2",
+              "familia": "B",
+              "tempo": 2,
+              "rotulo": true
+            }
+          ],
+          "holdout": [
+            {
+              "id": "3",
+              "grupo": "g3",
+              "familia": "A",
+              "tempo": null,
+              "rotulo": true
+            },
+            {
+              "id": "4",
+              "grupo": "g4",
+              "familia": "B",
+              "tempo": 4,
+              "rotulo": true
+            }
+          ],
+          "temporal": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "motivo": "tempo_ausente"
+        }
+      }
+    }
+  ]
+}
