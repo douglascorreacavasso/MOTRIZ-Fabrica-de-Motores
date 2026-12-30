@@ -1,0 +1,41 @@
+[
+  {
+    "sample": "plasma",
+    "bicubic_psnr": 32.244530137283284,
+    "hat_l_psnr": 35.38407315364813,
+    "hat_l_delta": 3.139543016364847,
+    "gan_psnr": 23.854631801369607,
+    "previous_bicubic_psnr": 32.244530137283284,
+    "delta_vs_previous_bicubic": 3.139543016364847
+  },
+  {
+    "sample": "metal",
+    "bicubic_psnr": 25.98096324884551,
+    "hat_l_psnr": 26.54814152237343,
+    "hat_l_delta": 0.5671782735279223,
+    "gan_psnr": 24.219447159151773,
+    "previous_bicubic_psnr": 25.98096324884551,
+    "delta_vs_previous_bicubic": 0.5671782735279223
+  },
+  {
+    "sample": "neon",
+    "bicubic_psnr": 36.46983015508623,
+    "hat_l_psnr": 38.09215477896628,
+    "hat_l_delta": 1.6223246238800542,
+    "gan_psnr": 31.065755912836632,
+    "previous_bicubic_psnr": 36.46983015508623,
+    "delta_vs_previous_bicubic": 1.6223246238800542
+  },
+  {
+    "sample": "real-corredor",
+    "bicubic_psnr": 41.30262476925763,
+    "hat_l_psnr": 42.50242684988416,
+    "hat_l_delta": 1.199802080626526
+  },
+  {
+    "sample": "real-metal",
+    "bicubic_psnr": 34.502150158930164,
+    "hat_l_psnr": 36.93732638502056,
+    "hat_l_delta": 2.435176226090398
+  }
+]
