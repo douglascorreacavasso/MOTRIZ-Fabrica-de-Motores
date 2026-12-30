@@ -64,3 +64,5 @@ motores/nucleo-luminoso-raster/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/wiener-calibrado-raster/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/triagem-necessidade-raster/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/interpretacao-semantica-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/renderer-semantico-cena-v2/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diagnostico-emissao-discreta-raster/** -text whitespace=cr-at-eol,-blank-at-eof
