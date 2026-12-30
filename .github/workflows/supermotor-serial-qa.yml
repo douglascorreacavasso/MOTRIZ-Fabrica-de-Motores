@@ -1,0 +1,27 @@
+name: Supermotor serial e fila — QA candidato
+on:
+  push:
+    branches: [research/supermotor-serial-r1-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Dependencies isolated runner
+        run: python -m pip install pywebview==6.2.1 numpy==2.2.6
+      - name: Syntax
+        run: |
+          python -m py_compile motriz/fila_experiencias.py motriz/supermotor_serial.py motriz/servidor.py
+          node --check web/app.js
+      - name: Native HTTP contract, queue dedup and access guard
+        run: python qa/supermotor-r1/test_http_queue.py

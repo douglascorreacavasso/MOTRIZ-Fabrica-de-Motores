@@ -1,0 +1,12 @@
+{
+  "slug": "catalogo-reconciliacao-proveniencia",
+  "factory_gates": 6,
+  "approved": true,
+  "examples": 3,
+  "stress": 300,
+  "independent_cases": 70,
+  "frozen_executor": true,
+  "activated": false,
+  "training": false,
+  "scope": "semantic inventory reconciliation only; no filesystem writes from motor"
+}
