@@ -1,0 +1,409 @@
+{
+  "nome": "TENDÃO · Transmissão por cabos e roldanas",
+  "versao": "0.1.0",
+  "categoria": "geometria",
+  "descricao": "Motor quase-estático ideal para modelos virtuais de mecanismos por cabo: comprimento, braços de momento, tensão unilateral, antagonismo e molas. Não controla equipamentos nem homologa carga.",
+  "origem": "proprio",
+  "licenca": "Implementação original; titular Douglas Corrêa Cavasso, nenhum código de terceiros copiado.",
+  "dependencias": [
+    "Python padrão"
+  ],
+  "capacidades": [
+    "integral de raio efetivo assinado",
+    "segmentos e arco explícito",
+    "tensão unilateral",
+    "recolhimento de cabo",
+    "antagonismo",
+    "molas passivas",
+    "Jacobian e torque por trabalho virtual",
+    "energia e rigidez local",
+    "diagnóstico de limite declarado",
+    "tambor de raio constante/variável e torque de reação"
+  ],
+  "entradas": [
+    {
+      "nome": "angulos_rad",
+      "tipo": "lista_numeros",
+      "descricao": "1 a 8 juntas, radianos"
+    },
+    {
+      "nome": "cabos",
+      "tipo": "lista",
+      "descricao": "1 a 16 cabos com referência, comprimento livre, rigidez e acoplamento"
+    },
+    {
+      "nome": "molas",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "molas passivas por junta"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "cabos",
+      "tipo": "lista",
+      "descricao": "comprimentos e forças do modelo"
+    },
+    {
+      "nome": "torque_total_nmm",
+      "tipo": "lista_numeros"
+    },
+    {
+      "nome": "energia_elastica_nmm",
+      "tipo": "numero"
+    },
+    {
+      "nome": "jacobiano_dcomprimento_dangulo_mm",
+      "tipo": "lista"
+    },
+    {
+      "nome": "rigidez_local_nmm_rad",
+      "tipo": "qualquer",
+      "descricao": "matriz Hessiana se diferenciável; null senão"
+    },
+    {
+      "nome": "diagnostico_juntas",
+      "tipo": "lista"
+    },
+    {
+      "nome": "alertas",
+      "tipo": "lista"
+    },
+    {
+      "nome": "validacao_fisica",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "referencias": [
+    {
+      "titulo": "A Novel Synthesis of Computational Approaches Enables Optimization of Grasp Quality of Tendon-Driven Hands",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3546350/",
+      "uso": "Princípio de trabalho virtual e braços de momento; implementação própria."
+    }
+  ],
+  "estado_registro": "candidata teórica; sem homologação física",
+  "exemplos": [
+    {
+      "entrada": {
+        "angulos_rad": [
+          0.5
+        ],
+        "cabos": [
+          {
+            "nome": "a",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 100,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              10
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "cabos": [
+          {
+            "comprimento_mm": 105,
+            "tensao_n": 10,
+            "torque_nmm": [
+              -100
+            ]
+          }
+        ],
+        "torque_total_nmm": [
+          -100
+        ],
+        "energia_elastica_nmm": 25,
+        "rigidez_local_nmm_rad": [
+          [
+            200
+          ]
+        ],
+        "validacao_fisica": false
+      }
+    },
+    {
+      "entrada": {
+        "angulos_rad": [
+          0
+        ],
+        "cabos": [
+          {
+            "nome": "a",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 110,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              10
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "cabos": [
+          {
+            "folga_mm": 10,
+            "tensao_n": 0
+          }
+        ],
+        "torque_total_nmm": [
+          0
+        ],
+        "rigidez_local_nmm_rad": [
+          [
+            0
+          ]
+        ],
+        "validacao_fisica": false
+      }
+    },
+    {
+      "entrada": {
+        "angulos_rad": [
+          0
+        ],
+        "cabos": [
+          {
+            "nome": "a",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 100,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              10
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "cabos": [
+          {
+            "tensao_n": 0
+          }
+        ],
+        "rigidez_local_nmm_rad": null,
+        "validacao_fisica": false
+      }
+    },
+    {
+      "entrada": {
+        "angulos_rad": [
+          0.2
+        ],
+        "cabos": [
+          {
+            "nome": "a",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 95,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              10
+            ]
+          },
+          {
+            "nome": "b",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 95,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              -10
+            ]
+          }
+        ],
+        "molas": [
+          {
+            "referencia_rad": 0,
+            "rigidez_nmm_rad": 30
+          }
+        ]
+      },
+      "esperado": {
+        "cabos": [
+          {
+            "tensao_n": 14
+          },
+          {
+            "tensao_n": 6
+          }
+        ],
+        "torque_total_nmm": [
+          -86
+        ],
+        "rigidez_local_nmm_rad": [
+          [
+            430
+          ]
+        ],
+        "diagnostico_juntas": [
+          {
+            "antagonismo_tensionado": true
+          }
+        ],
+        "validacao_fisica": false
+      }
+    },
+    {
+      "entrada": {
+        "angulos_rad": [
+          0.5
+        ],
+        "cabos": [
+          {
+            "nome": "a",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 95,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              {
+                "pontos": [
+                  [
+                    -1,
+                    4
+                  ],
+                  [
+                    0,
+                    6
+                  ],
+                  [
+                    2,
+                    10
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "cabos": [
+          {
+            "variacao_mm": 3.25,
+            "tensao_n": 16.5,
+            "raios_efetivos_assinados_mm": [
+              7
+            ]
+          }
+        ],
+        "torque_total_nmm": [
+          -115.5
+        ],
+        "rigidez_local_nmm_rad": [
+          [
+            131
+          ]
+        ],
+        "validacao_fisica": false
+      }
+    },
+    {
+      "entrada": {
+        "angulos_rad": [
+          0.2,
+          0.1
+        ],
+        "cabos": [
+          {
+            "nome": "a",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 99,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              3,
+              -4
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "torque_total_nmm": [
+          -7.2,
+          9.6
+        ],
+        "rigidez_local_nmm_rad": [
+          [
+            18,
+            -24
+          ],
+          [
+            -24,
+            32
+          ]
+        ],
+        "validacao_fisica": false
+      }
+    },
+    {
+      "entrada": {
+        "angulos_rad": [
+          0.5
+        ],
+        "cabos": [
+          {
+            "nome": "a",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 100,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              10
+            ],
+            "limite_tensao_n": 9
+          }
+        ]
+      },
+      "esperado": {
+        "cabos": [
+          {
+            "tensao_n": 10
+          }
+        ],
+        "alertas": [
+          {
+            "tipo": "limite_declarado_excedido",
+            "cabo": "a"
+          }
+        ],
+        "validacao_fisica": false
+      }
+    },
+    {
+      "entrada": {
+        "angulos_rad": [
+          0
+        ],
+        "cabos": [
+          {
+            "nome": "a",
+            "comprimento_ref_mm": 100,
+            "comprimento_livre_mm": 100,
+            "rigidez_n_mm": 2,
+            "acoplamentos": [
+              10
+            ],
+            "acionamento": {
+              "angulo_rad": 0.5,
+              "raio_efetivo_mm": 4
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "cabos": [
+          {
+            "recolhimento_mm": 2,
+            "tensao_n": 4,
+            "torque_reacao_acionamento_nmm": -16
+          }
+        ],
+        "torque_total_nmm": [
+          -40
+        ],
+        "validacao_fisica": false
+      }
+    }
+  ]
+}
