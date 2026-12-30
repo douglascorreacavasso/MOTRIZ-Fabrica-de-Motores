@@ -21,14 +21,15 @@ jobs:
       - name: Isolated clean environment
         shell: pwsh
         run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           python -m venv .venv-runtime-qa
-          .\.venv-runtime-qa\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt pyinstaller==6.16.0
+          .\.venv-runtime-qa\Scripts\python.exe -m pip install --only-binary=numpy,pyinstaller -r requirements.txt pyinstaller==6.16.0
           .\.venv-runtime-qa\Scripts\python.exe -m pip check
           .\.venv-runtime-qa\Scripts\python.exe -c "import numpy as n; import numpy._core._exceptions; assert n.__version__ == '2.2.6'; print(n.__version__)"
       - name: Frozen executor candidate
         shell: pwsh
         run: |
-          .\.venv-runtime-qa\Scripts\python.exe -m PyInstaller --noconfirm --clean --onedir --contents-directory . --name MOTRIZ-qa --collect-all numpy --collect-all webview --hidden-import clr --distpath dist-runtime-qa --workpath build-runtime-qa abrir_motriz.py
+          .\.venv-runtime-qa\Scripts\python.exe -m PyInstaller --noconfirm --clean --onedir --contents-directory . --name MOTRIZ-qa --collect-all numpy --copy-metadata numpy --collect-all webview --hidden-import clr --distpath dist-runtime-qa --workpath build-runtime-qa abrir_motriz.py
       - name: Frozen native representative smoke
         shell: pwsh
         run: |
