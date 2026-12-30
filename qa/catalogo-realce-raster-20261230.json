@@ -1,0 +1,23 @@
+{
+  "candidatos": [
+    {
+      "slug": "realce-detalhes-raster",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia",
+      "arquivos": {
+        "motor.json": "a20977a251d7b60adc91b4614172d03048c2dbcf5f963442087cdf65ace8d5b2",
+        "motor.py": "66fd2e1729dc3a43123cff56202f3d9425b93fafae13d25841722427cc9355b5",
+        "prova_de_fabrica.json": "3a30bd1e98587e27a1f762eb7048e0a84208fdb974b07d7e0a8dc798109bf75d"
+      },
+      "runtime_validado": "Python 3.12 CIS com cv2/numpy pelo executor MOTRIZ -I",
+      "runtime_instalado_motriz": "MOTRIZ.exe atual sem cv2; nao ativar ate rebuild/teste instalado",
+      "escopo": "grade RGB 1–256; motor local de realce sem redimensionar nem reconstruir detalhes ausentes",
+      "consumidores": [
+        "CIS",
+        "FOTON"
+      ],
+      "provas": 6,
+      "estresse_chamadas": 300
+    }
+  ]
+}
