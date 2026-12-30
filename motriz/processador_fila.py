@@ -186,8 +186,9 @@ class Processor:
         for row in self.fab.b.q("SELECT slug FROM motores WHERE slug LIKE ?",("cain-r24-%",)):
             src=self.serial.root/"motores"/row["slug"]/"0.1.0"/"prova_cain_fixture.json"
             if src.is_file():known.add(tuple(json.loads(src.read_text("utf8"))["recipe"]["path"]))
+        attempts=0
         for x in approved:
-            if sum(r.get("state")=="candidate_registered" for r in reports)>=self.state["batch_size"]:break
+            if attempts>=self.state["batch_size"]:break
             if self.pause_flag.is_set():break
             guard();rid=x.get("recipe_sha")
             if not isinstance(rid,str) or not re.fullmatch(r"[a-f0-9]{64}",rid):raise ValueError("receita inválida")
@@ -198,6 +199,7 @@ class Processor:
             stage=g.root/"full-proof"/rid
             if stage.exists():
                 reports.append({"id":rid,"state":"existing_full_proof_workspace"});continue
+            attempts+=1
             stage.mkdir(parents=True);shutil.copy2(source/"motor.py",stage/"motor.py");shutil.copy2(source/"proof.json",stage/"prova_cain_fixture.json")
             c=json.loads((source/"motor.json").read_text("utf8"))
             inputs=[[2,4,6,8],[1,1,9,1,1],[-8,3,11,-2,7],[0.125,0.25,0.375,9.0]]
