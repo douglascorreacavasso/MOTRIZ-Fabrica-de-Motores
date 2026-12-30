@@ -1,0 +1,87 @@
+{
+  "schema": "motriz.native-astar-witness.v1",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "pins": {
+    "orca": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+    "prusa": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+    "prusa_embedded": "9a583bd438b195856f3bcf7ea99b69ba4003a961"
+  },
+  "results": {
+    "orca": {
+      "status": "fail",
+      "source": {
+        "src/libslic3r/AStar.hpp": {
+          "sha256": "64c1671a6b583d95501e5eace30af4be6accff171828dcd41a46d2dfe9c22d7d",
+          "git_blob": "e79295c503c80f594624fb29dbaa537c085d78ba"
+        },
+        "src/libslic3r/MutablePriorityQueue.hpp": {
+          "sha256": "a082e63a36cdcf6d64793a65d81b4b26386d565587043adeda615b0c492f8439",
+          "git_blob": "f06acaa93e4f9d7cb0be5ec49ecc88c01bc87a27"
+        }
+      },
+      "runs": [
+        {
+          "returncode": 1,
+          "stdout": "weighted optimal expected 3 1 2; observed: 3 2 | fail\nsimple chain: pass\nsource is goal: pass\ndisconnected: pass\n3/4\n",
+          "stderr": ""
+        },
+        {
+          "returncode": 1,
+          "stdout": "weighted optimal expected 3 1 2; observed: 3 2 | fail\nsimple chain: pass\nsource is goal: pass\ndisconnected: pass\n3/4\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "prusa": {
+      "status": "fail",
+      "source": {
+        "src/libslic3r/AStar.hpp": {
+          "sha256": "e595a8bddee47194f7bed4fb4eed7a00b169c6455b919b41951954361ef3a595",
+          "git_blob": "7027ff9015b4f7a4aab48bbdedf7400d4ee0741d"
+        },
+        "src/libslic3r/MutablePriorityQueue.hpp": {
+          "sha256": "734b4c7587f792096b2bf1dc9cfd5c35fae4df6094520744ff7dc5ef4387ae71",
+          "git_blob": "3973d4740bfcae3ec9902f23fbcb469a8f557d6b"
+        }
+      },
+      "runs": [
+        {
+          "returncode": 1,
+          "stdout": "weighted optimal expected 3 1 2; observed: 3 2 | fail\nsimple chain: pass\nsource is goal: pass\ndisconnected: pass\n3/4\n",
+          "stderr": ""
+        },
+        {
+          "returncode": 1,
+          "stdout": "weighted optimal expected 3 1 2; observed: 3 2 | fail\nsimple chain: pass\nsource is goal: pass\ndisconnected: pass\n3/4\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "prusa_embedded": {
+      "status": "fail",
+      "source": {
+        "src/libslic3r/AStar.hpp": {
+          "sha256": "e595a8bddee47194f7bed4fb4eed7a00b169c6455b919b41951954361ef3a595",
+          "git_blob": "7027ff9015b4f7a4aab48bbdedf7400d4ee0741d"
+        },
+        "src/libslic3r/MutablePriorityQueue.hpp": {
+          "sha256": "734b4c7587f792096b2bf1dc9cfd5c35fae4df6094520744ff7dc5ef4387ae71",
+          "git_blob": "3973d4740bfcae3ec9902f23fbcb469a8f557d6b"
+        }
+      },
+      "runs": [
+        {
+          "returncode": 1,
+          "stdout": "weighted optimal expected 3 1 2; observed: 3 2 | fail\nsimple chain: pass\nsource is goal: pass\ndisconnected: pass\n3/4\n",
+          "stderr": ""
+        },
+        {
+          "returncode": 1,
+          "stdout": "weighted optimal expected 3 1 2; observed: 3 2 | fail\nsimple chain: pass\nsource is goal: pass\ndisconnected: pass\n3/4\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "scope": "Graph pathfinding native source witness, not slicer travel or physical print; no hardware."
+}
