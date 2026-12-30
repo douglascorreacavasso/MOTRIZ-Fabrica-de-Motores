@@ -1,11 +1,12 @@
 """Run actual frozen app in disposable hosted profile, interact with native web UI through Edge.
 No user's DB, hardware, live app or install operation; central installer workflow separately tests setup."""
 import argparse,collections,json,os,pathlib,shutil,socket,sqlite3,subprocess,sys,tempfile,time,urllib.request
+from contextlib import closing
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from motriz.servico import Fabrica
 from playwright.sync_api import sync_playwright
 def snap(db):
- with sqlite3.connect(db.as_uri()+"?mode=ro",uri=True) as c:
+ with closing(sqlite3.connect(db.as_uri()+"?mode=ro",uri=True)) as c:
   return {t:collections.Counter(tuple(x) for x in c.execute('select * from "'+t+'"')) for t, in c.execute("select name from sqlite_master where type='table' and name not like 'sqlite_%'")}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument("--payload",type=pathlib.Path,required=True);ap.add_argument("--out",type=pathlib.Path,required=True);a=ap.parse_args();result={"scope":"actual frozen entrypoint, disposable upgrade-state and browser; no live installation","approved":False}
@@ -60,10 +61,10 @@ def main():
       else:raise AssertionError("unexpected preparation result: "+status_text)
       browser.close()
      after=snap(profile/"dados/motriz.db");missing={t:sum((v-after.get(t,collections.Counter())).values()) for t,v in before.items()};assert not any(missing.values()),missing
-     with sqlite3.connect((profile/"dados/motriz.db").as_uri()+"?mode=ro",uri=True) as db:
+     with closing(sqlite3.connect((profile/"dados/motriz.db").as_uri()+"?mode=ro",uri=True)) as db:
       assert db.execute("select count(*) from motores where slug='supermotor-proveniencia-serial' and versao_ativa is not null").fetchone()[0]==0
       assert db.execute("pragma quick_check").fetchone()[0]=="ok"
-     result.update({"entrypoint_alive":True,"bundle_verified":True,"baseline_rows_preserved":True,"missing_rows":missing,"activation_added":0,"approved":True})
+     result.update({"entrypoint_alive":True,"bundle_verified":True,"baseline_rows_preserved":True,"missing_rows":missing,"activation_added":0,"approved":True});print(json.dumps(result,ensure_ascii=True),flush=True)
     finally:
      if proc.poll() is None:
       proc.terminate()

@@ -105,6 +105,7 @@ def criar(fab, federacao_qa=None):
                     if p=="/api/supermotor/processor/pause":return self._env(processor.pause(d))
                     if p=="/api/supermotor/processor/resume":return self._env(processor.resume(d))
                     if p=="/api/supermotor/processor/bim-authorize":return self._env(processor.authorize_bim(d))
+                    if p=="/api/supermotor/processor/importar-grafo":return self._env(processor.import_consultive_graph(d))
                     if p=="/api/supermotor/preparar":return self._env(serial.prepare(d))
                     if p=="/api/supermotor/analisar":return self._env(serial.analyze(d))
                     if p=="/api/supermotor/importar-fila" and d=={"confirmed":True}:return self._env(serial.fila.ingest_local())

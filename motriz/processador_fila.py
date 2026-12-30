@@ -49,6 +49,13 @@ class Processor:
         d=dict(d);source=d.pop("source","ui")
         if source not in ("ui","bim") or (source=="bim" and not self.bim_authorized()):raise ValueError("supervisão BIM não autorizada")
         return d,source
+    def import_consultive_graph(self,d):
+        if d!={"confirmed":True}:raise ValueError("confirmação")
+        with self.lock:
+            if self.worker and self.worker.is_alive():raise ValueError("aguarde tarefa atual")
+            guard()
+            from .grafo_experiencias import import_graph
+            return import_graph(self.fab)
     def _audit_tasks(self):
         tasks=[]
         try:
@@ -67,11 +74,13 @@ class Processor:
     def start(self,d):
         d,source=self._source(d)
         if source=="bim" and (d.get("mode")!="auditado" or d.get("batch_size")!=1 or not self._audit_tasks()):raise ValueError("BIM limitado ao auditado/lote1")
-        if not isinstance(d,dict) or set(d)!={"confirmed","mode","batch_size"} or d.get("confirmed") is not True or d["mode"] not in ("auditado","triagem","series-r24") or type(d["batch_size"]) is not int or not 1<=d["batch_size"]<=3:raise ValueError("modo, confirmação e lote 1..3")
+        if not isinstance(d,dict) or not {"confirmed","mode","batch_size"}<=set(d) or set(d)-{"confirmed","mode","batch_size","seed"} or d.get("confirmed") is not True or d["mode"] not in ("auditado","triagem","series-r24") or type(d["batch_size"]) is not int or not 1<=d["batch_size"]<=3:raise ValueError("modo, confirmação e lote 1..3")
+        seed=d.get("seed")
+        if seed is not None and (d["mode"]!="series-r24" or type(seed) is not int or not 0<=seed<=2**31-1):raise ValueError("semente incompatível")
         with self.lock:
             if self.corrupt:raise ValueError("checkpoint corrompido: revisão manual")
             if self.worker and self.worker.is_alive():raise ValueError("já processando")
-            self.pause_flag.clear();self.state={"state":"running","mode":d["mode"],"batch_size":d["batch_size"],"completed":[],"lease":uuid.uuid4().hex,"current":None,"source":source}
+            self.pause_flag.clear();self.state={"state":"running","mode":d["mode"],"batch_size":d["batch_size"],"completed":[],"lease":uuid.uuid4().hex,"current":None,"source":source,"seed":seed}
             self._save();self.worker=threading.Thread(target=self._run,daemon=True);self.worker.start()
             return self.status()
     def pause(self,d):
@@ -150,7 +159,7 @@ class Processor:
         # Keep neural and generated recipes in separate candidate workspace; never overwrite existing user R24 weights.
         from .geracao_r24 import Gerador
         g=Gerador(self.gerador.creative);g.root=self.root/"series-r24-candidate-workspace"
-        res=g.generate({"mode":"robusto","seed":None,"confirmed":True})
+        res=g.generate({"mode":"robusto","seed":self.state.get("seed"),"confirmed":True})
         # Native generator uses pinned parents and verifies independent synthetic oracles.
         # Extend only fixture-approved packages with factory examples from another independent input set.
         from .geracao_r24 import oracle

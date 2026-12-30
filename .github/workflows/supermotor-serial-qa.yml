@@ -25,6 +25,8 @@ jobs:
           node --check web/app.js
       - name: Native HTTP contract, queue dedup and access guard
         run: python qa/supermotor-r1/test_http_queue.py
+      - name: Autonomous native CAIN series source fixture
+        run: python qa/supermotor-r1/test_processor_series.py
       - name: Build real distribution payload (no release)
         id: build
         run: python ferramentas_instalador/construir.py --projeto . --saida dist-supermotor-qa
