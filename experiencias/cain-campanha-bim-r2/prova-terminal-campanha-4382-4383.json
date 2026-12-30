@@ -1,0 +1,69 @@
+{
+  "campaign_status": "held",
+  "mode": "series-r24",
+  "max_batches": 3,
+  "used_batches": 2,
+  "remaining": 1,
+  "consumed": [
+    4382,
+    4383
+  ],
+  "unused": [
+    4384
+  ],
+  "events": [
+    {
+      "event": "reserved",
+      "seed": 4382,
+      "at": 1798663667.9648857
+    },
+    {
+      "event": "result",
+      "ok": true,
+      "reason": "",
+      "at": 1798663671.7564805
+    },
+    {
+      "event": "reserved",
+      "seed": 4383,
+      "at": 1798663698.2455337
+    },
+    {
+      "event": "result",
+      "ok": false,
+      "reason": "sem novo motor aprovado",
+      "at": 1798663701.3865569
+    }
+  ],
+  "used_seed_count": 3,
+  "processor": {
+    "source": "bim",
+    "mode": "series-r24",
+    "seed": 4383,
+    "state": "completed",
+    "completed": [
+      {
+        "id": "series-r24",
+        "result": {
+          "state": "series_generation",
+          "generated": 2,
+          "approved_fixture": 2,
+          "full_reports": [
+            {
+              "id": "b21c2b5faa6e037a1c17674d7b1aa36fd2818c6bbd7864afdf56adc3d0868e2a",
+              "state": "held_semantic_variant"
+            },
+            {
+              "id": "655c1dc3c2278e4392df3c22f7e7a8e6a31ecb7ba47674721a2531d767d3f0ec",
+              "state": "held_semantic_variant"
+            }
+          ],
+          "publication": "external_verification_required",
+          "activated": false
+        }
+      }
+    ]
+  },
+  "checkpoint_sha256": "fab5a8ccf29052e1ad939cc5d5cc63ed3ca04021db9c1b0ac73c456fc1066b1c",
+  "no_activation": true
+}
