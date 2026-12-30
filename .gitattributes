@@ -52,3 +52,4 @@ motores/qualificacao-evidencia-candidato/0.1.0/** -text whitespace=cr-at-eol,-bl
 motores/supermotor-proveniencia-serial/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/catalogo-reconciliacao-proveniencia/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
 experiencias/supermotor-r1/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/detector-deriva-esquema-tabular/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof

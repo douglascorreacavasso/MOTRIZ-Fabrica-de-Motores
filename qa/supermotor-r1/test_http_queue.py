@@ -27,6 +27,10 @@ def main():
    assert a[0]==b[0]==200 and a[1]["added"]==1 and b[1]["duplicates"]==1
    a=post("/api/supermotor/selecionar-p0",{"confirmed":True});b=post("/api/supermotor/selecionar-p0",{"confirmed":True});assert a[1]["selected"]==1 and b[1]["selected"]==0
    assert get("/api/supermotor/status")["queue"]["counts"]["selecionado"]==1
+   proc=get("/api/supermotor/processor/status");assert proc["audited_pending"]==0 and proc["bim_authorized"] is False
+   assert post("/api/supermotor/processor/start",{"confirmed":True,"mode":"auditado","batch_size":1,"source":"bim"})[0]==409
+   assert post("/api/supermotor/processor/bim-authorize",{"confirmed":True,"enabled":True})[0]==200
+   assert post("/api/supermotor/processor/start",{"confirmed":True,"mode":"triagem","batch_size":1,"source":"bim"})[0]==409
    assert post("/api/supermotor/preparar",{"confirmed":True,"stages":["wrong","order","here"]})[0]==409
    print("HTTP source candidate: GET status, CSRF origin/token, inbox replay, P0 replay, typed stage refusal PASS; no activation")
   finally:srv.shutdown();srv.server_close();fab.b.con.close()

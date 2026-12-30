@@ -35,6 +35,7 @@ def main():
        time.sleep(1)
      else:raise RuntimeError("entrypoint did not serve status")
      assert len(status["stages"])==3 and all(x["bundle_verified"] for x in status["stages"]),status
+     cap=json.loads((profile/"dados/fila_experiencias/runtime-capability.json").read_text("utf8"));assert cap["schema"]=="motriz-supermotor-processor/1" and cap["port"]==port and cap["processor_available"] and "token" not in cap
      with sync_playwright() as p:
       browser=p.chromium.launch(channel="msedge",headless=True)
       page=browser.new_page();page.goto(base,wait_until="networkidle",timeout=60000)
@@ -42,6 +43,12 @@ def main():
       page.locator("#serial-inbox").click();page.get_by_text("entrypoint-fixture",exact=True).wait_for(timeout=20000)
       page.locator("#serial-p0").click();page.get_by_text("selecionado: 1",exact=True).wait_for(timeout=20000)
       result["ui_inbox_and_p0"]=True
+      page.locator("#processor-mode").select_option("triagem");page.locator("#processor-start").click()
+      page.wait_for_function("document.querySelector('#processor-status').textContent.includes('completed') || document.querySelector('#processor-status').textContent.includes('waiting_resources')",timeout=45000)
+      pstate=json.load(urllib.request.urlopen(base+"/api/supermotor/processor/status",timeout=5))["processor"]["state"]
+      if pstate=="waiting_resources":
+       page.locator("#processor-pause").click();page.wait_for_function("document.querySelector('#processor-status').textContent.includes('paused')",timeout=20000)
+      result["ui_processor_start_pause"]=pstate
       page.locator("#serial-prepare").click()
       page.wait_for_function("document.querySelector('#serial-state') && !document.querySelector('#serial-prepare').disabled",timeout=180000)
       status_text=page.locator("#serial-state").inner_text()

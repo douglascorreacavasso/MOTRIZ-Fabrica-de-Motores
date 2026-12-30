@@ -72,7 +72,12 @@ class Workshop:
                     if not any(x["versao"]=="0.1.0" for x in existing):raise ValueError("versão existente diferente")
                     self._verify(dst,s,False)
                     if not self.fab.b.q("SELECT 1 FROM provas WHERE slug=? AND versao=? AND aprovado=1",(s,"0.1.0")):raise ValueError("pai sem prova")
-                elif dst.exists():self._verify(dst,s)
+                elif dst.exists():
+                    self._verify(dst,s,False)
+                    hist=dst/"prova_de_fabrica_origem_publica.json"
+                    if hist.exists():
+                        if hist.resolve()!=hist or sha(hist)!=MANIFEST[s]["prova_de_fabrica.json"]:raise ValueError("recuperação parcial divergente")
+                    else:self._verify(dst,s)
             # independent native proof on bundled code before saving any candidate.
             proofs={}
             for s in [*STAGES,SUPER]:
@@ -85,8 +90,10 @@ class Workshop:
                 src=self._folder(self.bundle,s);dst=self._folder(self.root,s)
                 if not dst.exists():shutil.copytree(src,dst)
                 original=dst/"prova_de_fabrica.json";hist=dst/"prova_de_fabrica_origem_publica.json"
-                if hist.exists():raise ValueError("recibo histórico existente")
-                shutil.copy2(original,hist);proof=dict(proofs[s],estado_distribuicao="candidata")
+                if hist.exists():
+                    if sha(hist)!=MANIFEST[s]["prova_de_fabrica.json"]:raise ValueError("recibo histórico existente divergente")
+                else:shutil.copy2(original,hist)
+                proof=dict(proofs[s],estado_distribuicao="candidata")
                 original.write_text(json.dumps(proof,ensure_ascii=False,indent=2),encoding="utf8")
                 new.append(s)
             prev=self.fab.cfg

@@ -84,6 +84,11 @@ class Fila:
             if sid not in rows:raise ValueError("desconhecido")
             if rows[sid]["state"]==state and rows[sid]["last_evidence"]==evidence:return {"added":0}
             self._append(d,sid,state,evidence);self._save(d);return {"added":1,"state":state}
+    def pending_metadata(self,limit=3):
+        with self.lock:
+            rows=self._replay(self._read())
+            pending=[x for x in rows.values() if x['state'] in ('descoberto','selecionado') and x['metadata']['kind']=='metadata']
+            return sorted(pending,key=lambda x:(-x['metadata']['priority'],x['id']))[:limit]
     def current(self,sid):
         with self.lock:
             x=self._replay(self._read()).get(sid)
