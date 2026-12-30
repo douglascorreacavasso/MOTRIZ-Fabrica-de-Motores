@@ -1,0 +1,7 @@
+# HAT Real GAN SR x4 — candidato experimental, não ativo
+
+Rede oficial XPixelGroup/HAT (Apache-2.0). Arquitetura de inferência preservada e imports auxiliares documentados. Dependência `einops==0.8.1` (MIT). Não redistribui o checkpoint: download explícito pelo usuário a partir do link oficial do README, SHA-256 obrigatório, 170.277.017 bytes. Configure `MOTRIZ_HAT_WEIGHTS` para o arquivo local. Sem rede ou download automático, sem acesso a arquivos de usuário pelo motor; entrada grade RGB. Dependências externas torch CUDA 2.11+cu128 / numpy / einops; o EXE MOTRIZ instalado atual não fornece estas dependências. Não ativar ou incorporar ao pacote final sem rebuild e revisão.
+
+A inferência CUDA em RTX3060 foi comprovada pelo executor MOTRIZ real em 3 chamadas (sucesso opt-in, recusou sem opt-in, recusou dimensões inválidas); strict load de todas as chaves `params_ema`. Três recortes controlados 96→384: PSNR contra referência pior que bicúbico em todos; com GAN, bordas estilizadas e textura/halo alterados. Portão de fidelidade REPROVADO. Não aplicar automaticamente a imagens existentes, principalmente as já 4K. Apenas opção experimental consciente. Não representa reconstrução de detalhe óptico. Provas de fábrica completas não executadas e candidato não promovido. As provas de desempenho refletem somente recortes pequenos.
+
+Fonte: https://github.com/XPixelGroup/HAT ; pesos: README oficial, pasta Google Drive. Ver documentos de proveniência e prova.
