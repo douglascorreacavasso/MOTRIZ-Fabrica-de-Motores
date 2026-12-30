@@ -1,0 +1,40 @@
+{
+  "nome": "ResShift v3 difusão x4 (recriação não comercial, candidato)",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Execução ResShift oficial 4 passos CPU e CUDA comprovada; neste contrato somente CPU, licença S-Lab não comercial e opt-in duplo. Fidelidade de composição REPROVADA nos recortes reais; não ativa automaticamente. Saída estimada x4 com gate bruto sem clamp silencioso.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "Python 3.12 externo",
+    "torch 2.11 (validado), numpy, PyYAML",
+    "loralib 0.1.2, einops 0.8.1, PIL locais",
+    "MOTRIZ_RESSHIFT_SOURCE oficial adaptado com hashes",
+    "MOTRIZ_RESSHIFT_WEIGHTS_DIR: 477917058 + 221364711 bytes SHA",
+    "MOTRIZ_RESSHIFT_PYTHON/SCRATCH/DEPS/EINOPS/PIL_SITE"
+  ],
+  "limites": {
+    "ms_por_chamada": 180000,
+    "memoria_mb": 4096,
+    "rede": false
+  },
+  "origem": "zsyOAOA/ResShift official journal, S-Lab License 1.0 não comercial; adaptador de teste opt-in",
+  "autor": "Douglas Corrêa Cavasso (integração)",
+  "exemplos": []
+}

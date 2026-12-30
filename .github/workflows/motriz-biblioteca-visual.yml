@@ -70,6 +70,7 @@ jobs:
             qa/catalogo-modelos-visuais-v2-20261230.json
             testes/test_modelos_visuais_v2.py
             motores/diffir-real-sr-x1-recriacao/
+            motores/resshift-v3-x4-recriacao-nc/
             qa/catalogo-diffusion-recriacao-20261230.json
             testes/test_diffusion_recriacao.py
           sparse-checkout-cone-mode: false

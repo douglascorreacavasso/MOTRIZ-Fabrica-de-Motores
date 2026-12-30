@@ -1,0 +1,71 @@
+{
+  "positive": {
+    "passed": true,
+    "same_as_verified_smoke": true,
+    "input_shape": [
+      64,
+      64,
+      3
+    ],
+    "output_shape": [
+      256,
+      256,
+      3
+    ],
+    "seconds": 19.41261100769043,
+    "meta": {
+      "largura": 256,
+      "altura": 256,
+      "recriacao_experimental": true,
+      "fidelidade_comprovada": false,
+      "gate_fidelidade_controles": "REPROVADO",
+      "licenca": "S-Lab License 1.0 nao comercial",
+      "auditoria": {
+        "raw_min": -1.0227468013763428,
+        "raw_max": 1.1368999481201172,
+        "raw_outside_fraction": 0.004877726236979167,
+        "raw_gate_fraction": 0.005,
+        "clamp_oficial_apenas_apos_gate": true,
+        "strict": true,
+        "net_keys": 564,
+        "vq_keys": 205,
+        "steps": 4,
+        "cpu": true,
+        "seed": 12345
+      }
+    }
+  },
+  "negative": [
+    {
+      "case": "aceita_recriacao_experimental",
+      "rejected": true,
+      "reason": "aceite explicito duplo: recriacao experimental e uso nao comercial S-Lab"
+    },
+    {
+      "case": "aceita_uso_nao_comercial",
+      "rejected": true,
+      "reason": "aceite explicito duplo: recriacao experimental e uso nao comercial S-Lab"
+    },
+    {
+      "case": "device",
+      "rejected": true,
+      "reason": "somente CPU neste adaptador candidato"
+    },
+    {
+      "case": "grade",
+      "rejected": true,
+      "reason": "grade RGB 33..64 por eixo"
+    },
+    {
+      "case": "seed",
+      "rejected": true,
+      "reason": "seed inteiro 0..2^31-1"
+    },
+    {
+      "case": "raw_clip",
+      "rejected": true
+    }
+  ],
+  "gpu_hidden": true,
+  "fidelity": "REPROVADO; candidato experimental nao ativo"
+}

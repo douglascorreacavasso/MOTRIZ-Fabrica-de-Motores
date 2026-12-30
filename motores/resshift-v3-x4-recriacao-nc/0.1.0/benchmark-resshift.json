@@ -1,0 +1,94 @@
+[
+  {
+    "sample": "real-corredor",
+    "bicubic": {
+      "psnr_reference_current": 41.30262476925763,
+      "mae": 1.1132970739293981,
+      "ssim_luma": 0.981743574142456,
+      "edge_precision_2px": 0.9981366459627329,
+      "edge_recall_2px": 0.5713898672446491,
+      "gradient_highfreq_ratio": 0.574472188949585,
+      "clipped_pixels_fraction": 0.018954806857638888
+    },
+    "hat_l": {
+      "psnr_reference_current": 42.50242684988416,
+      "mae": 1.0229537398726851,
+      "ssim_luma": 0.9839813709259033,
+      "edge_precision_2px": 0.9486000835770999,
+      "edge_recall_2px": 0.7686263885125982,
+      "gradient_highfreq_ratio": 0.6359397172927856,
+      "clipped_pixels_fraction": 0.0179443359375
+    },
+    "resshift": {
+      "psnr_reference_current": 28.458984775010954,
+      "mae": 5.906688548900463,
+      "ssim_luma": 0.8947640657424927,
+      "edge_precision_2px": 0.5758821514217197,
+      "edge_recall_2px": 0.8843131942562991,
+      "gradient_highfreq_ratio": 3.7709124088287354,
+      "clipped_pixels_fraction": 0.1525539822048611
+    },
+    "raw": {
+      "seed": 12345,
+      "input": [
+        96,
+        96
+      ],
+      "output": [
+        384,
+        384
+      ],
+      "raw_min": -1.0859375,
+      "raw_max": 1.146484375,
+      "raw_outside_fraction": 0.038275824652777776,
+      "seconds": 4.514121055603027,
+      "sample": "real-corredor"
+    }
+  },
+  {
+    "sample": "real-metal",
+    "bicubic": {
+      "psnr_reference_current": 34.502150158930164,
+      "mae": 2.6921748408564814,
+      "ssim_luma": 0.954219400882721,
+      "edge_precision_2px": 0.9970683536491283,
+      "edge_recall_2px": 0.7909933204050851,
+      "gradient_highfreq_ratio": 0.49166467785835266,
+      "clipped_pixels_fraction": 0.013522677951388888
+    },
+    "hat_l": {
+      "psnr_reference_current": 36.93732638502056,
+      "mae": 2.0667317708333335,
+      "ssim_luma": 0.9682314395904541,
+      "edge_precision_2px": 0.986887417218543,
+      "edge_recall_2px": 0.8669467787114846,
+      "gradient_highfreq_ratio": 0.7676078081130981,
+      "clipped_pixels_fraction": 0.017245822482638888
+    },
+    "resshift": {
+      "psnr_reference_current": 25.93703107821927,
+      "mae": 7.762708875868055,
+      "ssim_luma": 0.8538215160369873,
+      "edge_precision_2px": 0.8095320623916811,
+      "edge_recall_2px": 0.9232923938806292,
+      "gradient_highfreq_ratio": 2.662191867828369,
+      "clipped_pixels_fraction": 0.019070095486111112
+    },
+    "raw": {
+      "seed": 12345,
+      "input": [
+        96,
+        96
+      ],
+      "output": [
+        384,
+        384
+      ],
+      "raw_min": -1.0732421875,
+      "raw_max": 1.21484375,
+      "raw_outside_fraction": 0.005316840277777778,
+      "seconds": 0.7450160980224609,
+      "sample": "real-metal"
+    }
+  }
+]

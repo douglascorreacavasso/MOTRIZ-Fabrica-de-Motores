@@ -32,6 +32,41 @@
       },
       "runtime_instalado_motriz": "EXE atual sem torch; nao ativado",
       "uso": "x1 dimensoes preservadas, aceite explicito de recriacao, CPU padrao, CUDA autorizada, guardas de faixa"
+    },
+    {
+      "slug": "resshift-v3-x4-recriacao-nc",
+      "versao": "0.1.0",
+      "estado": "candidata-experimental-nao-ativar",
+      "licenca": "S-Lab 1.0 nao comercial; adaptador independente; fonte oficial e pesos externos, nao redistribuir comercialmente",
+      "quality_gate": "REPROVADO fidelidade estrutural e fusao residual; recriacao estimada x4 explicitamente opt-in",
+      "runtime_validado": "CPU executor externo 64x64 para 256x256 19.41s, GPU anterior; neste contrato CPU somente",
+      "provas_executor": 7,
+      "provas_catalogo_adicionais": 6,
+      "peso_externo": {
+        "model": {
+          "bytes": 477917058,
+          "sha256": "878da888bbbe10b8b0d4ff179c2de3059fd8a4cf2c705942a77a7f3b23ea1efd"
+        },
+        "vq": {
+          "bytes": 221364711,
+          "sha256": "e967eaa2c380152811c53e312990d6967a8a957c4f7590f19490ec72110b2889"
+        }
+      },
+      "arquivos": {
+        "benchmark-fusao-resshift.json": "fa8f0f4070709483ddcfa41c502d21394c38ef297b87a18b82d789294755ddb7",
+        "benchmark-resshift.json": "999da9d4c21bfb483af660632fd2ebada20a48973fd4d5821eebb2e048a65311",
+        "LICENSE-RESSHIFT": "cfd654022bdc44fdd809670d50239bcb1ebf2f4a661dca7e328f93c269538246",
+        "motor.json": "b3cc7b0b31502e3682238aa62a19872ef7a8543037df0562db64f35ab93ff97a",
+        "motor.py": "8e6047ad7730f382bf3735b5b4615a9a55dd59072617f73f151e688ba17529b8",
+        "prova-catalogo-nc.json": "1e08873e8698bd462326f9584547ca0a5eaf17d3aef56680e55e862aef6070ba",
+        "prova-cpu-smoke.json": "c821012e02ac7a6928302df9c405d522ac7e740a20b7eb3eb5f8ad3d82699cb5",
+        "prova-cuda.json": "174f29fca50c45dac47f7932237ca45752cd79795b69859002652549763ff405",
+        "prova-executor.json": "c89a6435d314a0b2ebf230e1cf34e37a1b9044ef434695d11de7ef696936f7f3",
+        "README.md": "da7007baa156f9531b555ef501b0a910b0c3e602499138ce56188efbec11c090",
+        "source-provenance.json": "2b3386c1f2c02bdf505774e09c20c077fb8c3de8dc242f8ccd373a94426fce44"
+      },
+      "runtime_instalado_motriz": "runtime externo e fonte/pesos licenciados obrigatorios; nao ativado",
+      "uso": "duplo aceite recreacao experimental/nao comercial, CPU somente, faixa bruta auditada"
     }
   ]
 }

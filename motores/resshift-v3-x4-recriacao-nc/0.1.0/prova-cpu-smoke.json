@@ -1,0 +1,30 @@
+{
+  "strict": true,
+  "net_keys": 564,
+  "vq_keys": 205,
+  "net_params": 118593583,
+  "vq_params": 55322782,
+  "steps": 4,
+  "device": "cpu",
+  "results": [
+    {
+      "seed": 12345,
+      "input": [
+        64,
+        64
+      ],
+      "output": [
+        256,
+        256
+      ],
+      "raw_min": -1.0227468013763428,
+      "raw_max": 1.1368999481201172,
+      "raw_outside_fraction": 0.004877726236979167,
+      "seconds": 15.326014995574951,
+      "sample": "real-corredor"
+    }
+  ],
+  "license": "S-Lab License 1.0 noncommercial",
+  "official_source": "https://github.com/zsyOAOA/ResShift",
+  "config": "realsr_swinunet_realesrgan256_journal.yaml"
+}

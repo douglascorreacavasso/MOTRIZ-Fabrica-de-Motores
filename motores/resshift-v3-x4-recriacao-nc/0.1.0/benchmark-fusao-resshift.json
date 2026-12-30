@@ -1,0 +1,46 @@
+{
+  "synthetic_guards": true,
+  "gate_criteria": "edge precision >=.90, recall>=.95, texture ratio 1.10..1.50, delta clip <=.01 and visible gain",
+  "results": [
+    {
+      "sample": "real-corredor",
+      "gentle": {
+        "psnr_vs_current": 57.323976732496426,
+        "edge_precision_2px": 0.9839667458432304,
+        "edge_recall_2px": 0.9019235979409375,
+        "microtexture_ratio": 1.0238865613937378,
+        "delta_clip": 6.781684027779705e-06,
+        "changed_pixels": 7723
+      },
+      "strong": {
+        "psnr_vs_current": 54.29439700264617,
+        "edge_precision_2px": 0.9715386895938334,
+        "edge_recall_2px": 0.8867515578434029,
+        "microtexture_ratio": 1.0569649934768677,
+        "delta_clip": 1.3563368055555941e-05,
+        "changed_pixels": 11019
+      },
+      "mask_fraction": 0.5222100151909722
+    },
+    {
+      "sample": "real-metal",
+      "gentle": {
+        "psnr_vs_current": 54.17712281997243,
+        "edge_precision_2px": 0.9659004248828849,
+        "edge_recall_2px": 0.9532428355957768,
+        "microtexture_ratio": 1.0074355602264404,
+        "delta_clip": 0.0,
+        "changed_pixels": 12750
+      },
+      "strong": {
+        "psnr_vs_current": 51.13857139042268,
+        "edge_precision_2px": 0.9634594594594594,
+        "edge_recall_2px": 0.9566903684550744,
+        "microtexture_ratio": 1.0201408863067627,
+        "delta_clip": 2.7126736111111882e-05,
+        "changed_pixels": 17241
+      },
+      "mask_fraction": 0.4961480034722222
+    }
+  ]
+}
