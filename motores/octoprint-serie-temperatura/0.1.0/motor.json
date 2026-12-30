@@ -1,0 +1,147 @@
+{
+  "nome": "OctoPrint · resumo descritivo de telemetria",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "descricao": "Resume série temporal de leituras já recebidas e compara com alvo informado, sem semáforo de autorização, comandos, inferência de segurança ou acesso ao equipamento.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "amostras",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "intervalo_s",
+      "tipo": "numero"
+    },
+    {
+      "nome": "minimo",
+      "tipo": "numero"
+    },
+    {
+      "nome": "maximo",
+      "tipo": "numero"
+    },
+    {
+      "nome": "media",
+      "tipo": "numero"
+    },
+    {
+      "nome": "desvio_atual",
+      "tipo": "numero"
+    },
+    {
+      "nome": "alvo_alterado",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "origem": "implementação independente de contrato público documentado; nenhuma fonte AGPL incorporada",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "referencias": [
+    "https://docs.octoprint.org/en/main/api/push.html",
+    "https://github.com/OctoPrint/OctoPrint/tree/7ec56f4b563c3d410651f188ddf71403fae34764"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "pontos": [
+            {
+              "t": 0,
+              "actual": 10,
+              "target": 20
+            },
+            {
+              "t": 5,
+              "actual": 20,
+              "target": 20
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "amostras": 2,
+        "intervalo_s": 5,
+        "minimo": 10,
+        "maximo": 20,
+        "media": 15,
+        "desvio_atual": 0,
+        "alvo_alterado": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pontos": [
+            {
+              "t": 0,
+              "actual": 10,
+              "target": 30
+            },
+            {
+              "t": 1,
+              "actual": 15,
+              "target": 30
+            },
+            {
+              "t": 2,
+              "actual": 20,
+              "target": 40
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "amostras": 3,
+        "intervalo_s": 2,
+        "minimo": 10,
+        "maximo": 20,
+        "media": 15,
+        "desvio_atual": -20,
+        "alvo_alterado": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pontos": [
+            {
+              "t": 3,
+              "actual": 21,
+              "target": 20
+            },
+            {
+              "t": 4,
+              "actual": 19,
+              "target": 20
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "amostras": 2,
+        "intervalo_s": 1,
+        "minimo": 19,
+        "maximo": 21,
+        "media": 20,
+        "desvio_atual": -1,
+        "alvo_alterado": false
+      }
+    }
+  ]
+}
