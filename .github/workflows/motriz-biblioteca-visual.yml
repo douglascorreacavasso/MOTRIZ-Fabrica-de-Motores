@@ -73,6 +73,9 @@ jobs:
             motores/resshift-v3-x4-recriacao-nc/
             qa/catalogo-diffusion-recriacao-20261230.json
             testes/test_diffusion_recriacao.py
+            motores/nucleo-luminoso-raster/
+            qa/catalogo-nucleo-luminoso-20261230.json
+            testes/test_nucleo_luminoso_raster.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -89,3 +92,5 @@ jobs:
       - run: python -B -X utf8 -m unittest discover -s testes -p test_modelos_visuais_v2.py
 
       - run: python -B -X utf8 -m unittest discover -s testes -p test_diffusion_recriacao.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_nucleo_luminoso_raster.py
