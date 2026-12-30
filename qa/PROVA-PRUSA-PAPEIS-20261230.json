@@ -1,0 +1,88 @@
+{
+  "schema": "motriz.prusa.native-extrusion-roles.v1",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "pins": {
+    "current": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+    "embedded": "9a583bd438b195856f3bcf7ea99b69ba4003a961"
+  },
+  "results": {
+    "current": {
+      "status": "pass",
+      "files": {
+        "src/libslic3r/ExtrusionRole.hpp": {
+          "sha256": "982e9dc389ec4f2989b9a10e7a7e701c5f0f5deea3e778f5e7c1996b89dd2e5c",
+          "blob": "5d6b9e0cdc7eef9e7ea0dcde2aa08814dbff5434"
+        },
+        "src/libslic3r/ExtrusionRole.cpp": {
+          "sha256": "8a7464b131b393c555303ebe05a231f0f3b852fd8541021a230ad627773901c8",
+          "blob": "34fb88875819316658dea3889a538d9583ae5330"
+        },
+        "src/libslic3r/enum_bitmask.hpp": {
+          "sha256": "e0d4dc15f7b693dc2bf64030a9f0baf408efb6e4e32c402dc70c45bc6b97e97f",
+          "blob": "d5d2473713d521a266ba68551ba042b19131a390"
+        },
+        "src/libslic3r/I18N.hpp": {
+          "sha256": "352d4d7eaa1920e26893f0526a6b7ef4935cca47169a93d79cd9a2f922ac1995",
+          "blob": "d92b255641ad445f9aa1606e577f27832c7a0c00"
+        }
+      },
+      "selftest": {
+        "code": 0,
+        "stdout": "21 controls passed\n",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "code": 0,
+          "stdout": "2\tExternal perimeter\n4\tInternal infill\n10\tSkirt/Brim\n0\tUnknown\n",
+          "stderr": ""
+        },
+        {
+          "code": 0,
+          "stdout": "2\tExternal perimeter\n4\tInternal infill\n10\tSkirt/Brim\n0\tUnknown\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "embedded": {
+      "status": "pass",
+      "files": {
+        "src/libslic3r/ExtrusionRole.hpp": {
+          "sha256": "982e9dc389ec4f2989b9a10e7a7e701c5f0f5deea3e778f5e7c1996b89dd2e5c",
+          "blob": "5d6b9e0cdc7eef9e7ea0dcde2aa08814dbff5434"
+        },
+        "src/libslic3r/ExtrusionRole.cpp": {
+          "sha256": "8a7464b131b393c555303ebe05a231f0f3b852fd8541021a230ad627773901c8",
+          "blob": "34fb88875819316658dea3889a538d9583ae5330"
+        },
+        "src/libslic3r/enum_bitmask.hpp": {
+          "sha256": "e0d4dc15f7b693dc2bf64030a9f0baf408efb6e4e32c402dc70c45bc6b97e97f",
+          "blob": "d5d2473713d521a266ba68551ba042b19131a390"
+        },
+        "src/libslic3r/I18N.hpp": {
+          "sha256": "352d4d7eaa1920e26893f0526a6b7ef4935cca47169a93d79cd9a2f922ac1995",
+          "blob": "d92b255641ad445f9aa1606e577f27832c7a0c00"
+        }
+      },
+      "selftest": {
+        "code": 0,
+        "stdout": "21 controls passed\n",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "code": 0,
+          "stdout": "2\tExternal perimeter\n4\tInternal infill\n10\tSkirt/Brim\n0\tUnknown\n",
+          "stderr": ""
+        },
+        {
+          "code": 0,
+          "stdout": "2\tExternal perimeter\n4\tInternal infill\n10\tSkirt/Brim\n0\tUnknown\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "physical_validation": false,
+  "dispatch": false
+}
