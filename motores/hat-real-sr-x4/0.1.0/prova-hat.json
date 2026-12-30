@@ -1,0 +1,66 @@
+{
+  "weights_strict": true,
+  "device": "NVIDIA GeForce RTX 3060",
+  "torch": "2.11.0+cu128",
+  "tile": 64,
+  "tile_pad": 16,
+  "results": [
+    {
+      "sample": "plasma",
+      "input": [
+        96,
+        96,
+        3
+      ],
+      "output": [
+        384,
+        384,
+        3
+      ],
+      "psnr_vs_controlled_reference": 23.854631801369607,
+      "seconds": 17.67013144493103,
+      "gpu_peak_allocated_mb": 337.26513671875,
+      "gpu_peak_reserved_mb": 406.0,
+      "bicubic_psnr": 32.244530137283284,
+      "hat_delta_psnr": -8.389898335913678
+    },
+    {
+      "sample": "metal",
+      "input": [
+        96,
+        96,
+        3
+      ],
+      "output": [
+        384,
+        384,
+        3
+      ],
+      "psnr_vs_controlled_reference": 24.219447159151773,
+      "seconds": 0.4810209274291992,
+      "gpu_peak_allocated_mb": 337.26513671875,
+      "gpu_peak_reserved_mb": 406.0,
+      "bicubic_psnr": 25.98096324884551,
+      "hat_delta_psnr": -1.7615160896937354
+    },
+    {
+      "sample": "neon",
+      "input": [
+        96,
+        96,
+        3
+      ],
+      "output": [
+        384,
+        384,
+        3
+      ],
+      "psnr_vs_controlled_reference": 31.065755912836632,
+      "seconds": 0.4780457019805908,
+      "gpu_peak_allocated_mb": 337.26513671875,
+      "gpu_peak_reserved_mb": 406.0,
+      "bicubic_psnr": 36.46983015508623,
+      "hat_delta_psnr": -5.404074242249596
+    }
+  ]
+}
