@@ -1,0 +1,225 @@
+{
+  "nome": "Fatiadores · Normalizador de perfis",
+  "versao": "0.1.0",
+  "categoria": "interoperabilidade",
+  "descricao": "Traduz esquemas nominalmente equivalentes Orca/Prusa sem aplicar nem certificar perfis.",
+  "origem": "proprio",
+  "licenca": "implementação própria; nenhuma fonte upstream copiada",
+  "entradas": [
+    {
+      "nome": "perfil",
+      "tipo": "objeto"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "normalizado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "fontes",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "ressalvas",
+      "tipo": "lista"
+    },
+    {
+      "nome": "completo",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "validacao_fisica",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "permitir_envio",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "Python padrão"
+  ],
+  "capacidades": [
+    "alias com unidade nominal",
+    "rejeição de perfil ambíguo",
+    "proveniência por chave"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 32,
+    "rede": false
+  },
+  "proveniencia": {
+    "tipo": "implementação independente inspirada em esquemas públicos e laboratório Mesa3D",
+    "referencia": "https://github.com/douglascorreacavasso/Mesa3D/blob/7ec82a40098c924f13fe46734b2673373ae7196f/PROGRAMA/windows_slicer_lab.py"
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "perfil": {
+          "printable_area": [
+            "0x0",
+            "20x0",
+            "20x20",
+            "0x20"
+          ],
+          "printable_height": "30",
+          "nozzle_diameter": [
+            "0.4"
+          ],
+          "filament_diameter": [
+            "1.75"
+          ],
+          "retraction_length": [
+            "1.2"
+          ],
+          "retraction_speed": [
+            "25"
+          ],
+          "gcode_flavor": "marlin"
+        }
+      },
+      "esperado": {
+        "normalizado": {
+          "envelope_xy": {
+            "min_xy": [
+              0,
+              0
+            ],
+            "max_xy": [
+              20,
+              20
+            ],
+            "tamanho_xy": [
+              20,
+              20
+            ]
+          },
+          "altura_mm": 30,
+          "bico_mm": 0.4,
+          "filamento_mm": 1.75,
+          "retracao_mm": 1.2,
+          "retracao_mm_s": 25,
+          "firmware": "marlin"
+        },
+        "ressalvas": [],
+        "completo": true,
+        "validacao_fisica": false,
+        "permitir_envio": false
+      }
+    },
+    {
+      "entrada": {
+        "perfil": {
+          "bed_shape": "0x0,20x0,20x20,0x20",
+          "max_print_height": 30,
+          "nozzle_diameter": "0.4",
+          "filament_diameter": "1.75",
+          "retract_length": "1.2",
+          "retract_speed": "25",
+          "gcode_flavor": "marlin"
+        }
+      },
+      "esperado": {
+        "normalizado": {
+          "envelope_xy": {
+            "min_xy": [
+              0,
+              0
+            ],
+            "max_xy": [
+              20,
+              20
+            ],
+            "tamanho_xy": [
+              20,
+              20
+            ]
+          },
+          "altura_mm": 30,
+          "bico_mm": 0.4,
+          "filamento_mm": 1.75,
+          "retracao_mm": 1.2,
+          "retracao_mm_s": 25,
+          "firmware": "marlin"
+        },
+        "ressalvas": [],
+        "completo": true,
+        "validacao_fisica": false,
+        "permitir_envio": false
+      }
+    },
+    {
+      "entrada": {
+        "perfil": {
+          "printable_area": [
+            "0x0",
+            "20x0",
+            "20x20",
+            "0x20"
+          ],
+          "printable_height": "30",
+          "nozzle_diameter": [
+            "0.4",
+            "0.6"
+          ],
+          "filament_diameter": [
+            "1.75"
+          ],
+          "retraction_length": [
+            "1.2"
+          ],
+          "retraction_speed": [
+            "25"
+          ],
+          "gcode_flavor": "marlin"
+        }
+      },
+      "esperado": {
+        "completo": false,
+        "ressalvas": [
+          "bico_mm: inválido, ambíguo ou não suportado"
+        ],
+        "validacao_fisica": false,
+        "permitir_envio": false
+      }
+    },
+    {
+      "entrada": {
+        "perfil": {
+          "printable_area": [
+            "0x0",
+            "20x0",
+            "20x20",
+            "0x20"
+          ],
+          "printable_height": "30",
+          "nozzle_diameter": [
+            "0.4"
+          ],
+          "filament_diameter": [
+            "1.75"
+          ],
+          "retraction_length": [
+            "1.2"
+          ],
+          "retraction_speed": [
+            "25"
+          ],
+          "gcode_flavor": "marlin",
+          "max_print_height": 31
+        }
+      },
+      "esperado": {
+        "completo": false,
+        "ressalvas": [
+          "altura_mm: inválido, ambíguo ou não suportado"
+        ],
+        "validacao_fisica": false,
+        "permitir_envio": false
+      }
+    }
+  ]
+}

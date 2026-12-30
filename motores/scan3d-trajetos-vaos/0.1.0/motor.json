@@ -1,0 +1,271 @@
+{
+  "versao": "0.1.0",
+  "origem": "extraido",
+  "programa": "Mesa3D/SCAN3D",
+  "licenca": "código próprio, titular Douglas Corrêa Cavasso; nenhuma fonte AGPL copiada",
+  "dependencias": [
+    "biblioteca padrão Python"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 32,
+    "rede": false
+  },
+  "parametros": [],
+  "proveniencia": {
+    "repo": "https://github.com/douglascorreacavasso/Mesa3D",
+    "commit": "a487141f637c80b2c1200f9396cf886774ff3d42",
+    "arquivo": "PROGRAMA/motores_embutidos/scan3d/trajetos.py",
+    "sha256": "4e551d35fd40a0ff21b622cbf4180ab975d50b9c9d048e1cc8ad9660a2dffa09"
+  },
+  "estado_registro": "candidata experimental; sem validação física",
+  "nome": "SCAN3D · Encadeamento de vãos",
+  "categoria": "geometria",
+  "descricao": "Reordena e une caminhos somente em junção idêntica, preservando o multiconjunto de arestas e larguras.",
+  "entradas": [
+    {
+      "nome": "caminhos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "anterior",
+      "tipo": "lista",
+      "obrigatorio": false
+    },
+    {
+      "nome": "seguinte",
+      "tipo": "lista",
+      "obrigatorio": false
+    },
+    {
+      "nome": "limiar",
+      "tipo": "numero",
+      "obrigatorio": false
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "caminhos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "antes",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "depois",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "arestas_preservadas",
+      "tipo": "booleano"
+    }
+  ],
+  "capacidades": [
+    "encadeamento exato",
+    "reordenamento limitado",
+    "recusa de regressão"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "caminhos": [
+          [
+            [
+              0,
+              0,
+              0.4
+            ],
+            [
+              1,
+              0,
+              0.4
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              0.4
+            ],
+            [
+              1,
+              0,
+              0.4
+            ]
+          ]
+        ],
+        "anterior": [
+          0,
+          0
+        ],
+        "seguinte": [
+          2,
+          0
+        ]
+      },
+      "esperado": {
+        "caminhos": [
+          [
+            [
+              0,
+              0,
+              0.4
+            ],
+            [
+              1,
+              0,
+              0.4
+            ],
+            [
+              2,
+              0,
+              0.4
+            ]
+          ]
+        ],
+        "antes": 2,
+        "depois": 1,
+        "arestas_preservadas": true
+      }
+    },
+    {
+      "entrada": {
+        "caminhos": [
+          [
+            [
+              0,
+              0,
+              0.4
+            ],
+            [
+              1,
+              0,
+              0.4
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              2,
+              0,
+              0.4
+            ]
+          ]
+        ],
+        "anterior": [
+          0,
+          0
+        ],
+        "seguinte": [
+          2,
+          0
+        ]
+      },
+      "esperado": {
+        "caminhos": [
+          [
+            [
+              0,
+              0,
+              0.4
+            ],
+            [
+              1,
+              0,
+              0.4
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              2,
+              0,
+              0.4
+            ]
+          ]
+        ],
+        "antes": 2,
+        "depois": 2,
+        "arestas_preservadas": true
+      }
+    },
+    {
+      "entrada": {
+        "caminhos": [
+          [
+            [
+              0,
+              0,
+              0.4
+            ],
+            [
+              1,
+              0,
+              0.4
+            ]
+          ],
+          [
+            [
+              1.01,
+              0,
+              0.4
+            ],
+            [
+              2,
+              0,
+              0.4
+            ]
+          ]
+        ],
+        "anterior": [
+          0,
+          0
+        ],
+        "seguinte": [
+          2,
+          0
+        ]
+      },
+      "esperado": {
+        "caminhos": [
+          [
+            [
+              0,
+              0,
+              0.4
+            ],
+            [
+              1,
+              0,
+              0.4
+            ]
+          ],
+          [
+            [
+              1.01,
+              0,
+              0.4
+            ],
+            [
+              2,
+              0,
+              0.4
+            ]
+          ]
+        ],
+        "antes": 2,
+        "depois": 2,
+        "arestas_preservadas": true
+      }
+    }
+  ]
+}

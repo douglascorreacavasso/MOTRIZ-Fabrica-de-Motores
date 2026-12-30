@@ -1,0 +1,31 @@
+{
+  "schema": "motriz.mesa3d.candidates.v1",
+  "registro": "Fabrica.registrar + Fabrica.provar (async waited) em banco temporário",
+  "registros": [
+    {
+      "slug": "scan3d-trajetos-vaos",
+      "approved": true,
+      "proofs": 6
+    },
+    {
+      "slug": "scan3d-colinear-exata",
+      "approved": true,
+      "proofs": 6
+    },
+    {
+      "slug": "slicer-perfil-normalizar",
+      "approved": true,
+      "proofs": 6
+    }
+  ],
+  "ativos": 0,
+  "estados": [
+    {
+      "estado": "candidata",
+      "n": 3
+    }
+  ],
+  "provas_aprovadas": 3,
+  "physical_validation": false,
+  "dispatch": false
+}
