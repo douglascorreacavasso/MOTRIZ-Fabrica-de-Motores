@@ -1,0 +1,183 @@
+{
+  "versao": "0.1.0",
+  "origem": "extraido",
+  "programa": "Mesa3D/SCAN3D",
+  "licenca": "código próprio, titular Douglas Corrêa Cavasso; nenhuma fonte AGPL copiada",
+  "dependencias": [
+    "biblioteca padrão Python"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 32,
+    "rede": false
+  },
+  "parametros": [],
+  "proveniencia": {
+    "repo": "https://github.com/douglascorreacavasso/Mesa3D",
+    "commit": "a487141f637c80b2c1200f9396cf886774ff3d42",
+    "arquivo": "PROGRAMA/motores_embutidos/scan3d/trajetos.py",
+    "sha256": "4e551d35fd40a0ff21b622cbf4180ab975d50b9c9d048e1cc8ad9660a2dffa09"
+  },
+  "estado_registro": "candidata experimental; sem validação física",
+  "nome": "SCAN3D · Consolidação colinear exata",
+  "categoria": "geometria",
+  "descricao": "Consolida segmentos inteiros consecutivos de mesmo sentido, avanço e razão E/distância exata.",
+  "entradas": [
+    {
+      "nome": "segmentos",
+      "tipo": "lista"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "segmentos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "antes",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "depois",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "soma_e",
+      "tipo": "inteiro"
+    }
+  ],
+  "capacidades": [
+    "colinearidade inteira",
+    "preservação de densidade",
+    "recusa de mudança de avanço"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "segmentos": [
+          [
+            0,
+            0,
+            1000,
+            0,
+            1000,
+            600
+          ],
+          [
+            1000,
+            0,
+            2000,
+            0,
+            1000,
+            600
+          ]
+        ]
+      },
+      "esperado": {
+        "segmentos": [
+          [
+            0,
+            0,
+            2000,
+            0,
+            2000,
+            600
+          ]
+        ],
+        "antes": 2,
+        "depois": 1,
+        "soma_e": 2000
+      }
+    },
+    {
+      "entrada": {
+        "segmentos": [
+          [
+            0,
+            0,
+            1000,
+            0,
+            1000,
+            600
+          ],
+          [
+            1000,
+            0,
+            2000,
+            0,
+            1001,
+            600
+          ]
+        ]
+      },
+      "esperado": {
+        "segmentos": [
+          [
+            0,
+            0,
+            1000,
+            0,
+            1000,
+            600
+          ],
+          [
+            1000,
+            0,
+            2000,
+            0,
+            1001,
+            600
+          ]
+        ],
+        "antes": 2,
+        "depois": 2,
+        "soma_e": 2001
+      }
+    },
+    {
+      "entrada": {
+        "segmentos": [
+          [
+            0,
+            0,
+            1000,
+            0,
+            1000,
+            600
+          ],
+          [
+            1000,
+            0,
+            1000,
+            1000,
+            1000,
+            600
+          ]
+        ]
+      },
+      "esperado": {
+        "segmentos": [
+          [
+            0,
+            0,
+            1000,
+            0,
+            1000,
+            600
+          ],
+          [
+            1000,
+            0,
+            1000,
+            1000,
+            1000,
+            600
+          ]
+        ],
+        "antes": 2,
+        "depois": 2,
+        "soma_e": 2000
+      }
+    }
+  ]
+}
