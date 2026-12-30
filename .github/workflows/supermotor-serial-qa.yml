@@ -25,3 +25,15 @@ jobs:
           node --check web/app.js
       - name: Native HTTP contract, queue dedup and access guard
         run: python qa/supermotor-r1/test_http_queue.py
+      - name: Build real distribution payload (no release)
+        run: python ferramentas_instalador/construir.py --projeto . --saida dist-supermotor-qa
+      - name: Browser real entrypoint and upgrade-state preservation
+        run: |
+          python -m pip install playwright
+          python qa/supermotor-r1/test_entrypoint_browser.py --payload dist-supermotor-qa/MOTRIZ --out qa-supermotor-entrypoint.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supermotor-real-entrypoint-proof
+          path: qa-supermotor-entrypoint.json
+          if-no-files-found: warn

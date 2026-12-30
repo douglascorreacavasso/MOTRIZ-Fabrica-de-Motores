@@ -29,7 +29,8 @@
       "motriz/cain_r24_assets;motriz/cain_r24_assets"
     ],
     "coletar": [
-      "webview"
+      "webview",
+      "numpy"
     ],
     "coletar_dados": [],
     "ocultos": [
