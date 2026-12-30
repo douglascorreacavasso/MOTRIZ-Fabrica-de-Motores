@@ -1,0 +1,5 @@
+# Runtime NumPy candidato — Windows CPython 3.12
+
+Diagnóstico observado: a instalação histórica continha dois dist-info de NumPy (2.5.5/2.6.0) e extensões ABI cp312, sem `numpy/_core/_exceptions.py`. Esta proposta fixa NumPy 2.2.6, que suporta oficialmente CPython 3.10–3.13 ([release notes](https://numpy.org/doc/2.4/release/2.2.6-notes.html)), coleta todos os componentes pelo PyInstaller e cria ambiente virtual novo em CI. Não mexe no computador/instalação do usuário. A PR não altera a versão de release, não publica instalador, não baixa pesos.
+
+O workflow dedicado usa runner Windows e Python 3.12, checa pip, import, metadata única e a versão real no executável congelado, uma fixture vetorial e seis motores públicos: ESFINGE/KAIROS/QUIMERA/METRON/COMPARADOR-AUDIO/SEPARADOR-FAIXAS, somente exemplos sintéticos. Falha de qualquer teste bloqueia aprovação. Artefato de prova JSON fica no CI, não é certificação de todos os candidatos. O coletor de instalação também recebe NumPy explícito, mas a build de instalador final depende de revisão e release. Não confundir esta PR com correção já aplicada ao runtime local.
