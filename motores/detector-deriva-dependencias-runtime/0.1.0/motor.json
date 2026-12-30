@@ -1,0 +1,290 @@
+{
+  "nome": "Detector · deriva de dependências declaradas e runtime",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "autor": "Douglas Corrêa Cavasso",
+  "licenca": "própria do autor",
+  "descricao": "Compara metadados de imports observados, dependências declaradas, mapeamento de distribuição e provas runtime. Detecta dependências omitidas, versões incompatíveis, import indisponível, abstém ambiguidades; nunca instala ou importa código analisado.",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "referencia_conceitual": "auditoria própria de 96 órfãos: 27 usam NumPy sem declaração; caso html.parser ausente em frozen. Sem arquivos de terceiros.",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "imports": [
+            {
+              "modulo": "numpy",
+              "opcional": false
+            },
+            {
+              "modulo": "math",
+              "opcional": false
+            }
+          ],
+          "declaradas": [
+            "numpy>=2.2,<3"
+          ],
+          "locais": [],
+          "mapeamento": {
+            "numpy": "numpy"
+          },
+          "runtime": {
+            "numpy": {
+              "importavel": true,
+              "versao": "2.2.6"
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "sem_indicio",
+          "problemas": [],
+          "incertos": [],
+          "instalou": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "imports": [
+            {
+              "modulo": "numpy",
+              "opcional": false
+            }
+          ],
+          "declaradas": [],
+          "locais": [],
+          "mapeamento": {
+            "numpy": "numpy"
+          },
+          "runtime": {
+            "numpy": {
+              "importavel": true,
+              "versao": "2.2.6"
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "corrigir",
+          "problemas": [
+            {
+              "codigo": "dependencia_nao_declarada",
+              "modulo": "numpy",
+              "distribuicao": "numpy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "imports": [
+            {
+              "modulo": "numpy",
+              "opcional": false
+            }
+          ],
+          "declaradas": [
+            "numpy>=2.2"
+          ],
+          "locais": [],
+          "mapeamento": {
+            "numpy": "numpy"
+          },
+          "runtime": {
+            "numpy": {
+              "importavel": true,
+              "versao": "1.26"
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "corrigir",
+          "problemas": [
+            {
+              "codigo": "versao_incompativel",
+              "modulo": "numpy",
+              "distribuicao": "numpy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "imports": [
+            {
+              "modulo": "cv2",
+              "opcional": false
+            }
+          ],
+          "declaradas": [],
+          "locais": [],
+          "mapeamento": {},
+          "runtime": {
+            "cv2": {
+              "importavel": true,
+              "versao": "4.1"
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "incertos": [
+            {
+              "codigo": "import_sem_mapeamento",
+              "modulo": "cv2",
+              "opcional": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "imports": [
+            {
+              "modulo": "mod_local",
+              "opcional": false
+            },
+            {
+              "modulo": "html",
+              "opcional": false
+            }
+          ],
+          "declaradas": [],
+          "locais": [
+            "mod_local"
+          ],
+          "mapeamento": {},
+          "runtime": {}
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "sem_indicio",
+          "problemas": [],
+          "incertos": []
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "imports": [
+            {
+              "modulo": "numpy",
+              "opcional": true
+            }
+          ],
+          "declaradas": [],
+          "locais": [],
+          "mapeamento": {
+            "numpy": "numpy"
+          },
+          "runtime": {
+            "numpy": {
+              "importavel": false
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "sem_indicio",
+          "problemas": [],
+          "incertos": []
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "imports": [
+            {
+              "modulo": "html.parser"
+            }
+          ],
+          "declaradas": [],
+          "locais": [],
+          "mapeamento": {},
+          "runtime": {
+            "html.parser": {
+              "importavel": false
+            }
+          },
+          "runtime_congelado": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "corrigir",
+          "problemas": [
+            {
+              "codigo": "runtime_stdlib_indisponivel",
+              "modulo": "html.parser"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "imports": [
+            {
+              "modulo": "html.parser"
+            }
+          ],
+          "declaradas": [],
+          "runtime_congelado": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "incertos": [
+            {
+              "codigo": "runtime_stdlib_sem_prova",
+              "modulo": "html.parser"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
