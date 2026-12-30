@@ -1,0 +1,127 @@
+{
+  "versao": "0.1.0",
+  "origem": "proprio",
+  "categoria": "interoperabilidade",
+  "licenca": "adaptador próprio; fornecedor OrcaSlicer AGPL-3.0 externo, não distribuído",
+  "entradas": [
+    {
+      "nome": "resultado_orca",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "Python padrão",
+    "JSON produzido externamente; não inicia processo"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 32,
+    "rede": false
+  },
+  "proveniencia": {
+    "fornecedor": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.5",
+    "pacote_sha256": "9b54233d2d9bea7f670a5a80db4b4c27c8368e9f07950832caf476ea811586d6",
+    "nota": "Fixture CLI executada; o motor só interpreta o JSON fornecido. Não muda a guarda MOTRIZ."
+  },
+  "nome": "Orca · Auditor de pintura",
+  "descricao": "Interpreta canais de pintura presentes no relatório mesh-local sem alterar a geometria; apenas controle sem pintura validado no fornecedor.",
+  "saidas": [
+    {
+      "nome": "facetas",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "facetas_pintadas",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "canais_nao_vazios",
+      "tipo": "lista"
+    },
+    {
+      "nome": "validacao_fisica",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "permitir_envio",
+      "tipo": "booleano"
+    }
+  ],
+  "capacidades": [
+    "facetas pintadas",
+    "presença de canais",
+    "contagem do relatório"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "resultado_orca": {
+          "frame": "mesh_local",
+          "note": "Coordinates are mesh-local (each volume's own frame). Paint gizmos operate in this frame.",
+          "objects": [
+            {
+              "index": 0,
+              "name": "cube.stl",
+              "volumes": [
+                {
+                  "bbox_mesh_local": {
+                    "max": [
+                      10.0,
+                      10.0,
+                      10.0
+                    ],
+                    "min": [
+                      -10.0,
+                      -10.0,
+                      -10.0
+                    ],
+                    "size": [
+                      20.0,
+                      20.0,
+                      20.0
+                    ]
+                  },
+                  "index": 0,
+                  "is_model_part": true,
+                  "n_facets": 12,
+                  "name": "cube.stl",
+                  "painted_facets_total": 0,
+                  "paints": {
+                    "fuzzy_skin": {
+                      "empty": true
+                    },
+                    "mmu_segmentation": {
+                      "empty": true
+                    },
+                    "seam": {
+                      "empty": true
+                    },
+                    "supports": {
+                      "empty": true
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "objects": 1,
+            "painted_facets_total": 0,
+            "volumes": 1,
+            "volumes_with_paint": 0
+          }
+        }
+      },
+      "esperado": {
+        "validacao_fisica": false,
+        "permitir_envio": false,
+        "objetos": 1,
+        "volumes": 1,
+        "facetas": 12,
+        "facetas_pintadas": 0,
+        "canais_nao_vazios": []
+      }
+    }
+  ]
+}
