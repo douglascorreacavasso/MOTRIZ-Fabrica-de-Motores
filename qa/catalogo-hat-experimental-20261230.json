@@ -24,6 +24,32 @@
       "provas_executor": 3,
       "provas_fabrica": "nao executadas: candidato e fidelidade reprovada",
       "uso": "opt-in explicito estimativa GAN, SR x4; nao usar em 4K automatico"
+    },
+    {
+      "slug": "hat-fusao-residual-seletiva",
+      "versao": "0.1.0",
+      "estado": "candidata-experimental-nao-ativar",
+      "executavel": true,
+      "quality_gate": "REPROVADO robustez 2/3 acima do ganho predefinido de 0.05 dB",
+      "runtime_validado": "executor MOTRIZ nativo com Python CIS cv2/numpy",
+      "arquivos": {
+        "benchmark-robustez.json": "d8f1ef19041b51af5a8527f33acb3103a726ae3606403e6e76cfff6234bf0824",
+        "motor.json": "d8db5cc75f68ca4ded01768e206659cf2f1e31d1d7cc8caa0ec69136b71bd0d6",
+        "motor.py": "3b23f6c08e6e7f711ca05f7ae065977f7a964ca9633398ff665ec759584ea5cb",
+        "prova_de_fabrica.json": "dba546083c61c6feef90ba7ed04f255be010ec5ce4a5784c93f0e5211a898e5e"
+      },
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300,
+      "testes_adicionais": [
+        "opt-in",
+        "dimensoes incompatíveis"
+      ],
+      "resultados_holdout_db": [
+        0.15258099513113876,
+        0.03623912552491504,
+        0.10443035689976199
+      ],
+      "uso": "experimental opt-in, sem alteracao automatica, preserva base quando nao ha concordancia"
     }
   ]
 }
