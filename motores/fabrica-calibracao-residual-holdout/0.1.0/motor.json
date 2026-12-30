@@ -1,0 +1,191 @@
+{
+  "nome": "Fábrica · auditor de residual de calibração",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "descricao": "Avalia erros de pontos 3D previstos e referências independentes fornecidas, rejeita sobreposição de IDs da calibração; RMS, mediana e máximo descritivos. Não ajusta parâmetros, não coleta dados nem certifica precisão real.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "origem": "Implementação matemática independente, referência documentação pública RoboDK; sem SDK, binário ou modelo proprietário",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "licenca": "própria do autor",
+  "referencias": [
+    "https://robodk.com/doc/en/Robot-Calibration-LaserTracker-Robot-calibration.html"
+  ],
+  "escopo": "Planejamento e verificação sintéticos em ambiente virtual civil; não conecta hardware, não autoriza movimento, não certifica segurança física",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "ids_calibracao": [
+            "fitA",
+            "fitB"
+          ],
+          "amostras": [
+            {
+              "id": "p",
+              "previsto": [
+                1,
+                0,
+                0
+              ],
+              "referencia": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "q",
+              "previsto": [
+                0,
+                2,
+                0
+              ],
+              "referencia": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "tolerancia_mm": 1.5
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "n": 2,
+          "rms_mm": 1.581139,
+          "mediana_mm": 1.5,
+          "maximo_mm": 2,
+          "dentro_da_tolerancia": [
+            "p"
+          ],
+          "fora_da_tolerancia": [
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "ids_calibracao": [
+            "fit"
+          ],
+          "amostras": [
+            {
+              "id": "a",
+              "previsto": [
+                3,
+                4,
+                0
+              ],
+              "referencia": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "previsto": [
+                0,
+                0,
+                0
+              ],
+              "referencia": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "tolerancia_mm": 5
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "rms_mm": 3.535534,
+          "mediana_mm": 2.5,
+          "maximo_mm": 5,
+          "dentro_da_tolerancia": [
+            "a",
+            "b"
+          ],
+          "fora_da_tolerancia": []
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "ids_calibracao": [
+            "fit"
+          ],
+          "amostras": [
+            {
+              "id": "a",
+              "previsto": [
+                0,
+                0,
+                0
+              ],
+              "referencia": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "previsto": [
+                1,
+                2,
+                3
+              ],
+              "referencia": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "tolerancia_mm": 0
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "rms_mm": 0,
+          "mediana_mm": 0,
+          "maximo_mm": 0,
+          "dentro_da_tolerancia": [
+            "a",
+            "b"
+          ],
+          "fora_da_tolerancia": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "nome": "Fábrica · janela temporal de esteira",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "descricao": "Calcula e agenda janelas de presença em uma estação virtual de esteira com velocidade constante; FIFO cronológico, fila única e rejeição de janela impossível. Não controla equipamentos.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "origem": "Implementação matemática independente, referência documentação pública RoboDK; sem SDK, binário ou modelo proprietário",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "licenca": "própria do autor",
+  "referencias": [
+    "https://www.robodk.com/doc/en/Robot-Programs.html",
+    "https://robodk.com/doc/en/Example-Pick-and-place.html"
+  ],
+  "escopo": "Planejamento e verificação sintéticos em ambiente virtual civil; não conecta hardware, não autoriza movimento, não certifica segurança física",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "velocidade_mm_s": 100,
+          "inicio_mm": 100,
+          "fim_mm": 200,
+          "livre_s": 0,
+          "pecas": [
+            {
+              "id": "A",
+              "entrada_s": 0,
+              "duracao_s": 0.8
+            },
+            {
+              "id": "B",
+              "entrada_s": 0.2,
+              "duracao_s": 0.8
+            },
+            {
+              "id": "C",
+              "entrada_s": 1,
+              "duracao_s": 0.5
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "agendadas": [
+            {
+              "id": "A",
+              "inicio_s": 1,
+              "fim_s": 1.8,
+              "janela_s": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": "C",
+              "inicio_s": 2,
+              "fim_s": 2.5,
+              "janela_s": [
+                2,
+                3
+              ]
+            }
+          ],
+          "perdidas": [
+            {
+              "id": "B",
+              "janela_s": [
+                1.2,
+                2.2
+              ]
+            }
+          ],
+          "livre_s": 2.5
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "velocidade_mm_s": 50,
+          "inicio_mm": 0,
+          "fim_mm": 50,
+          "livre_s": 0.5,
+          "pecas": [
+            {
+              "id": "X",
+              "entrada_s": 0,
+              "duracao_s": 0.5
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "agendadas": [
+            {
+              "id": "X",
+              "inicio_s": 0.5,
+              "fim_s": 1,
+              "janela_s": [
+                0,
+                1
+              ]
+            }
+          ],
+          "perdidas": [],
+          "livre_s": 1
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "velocidade_mm_s": 20,
+          "inicio_mm": 20,
+          "fim_mm": 40,
+          "livre_s": 3,
+          "pecas": [
+            {
+              "id": "X",
+              "entrada_s": 0,
+              "duracao_s": 0.1
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "agendadas": [],
+          "perdidas": [
+            {
+              "id": "X",
+              "janela_s": [
+                1,
+                2
+              ]
+            }
+          ],
+          "livre_s": 3
+        }
+      }
+    }
+  ]
+}

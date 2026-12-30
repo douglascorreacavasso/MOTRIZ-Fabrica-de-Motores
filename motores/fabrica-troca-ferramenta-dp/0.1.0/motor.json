@@ -1,0 +1,146 @@
+{
+  "nome": "Fábrica · sequência de ferramentas DP",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "descricao": "Minimiza custo acumulado de troca entre ferramentas virtuais compatíveis com uma sequência fixa de operações, por programação dinâmica sobre matriz de troca explícita. Sem comandos de troca.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "origem": "Implementação matemática independente, referência documentação pública RoboDK; sem SDK, binário ou modelo proprietário",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "licenca": "própria do autor",
+  "referencias": [
+    "https://robodk.com/doc/en/Interface-Robot-Tool-TCP.html",
+    "https://robodk.com/doc/en/Example-Pick-and-place.html"
+  ],
+  "escopo": "Planejamento e verificação sintéticos em ambiente virtual civil; não conecta hardware, não autoriza movimento, não certifica segurança física",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "ferramentas": {
+            "a": [
+              "grip"
+            ],
+            "b": [
+              "grip"
+            ],
+            "c": [
+              "inspect"
+            ]
+          },
+          "inicial": "a",
+          "operacoes": [
+            "grip",
+            "inspect"
+          ],
+          "tempos": {
+            "a": {
+              "b": 1,
+              "c": 10
+            },
+            "b": {
+              "c": 1
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "viavel",
+          "ferramentas": [
+            "b",
+            "c"
+          ],
+          "tempo_total": 2,
+          "trocas": [
+            {
+              "de": "a",
+              "para": "b",
+              "tempo": 1
+            },
+            {
+              "de": "b",
+              "para": "c",
+              "tempo": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "ferramentas": {
+            "a": [
+              "grip"
+            ],
+            "b": [
+              "inspect"
+            ]
+          },
+          "inicial": "a",
+          "operacoes": [
+            "inspect"
+          ],
+          "tempos": {}
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "inviavel",
+          "operacao_index": 0,
+          "capacidade": "inspect"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "ferramentas": {
+            "a": [
+              "grip"
+            ]
+          },
+          "inicial": "a",
+          "operacoes": [
+            "grip",
+            "grip"
+          ],
+          "tempos": {}
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "viavel",
+          "ferramentas": [
+            "a",
+            "a"
+          ],
+          "trocas": [],
+          "tempo_total": 0
+        }
+      }
+    }
+  ]
+}

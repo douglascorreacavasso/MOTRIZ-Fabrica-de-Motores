@@ -1,0 +1,392 @@
+{
+  "scope": "industrial civilian virtual planning and observation only; no RoboDK SDK or assets distribution, no actuator or machine access",
+  "candidates": {
+    "fabrica-janela-esteira": {
+      "proof": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 1 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Exemplos do contrato",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "acerto médio 100.0% (mínimo 100%)",
+            "valor": 1.0
+          },
+          {
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "3 × 2",
+            "ok": true,
+            "detalhe": "idêntica nas duas rodadas"
+          },
+          {
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "respondeu com erro explicado"
+          },
+          {
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 200 ms · 64 MB",
+            "ok": true,
+            "alerta": false,
+            "detalhe": "0.04 ms por chamada · pico 0.3 MB"
+          },
+          {
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300",
+            "ok": true,
+            "detalhe": "sem falha"
+          }
+        ],
+        "aprovado": true,
+        "segundos": 0.53,
+        "portoes": {
+          "contrato": true,
+          "executavel": true,
+          "reprodutivel": true,
+          "sem_quebra": true
+        }
+      },
+      "motor_sha256": "55bf750746dc5d48826c6eb57da60e4d91e4c2de55fe233566cf6a4023a7c3a2",
+      "contract_sha256": "ef7d7c8fe95770142e04b09f90e074c6aa1620a45bfd4662f066245d8d074bf7",
+      "frozen_executor": {
+        "ok": true,
+        "example": 1,
+        "exe_sha256": "6d30fcf9519726929e9e5116cfcb3647b2549b22c15c182b65a5739928b13dff"
+      },
+      "independent": {
+        "independent_cases": 40,
+        "method": "exact rational interval replay"
+      }
+    },
+    "fabrica-alocacao-celula-otima": {
+      "proof": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 1 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Exemplos do contrato",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "acerto médio 100.0% (mínimo 100%)",
+            "valor": 1.0
+          },
+          {
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "3 × 2",
+            "ok": true,
+            "detalhe": "idêntica nas duas rodadas"
+          },
+          {
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "respondeu com erro explicado"
+          },
+          {
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 200 ms · 64 MB",
+            "ok": true,
+            "alerta": false,
+            "detalhe": "0.08 ms por chamada · pico 0.3 MB"
+          },
+          {
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300",
+            "ok": true,
+            "detalhe": "sem falha"
+          }
+        ],
+        "aprovado": true,
+        "segundos": 0.29,
+        "portoes": {
+          "contrato": true,
+          "executavel": true,
+          "reprodutivel": true,
+          "sem_quebra": true
+        }
+      },
+      "motor_sha256": "aa2a9b44c727a3ff51b07dc8c4433fe820a744e5907e56c86d2f9ebf56758eea",
+      "contract_sha256": "4685775a498e412601c6b3a2fa53f3ddd8db8f1d44b35112e151497f92a84468",
+      "frozen_executor": {
+        "ok": true,
+        "example": 1,
+        "exe_sha256": "6d30fcf9519726929e9e5116cfcb3647b2549b22c15c182b65a5739928b13dff"
+      },
+      "independent": {
+        "independent_cases": 45,
+        "method": "itertools.product independently replays all compatible assignments"
+      }
+    },
+    "fabrica-troca-ferramenta-dp": {
+      "proof": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 1 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Exemplos do contrato",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "acerto médio 100.0% (mínimo 100%)",
+            "valor": 1.0
+          },
+          {
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "3 × 2",
+            "ok": true,
+            "detalhe": "idêntica nas duas rodadas"
+          },
+          {
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "respondeu com erro explicado"
+          },
+          {
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 200 ms · 64 MB",
+            "ok": true,
+            "alerta": false,
+            "detalhe": "0.07 ms por chamada · pico 0.3 MB"
+          },
+          {
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300",
+            "ok": true,
+            "detalhe": "sem falha"
+          }
+        ],
+        "aprovado": true,
+        "segundos": 0.29,
+        "portoes": {
+          "contrato": true,
+          "executavel": true,
+          "reprodutivel": true,
+          "sem_quebra": true
+        }
+      },
+      "motor_sha256": "fa5f2d0290601fed659ceab974878e9c0589bc12c131aede1465970df261c857",
+      "contract_sha256": "d84ec45d1a382bbeec2b19fe7016c8ebfc69a0311a3e3fa978f684d9f7bd73a2",
+      "frozen_executor": {
+        "ok": true,
+        "example": 1,
+        "exe_sha256": "6d30fcf9519726929e9e5116cfcb3647b2549b22c15c182b65a5739928b13dff"
+      },
+      "independent": {
+        "independent_cases": 45,
+        "method": "brute-force tool path enumerator including missing transitions"
+      }
+    },
+    "fabrica-custodia-fluxo-virtual": {
+      "proof": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 1 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Exemplos do contrato",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "acerto médio 100.0% (mínimo 100%)",
+            "valor": 1.0
+          },
+          {
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "3 × 2",
+            "ok": true,
+            "detalhe": "idêntica nas duas rodadas"
+          },
+          {
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "respondeu com erro explicado"
+          },
+          {
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 200 ms · 64 MB",
+            "ok": true,
+            "alerta": false,
+            "detalhe": "0.08 ms por chamada · pico 0.3 MB"
+          },
+          {
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300",
+            "ok": true,
+            "detalhe": "sem falha"
+          }
+        ],
+        "aprovado": true,
+        "segundos": 0.3,
+        "portoes": {
+          "contrato": true,
+          "executavel": true,
+          "reprodutivel": true,
+          "sem_quebra": true
+        }
+      },
+      "motor_sha256": "e1349189e14bbd107fd5ee3b64c687c0fae47b6235f5acef98d611a20fd02db9",
+      "contract_sha256": "b0dda89eabf2eaa28663048c79ccd11164ae8cc2f862a47fc233f004d80a6eaf",
+      "frozen_executor": {
+        "ok": true,
+        "example": 1,
+        "exe_sha256": "6d30fcf9519726929e9e5116cfcb3647b2549b22c15c182b65a5739928b13dff"
+      },
+      "independent": {
+        "independent_cases": 40,
+        "method": "independent set custody conservation replay"
+      }
+    },
+    "fabrica-calibracao-residual-holdout": {
+      "proof": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 1 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Exemplos do contrato",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "acerto médio 100.0% (mínimo 100%)",
+            "valor": 1.0
+          },
+          {
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "3 × 2",
+            "ok": true,
+            "detalhe": "idêntica nas duas rodadas"
+          },
+          {
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "respondeu com erro explicado"
+          },
+          {
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 200 ms · 64 MB",
+            "ok": true,
+            "alerta": false,
+            "detalhe": "0.06 ms por chamada · pico 0.5 MB"
+          },
+          {
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300",
+            "ok": true,
+            "detalhe": "sem falha"
+          }
+        ],
+        "aprovado": true,
+        "segundos": 0.42,
+        "portoes": {
+          "contrato": true,
+          "executavel": true,
+          "reprodutivel": true,
+          "sem_quebra": true
+        }
+      },
+      "motor_sha256": "98c5f30e771bf896b206cd8baa2c75d9e229fc122c89034657d731dc28fe9c6a",
+      "contract_sha256": "1bb0b4827171439647ec52c56f16e99eb4f1e2d6cb5f4eef7b8986c8d0552fbc",
+      "frozen_executor": {
+        "ok": true,
+        "example": 1,
+        "exe_sha256": "6d30fcf9519726929e9e5116cfcb3647b2549b22c15c182b65a5739928b13dff"
+      },
+      "independent": {
+        "independent_cases": 31,
+        "method": "known axis residual oracle plus overlap negative"
+      }
+    },
+    "fabrica-inspecao-intervalo-incerteza": {
+      "proof": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "1 entradas · 1 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Exemplos do contrato",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "acerto médio 100.0% (mínimo 100%)",
+            "valor": 1.0
+          },
+          {
+            "prova": "Saída reprodutível (mesma entrada)",
+            "volume": "3 × 2",
+            "ok": true,
+            "detalhe": "idêntica nas duas rodadas"
+          },
+          {
+            "prova": "Dados inválidos e vazios",
+            "volume": "3 casos",
+            "ok": true,
+            "detalhe": "respondeu com erro explicado"
+          },
+          {
+            "prova": "Desempenho (tempo e memória)",
+            "volume": "limite 200 ms · 64 MB",
+            "ok": true,
+            "alerta": false,
+            "detalhe": "0.02 ms por chamada · pico 0.2 MB"
+          },
+          {
+            "prova": "Estresse (300 chamadas seguidas)",
+            "volume": "300",
+            "ok": true,
+            "detalhe": "sem falha"
+          }
+        ],
+        "aprovado": true,
+        "segundos": 0.45,
+        "portoes": {
+          "contrato": true,
+          "executavel": true,
+          "reprodutivel": true,
+          "sem_quebra": true
+        }
+      },
+      "motor_sha256": "63177b0591e087bfe19e459068146ab62aef6d206f27a85ea7386eba250b0961",
+      "contract_sha256": "6970556223fa675e256fe6b07eaf5006299b2d49aa88e1be9b84204121d4e8b4",
+      "frozen_executor": {
+        "ok": true,
+        "example": 1,
+        "exe_sha256": "6d30fcf9519726929e9e5116cfcb3647b2549b22c15c182b65a5739928b13dff"
+      },
+      "independent": {
+        "independent_cases": 40,
+        "method": "independent integer interval set containment"
+      }
+    }
+  },
+  "total_independent_cases": 241,
+  "registered_candidates": 6,
+  "activated": 0,
+  "public_references": [
+    "https://www.robodk.com/doc/en/Robot-Programs.html",
+    "https://robodk.com/doc/en/PythonAPI/intro.html",
+    "https://robodk.com/doc/en/Robot-Calibration-LaserTracker-Robot-calibration.html",
+    "https://robodk.com/doc/en/Interface-Robot-Tool-TCP.html"
+  ]
+}
