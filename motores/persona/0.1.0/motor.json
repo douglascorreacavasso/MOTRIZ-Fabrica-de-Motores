@@ -1,0 +1,88 @@
+{
+  "nome": "PERSONA",
+  "versao": "0.1.0",
+  "categoria": "origami",
+  "origem": "fundido",
+  "descricao": "Cria máscaras de papel com poucas facetas grandes: focinho, orelhas, chifres e juba nascem do rosto, na mesma malha.",
+  "entradas": [
+    {
+      "nome": "bicho",
+      "tipo": "texto",
+      "obrigatorio": true,
+      "descricao": "gato, raposa, lobo, leao, dragao, oni... ou uma família da enciclopédia, como 'Zebra'"
+    },
+    {
+      "nome": "largura_cm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "largura do rosto"
+    },
+    {
+      "nome": "ajuste",
+      "tipo": "objeto",
+      "obrigatorio": false,
+      "descricao": "focinho, olho, orelha, chifre, juba, presas..."
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "tudo o que o motor calculou"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [],
+  "pais": [
+    "folha"
+  ],
+  "pecas": [
+    "vértices compartilhados, como nos modulares"
+  ],
+  "linguagem": "JavaScript",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 6000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "bicho": "raposa"
+      },
+      "esperado": {
+        "facetas": 96,
+        "atravessando": 0,
+        "inteira": true,
+        "montavel": true
+      }
+    },
+    {
+      "entrada": {
+        "bicho": "Zebra"
+      },
+      "esperado": {
+        "nome": "Zebra",
+        "montavel": true
+      }
+    }
+  ],
+  "serve_pra": [
+    "ORIGAMI",
+    "MOTRIZ",
+    "ROBOFICINA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Uma gaiola de pontos do rosto é deformada pelas medidas de cada bicho. Orelha e chifre substituem uma faceta que já existe, usando os mesmos vértices, e no fim cada par de facetas é testado contra atravessamento.",
+  "limites_honestos": [
+    "Faz rosto; asa, capuz e capacete ficam com outros motores.",
+    "Nenhuma máscara foi montada em papel ainda."
+  ],
+  "como_ligar": "Mande 'vertices', 'faces' e 'cores' ao MOLDE para imprimir ou ao visualizador 3D.",
+  "referencias": [
+    "167 das 240 famílias da enciclopédia geradas sem nenhuma faceta atravessada."
+  ]
+}
