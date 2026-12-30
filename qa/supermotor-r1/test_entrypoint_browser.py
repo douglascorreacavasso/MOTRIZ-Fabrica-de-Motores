@@ -15,9 +15,24 @@ def main():
    root=pathlib.Path(td);profile=root/"profile";shutil.copytree(a.payload.resolve(),profile)
    assert (profile/"MOTRIZ.exe").is_file()
    # Existing non-empty catalogue from prior native source, then new package on top.
-   prior=root/"prior";(prior/"dados").mkdir(parents=True);(prior/"dados/motores_conhecidos.json").write_text("[]");(prior/"dados/config.json").write_text('{"motores_embarcados_autorizados":[]}')
+   prior=root/"prior";(prior/"dados").mkdir(parents=True)
+   import hashlib
+   for n in ("base_aprendida.json","motores_conhecidos.json","icones_motores.json"):
+    shutil.copy2(profile/"dados"/n,prior/"dados"/n)
+   seed_sha=hashlib.sha256((profile/"dados/base_aprendida.json").read_bytes()).hexdigest()
+   assert seed_sha==hashlib.sha256((ROOT/"dados/base_aprendida.json").read_bytes()).hexdigest()
+   (prior/"dados/config.json").write_text('{"motores_embarcados_autorizados":[]}')
    old=Fabrica(str(prior));old.b.con.close()
-   old_db=prior/"dados/motriz.db";before=snap(old_db);shutil.copy2(old_db,profile/"dados/motriz.db")
+   old_db=prior/"dados/motriz.db";before=snap(old_db)
+   with closing(sqlite3.connect(old_db.as_uri()+"?mode=ro",uri=True)) as db:
+    player_before=db.execute("select slug,estado,versao_ativa from motores where slug like 'player-textura-%' or slug like 'player-complexidade-%' or slug like 'player-historia-%' order by slug").fetchall()
+    assert len(player_before)==30 and all(x[2]=="1.0.0" for x in player_before),player_before
+   shutil.copy2(old_db,profile/"dados/motriz.db")
+   sentinel=root/"numpy-runtime";sentinel.mkdir();(sentinel/"motor.py").write_text("import numpy as np\nimport numpy._core._exceptions\ndef executar(e,p):\n return {'numpy':np.__version__,'dot':float(np.array([1,2,3])@np.array([1,2,3]))}\n",encoding="utf8")
+   rr=subprocess.run([str(profile/"MOTRIZ.exe"),"--motriz-executor",str(sentinel)],input=json.dumps({"lote":[{"entrada":{},"parametros":{}}]}).encode(),capture_output=True,timeout=20,creationflags=subprocess.CREATE_NO_WINDOW)
+   rrj=json.loads(rr.stdout.decode("utf8"));assert rrj["resultados"][0]["saida"]=={"numpy":"2.2.6","dot":14.0},rrj
+   assert len(list(profile.glob("numpy-*.dist-info")))==1
+   result["numpy_runtime"]="2.2.6 frozen sentinel";result["player_seed_sha256"]=seed_sha
    queue=profile/"dados/fila_experiencias";queue.mkdir(exist_ok=True)
    fixture={"sha256":"a"*64,"receipt_sha256":"b"*64,"kind":"metadata","label":"entrypoint-fixture","category":"test","origin":"proprio","authorized":True,"protected":False,"priority":100,"source_status":"extracted"}
    (queue/"inbox.json").write_text(json.dumps({"schema":"motriz-experience-inbox/1","records":[fixture]}),encoding="utf8")
@@ -64,6 +79,10 @@ def main():
      with closing(sqlite3.connect((profile/"dados/motriz.db").as_uri()+"?mode=ro",uri=True)) as db:
       assert db.execute("select count(*) from motores where slug='supermotor-proveniencia-serial' and versao_ativa is not null").fetchone()[0]==0
       assert db.execute("pragma quick_check").fetchone()[0]=="ok"
+      player_after=db.execute("select slug,estado,versao_ativa from motores where slug like 'player-textura-%' or slug like 'player-complexidade-%' or slug like 'player-historia-%' order by slug").fetchall()
+      assert player_after==player_before
+     assert hashlib.sha256((profile/"dados/base_aprendida.json").read_bytes()).hexdigest()==seed_sha
+     result["player_active_preserved"]=30
      result.update({"entrypoint_alive":True,"bundle_verified":True,"baseline_rows_preserved":True,"missing_rows":missing,"activation_added":0,"approved":True});print(json.dumps(result,ensure_ascii=True),flush=True)
     finally:
      if proc.poll() is None:
