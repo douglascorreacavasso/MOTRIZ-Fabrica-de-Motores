@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "player-textura-costura",
+    "pilar": "textura",
+    "chave": "costura",
+    "descricao": "Compara transições de borda opostas com gradientes internos da textura repetida."
+  },
+  {
+    "slug": "player-textura-periodicidade",
+    "pilar": "textura",
+    "chave": "periodicidade",
+    "descricao": "Busca translação periódica por autocorrelação normalizada nos dois eixos."
+  },
+  {
+    "slug": "player-textura-direcao",
+    "pilar": "textura",
+    "chave": "direcao",
+    "descricao": "Estima direção predominante e coerência pelo tensor de estrutura dos gradientes."
+  },
+  {
+    "slug": "player-textura-recorte-tonal",
+    "pilar": "textura",
+    "chave": "recorte-tonal",
+    "descricao": "Detecta manchas conectadas de altas luzes e sombras sem detalhe."
+  },
+  {
+    "slug": "player-textura-microdetalhe",
+    "pilar": "textura",
+    "chave": "microdetalhe",
+    "descricao": "Separa o relevo fino e o contraste regional por duas escalas de vizinhança."
+  },
+  {
+    "slug": "player-textura-bandas",
+    "pilar": "textura",
+    "chave": "bandas",
+    "descricao": "Localiza patamares tonais sucessivos em rampas de baixa amplitude."
+  },
+  {
+    "slug": "player-textura-cromatismo",
+    "pilar": "textura",
+    "chave": "cromatismo",
+    "descricao": "Detecta desvios cromáticos locais com mediana e desvio absoluto mediano dos canais oponentes."
+  },
+  {
+    "slug": "player-textura-subamostragem",
+    "pilar": "textura",
+    "chave": "subamostragem",
+    "descricao": "Mede perda relativa de energia em blocos após redução de resolução por média."
+  },
+  {
+    "slug": "player-textura-rugosidade",
+    "pilar": "textura",
+    "chave": "rugosidade",
+    "descricao": "Distingue microvariação de superfícies lisas pela matriz de coocorrência de níveis de cinza."
+  },
+  {
+    "slug": "player-textura-normais",
+    "pilar": "textura",
+    "chave": "normais",
+    "descricao": "Avalia inclinação extrema de relevo no mapa com gradientes de Sobel."
+  },
+  {
+    "slug": "player-complexidade-becos",
+    "pilar": "complexidade",
+    "chave": "becos",
+    "descricao": "Cruza busca direta e inversa para detectar estados alcançáveis sem saída até a vitória."
+  },
+  {
+    "slug": "player-complexidade-gargalos",
+    "pilar": "complexidade",
+    "chave": "gargalos",
+    "descricao": "Calcula gargalos obrigatórios por remoção contrafactual de cada estado intermediário."
+  },
+  {
+    "slug": "player-complexidade-ciclos",
+    "pilar": "complexidade",
+    "chave": "ciclos",
+    "descricao": "Detecta componentes fortemente conexas, armadilhas cíclicas e retornos de estado."
+  },
+  {
+    "slug": "player-complexidade-economia",
+    "pilar": "complexidade",
+    "chave": "economia",
+    "descricao": "Busca ciclos de recompensa líquida positiva alcançáveis antes do final."
+  },
+  {
+    "slug": "player-complexidade-reserva",
+    "pilar": "complexidade",
+    "chave": "reserva",
+    "descricao": "Determina o capital inicial mínimo necessário para pagar cada ação antes da recompensa."
+  },
+  {
+    "slug": "player-complexidade-dominancia",
+    "pilar": "complexidade",
+    "chave": "dominancia",
+    "descricao": "Localiza ações dominadas com o mesmo destino, considerando risco, custo e retorno."
+  },
+  {
+    "slug": "player-complexidade-ramificacao",
+    "pilar": "complexidade",
+    "chave": "ramificacao",
+    "descricao": "Calcula diversidade efetiva das decisões por entropia de utilidades normalizadas."
+  },
+  {
+    "slug": "player-complexidade-dificuldade",
+    "pilar": "complexidade",
+    "chave": "dificuldade",
+    "descricao": "Identifica saltos entre o menor risco de duas etapas sucessivas por profundidade de busca."
+  },
+  {
+    "slug": "player-complexidade-risco",
+    "pilar": "complexidade",
+    "chave": "risco",
+    "descricao": "Calcula o menor risco máximo por caminho e reconstrói uma rota de menor exposição."
+  },
+  {
+    "slug": "player-complexidade-redundancia",
+    "pilar": "complexidade",
+    "chave": "redundancia",
+    "descricao": "Mede a redundância de rotas até o fim com fluxo máximo por arestas independentes."
+  },
+  {
+    "slug": "player-historia-elenco",
+    "pilar": "historia",
+    "chave": "elenco",
+    "descricao": "Detecta presença de personagens sem introdução na mesma linha de acontecimentos."
+  },
+  {
+    "slug": "player-historia-causalidade",
+    "pilar": "historia",
+    "chave": "causalidade",
+    "descricao": "Reproduz aquisição e perda de fatos para detectar pré-condições ausentes por ramo."
+  },
+  {
+    "slug": "player-historia-promessas",
+    "pilar": "historia",
+    "chave": "promessas",
+    "descricao": "Vincula promessas a resoluções posteriores e identifica encerramentos sem preparação."
+  },
+  {
+    "slug": "player-historia-cronologia",
+    "pilar": "historia",
+    "chave": "cronologia",
+    "descricao": "Localiza regressões temporais e trocas de lugar instantâneas sem transição declarada."
+  },
+  {
+    "slug": "player-historia-climax",
+    "pilar": "historia",
+    "chave": "climax",
+    "descricao": "Analisa amplitude, posição do clímax e queda de tensão no encerramento de cada caminho."
+  },
+  {
+    "slug": "player-historia-eco-verbal",
+    "pilar": "historia",
+    "chave": "eco-verbal",
+    "descricao": "Identifica cenas diferentes com frases recicladas por sobreposição de trigramas lexicais."
+  },
+  {
+    "slug": "player-historia-consequencias",
+    "pilar": "historia",
+    "chave": "consequencias",
+    "descricao": "Agrupa finais por fatos, local e resolução para medir escolhas que convergem ao mesmo efeito."
+  },
+  {
+    "slug": "player-historia-protagonismo",
+    "pilar": "historia",
+    "chave": "protagonismo",
+    "descricao": "Mede concentração de presença pelo índice de Herfindahl e ausências longas dos protagonistas."
+  },
+  {
+    "slug": "player-historia-objetivos",
+    "pilar": "historia",
+    "chave": "objetivos",
+    "descricao": "Detecta mudanças de objetivo sem conclusão, descoberta ou escolha que as justifique."
+  },
+  {
+    "slug": "player-historia-exposicao",
+    "pilar": "historia",
+    "chave": "exposicao",
+    "descricao": "Estima sobrecarga de leitura por palavras, conceitos novos e distância entre decisões."
+  }
+]
