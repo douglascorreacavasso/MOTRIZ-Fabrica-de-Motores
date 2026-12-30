@@ -1,0 +1,100 @@
+{
+  "sintetico": {
+    "metrics": {
+      "psnr_before": 26.81242174223005,
+      "psnr_after": 28.635543916950805,
+      "rectangle_edge_before": 0.7982704639434814,
+      "rectangle_edge_after": 0.5440847277641296,
+      "rectangle_iou_before": 0.9838405036726128,
+      "rectangle_iou_after": 0.9963455149501661,
+      "straight_std_before": 0.9915909414449635,
+      "straight_std_after": 0.0,
+      "corner_error_before": 42,
+      "corner_error_after": 20,
+      "circle_edge_before": 0.1750471591949463,
+      "circle_edge_after": 0.1750471591949463,
+      "circle_changed_fraction": 0.0
+    },
+    "probes": [
+      {
+        "name": "clean",
+        "changed": 0,
+        "accepted": 0,
+        "detected": 4,
+        "diagnosis": 0,
+        "circles": 0
+      },
+      {
+        "name": "curve",
+        "changed": 0,
+        "accepted": 0,
+        "detected": 35,
+        "diagnosis": 0,
+        "circles": 1
+      },
+      {
+        "name": "ellipse",
+        "changed": 0,
+        "accepted": 0,
+        "detected": 31,
+        "diagnosis": 0,
+        "circles": 0
+      },
+      {
+        "name": "noise",
+        "changed": 0,
+        "accepted": 0,
+        "detected": 8,
+        "diagnosis": 0,
+        "circles": 0
+      },
+      {
+        "name": "flat",
+        "changed": 0,
+        "accepted": 0,
+        "detected": 0,
+        "diagnosis": 0,
+        "circles": 0
+      }
+    ],
+    "gate": true,
+    "motor": {
+      "linhas_detectadas": 74,
+      "linhas_aceitas": 16,
+      "linhas_reprovadas_gate": 0,
+      "cantos": 11,
+      "pixels_alterados": 22983,
+      "mediana_erro_linha_px": 0.016196600008772766,
+      "preserva_resolucao": true,
+      "geometria_evidenciada": true,
+      "recuperacao_optica": false
+    }
+  },
+  "real_resumo": [
+    {
+      "recorte": 4,
+      "linhas_detectadas": 2715,
+      "linhas_aceitas": 315,
+      "linhas_reprovadas_gate": 105,
+      "cantos": 7,
+      "pixels_alterados": 292985,
+      "largura_mediana_antes": 3.25,
+      "largura_mediana_depois": 2.5,
+      "avaliacao_visual": "ganho moderado nos contornos e cantos reais; brilho preservado; sem reconstrução óptica demonstrada"
+    },
+    {
+      "recorte": 6,
+      "linhas_detectadas": 3170,
+      "linhas_aceitas": 410,
+      "linhas_reprovadas_gate": 8,
+      "cantos": 1,
+      "pixels_alterados": 535668,
+      "largura_mediana_antes": 3.5,
+      "largura_mediana_depois": 2.5,
+      "avaliacao_visual": "ganho moderado nos contornos e cantos reais; brilho preservado; sem reconstrução óptica demonstrada"
+    }
+  ],
+  "source_sha256": "af46a8d80b9286f81b21bfc54288fbe543d849747ea9f58ff74a734767c05792",
+  "sem_imagens_privadas": true,
+  "compatibilidade": "normaliza forma LSD/Hough 2D/3D sem alterar algoritmo"
+}
