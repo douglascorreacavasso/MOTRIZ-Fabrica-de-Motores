@@ -1,0 +1,29 @@
+{
+  "candidatos": [
+    {
+      "slug": "hat-real-sr-x4",
+      "versao": "0.1.0",
+      "estado": "candidata-experimental-nao-ativar",
+      "executavel": true,
+      "runtime_instalado_motriz": "incompativel; nao ativado",
+      "quality_gate": "REPROVADO fidelidade contra bicubico (3/3)",
+      "runtime_validado": "CUDA RTX3060; torch 2.11+cu128; executor MOTRIZ com einops 0.8.1",
+      "peso_externo_sha256": "f5b1e3bbbb05147ca2beefcc715279cb647d7976cbda67d62ea7e6e20d5ffcc7",
+      "peso_bytes": 170277017,
+      "arquivos": {
+        "motor.py": "4030d0dbf94a4b86aa6a1e0d09874595a403e340e60b55ddb50f2700d00e0d52",
+        "motor.json": "3030858f228d31f4e8385b497237bb8642885b406476f9065ea9ca34cab72a1b",
+        "hat_arch_inference.py": "3f996226f538e6842d2d34afd7665c158b5a55557a9a161c0380bf7f60fb1360",
+        "LICENSE-HAT": "a91d57ebad8955a1757be7891ca2da8e07493e662f0e34e1e1926571e05f37fc",
+        "source-provenance.json": "d10cdb94dfc87c533000a267d287e58b7c7cde3ad19d5070a774a2dca95ef297",
+        "proveniencia-pesos.json": "df2fc02d7307f83eb12d37f58fd08ee5c81dca1ad9769fa023c8d8dd18940d5a",
+        "prova-hat.json": "b0438bcdd1ffe9c5e331293915f16126d1d55ec2753e0ff685132a4ad99a3011",
+        "prova-executor-hat.json": "957d8a2ff1569366c1d1f193864e2a52809ebb2bd96b6353b472bf7b4550da11",
+        "README.md": "230376cd4efe25218c93543bdff5d5141eed2668495bf3c2b177f3978b412063"
+      },
+      "provas_executor": 3,
+      "provas_fabrica": "nao executadas: candidato e fidelidade reprovada",
+      "uso": "opt-in explicito estimativa GAN, SR x4; nao usar em 4K automatico"
+    }
+  ]
+}
