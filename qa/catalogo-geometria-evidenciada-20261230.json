@@ -1,0 +1,28 @@
+{
+  "candidatos": [
+    {
+      "slug": "geometria-evidenciada-raster",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia",
+      "arquivos": {
+        "benchmark-geometria.json": "53b0852777fa50b1321964cfb1c817a104085ee1b92d3b889ce569f5cf56aea8",
+        "geometria_evidenciada.py": "af46a8d80b9286f81b21bfc54288fbe543d849747ea9f58ff74a734767c05792",
+        "motor.json": "4b3dad64101b5cd48157610928f1fd971b5a49d6ccd8ef26f06732e119bbd138",
+        "motor.py": "464c91376af6eb53cd9b9351935bed865bf3e36b295736339473f4892cf3896e",
+        "prova-executor-extra.json": "e4ee612659e5182b890e51a925b8e2bd8d0a80e9447ba7a2d5f5a94f39a5a99c",
+        "prova_de_fabrica.json": "766d96b23a6557edc985de7a471b238a6c5a46eccd04ce6b508338634723cca6"
+      },
+      "runtime_validado": "executor MOTRIZ nativo Python CIS cv2/numpy; Python314 cv2",
+      "runtime_instalado_motriz": "EXE atual sem cv2; nao ativado",
+      "quality_gate": "PASS em sintético controlado e ganho moderado visual nos recortes reais; não garante recuperação óptica",
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300,
+      "provas_executor_extra": 5,
+      "escopo": "diagnóstico primeiro, opt-in por região, reta/subpixel/canto evidenciado; abstém em curva, limpa, plana, ruído",
+      "consumidores": [
+        "CIS",
+        "FOTON"
+      ]
+    }
+  ]
+}
