@@ -1,0 +1,60 @@
+{
+  "gpu_hidden": true,
+  "runtime": "2.11.0+cu128",
+  "strict_load": true,
+  "weights_only": true,
+  "params": 24785089,
+  "input_size": 196,
+  "output_type": "relative monocular depth, not metric or ground truth",
+  "official_examples": [
+    {
+      "name": "demo01.jpg",
+      "shape": [
+        279,
+        420
+      ],
+      "min": 0.0,
+      "max": 4.883184909820557,
+      "std": 0.99812912940979,
+      "seconds": 1.6066679999930784,
+      "finite": true,
+      "repeat_max_abs_delta": 0.0,
+      "roi_description": "carro próximo / céu",
+      "near_median_inverse_depth": 4.500047206878662,
+      "far_median_inverse_depth": 0.0,
+      "relative_order_pass": true
+    },
+    {
+      "name": "demo02.jpg",
+      "shape": [
+        279,
+        420
+      ],
+      "min": 0.0,
+      "max": 3.6031131744384766,
+      "std": 0.8768645524978638,
+      "seconds": 0.20897669999976642,
+      "finite": true,
+      "roi_description": "girassol próximo / céu",
+      "near_median_inverse_depth": 2.5920305252075195,
+      "far_median_inverse_depth": 0.0,
+      "relative_order_pass": true
+    },
+    {
+      "name": "demo03.jpg",
+      "shape": [
+        273,
+        420
+      ],
+      "min": 0.1886138617992401,
+      "max": 2.843587636947632,
+      "std": 0.9213099479675293,
+      "seconds": 0.2212800999986939,
+      "finite": true,
+      "roi_description": "cilindro frontal / fundo da pintura",
+      "near_median_inverse_depth": 2.670882225036621,
+      "far_median_inverse_depth": 0.2782268226146698,
+      "relative_order_pass": true
+    }
+  ]
+}

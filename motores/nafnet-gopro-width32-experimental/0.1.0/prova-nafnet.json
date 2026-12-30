@@ -1,0 +1,64 @@
+{
+  "runtime": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "strict_load": true,
+  "weights_only": true,
+  "params": 17111907,
+  "controls": "known motion kernels 13/11/9, angles 0/35/-20; mild gaussian sigma .6; no-op vs classical unsharp vs NAFNetLocal",
+  "criterion": "gain >=.05dB vs best no-op/classical all 3 and clean MAE <=2.5",
+  "results": [
+    {
+      "name": "metal",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "psnr_blur": 23.74864387512207,
+      "psnr_classic": 23.698963165283203,
+      "psnr_nafnet": 31.519615173339844,
+      "psnr_clean": 4.173325538635254,
+      "clean_mae": 127.243896484375,
+      "seconds": 0.4613802000094438,
+      "peak_gpu_MiB": 130.291015625,
+      "gain_vs_blur": 7.770971298217773,
+      "gain_vs_classic": 7.820652008056641
+    },
+    {
+      "name": "neon",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "psnr_blur": 28.812448501586914,
+      "psnr_classic": 29.926605224609375,
+      "psnr_nafnet": 38.76848220825195,
+      "psnr_clean": 40.45714569091797,
+      "clean_mae": 0.5577647089958191,
+      "seconds": 0.02812100001028739,
+      "peak_gpu_MiB": 130.291015625,
+      "gain_vs_blur": 9.956033706665039,
+      "gain_vs_classic": 8.841876983642578
+    },
+    {
+      "name": "plasma",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "psnr_blur": 27.60416030883789,
+      "psnr_classic": 28.83014678955078,
+      "psnr_nafnet": 4.619717597961426,
+      "psnr_clean": 29.10205078125,
+      "clean_mae": 6.019378662109375,
+      "seconds": 0.027902300003916025,
+      "peak_gpu_MiB": 130.291015625,
+      "gain_vs_blur": -22.984442710876465,
+      "gain_vs_classic": -24.210429191589355
+    }
+  ],
+  "quality_pass": false,
+  "applied": false
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "nafnet-gopro-width32-experimental",
+  "cpu_only": true,
+  "native_executor_positive": true,
+  "positive_error": null,
+  "negative_gates_passed": true,
+  "negative_gate_count": 3,
+  "ms": 4808.359400005429,
+  "memory_tracemalloc_kb": 66167,
+  "output_size": [
+    16,
+    16
+  ],
+  "factory_6_proofs": "not run: dependency candidates not active"
+}

@@ -1,0 +1,13 @@
+{
+  "license": "Apache-2.0 repository",
+  "checkpoint_url": "https://github.com/cszn/KAIR/releases/download/v1.0/scunet_color_real_psnr.pth",
+  "checkpoint_bytes": 71982841,
+  "architecture_url": "https://raw.githubusercontent.com/cszn/SCUNet/main/models/network_scunet.py",
+  "changes": "remove thop profiler import and demo; timm trunc_normal translated to PyTorch native; DropPath rejected for >0 and not used with official rate=0; no convolution or attention modification",
+  "sha256": {
+    "network_scunet_original.py": "77aeefd31e37080db7f0bf46bca5efcecc800fcfddb502081340a10b2b949c60",
+    "network_scunet_inference.py": "5db130dc220a4ac36bcffb28fccd9dbbbf6643645616a2ccdd1c38f4050c00bb",
+    "scunet_color_real_psnr.pth": "fa78899ba2caec9d235a900e91d96c689da71c42029230c2028b00f09f809c2e",
+    "LICENSE-SCUNet": "db7c4e3148d7ff287423d0d62716c6519c71cbcabeb0369cf24c4e14a33865cb"
+  }
+}

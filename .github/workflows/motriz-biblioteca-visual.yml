@@ -63,6 +63,12 @@ jobs:
             qa/catalogo-diagnostico-raster-20261230.json
             qa/catalogo-hat-l-psnr-20261230.json
             testes/test_geometria_evidenciada.py
+            motores/depth-anything-v2-small-relativo/
+            motores/scunet-real-psnr-experimental/
+            motores/nafnet-gopro-width32-experimental/
+            motores/ultrasharp-x4-privado-experimental/
+            qa/catalogo-modelos-visuais-v2-20261230.json
+            testes/test_modelos_visuais_v2.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -75,3 +81,5 @@ jobs:
       - run: python -B -X utf8 -m unittest discover -s testes -p test_cinema_fusao_candidatos.py
 
       - run: python -B -X utf8 -m unittest discover -s testes -p test_geometria_evidenciada.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_modelos_visuais_v2.py

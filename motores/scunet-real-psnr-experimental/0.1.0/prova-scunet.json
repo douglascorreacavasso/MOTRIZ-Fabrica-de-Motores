@@ -1,0 +1,64 @@
+{
+  "runtime": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "strict_load": true,
+  "weights_only": true,
+  "params": 17946072,
+  "reference": "synthetic Gaussian sigma7 and JPEG65; same clean 256x256 crops, compare no-op and classical fastNLMeans",
+  "results": [
+    {
+      "name": "metal",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "psnr_noisy": 34.77606201171875,
+      "psnr_classic": 34.221710205078125,
+      "psnr_scunet": 35.88767623901367,
+      "psnr_clean_input": 36.57575225830078,
+      "clean_mae": 2.5489094257354736,
+      "seconds": 1.5131532999948831,
+      "peak_gpu_MiB": 265.12890625,
+      "gain_vs_noise": 1.1116142272949219,
+      "gain_vs_classic": 1.6659660339355469
+    },
+    {
+      "name": "neon",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "psnr_noisy": 37.02521896362305,
+      "psnr_classic": 39.88502502441406,
+      "psnr_scunet": 37.78068161010742,
+      "psnr_clean_input": 37.82993698120117,
+      "clean_mae": 1.9988759756088257,
+      "seconds": 0.10351009998703375,
+      "peak_gpu_MiB": 265.12890625,
+      "gain_vs_noise": 0.755462646484375,
+      "gain_vs_classic": -2.1043434143066406
+    },
+    {
+      "name": "plasma",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "psnr_noisy": 34.557350158691406,
+      "psnr_classic": 33.7156867980957,
+      "psnr_scunet": 29.516712188720703,
+      "psnr_clean_input": 29.122692108154297,
+      "clean_mae": 6.6394500732421875,
+      "seconds": 0.10281409999879543,
+      "peak_gpu_MiB": 265.12890625,
+      "gain_vs_noise": -5.040637969970703,
+      "gain_vs_classic": -4.198974609375
+    }
+  ],
+  "criterion": "At least +0.05 dB over best of noisy/classical for all 3 and clean MAE <= 2.0",
+  "quality_pass": false,
+  "result_not_applied": true
+}

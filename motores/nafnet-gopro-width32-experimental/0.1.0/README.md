@@ -1,0 +1,2 @@
+# NAFNet GoPro width32 — candidato experimental, não ativo
+Código oficial MIT (megvii-research/NAFNet), dependências torch/numpy, pesos externos SHA fixos. Gate de fidelidade REPROVADO nos controles, inclusive saídas brutas saturadas e quadriculados; adaptador contém trava de faixa bruta e MAE, evita clamp silencioso. Não aplicar automaticamente. CPU padrão, CUDA explicitamente autorizada. Sem pesos ou imagens redistribuídos. Ver provas/licença.

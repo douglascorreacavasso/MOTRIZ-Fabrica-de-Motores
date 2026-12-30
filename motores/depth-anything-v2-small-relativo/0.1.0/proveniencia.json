@@ -1,0 +1,28 @@
+{
+  "weights_url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/main/depth_anything_v2_vits.pth",
+  "bytes": 99218434,
+  "weights_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+  "source_zip_url": "https://codeload.github.com/DepthAnything/Depth-Anything-V2/zip/refs/heads/main",
+  "source_zip_sha256": "2caaef375639dc9dfcf587fbf99c9d307b6d56eea0ae62b5b86bf0bfcdd5f02e",
+  "license": "Apache-2.0 Small official README; relative depth model only",
+  "adapter": "Replace torchvision Compose with deterministic sequential equivalent; CV2 from installed CIS Python312 read-only; model forward unchanged",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "assets/examples/demo01.jpg",
+    "assets/examples/demo02.jpg",
+    "assets/examples/demo03.jpg",
+    "depth_anything_v2/dinov2.py",
+    "depth_anything_v2/dinov2_layers/__init__.py",
+    "depth_anything_v2/dinov2_layers/attention.py",
+    "depth_anything_v2/dinov2_layers/block.py",
+    "depth_anything_v2/dinov2_layers/drop_path.py",
+    "depth_anything_v2/dinov2_layers/layer_scale.py",
+    "depth_anything_v2/dinov2_layers/mlp.py",
+    "depth_anything_v2/dinov2_layers/patch_embed.py",
+    "depth_anything_v2/dinov2_layers/swiglu_ffn.py",
+    "depth_anything_v2/dpt.py",
+    "depth_anything_v2/util/blocks.py",
+    "depth_anything_v2/util/transform.py"
+  ]
+}

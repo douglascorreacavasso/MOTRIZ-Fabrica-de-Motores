@@ -1,0 +1,2 @@
+# SCUNet Real PSNR — candidato experimental, não ativo
+Arquitetura oficial Apache-2.0 (cszn/SCUNet), adaptação descrita em proveniencia; dependências torch/numpy/einops, pesos externos SHA fixos. Gate de fidelidade REPROVADO nos controles locais; não aplicar automaticamente, inclusive em imagem limpa. CPU padrão e CUDA somente explicitamente autorizada. Sem imagens/pesos redistribuídos. Ver provas e licença.
