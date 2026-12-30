@@ -1,0 +1,69 @@
+{
+  "escopo": "MOTRIZ 0.4.2 EXE real já instalado; executor isolado com fontes candidatas 0.1.1; nenhum programa ou perfil instalado modificado; não implica instalação 0.5.1",
+  "exe_sha256": "47750186b69081926165bc431def66c4e00b84037a7903fffe72f74e0792df44",
+  "resultados": [
+    {
+      "slug": "coreldraw-vetor-editavel",
+      "versao": "0.1.1",
+      "retorno": 0,
+      "status": "EXECUTADO_COM",
+      "backend": "CorelDRAW.Application.26",
+      "corel_versao": "Versão 26.1.0.143",
+      "launcher": "python-local-configurado-verificado",
+      "formatos": [
+        "CDR",
+        "SVG"
+      ],
+      "tipos_formas": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "arquivos": [
+        {
+          "arquivo": "prova-exe-042-correta.cdr",
+          "bytes": 20238,
+          "sha256": "f4094972814863e19ec236e20d88290dc59a9384f78e9fa9e14240a4e2a34307"
+        },
+        {
+          "arquivo": "prova-exe-042-correta.svg",
+          "bytes": 1377,
+          "sha256": "3a10c92335828cde82cd1d22360dd1ed561f34b9c291835d8404fd48a1fa3285"
+        }
+      ],
+      "ms": 5303.601399995387
+    },
+    {
+      "slug": "coreldraw-render-raster",
+      "versao": "0.1.1",
+      "retorno": 0,
+      "status": "EXECUTADO_COM",
+      "backend": "CorelDRAW.Application.26",
+      "corel_versao": "Versão 26.1.0.143",
+      "launcher": "python-local-configurado-verificado",
+      "formatos": [
+        "PNG"
+      ],
+      "tipos_formas": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "arquivos": [
+        {
+          "arquivo": "prova-exe-042-correta.png",
+          "bytes": 28681,
+          "sha256": "3ba8f07f6778393510b70021a3da949289e0a1a264a8f28d2de056b99485c4f4",
+          "dimensoes": [
+            1280,
+            768
+          ]
+        }
+      ],
+      "ms": 4942.461299942806
+    }
+  ],
+  "aprovado": true
+}

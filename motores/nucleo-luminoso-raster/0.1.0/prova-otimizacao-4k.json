@@ -1,0 +1,12 @@
+{
+  "fixture": "synthetic 3840x2160 18 bright bars",
+  "segments": 18,
+  "output_byte_identical": true,
+  "mask_identical": true,
+  "metadata_identical": true,
+  "old_seconds": 1.538642406463623,
+  "optimized_seconds": 0.6208341121673584,
+  "speedup": 2.478347075826998,
+  "sha256": "1fe3930b4a69355de5bda7f13dd228dce092ee0b42fb3b5892bf577942c8efde",
+  "optimization": "bbox local component search, original RGB float32 reused, >250000-pixel components abstain"
+}

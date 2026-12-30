@@ -1,0 +1,118 @@
+{
+  "candidatos": [
+    {
+      "slug": "depth-anything-v2-small-relativo",
+      "nome": "Depth Anything V2 Small",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia-nao-ativar",
+      "licenca": "Apache-2.0 Small",
+      "quality_gate": "functional relative depth CPU/CUDA; arte abstrata incerta",
+      "peso_externo_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+      "peso_bytes": 99218434,
+      "arquivos": {
+        "dpt_inference.py": "ed3eec8740507c528a9560a355c98acfbd46b2bc465337d0e9bd5143d4016757",
+        "LICENSE-Depth-Anything-V2": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "motor.json": "ecf97a108717b58f4ab46864f1203ed52ed9f2f63fb54724c7f556a218ca7b26",
+        "motor.py": "727b8564a05427113c6ea4d46f9b1739a1094d9462834f54f55e48a5ea02919b",
+        "prova-depth-cpu.json": "29d23ec00e952f63047ddd0b3c65ce259bc9d24d6a1fdde8122abbd72b104821",
+        "prova-depth-gpu.json": "cbe979a2454e29d4ab8fade47303cbf16888330599aafe43f5b3c8b3efa13bbb",
+        "prova-executor-cpu.json": "b6a68a779c2a37c6090a6910a528ed6a5201bb897f233b3e3730d383c7a53099",
+        "proveniencia.json": "a8295afdfeaa03992be66453c00f1ffbc01b405f7e1a02711594a4280b86ba6f",
+        "README.md": "04a10a2d21d0845d43b90ae37ff049134fb8d470d75d188c32998f94b3d00b67"
+      },
+      "provas_executor_cpu": 4,
+      "runtime_instalado_motriz": "EXE atual sem torch; nao ativado",
+      "provedoria": "sem distribuicao de pesos, imagens privadas ou download automatico"
+    },
+    {
+      "slug": "scunet-real-psnr-experimental",
+      "nome": "SCUNet Real PSNR",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia-nao-ativar",
+      "licenca": "Apache-2.0",
+      "quality_gate": "REPROVADO fidelidade; denoise experimental opt-in",
+      "peso_externo_sha256": "fa78899ba2caec9d235a900e91d96c689da71c42029230c2028b00f09f809c2e",
+      "peso_bytes": 71982841,
+      "arquivos": {
+        "LICENSE-SCUNet": "db7c4e3148d7ff287423d0d62716c6519c71cbcabeb0369cf24c4e14a33865cb",
+        "motor.json": "04ded2096b44c7f95be414197f3bc659feefc1cac5393989621b1f65d9400319",
+        "motor.py": "789cda0bf166d8a75b2c36da72ce4402e09a34b8f0c4b3987ec19af831bb29cb",
+        "network_scunet_inference.py": "5db130dc220a4ac36bcffb28fccd9dbbbf6643645616a2ccdd1c38f4050c00bb",
+        "prova-executor-cpu.json": "fc247826b2921b01eeda4e976f7ea23864c9084d5cafaf1647a47295bb3fcbf1",
+        "prova-scunet.json": "587489f1549f37c4bf24386ddaae59b71f899783b046629b6ed225975b9beee8",
+        "proveniencia.json": "3f0992c78e571e80f099e60ff54f59b1fe6cef1c3fb35ef0e642df402854cd00",
+        "README.md": "c92afc4e459b3087fa2c5a4efb16f5e90efef4badb0e74b8f79d519ec9cd6ad9"
+      },
+      "provas_executor_cpu": 4,
+      "runtime_instalado_motriz": "EXE atual sem torch; nao ativado",
+      "provedoria": "sem distribuicao de pesos, imagens privadas ou download automatico"
+    },
+    {
+      "slug": "nafnet-gopro-width32-experimental",
+      "nome": "NAFNet GoPro width32",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia-nao-ativar",
+      "licenca": "MIT",
+      "quality_gate": "REPROVADO fidelidade e raw range em arte; deblur nao automatico",
+      "peso_externo_sha256": "19394e6155d12ef6371d1d57496f87f0ec88f92bdffa27c0792690722d5d1a5c",
+      "peso_bytes": 68671121,
+      "arquivos": {
+        "layernorm.py": "6e1aa0672e088b0c3c09711b913cce607696eb2157bcc3f1ffc3f10e7d9a6dda",
+        "LICENSE-NAFNet": "a29ecef3456149898f08e4c71b11b33e7d333664e087bc212e84e18ddd6599ad",
+        "local_arch.py": "c4df2ba4d896442a0f6ec984accd6e68f31edce3afdf066add202c25a0d1af26",
+        "motor.json": "307e90ebfb7a397084513873d8afadc575d81f5937bd7bed4f744138cbfcfd0f",
+        "motor.py": "f85f2b2027ce1dd8115b4a62af04d7cd29da9aecfd5228af666600fe562a071f",
+        "nafnet_inference.py": "0580c867ce376c8ca9e1af7ff50e92e8313ffb0a5b1d59329c11123091f5e785",
+        "prova-executor-cpu.json": "9984233950474ca1b0803535fc1e4ff91f146ef9b5f6bfbc9c9dc4098f03dea4",
+        "prova-nafnet-real-25pct.json": "2ce8fb86906100e177e56e8ee056fef893f8a9ee97550402a76314365b34b6a9",
+        "prova-nafnet-retry.json": "258838eee3d4c3a306b51fe4e91a2c409b433b7324bba54a6a76dc216f5c5f79",
+        "prova-nafnet.json": "648d18006e236d07b210c1a8c90700c9c023c48991673b5e8315bff8ee7bc8fc",
+        "proveniencia.json": "898bdcec2d8776fcfbcd576fe4da4bc0a817f6669b560d5a17772bc6e62a4133",
+        "README.md": "8e9326d818e04b9717aefd0bd8c51412b6d036d3f1587414e7112f2cdfb7701a"
+      },
+      "provas_executor_cpu": 4,
+      "runtime_instalado_motriz": "EXE atual sem torch; nao ativado",
+      "provedoria": "sem distribuicao de pesos, imagens privadas ou download automatico"
+    },
+    {
+      "slug": "ultrasharp-x4-privado-experimental",
+      "nome": "UltraSharp x4",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia-nao-ativar",
+      "licenca": "arquitetura Apache-2.0, pesos CC-BY-NC-SA-4.0 externos; privado nao comercial",
+      "quality_gate": "REPROVADO fidelidade; duplo opt-in e uso privado nao comercial",
+      "peso_externo_sha256": "a5812231fc936b42af08a5edba784195495d303d5b3248c24489ef0c4021fe01",
+      "peso_bytes": 66961958,
+      "arquivos": {
+        "LICENSE-ESRGAN": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "motor.json": "485017b97986911c49a155b66ad446c1f5d3832b2bf0b967180ea59aae97fb59",
+        "motor.py": "157441b7425a9039e597661197c86bdf97006e7a0ac3f7b3f141e63d6df936c9",
+        "prova-executor-cpu.json": "289c7d7c3a6b6fced915fb8b681093d8563cedea3d925af67fc700fddabf8c9b",
+        "prova-ultrasharp.json": "3861abafa66ceab11b6c22ca4f394b7081f2b6ea785e0933ced6a04624256975",
+        "qa-adapter-private.json": "b5f2c6f08fd2320a4f43b1f60799b2bdddcf314171f9de6cfcc1933432cab767",
+        "README.md": "ef307cb7ff79e278baf75b807eff11798a5eacdd8a71c138b76e198b65d7ddff",
+        "RRDBNet_arch_original.py": "0ef92981019fe1527e2570faebaee29c28bdee14094603bd963cd6651a456153"
+      },
+      "provas_executor_cpu": 5,
+      "runtime_instalado_motriz": "EXE atual sem torch; nao ativado",
+      "provedoria": "sem distribuicao de pesos, imagens privadas ou download automatico"
+    }
+  ],
+  "pendentes": [
+    {
+      "nome": "DAT",
+      "estado": "pendente-bloqueio-quota",
+      "motivo": "Google Drive oficial recusou transferência por quota; sem peso verificado, sem inferência, sem motor funcional registrado."
+    },
+    {
+      "nome": "SUPIR",
+      "estado": "pendente",
+      "motivo": "pesos/dependências e orçamento VRAM ainda não validados; sem download/teste; alto custo e risco de inventar detalhes."
+    },
+    {
+      "nome": "FLUX.1-schnell",
+      "estado": "pendente-incompleto",
+      "motivo": "D MODELOS_AI FLUX contém scheduler/text_encoder vazios e README; cache HF apenas refs. Não é modelo executável completo. Diffusers/transformers ausentes nesse runtime."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/XPixelGroup/HAT/blob/main/README.md#how-to-test",
+  "model_url": "https://drive.usercontent.google.com/download?id=1Ma12vCWT27P9M99-s2RXnynKN-OQsBrv&export=download&confirm=t",
+  "weights_bytes": 170277017,
+  "sha256": "f5b1e3bbbb05147ca2beefcc715279cb647d7976cbda67d62ea7e6e20d5ffcc7",
+  "license_source": "https://github.com/XPixelGroup/HAT/blob/main/LICENSE",
+  "einops_wheel": "einops-0.8.1-py3-none-any.whl",
+  "einops_sha256": "919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737"
+}

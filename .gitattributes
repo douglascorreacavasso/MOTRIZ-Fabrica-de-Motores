@@ -11,3 +11,58 @@ dados/catalogo-exportacao-0.4.1.json -text whitespace=cr-at-eol,-blank-at-eof
 
 motriz/cain_creative_assets/** -text whitespace=cr-at-eol,-blank-at-eof
 ferramentas_instalador/gerar_iss.py -text whitespace=cr-at-eol
+
+# Preserve verified candidate hashes across checkouts.
+motores/blackboard-operacional/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/composicao-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/convergencia-competencias/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/critica-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/desenho-estruturado/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/direcao-estilo-criativo/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diretor-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/harmonia-cromatica/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/identidade-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/ilustracao-procedural/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/interoperabilidade-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/luz-material-visual/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/perspectiva-artistica/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/texturas-procedurais/** -text whitespace=cr-at-eol,-blank-at-eof
+# Preserve exact hashes for document candidates and frozen holdout.
+motores/ariadne/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/proteu/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof
+qa/holdout-documental-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
+# Preserve exact host-tested adapter source.
+motores/coreldraw-vetor-editavel/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/coreldraw-render-raster/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/coreldraw-vetor-editavel/0.1.0/README.md -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-render-raster/0.1.0/README.md -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-vetor-editavel/0.1.0/motor.py -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-render-raster/0.1.0/motor.py -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+# Verified candidate bytes, including literal original whitespace.
+motores/janus/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/folha/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-vetor-editavel/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+motores/coreldraw-render-raster/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+qa/holdout-janus-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
+qa/holdout-folha-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve exact audited candidate bytes (LF and CRLF) across Windows and Linux checkouts.
+motores/realce-detalhes-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/cinema-float32-optico/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/hat-real-sr-x4/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/hat-fusao-residual-seletiva/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/geometria-evidenciada-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/hat-l-psnr-sr-x4/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diagnostico-raster-estrutural-4k/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/depth-anything-v2-small-relativo/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/scunet-real-psnr-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/nafnet-gopro-width32-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/ultrasharp-x4-privado-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diffir-real-sr-x1-recriacao/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/resshift-v3-x4-recriacao-nc/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/nucleo-luminoso-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/wiener-calibrado-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/triagem-necessidade-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/interpretacao-semantica-raster/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/renderer-semantico-cena-v2/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diagnostico-emissao-discreta-raster/** -text whitespace=cr-at-eol,-blank-at-eof

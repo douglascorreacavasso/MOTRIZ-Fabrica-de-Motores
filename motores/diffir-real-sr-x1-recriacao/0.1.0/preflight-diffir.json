@@ -1,0 +1,42 @@
+{
+  "source": "https://github.com/Zj-BinXia/DiffIR",
+  "license": "Apache-2.0",
+  "architecture": "official inference_diffir.py exact scale=1",
+  "runtime": "2.11.0+cu128",
+  "gpu_hidden": true,
+  "adaptation": "Python namespace bypass for training package initializers and nonoperative registration decorator only",
+  "results": [
+    {
+      "variant": "v1",
+      "official_bytes": 212969739,
+      "checkpoint_sha": "7dfcc36186bf1b4cd24e0b7d30927f4c2e5a61fb70a73eb7e11f581a34183536",
+      "params": 25023046,
+      "strict": true,
+      "output_shape": [
+        1,
+        3,
+        32,
+        32
+      ],
+      "raw_min": -0.025795450434088707,
+      "raw_max": 0.9831639528274536,
+      "seconds": 1.3919620513916016
+    },
+    {
+      "variant": "v2",
+      "official_bytes": 212976539,
+      "checkpoint_sha": "f27aeb8461fff8f04bf1a14d59290329daaf93cd1eff721ae0c31393ae36650f",
+      "params": 25023046,
+      "strict": true,
+      "output_shape": [
+        1,
+        3,
+        32,
+        32
+      ],
+      "raw_min": 0.010797485709190369,
+      "raw_max": 0.9579471349716187,
+      "seconds": 0.3574399948120117
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "nome": "Depth Anything V2 Small (candidato relativo)",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Mapa inverso relativo estimado, não métrico; inferência comprovada CPU/CUDA, arte abstrata incerta.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.12",
+    "torch 2.11+cu128",
+    "numpy",
+    "opencv",
+    "MOTRIZ_DEPTH_V2_SOURCE arquitetura licenciada",
+    "MOTRIZ_DEPTH_V2_WEIGHTS checkpoint SHA256 fixo"
+  ],
+  "limites": {
+    "ms_por_chamada": 45000,
+    "memoria_mb": 4096,
+    "rede": false
+  },
+  "origem": "Depth-Anything-V2 Small, Apache-2.0",
+  "autor": "Douglas Corrêa Cavasso (integração)",
+  "exemplos": []
+}

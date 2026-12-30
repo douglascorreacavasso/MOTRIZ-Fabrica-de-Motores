@@ -1,0 +1,9 @@
+{
+  "modes": [
+    "reparo-automatico",
+    "reparo-texto-escuro",
+    "reparo-texto-claro"
+  ],
+  "receipt_sha": "d5ca201fdcb59b5776788f4d3d08c5db9b2d00d25dfdb2a25dcff0823a9cc240",
+  "locked_abstain": true
+}

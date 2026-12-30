@@ -1,0 +1,8 @@
+{
+  "native_executor_passed": 3,
+  "factory_6_proofs": "not run: dependency candidate, no promotion",
+  "device": "cpu only; CUDA_VISIBLE_DEVICES empty",
+  "seconds": 7.2316903000028105,
+  "memory_tracemalloc_kb": 124821,
+  "scope": "16x16 to 64x64, non-GAN SR opt-in, invalid input rejected; not active"
+}

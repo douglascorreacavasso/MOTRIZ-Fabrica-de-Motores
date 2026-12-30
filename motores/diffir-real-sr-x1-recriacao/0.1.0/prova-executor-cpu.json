@@ -1,0 +1,29 @@
+{
+  "executor_cpu_positive": [
+    {
+      "variant": "v1",
+      "seconds": 9.436172800007625,
+      "size": [
+        32,
+        32
+      ],
+      "raw_min": 0.13044209778308868,
+      "raw_max": 0.47577980160713196
+    },
+    {
+      "variant": "v2",
+      "seconds": 1.3654494999937015,
+      "size": [
+        32,
+        32
+      ],
+      "raw_min": -0.027439117431640625,
+      "raw_max": 0.7084876298904419
+    }
+  ],
+  "negative_gates_passed": 5,
+  "memory_tracemalloc_kb": 123552,
+  "factory_6_proofs": "not run: dependency candidate, fidelity rejected",
+  "gpu_hidden": true,
+  "no_optical_recovery": true
+}

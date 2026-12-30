@@ -1,0 +1,60 @@
+{
+  "model": "HAT-L_SRx4_ImageNet-pretrain",
+  "weights_bytes": 165774123,
+  "sha256": "5992bd38522f2b8faf11ea4bd8ee08de92465bb66892166576999afc36d60043",
+  "strict": true,
+  "parameters": 40846575,
+  "test_shape": [
+    1,
+    3,
+    64,
+    64
+  ],
+  "cpu_smoke_seconds": 2.1408097743988037,
+  "config_url": "https://raw.githubusercontent.com/XPixelGroup/HAT/main/options/test/HAT-L_SRx4_ImageNet-pretrain.yml",
+  "official_source": "https://github.com/XPixelGroup/HAT",
+  "network_config": {
+    "upscale": 4,
+    "in_chans": 3,
+    "img_size": 64,
+    "window_size": 16,
+    "compress_ratio": 3,
+    "squeeze_factor": 30,
+    "conv_scale": 0.01,
+    "overlap_ratio": 0.5,
+    "img_range": 1.0,
+    "depths": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "embed_dim": 180,
+    "num_heads": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "mlp_ratio": 2,
+    "upsampler": "pixelshuffle",
+    "resi_connection": "1conv"
+  },
+  "source_code_license": "Apache-2.0"
+}

@@ -1,0 +1,11 @@
+{
+  "cpu_contract": true,
+  "license_optin_required": true,
+  "gan_optin_required": true,
+  "shape": [
+    128,
+    128
+  ],
+  "private_noncommercial": true,
+  "fidelity_gate": "REPROVADO"
+}

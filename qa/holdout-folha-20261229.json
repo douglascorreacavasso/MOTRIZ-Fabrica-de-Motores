@@ -1,0 +1,297 @@
+{
+  "metric": "Independent CSS chain reconstruction: max Euclidean error against analytic unrounded model <=1e-8*max(1,largura) px; rounded curve edge-length relative error <=1e-8; endpoint and above-surface invariants. Valid cases native; invalid return erro.",
+  "cases": [
+    {
+      "entrada": {
+        "largura": 0.001,
+        "tiras": 3,
+        "quadros": 7
+      },
+      "parametros": {
+        "maciez": 0
+      }
+    },
+    {
+      "entrada": {
+        "largura": 0.013,
+        "tiras": 7,
+        "quadros": 13
+      },
+      "parametros": {
+        "maciez": 0.3
+      }
+    },
+    {
+      "entrada": {
+        "largura": 0.75,
+        "tiras": 13,
+        "quadros": 23
+      },
+      "parametros": {
+        "maciez": 0.6
+      }
+    },
+    {
+      "entrada": {
+        "largura": 127.33,
+        "tiras": 17,
+        "quadros": 29
+      },
+      "parametros": {
+        "maciez": 1.4
+      }
+    },
+    {
+      "entrada": {
+        "largura": 824.15,
+        "tiras": 31,
+        "quadros": 37
+      },
+      "parametros": {
+        "maciez": 2
+      }
+    },
+    {
+      "entrada": {
+        "largura": 3287.3,
+        "tiras": 59,
+        "quadros": 7
+      },
+      "parametros": {
+        "maciez": 0
+      }
+    },
+    {
+      "entrada": {
+        "largura": 83162.42,
+        "tiras": 3,
+        "quadros": 13
+      },
+      "parametros": {
+        "maciez": 0.3
+      }
+    },
+    {
+      "entrada": {
+        "largura": 99999.99,
+        "tiras": 7,
+        "quadros": 23
+      },
+      "parametros": {
+        "maciez": 0.6
+      }
+    },
+    {
+      "entrada": {
+        "largura": 0.001,
+        "tiras": 13,
+        "quadros": 29
+      },
+      "parametros": {
+        "maciez": 1.4
+      }
+    },
+    {
+      "entrada": {
+        "largura": 0.013,
+        "tiras": 17,
+        "quadros": 37
+      },
+      "parametros": {
+        "maciez": 2
+      }
+    },
+    {
+      "entrada": {
+        "largura": 0.75,
+        "tiras": 31,
+        "quadros": 7
+      },
+      "parametros": {
+        "maciez": 0
+      }
+    },
+    {
+      "entrada": {
+        "largura": 127.33,
+        "tiras": 59,
+        "quadros": 13
+      },
+      "parametros": {
+        "maciez": 0.3
+      }
+    },
+    {
+      "entrada": {
+        "largura": 824.15,
+        "tiras": 3,
+        "quadros": 23
+      },
+      "parametros": {
+        "maciez": 0.6
+      }
+    },
+    {
+      "entrada": {
+        "largura": 3287.3,
+        "tiras": 7,
+        "quadros": 29
+      },
+      "parametros": {
+        "maciez": 1.4
+      }
+    },
+    {
+      "entrada": {
+        "largura": 83162.42,
+        "tiras": 13,
+        "quadros": 37
+      },
+      "parametros": {
+        "maciez": 2
+      }
+    },
+    {
+      "entrada": {
+        "largura": 99999.99,
+        "tiras": 17,
+        "quadros": 7
+      },
+      "parametros": {
+        "maciez": 0
+      }
+    },
+    {
+      "entrada": {
+        "largura": 0.001,
+        "tiras": 31,
+        "quadros": 13
+      },
+      "parametros": {
+        "maciez": 0.3
+      }
+    },
+    {
+      "entrada": {
+        "largura": 0.013,
+        "tiras": 59,
+        "quadros": 23
+      },
+      "parametros": {
+        "maciez": 0.6
+      }
+    },
+    {
+      "entrada": {
+        "largura": 0.75,
+        "tiras": 3,
+        "quadros": 29
+      },
+      "parametros": {
+        "maciez": 1.4
+      }
+    },
+    {
+      "entrada": {
+        "largura": 127.33,
+        "tiras": 7,
+        "quadros": 37
+      },
+      "parametros": {
+        "maciez": 2
+      }
+    },
+    {
+      "entrada": {
+        "largura": 824.15,
+        "tiras": 13,
+        "quadros": 7
+      },
+      "parametros": {
+        "maciez": 0
+      }
+    },
+    {
+      "entrada": {
+        "largura": 3287.3,
+        "tiras": 17,
+        "quadros": 13
+      },
+      "parametros": {
+        "maciez": 0.3
+      }
+    },
+    {
+      "entrada": {
+        "largura": 83162.42,
+        "tiras": 31,
+        "quadros": 23
+      },
+      "parametros": {
+        "maciez": 0.6
+      }
+    },
+    {
+      "entrada": {
+        "largura": 99999.99,
+        "tiras": 59,
+        "quadros": 29
+      },
+      "parametros": {
+        "maciez": 1.4
+      }
+    }
+  ],
+  "bad": [
+    {
+      "entrada": {
+        "largura": 120,
+        "tiras": 3.5,
+        "quadros": 11
+      },
+      "parametros": {
+        "maciez": 0.6
+      }
+    },
+    {
+      "entrada": {
+        "largura": 120,
+        "tiras": 7,
+        "quadros": 11.5
+      },
+      "parametros": {
+        "maciez": 0.6
+      }
+    },
+    {
+      "entrada": {
+        "largura": 120,
+        "tiras": 7,
+        "quadros": 11
+      },
+      "parametros": {
+        "maciez": -0.1
+      }
+    },
+    {
+      "entrada": {
+        "largura": 120,
+        "tiras": 7,
+        "quadros": 11
+      },
+      "parametros": {
+        "maciez": 3
+      }
+    },
+    {
+      "entrada": {
+        "largura": 120,
+        "tiras": 7,
+        "quadros": 11
+      },
+      "parametros": {
+        "maciez": true
+      }
+    }
+  ]
+}

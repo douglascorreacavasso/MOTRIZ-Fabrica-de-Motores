@@ -1,0 +1,251 @@
+{
+  "schema": "motriz-candidatos-visuais-v1",
+  "biblioteca_publica_anterior": {
+    "motores": 370,
+    "versoes": 435
+  },
+  "biblioteca_publica_consolidada": {
+    "motores": 384,
+    "versoes": 450
+  },
+  "candidatos": [
+    {
+      "slug": "blackboard-operacional",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "7b284995284d7fe572f4006bba05ba8d37a2d5c46c030ed87790b2b986aa78b7",
+      "contract_sha256": "2a7d6d3d783b78398dd1a6563310b5efbb7d048efdd48c019e2fa82bfd022b95",
+      "arquivos": {
+        "motor.json": "2a7d6d3d783b78398dd1a6563310b5efbb7d048efdd48c019e2fa82bfd022b95",
+        "motor.py": "7b284995284d7fe572f4006bba05ba8d37a2d5c46c030ed87790b2b986aa78b7",
+        "prova_de_fabrica.json": "c2d8aab0f25a765bb665d9d8859202964fd81cb2cfbb35989c362a1fdba60933"
+      }
+    },
+    {
+      "slug": "composicao-visual",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "f58acffa495f1bdc4f823fceb673e3151f9940dee2c300df6668580659db3769",
+      "contract_sha256": "ed979c5b4f35afa5ecaad987525aaf67b251e1e251fefe802edd839437486b8c",
+      "arquivos": {
+        "motor.json": "ed979c5b4f35afa5ecaad987525aaf67b251e1e251fefe802edd839437486b8c",
+        "motor.py": "f58acffa495f1bdc4f823fceb673e3151f9940dee2c300df6668580659db3769",
+        "prova_de_fabrica.json": "ac504b64baaa973a91d55ed600b5ceb0f1f6a9a8b84050c693e1c299b8fce756"
+      }
+    },
+    {
+      "slug": "convergencia-competencias",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "224f5277368fa1cf0519c32b31fd9009a703661ce26ba2f567ab08c3e6cfab8b",
+      "contract_sha256": "3445845c73724e66db1c3829dad3ac65c9bafece00cd8722bb8b40e10f659794",
+      "arquivos": {
+        "motor.json": "3445845c73724e66db1c3829dad3ac65c9bafece00cd8722bb8b40e10f659794",
+        "motor.py": "224f5277368fa1cf0519c32b31fd9009a703661ce26ba2f567ab08c3e6cfab8b",
+        "prova_de_fabrica.json": "2a1d4158a1cc5a8f19b33cff223d005f7b8cc87ab576dad87dcc9ee48b7e76ca"
+      }
+    },
+    {
+      "slug": "critica-visual",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "6f87c7937f38dbd40e50d0556249c610885f4e96be4dc63a6f9c2b39d65698ec",
+      "contract_sha256": "775a55fd04cc0cc397299385d9ee61685fb0e1f095157c1d0934d92223072207",
+      "arquivos": {
+        "motor.json": "775a55fd04cc0cc397299385d9ee61685fb0e1f095157c1d0934d92223072207",
+        "motor.py": "6f87c7937f38dbd40e50d0556249c610885f4e96be4dc63a6f9c2b39d65698ec",
+        "prova_de_fabrica.json": "9f2f8111f7d025c9ba10dc90d2b1067016a5ea1b24b47bae54eb70baebf14292"
+      }
+    },
+    {
+      "slug": "desenho-estruturado",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "8b0db56af7014966758b987d36c7c5e33dbe1d3e4b9c079f2832fee1be2f54b7",
+      "contract_sha256": "2a80c793ef5d5182a106824d676189c5eec7ff2bbcf1a12e6b49b83d3b74ed12",
+      "arquivos": {
+        "motor.json": "2a80c793ef5d5182a106824d676189c5eec7ff2bbcf1a12e6b49b83d3b74ed12",
+        "motor.py": "8b0db56af7014966758b987d36c7c5e33dbe1d3e4b9c079f2832fee1be2f54b7",
+        "prova_de_fabrica.json": "a6546825c993bb1ceb28b378b72a5eb69b3493e1486b2a363848782344b02a59"
+      }
+    },
+    {
+      "slug": "direcao-estilo-criativo",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "b45507d4727bca3bbfad1016a1d135e27b8c1459543e6df10cc2c5cb4c62a158",
+      "contract_sha256": "8bce91854989c828c68d3c2a3d8b3ae2060086dcb1f3fdc5b98a8fa429ac8c4a",
+      "arquivos": {
+        "motor.json": "8bce91854989c828c68d3c2a3d8b3ae2060086dcb1f3fdc5b98a8fa429ac8c4a",
+        "motor.py": "b45507d4727bca3bbfad1016a1d135e27b8c1459543e6df10cc2c5cb4c62a158",
+        "PERFIS-PRE-REGISTRO.json": "a87a339cf1ca49202798cceb24d476b36efd574ed8e019d19d4d4e6d02da6afc",
+        "prova_de_fabrica.json": "63f41cfeb877282b05f1783f5bfefada56b074f9003f8c8e6c5ec64c6a8097bc"
+      }
+    },
+    {
+      "slug": "diretor-visual",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "284df06f5355ddcb0aefc4a285b317912d624a0e48500e10caaae9f7fffdcaf3",
+      "contract_sha256": "1e7d535f1c2e54c149a926b9cc3d8f0029c2d4f402c1a59a9228d73b13c5f475",
+      "arquivos": {
+        "especialistas/composicao-visual/motor.py": "f58acffa495f1bdc4f823fceb673e3151f9940dee2c300df6668580659db3769",
+        "especialistas/critica-visual/motor.py": "6f87c7937f38dbd40e50d0556249c610885f4e96be4dc63a6f9c2b39d65698ec",
+        "especialistas/harmonia-cromatica/motor.py": "269ccd91dcd00f74c4cb8c080d0b50cb5da1961bf44927a8d0440b1da6b2023d",
+        "especialistas/ilustracao-procedural/motor.py": "83dfcd5c263d9767e9f74337e817e346039655289eccf9e5bef78aaddac7876c",
+        "especialistas/interoperabilidade-visual/motor.py": "83b719159c6ebe6bbcefbec83fbd1e3fba4ffdd96a74c1bdb803b43bc2d02dad",
+        "especialistas/luz-material-visual/motor.py": "4662f2e551b273790f84269c4bbc978c32646a6c42ebe9cbdb159710bb4d8c19",
+        "especialistas/texturas-procedurais/motor.py": "4a3f0210f881883323d9d36b5dbc67d4832747b5a6763f4c42b907c4e0cdf4be",
+        "motor.json": "1e7d535f1c2e54c149a926b9cc3d8f0029c2d4f402c1a59a9228d73b13c5f475",
+        "motor.py": "284df06f5355ddcb0aefc4a285b317912d624a0e48500e10caaae9f7fffdcaf3",
+        "PLANOS.json": "1219e8a80e5e0715e6f721d029f0428264ae87e3748fca53af544bd1316e21fd",
+        "prova_de_fabrica.json": "74f7162aad7ef00fb1113431026e3b64b8ca00ee82de34086ea5aa297e5801de",
+        "SPECIALISTS.json": "799d6983e91ea274906e25204b3f62f3a99e3db0d83b2addc1ea22f42e9f083e"
+      }
+    },
+    {
+      "slug": "diretor-visual",
+      "versao": "0.2.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "2700eaa078e4a5a9523a1bbbe3dd0c6d6503ad8af59db508b383e03f8ddacc4c",
+      "contract_sha256": "0cac5895cd11a8cab713fcc61e4fef78c9f35dfb6d82db6560eb96779d33ba98",
+      "arquivos": {
+        "core_r1.py": "4dee7cba3a92b28c7ab6a51504fe776ba9ca54f0d0c7d7aff7f2eede7ffb8324",
+        "especialistas/composicao-visual/motor.py": "f58acffa495f1bdc4f823fceb673e3151f9940dee2c300df6668580659db3769",
+        "especialistas/critica-visual/motor.py": "6f87c7937f38dbd40e50d0556249c610885f4e96be4dc63a6f9c2b39d65698ec",
+        "especialistas/desenho-estruturado/motor.py": "8b0db56af7014966758b987d36c7c5e33dbe1d3e4b9c079f2832fee1be2f54b7",
+        "especialistas/direcao-estilo-criativo/motor.py": "b45507d4727bca3bbfad1016a1d135e27b8c1459543e6df10cc2c5cb4c62a158",
+        "especialistas/harmonia-cromatica/motor.py": "269ccd91dcd00f74c4cb8c080d0b50cb5da1961bf44927a8d0440b1da6b2023d",
+        "especialistas/identidade-visual/motor.py": "42b6cce6fb626e6cc994ad8a4358a7f41fbbbe218024bc4430133fcda77fa378",
+        "especialistas/ilustracao-procedural/motor.py": "83dfcd5c263d9767e9f74337e817e346039655289eccf9e5bef78aaddac7876c",
+        "especialistas/interoperabilidade-visual/motor.py": "83b719159c6ebe6bbcefbec83fbd1e3fba4ffdd96a74c1bdb803b43bc2d02dad",
+        "especialistas/luz-material-visual/motor.py": "4662f2e551b273790f84269c4bbc978c32646a6c42ebe9cbdb159710bb4d8c19",
+        "especialistas/perspectiva-artistica/motor.py": "2eb1cb944ba0be52f5949c231b9249d31f2ee02bcb0b775225a855a786b0d536",
+        "especialistas/texturas-procedurais/motor.py": "4a3f0210f881883323d9d36b5dbc67d4832747b5a6763f4c42b907c4e0cdf4be",
+        "EXTENSOES.json": "0d0b0e0283678cca64edfdfa89378e9b43d7a75bba1e057e0ec41e9b183f1d79",
+        "motor.json": "0cac5895cd11a8cab713fcc61e4fef78c9f35dfb6d82db6560eb96779d33ba98",
+        "motor.py": "2700eaa078e4a5a9523a1bbbe3dd0c6d6503ad8af59db508b383e03f8ddacc4c",
+        "PLANOS.json": "1c7d21ad097e7ac45a47724e1d2dd6669acc85ba57d025d74117a4b6efbf0218",
+        "prova_de_fabrica.json": "f91de3c5259858bfd54d327ff2132787b398d933bf1879244de5406357a61e02",
+        "REPARO-CAIN.json": "8c7b055f4b3cb52f250519fe443cdfa2366b99dcd4b3adc4d309641fa6bcb37e",
+        "SPECIALISTS.json": "799d6983e91ea274906e25204b3f62f3a99e3db0d83b2addc1ea22f42e9f083e"
+      }
+    },
+    {
+      "slug": "harmonia-cromatica",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "269ccd91dcd00f74c4cb8c080d0b50cb5da1961bf44927a8d0440b1da6b2023d",
+      "contract_sha256": "e71870ae02fc1273f932778a8c5b3a08709e482595f58289e73ec4069f7ab85d",
+      "arquivos": {
+        "motor.json": "e71870ae02fc1273f932778a8c5b3a08709e482595f58289e73ec4069f7ab85d",
+        "motor.py": "269ccd91dcd00f74c4cb8c080d0b50cb5da1961bf44927a8d0440b1da6b2023d",
+        "prova_de_fabrica.json": "0f1786cc07f4a4eff605808a380635656ee90e3f7c68b086cb6776d216898391"
+      }
+    },
+    {
+      "slug": "identidade-visual",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "42b6cce6fb626e6cc994ad8a4358a7f41fbbbe218024bc4430133fcda77fa378",
+      "contract_sha256": "259f37464f37d7adc49154a3bfb453df4a0ddfc9ba4d46f04860609a4da6a48a",
+      "arquivos": {
+        "motor.json": "259f37464f37d7adc49154a3bfb453df4a0ddfc9ba4d46f04860609a4da6a48a",
+        "motor.py": "42b6cce6fb626e6cc994ad8a4358a7f41fbbbe218024bc4430133fcda77fa378",
+        "prova_de_fabrica.json": "49a6d3e5213c0c03ee2a8b67605dd51e39f115fe36c3077492c555268ffb7ba5"
+      }
+    },
+    {
+      "slug": "ilustracao-procedural",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "reprovada",
+      "motor_sha256": "83dfcd5c263d9767e9f74337e817e346039655289eccf9e5bef78aaddac7876c",
+      "contract_sha256": "8699a64e768cf361443ccf32b3c919e54c90b4d7eed236533409bbfd4e8506fe",
+      "arquivos": {
+        "motor.json": "8699a64e768cf361443ccf32b3c919e54c90b4d7eed236533409bbfd4e8506fe",
+        "motor.py": "83dfcd5c263d9767e9f74337e817e346039655289eccf9e5bef78aaddac7876c",
+        "prova_de_fabrica.json": "e39cf53c6197f7e1154333d6d6829184756a2b1545bc8cd74ad2cc5e50fc13eb"
+      }
+    },
+    {
+      "slug": "interoperabilidade-visual",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "83b719159c6ebe6bbcefbec83fbd1e3fba4ffdd96a74c1bdb803b43bc2d02dad",
+      "contract_sha256": "4a8e9ebd286a4c674bcb2a1843ad7b5cfde3dc83e09764f0237f9c79efb231de",
+      "arquivos": {
+        "motor.json": "4a8e9ebd286a4c674bcb2a1843ad7b5cfde3dc83e09764f0237f9c79efb231de",
+        "motor.py": "83b719159c6ebe6bbcefbec83fbd1e3fba4ffdd96a74c1bdb803b43bc2d02dad",
+        "prova_de_fabrica.json": "9ed6912ae50f01e752236e305a0a667676f3fa0f08c8f0e4c655c612f8cf037c"
+      }
+    },
+    {
+      "slug": "luz-material-visual",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "4662f2e551b273790f84269c4bbc978c32646a6c42ebe9cbdb159710bb4d8c19",
+      "contract_sha256": "1718eba4cf187deff6a9139a624a84d4f2724e9bdfcda4ea1a868c75236e2d19",
+      "arquivos": {
+        "motor.json": "1718eba4cf187deff6a9139a624a84d4f2724e9bdfcda4ea1a868c75236e2d19",
+        "motor.py": "4662f2e551b273790f84269c4bbc978c32646a6c42ebe9cbdb159710bb4d8c19",
+        "prova_de_fabrica.json": "7bcf41f7e513479d6fb79e6a8b6699c90cc16dafe3ecb87771e901d01d1be303"
+      }
+    },
+    {
+      "slug": "perspectiva-artistica",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "2eb1cb944ba0be52f5949c231b9249d31f2ee02bcb0b775225a855a786b0d536",
+      "contract_sha256": "6538353c9816b8fbc3cf2a6f18bc2fc842c7a149cc53c06355c729220c76a869",
+      "arquivos": {
+        "motor.json": "6538353c9816b8fbc3cf2a6f18bc2fc842c7a149cc53c06355c729220c76a869",
+        "motor.py": "2eb1cb944ba0be52f5949c231b9249d31f2ee02bcb0b775225a855a786b0d536",
+        "prova_de_fabrica.json": "5a8ed85fb15b6c0d06e9bb1e72bfdf731cc1976eacae01b978bd88e6469ba9e5"
+      }
+    },
+    {
+      "slug": "texturas-procedurais",
+      "versao": "0.1.0",
+      "estado": "candidata",
+      "portoes_tecnicos": 6,
+      "avaliacao_artistica": "nao_homologada",
+      "motor_sha256": "4a3f0210f881883323d9d36b5dbc67d4832747b5a6763f4c42b907c4e0cdf4be",
+      "contract_sha256": "d3462ebac477a635395a2e4e0d176790dcc0deb51dac38c45ccc6dc1a1f1c269",
+      "arquivos": {
+        "motor.json": "d3462ebac477a635395a2e4e0d176790dcc0deb51dac38c45ccc6dc1a1f1c269",
+        "motor.py": "4a3f0210f881883323d9d36b5dbc67d4832747b5a6763f4c42b907c4e0cdf4be",
+        "prova_de_fabrica.json": "de41b7c2dcf840c996575a2ab75e0b339d53bf138af5041b9877d36f050e6a6e"
+      }
+    }
+  ],
+  "total_portoes": 90,
+  "nota": "Aprovação técnica não equivale à aprovação estética. Nenhum candidato é ativado automaticamente."
+}

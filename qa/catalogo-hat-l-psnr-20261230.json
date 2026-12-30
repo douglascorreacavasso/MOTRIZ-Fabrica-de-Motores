@@ -1,0 +1,29 @@
+{
+  "candidatos": [
+    {
+      "slug": "hat-l-psnr-sr-x4",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia-nao-ativar",
+      "quality_gate": "PASS 5/5 controles PSNR superiores bicubico; ganho moderado, sem restauracao optica comprovada",
+      "runtime_validado": "torch2.11+cu128, CUDA RTX3060 prova existente; executor CPU isolado opt-in 3/3",
+      "runtime_instalado_motriz": "EXE atual sem torch/einops; nao ativado",
+      "peso_externo_sha256": "5992bd38522f2b8faf11ea4bd8ee08de92465bb66892166576999afc36d60043",
+      "peso_bytes": 165774123,
+      "arquivos": {
+        "motor.py": "093b944c402e6497fea26ca857d273ee8e8cefac8b0aec78381814f136887963",
+        "motor.json": "8ea8b754462ed5137981561efb2b5264e42c5fecaa434873f136980d0d2d794d",
+        "hat_arch_inference.py": "3f996226f538e6842d2d34afd7665c158b5a55557a9a161c0380bf7f60fb1360",
+        "LICENSE-HAT": "a91d57ebad8955a1757be7891ca2da8e07493e662f0e34e1e1926571e05f37fc",
+        "source-provenance.json": "d10cdb94dfc87c533000a267d287e58b7c7cde3ad19d5070a774a2dca95ef297",
+        "preflight-hat-l.json": "06246369bd6137c58d01138f6fca470126bfe58e4ca8b522b644bd081ff133d7",
+        "benchmark-hat-l.json": "f324572d403bea69f6f36b7e42d7c71698835e5dee37ec697b0ab087dadd1178",
+        "prova-hat-l-gpu.json": "9f0c70fe792099050a359361a507c74a41bfc07017c5e5282c3cd4e71c67dd8a",
+        "prova-executor-hatl.json": "6b691b1f0e12c042b5a74d3553b3031e7927f24fdb0421072a817f4c0f926f78",
+        "README.md": "31bc7eec4d3d39f62762ecfdf0fe27f0899d282b60f44c9274b3a6970639e9b8"
+      },
+      "provas_executor": 3,
+      "provas_fabrica": "nao executadas; candidato de dependencia",
+      "uso": "opt-in ampliacao x4, CPU por padrao e CUDA explicitamente; sem alterar automatico 4K"
+    }
+  ]
+}

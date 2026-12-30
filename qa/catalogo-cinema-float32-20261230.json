@@ -1,0 +1,30 @@
+{
+  "candidatos": [
+    {
+      "slug": "cinema-float32-optico",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia",
+      "arquivos": {
+        "cinematografico.py": "58810131ea83f9c17ebfe026291bf57903ce6da12762a7b0b284c3e7909835a9",
+        "motor.json": "daaffabf3a30e73ddf8d73dcd20812e929e33432d1116aae13aba7fe177bf9ed",
+        "motor.py": "6c0d3f67017500bf035aea61b9cdbef9df35f756a749027b79652fc4b46b90b4",
+        "prova-holdout-cinema.json": "e3249db99413750badd2f4e10f6b6068d7aceb6647912b1ac0006dbcdf047d8d",
+        "prova_de_fabrica.json": "b3aad3024af27559a2e56c5970c4a6cdc6779276767975855babf0f42d68a3c4"
+      },
+      "runtime_validado": "executor MOTRIZ nativo Python CIS cv2/numpy",
+      "runtime_instalado_motriz": "EXE atual sem cv2; nao ativado",
+      "perfis": [
+        "suave",
+        "neon"
+      ],
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300,
+      "provas_adicionais_executor": 6,
+      "escopo": "tratamento estetico SDR float32; sem recuperacao optica nem ampliacao; joelho proprio, nao ACES/AgX",
+      "consumidores": [
+        "CIS",
+        "FOTON"
+      ]
+    }
+  ]
+}

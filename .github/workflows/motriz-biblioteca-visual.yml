@@ -1,0 +1,113 @@
+name: MOTRIZ - biblioteca visual candidata
+on:
+  push:
+    branches: ['candidate/motriz-biblioteca-completa-20261229']
+  pull_request:
+    branches: ['candidate/motriz-fusao-051-ponte-r24-20261228']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-contracts:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            motriz/
+            qa/catalogo-candidatos-visuais-20261229.json
+            testes/test_biblioteca_visual_candidata.py
+            qa/catalogo-evolucao-documental-20261229.json
+            qa/catalogo-coreldraw-20261229.json
+            qa/catalogo-evolucao-r3-20261229.json
+            qa/holdout-janus-20261229.json
+            qa/holdout-folha-20261229.json
+            testes/oracle_folha_visual.py
+            motores/janus/0.1.1/
+            motores/folha/0.1.1/
+            motores/coreldraw-vetor-editavel/0.1.1/
+            motores/coreldraw-render-raster/0.1.1/
+            motores/coreldraw-vetor-editavel/0.1.0/
+            motores/coreldraw-render-raster/0.1.0/
+            qa/holdout-documental-20261229.json
+            motores/ariadne/0.1.1/
+            motores/proteu/0.1.1/
+            motores/blackboard-operacional/
+            motores/composicao-visual/
+            motores/convergencia-competencias/
+            motores/critica-visual/
+            motores/desenho-estruturado/
+            motores/direcao-estilo-criativo/
+            motores/diretor-visual/
+            motores/harmonia-cromatica/
+            motores/identidade-visual/
+            motores/ilustracao-procedural/
+            motores/interoperabilidade-visual/
+            motores/luz-material-visual/
+            motores/perspectiva-artistica/
+            motores/texturas-procedurais/
+            motores/realce-detalhes-raster/
+            qa/catalogo-realce-raster-20261230.json
+            testes/test_realce_detalhes_raster.py
+            motores/hat-real-sr-x4/
+            motores/hat-fusao-residual-seletiva/
+            motores/cinema-float32-optico/
+            qa/catalogo-hat-experimental-20261230.json
+            qa/catalogo-cinema-float32-20261230.json
+            testes/test_cinema_fusao_candidatos.py
+            motores/geometria-evidenciada-raster/
+            motores/diagnostico-raster-estrutural-4k/
+            motores/hat-l-psnr-sr-x4/
+            qa/catalogo-geometria-evidenciada-20261230.json
+            qa/catalogo-diagnostico-raster-20261230.json
+            qa/catalogo-hat-l-psnr-20261230.json
+            testes/test_geometria_evidenciada.py
+            motores/depth-anything-v2-small-relativo/
+            motores/scunet-real-psnr-experimental/
+            motores/nafnet-gopro-width32-experimental/
+            motores/ultrasharp-x4-privado-experimental/
+            qa/catalogo-modelos-visuais-v2-20261230.json
+            testes/test_modelos_visuais_v2.py
+            motores/diffir-real-sr-x1-recriacao/
+            motores/resshift-v3-x4-recriacao-nc/
+            qa/catalogo-diffusion-recriacao-20261230.json
+            testes/test_diffusion_recriacao.py
+            motores/nucleo-luminoso-raster/
+            qa/catalogo-nucleo-luminoso-20261230.json
+            testes/test_nucleo_luminoso_raster.py
+            motores/wiener-calibrado-raster/
+            qa/catalogo-wiener-calibrado-20261230.json
+            testes/test_wiener_calibrado_raster.py
+            motores/triagem-necessidade-raster/
+            motores/interpretacao-semantica-raster/
+            qa/catalogo-semantica-20261230.json
+            testes/test_semantica_raster.py
+            motores/renderer-semantico-cena-v2/
+            motores/diagnostico-emissao-discreta-raster/
+            qa/catalogo-renderer-semantico-20261230.json
+            testes/test_renderer_semantico.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 opencv-python-headless==4.12.0.88 Pillow==13.0.0
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_biblioteca_visual_candidata.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_realce_detalhes_raster.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_cinema_fusao_candidatos.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_geometria_evidenciada.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_modelos_visuais_v2.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_diffusion_recriacao.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_nucleo_luminoso_raster.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_wiener_calibrado_raster.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_semantica_raster.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_renderer_semantico.py

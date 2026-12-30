@@ -1,0 +1,10 @@
+{
+  "provas_executor_extra": 5,
+  "diag_sem_alterar": true,
+  "proteger_exato": true,
+  "intensidade0_exata": true,
+  "optin_e_mascara_invalida_rejeitados": true,
+  "psnr_antes": 24.816763962807432,
+  "psnr_depois": 27.627817468171646,
+  "source_sha256": "af46a8d80b9286f81b21bfc54288fbe543d849747ea9f58ff74a734767c05792"
+}

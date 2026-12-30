@@ -1,0 +1,15 @@
+{
+  "slug": "depth-anything-v2-small-relativo",
+  "cpu_only": true,
+  "native_executor_positive": true,
+  "positive_error": null,
+  "negative_gates_passed": true,
+  "negative_gate_count": 3,
+  "ms": 4454.369400002179,
+  "memory_tracemalloc_kb": 68344,
+  "output_size": [
+    16,
+    16
+  ],
+  "factory_6_proofs": "not run: dependency candidates not active"
+}

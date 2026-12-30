@@ -1,0 +1,60 @@
+{
+  "gpu_hidden": true,
+  "diagnostic_only": true,
+  "not_ground_truth": true,
+  "raw_gate": "finite; raw range inside (-2,2), <0.1% outside [-.15,1.15]",
+  "results": [
+    {
+      "name": "portal_real",
+      "scale": 1,
+      "raw_min": -0.018992679193615913,
+      "raw_max": 1.0139187574386597,
+      "outside_fraction": 0.0,
+      "raw_gate": true,
+      "mae_vs_current": 0.794213612874349,
+      "gradient_ratio_vs_current": 1.067213607608129,
+      "base_mae": 0.0,
+      "seconds": 2.6940114999888465,
+      "applied": false
+    },
+    {
+      "name": "portal_real",
+      "scale": 0.25,
+      "raw_min": -99.2227554321289,
+      "raw_max": 220.66152954101562,
+      "outside_fraction": 0.9788818359375,
+      "raw_gate": false,
+      "mae_vs_current": 129.51122411092123,
+      "gradient_ratio_vs_current": 1.9419998361923652,
+      "base_mae": 5.057454427083333,
+      "seconds": 0.12792980000085663,
+      "applied": false
+    },
+    {
+      "name": "plasma_real",
+      "scale": 1,
+      "raw_min": -0.03658339008688927,
+      "raw_max": 1.0145291090011597,
+      "outside_fraction": 0.0,
+      "raw_gate": true,
+      "mae_vs_current": 0.5330645243326823,
+      "gradient_ratio_vs_current": 1.108468197159398,
+      "base_mae": 0.0,
+      "seconds": 2.4588846000115154,
+      "applied": false
+    },
+    {
+      "name": "plasma_real",
+      "scale": 0.25,
+      "raw_min": -9.524470329284668,
+      "raw_max": 6.079380989074707,
+      "outside_fraction": 0.4225260416666667,
+      "raw_gate": false,
+      "mae_vs_current": 75.15665690104167,
+      "gradient_ratio_vs_current": 2.64874815742843,
+      "base_mae": 3.035833994547526,
+      "seconds": 0.11704359999566805,
+      "applied": false
+    }
+  ]
+}

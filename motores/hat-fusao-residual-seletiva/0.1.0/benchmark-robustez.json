@@ -1,0 +1,44 @@
+{
+  "tests_synthetic": "3/3",
+  "results": [
+    {
+      "sample": "plasma",
+      "base_psnr": 32.244530137283284,
+      "hat_psnr": 23.854631801369607,
+      "hybrid_psnr": 32.39711113241442,
+      "gain_hybrid_vs_base": 0.15258099513113876,
+      "chroma_difference_max": 0,
+      "eligible_fraction": 0.17735460069444445,
+      "changed_fraction": 0.07166883680555555,
+      "delta_luma_max": 5.457942008972168,
+      "mean_luma_delta": 0.025538865476846695
+    },
+    {
+      "sample": "metal",
+      "base_psnr": 25.98096324884551,
+      "hat_psnr": 24.219447159151777,
+      "hybrid_psnr": 26.017202374370424,
+      "gain_hybrid_vs_base": 0.03623912552491504,
+      "chroma_difference_max": 0,
+      "eligible_fraction": 0.07972547743055555,
+      "changed_fraction": 0.03326416015625,
+      "delta_luma_max": 5.383049011230469,
+      "mean_luma_delta": 0.0011919406242668629
+    },
+    {
+      "sample": "neon",
+      "base_psnr": 36.46983015508623,
+      "hat_psnr": 31.065755912836632,
+      "hybrid_psnr": 36.57426051198599,
+      "gain_hybrid_vs_base": 0.10443035689976199,
+      "chroma_difference_max": 0,
+      "eligible_fraction": 0.012017144097222222,
+      "changed_fraction": 0.00543212890625,
+      "delta_luma_max": 4.924155235290527,
+      "mean_luma_delta": 0.0009339781827293336
+    }
+  ],
+  "quality_gate": "FAIL",
+  "criteria": "all 3 controlled references gain >= 0.05 dB with exact unchanged chroma and synthetic rejects",
+  "scope": "experimental only; no pre-existing 4K changed"
+}

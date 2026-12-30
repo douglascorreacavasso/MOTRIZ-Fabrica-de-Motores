@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/megvii-research/NAFNet",
+  "license": "MIT, official LICENSE",
+  "weight_url": "https://drive.google.com/file/d/1Fr2QadtDCEXg6iwWX8OzeZLbHOx2t5Bj/view",
+  "checkpoint_bytes": 68671121,
+  "config": "GoPro width32, NAFNetLocal width32, enc[1,1,1,28], middle1, dec[1,1,1,1]",
+  "adapter": "Original LayerNormFunction/LayerNorm2d AST extracted without changes; original local_arch.py; only import paths adjusted and profiling demo removed",
+  "sha256": {
+    "arch_util_original.py": "5a11af2e7c2d7a7b57c1fbd7e19cf0a50b4b4e8c7ae7dd203a915d7a707e7005",
+    "layernorm.py": "6e1aa0672e088b0c3c09711b913cce607696eb2157bcc3f1ffc3f10e7d9a6dda",
+    "local_arch.py": "c4df2ba4d896442a0f6ec984accd6e68f31edce3afdf066add202c25a0d1af26",
+    "NAFNet-GoPro-width32.pth": "19394e6155d12ef6371d1d57496f87f0ec88f92bdffa27c0792690722d5d1a5c",
+    "NAFNet-width32.yml": "d0c0e6e1fe3e9b39d626d171ec71f8ed11edba18bcb37a446d74c317889c2802",
+    "NAFNet_arch_original.py": "01b22270cc93f1bb90c0e3e4490e98b023fcf73f8552860b4a9ee880ce5c6967",
+    "nafnet_inference.py": "0580c867ce376c8ca9e1af7ff50e92e8313ffb0a5b1d59329c11123091f5e785"
+  }
+}

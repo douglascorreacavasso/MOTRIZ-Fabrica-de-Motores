@@ -1,0 +1,70 @@
+{
+  "provas": [
+    {
+      "prova": "Contrato válido",
+      "volume": "3 entradas · 6 saídas",
+      "ok": true,
+      "detalhe": "motor.json completo"
+    },
+    {
+      "prova": "Exemplos do contrato",
+      "volume": "2 casos",
+      "ok": true,
+      "detalhe": "acerto médio 100.0% (mínimo 100%)",
+      "valor": 1.0
+    },
+    {
+      "prova": "Saída reprodutível (mesma entrada)",
+      "volume": "2 × 2",
+      "ok": true,
+      "detalhe": "idêntica nas duas rodadas"
+    },
+    {
+      "prova": "Dados inválidos e vazios",
+      "volume": "3 casos",
+      "ok": true,
+      "detalhe": "respondeu com erro explicado"
+    },
+    {
+      "prova": "Desempenho (tempo e memória)",
+      "volume": "limite 500 ms · 256 MB",
+      "ok": true,
+      "alerta": false,
+      "detalhe": "4.26 ms por chamada · pico 0.4 MB"
+    },
+    {
+      "prova": "Estresse (300 chamadas seguidas)",
+      "volume": "300",
+      "ok": true,
+      "detalhe": "sem falha"
+    }
+  ],
+  "aprovado": true,
+  "segundos": 0.34,
+  "portoes": {
+    "contrato": true,
+    "executavel": true,
+    "reprodutivel": true,
+    "sem_quebra": true
+  },
+  "estado_distribuicao": "candidata",
+  "holdout": {
+    "validos": 24,
+    "baseline_validos": 0,
+    "candidato_validos": 24,
+    "invalidos": 5,
+    "baseline_invalidos": 0,
+    "candidato_invalidos": 5,
+    "baseline_max_relative_edge": 0.3152186130069776,
+    "candidate_max_relative_edge": 4.292815421649763e-15,
+    "baseline_max_css_px": 0.3929107958113959,
+    "candidate_max_css_px": 9.822542779147625e-11
+  },
+  "cain": {
+    "unidades": 27,
+    "precisao_escolhida": 15,
+    "treino_neural": false
+  },
+  "motor_sha256": "37378581648da8c29f230d7e3831e1dd5eaccffe68021751307b6c2552501db7",
+  "contract_sha256": "8cce027ccd85774f060ab84f351ec5c757e65a30f0daff2c5ac000cefa75abc3"
+}

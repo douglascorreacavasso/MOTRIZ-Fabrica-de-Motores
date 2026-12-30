@@ -1,0 +1,82 @@
+{
+  "source": "Kim2091/UltraSharp official author HuggingFace",
+  "license": "CC-BY-NC-SA-4.0; private noncommercial QA only; do not distribute weight",
+  "weights_sha256": "a5812231fc936b42af08a5edba784195495d303d5b3248c24489ef0c4021fe01",
+  "weights_only": true,
+  "strict_load": true,
+  "mapped_keys": 702,
+  "architecture": "xinntao ESRGAN RRDBNet 23 blocks, deterministic key renaming only",
+  "runtime": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "criterion": ">=.05dB over bicubic on all 3 and no raw catastrophic excursions",
+  "results": [
+    {
+      "name": "metal",
+      "shape_in": [
+        96,
+        96,
+        3
+      ],
+      "shape_out": [
+        384,
+        384,
+        3
+      ],
+      "psnr_bicubic": 25.98096466064453,
+      "psnr_hat_gan": 24.219446182250977,
+      "psnr_ultrasharp": 24.304649353027344,
+      "raw_min": 0.036884039640426636,
+      "raw_max": 1.1643824577331543,
+      "raw_outside_fraction": 9.04224537037037e-06,
+      "seconds": 0.30286600001272745,
+      "peak_gpu_MiB": 183.314453125,
+      "gain_vs_bicubic": -1.6763153076171875
+    },
+    {
+      "name": "neon",
+      "shape_in": [
+        96,
+        96,
+        3
+      ],
+      "shape_out": [
+        384,
+        384,
+        3
+      ],
+      "psnr_bicubic": 36.46983337402344,
+      "psnr_hat_gan": 31.065753936767578,
+      "psnr_ultrasharp": 32.03953170776367,
+      "raw_min": -0.07916915416717529,
+      "raw_max": 1.0472025871276855,
+      "raw_outside_fraction": 0.0,
+      "seconds": 0.07567630000994541,
+      "peak_gpu_MiB": 183.314453125,
+      "gain_vs_bicubic": -4.430301666259766
+    },
+    {
+      "name": "plasma",
+      "shape_in": [
+        96,
+        96,
+        3
+      ],
+      "shape_out": [
+        384,
+        384,
+        3
+      ],
+      "psnr_bicubic": 32.244529724121094,
+      "psnr_hat_gan": 23.854633331298828,
+      "psnr_ultrasharp": 21.337644577026367,
+      "raw_min": -0.24358311295509338,
+      "raw_max": 1.4756860733032227,
+      "raw_outside_fraction": 0.00146484375,
+      "seconds": 0.07044809999933932,
+      "peak_gpu_MiB": 183.314453125,
+      "gain_vs_bicubic": -10.906885147094727
+    }
+  ],
+  "quality_pass": false,
+  "applied": false
+}

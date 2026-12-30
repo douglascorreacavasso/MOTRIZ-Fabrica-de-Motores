@@ -1,0 +1,15 @@
+{
+  "slug": "scunet-real-psnr-experimental",
+  "cpu_only": true,
+  "native_executor_positive": true,
+  "positive_error": null,
+  "negative_gates_passed": true,
+  "negative_gate_count": 3,
+  "ms": 7997.822999997879,
+  "memory_tracemalloc_kb": 120328,
+  "output_size": [
+    16,
+    16
+  ],
+  "factory_6_proofs": "not run: dependency candidates not active"
+}

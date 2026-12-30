@@ -1,0 +1,76 @@
+{
+  "provas": [
+    {
+      "prova": "Contrato válido",
+      "volume": "1 entradas · 2 saídas",
+      "ok": true,
+      "detalhe": "motor.json completo"
+    },
+    {
+      "prova": "Exemplos do contrato",
+      "volume": "1 casos",
+      "ok": true,
+      "detalhe": "acerto médio 100.0% (mínimo 100%)",
+      "valor": 1.0
+    },
+    {
+      "prova": "Saída reprodutível (mesma entrada)",
+      "volume": "1 × 2",
+      "ok": true,
+      "detalhe": "idêntica nas duas rodadas"
+    },
+    {
+      "prova": "Dados inválidos e vazios",
+      "volume": "3 casos",
+      "ok": true,
+      "detalhe": "respondeu com erro explicado"
+    },
+    {
+      "prova": "Desempenho (tempo e memória)",
+      "volume": "limite 500 ms · 128 MB",
+      "ok": true,
+      "alerta": false,
+      "detalhe": "0.74 ms por chamada · pico 1.2 MB"
+    },
+    {
+      "prova": "Estresse (300 chamadas seguidas)",
+      "volume": "300",
+      "ok": true,
+      "detalhe": "sem falha"
+    }
+  ],
+  "aprovado": true,
+  "segundos": 0.49,
+  "portoes": {
+    "contrato": true,
+    "executavel": true,
+    "reprodutivel": true,
+    "sem_quebra": true
+  },
+  "estado_distribuicao": "candidata",
+  "com_host_configurado": {
+    "fixture": "sys.frozen=True host-equivalent; not installed EXE",
+    "negativos": 5,
+    "status": "EXECUTADO_COM",
+    "backend": "CorelDRAW.Application.26",
+    "versao": "Versão 26.1.0.143",
+    "formatos": [
+      "PNG"
+    ],
+    "arquivos": [
+      {
+        "arquivo": "host-configurado-real.png",
+        "bytes": 28681,
+        "sha256": "3ba8f07f6778393510b70021a3da949289e0a1a264a8f28d2de056b99485c4f4",
+        "dimensoes": [
+          1280,
+          768
+        ]
+      }
+    ],
+    "launcher": "python-local-configurado-verificado",
+    "exe_empacotado_real_testado": false
+  },
+  "motor_sha256": "b16e66a665f64ebe2d412e54fe36ede5d0cb4256d7c43b80ad13aee32768403e",
+  "contract_sha256": "5b6b02a43e55926c8d255487497dc9eaa2181243d33b41e98e9af06dbf50a89b"
+}

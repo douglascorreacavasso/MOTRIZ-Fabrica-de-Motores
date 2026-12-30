@@ -1,0 +1,41 @@
+{
+  "candidatos": [
+    {
+      "slug": "renderer-semantico-cena-v2",
+      "versao": "0.1.0",
+      "estado": "candidata-opt-in-nao-ativar",
+      "arquivos": {
+        "fixture_sintetica.py": "a6eb37ad3dfc8ceda0386109d846015f81c4560a8d971da481f1ebdd822784ac",
+        "motor.json": "8b76c92029617793d34102ddf3cad04e9bf701bb00cd9e2f83645c01c9f74e76",
+        "motor.py": "9d17e41357dcf8160ca035528f899a13c53848b56dd46c72307491c01e639ab4",
+        "prova_de_fabrica.json": "a4afa3a73310f410dc51c91c43831113767079fd108f246f0bc5c96a4c8486bb",
+        "semantic_renderer.py": "7f50ec2eec4dd07e2c61f0affedec0052370dda6aaa4adb9b19d2d97eba84019"
+      },
+      "core_sha256": "7f50ec2eec4dd07e2c61f0affedec0052370dda6aaa4adb9b19d2d97eba84019",
+      "quality_gate": "renderer candidato sintetico; gate conservador visual upper nao aprovado; sem autoapply nem fotorrealismo certificado",
+      "runtime_validado": "executor MOTRIZ Python CIS numpy/cv2/Pillow",
+      "runtime_instalado_motriz": "EXE sem cv2; nao ativado",
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300,
+      "escopo_fabrica": "validacao de cena, nao 300 renders"
+    },
+    {
+      "slug": "diagnostico-emissao-discreta-raster",
+      "versao": "0.1.0",
+      "estado": "candidata-opt-in-nao-ativar",
+      "arquivos": {
+        "emissao_discreta.py": "2c8d19137bfe0b527b932b38b8ee5df9d542226542a4525c097261483437679b",
+        "motor.json": "5c46efe5f771e1f8dd0e9d72d813c7e219f33c3ce0d678ac59765340de621a2a",
+        "motor.py": "92eae48696e0c1c034380b21aa61b610d05ed859dbd3314a794220dc0491c85c",
+        "prova_de_fabrica.json": "d5f992a18b94f94d2e19115642893eed1107b0c9f33b34a2463fd2c547a44473"
+      },
+      "core_sha256": "2c8d19137bfe0b527b932b38b8ee5df9d542226542a4525c097261483437679b",
+      "quality_gate": "perfil emissivo, 4+1 picos sinteticos, diagnostico somente",
+      "runtime_validado": "executor MOTRIZ Python CIS numpy/cv2/Pillow",
+      "runtime_instalado_motriz": "EXE sem cv2; nao ativado",
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300,
+      "escopo_fabrica": "analise"
+    }
+  ]
+}

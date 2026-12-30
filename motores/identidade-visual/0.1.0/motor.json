@@ -1,0 +1,866 @@
+{
+  "nome": "IDENTIDADE VISUAL",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Perfil portatil de identidade visual com papéis cromaticos, locks, tipografia, geometria, controle de revisoes e comparacao OKLab. Nenhuma biometria, rede ou reconhecimento de marca.",
+  "objetivo": "Preservar a identidade visual declarada e propor variacoes/revisoes auditaveis por criterios numericos.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "perfil_portatil",
+    "locks_por_token",
+    "distancia_oklab",
+    "tipografia",
+    "motivos_geometricos_genericos",
+    "hash_canonico",
+    "revisao_candidata"
+  ],
+  "dependencias": [
+    "Python >=3.10; biblioteca padrao"
+  ],
+  "limites": {
+    "ms_por_chamada": 500,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "origem": "candidato_especializado_motriz",
+  "autor": "Douglas Correa Cavasso / MOTRIZ bancada assistida",
+  "licenca": "candidato local, nao redistribuir sem revisao",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "operation": "profile",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7"
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "status": "profile_candidate"
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "operation": "compare",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "variants": [
+            {
+              "id": "same",
+              "identity_id": "AUTH-01",
+              "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+              "palette": {
+                "surface": "#112233",
+                "ink": "#FFFFFF",
+                "accent": "#FFCC00"
+              },
+              "typography": {
+                "body": {
+                  "family": "Inter",
+                  "size": 16.0,
+                  "weight": 500,
+                  "line_height": 1.5,
+                  "tracking": 0.0,
+                  "style": "normal"
+                }
+              },
+              "geometry": {
+                "radius": 12.0,
+                "stroke_width": 2.0,
+                "motifs": [
+                  "circles",
+                  "lines"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": "same",
+          "abstain": false,
+          "variants": [
+            {
+              "status": "consistent_candidate",
+              "diagnostics": {
+                "mean_color_delta": 0.0,
+                "max_color_delta": 0.0,
+                "geometry_measured": {
+                  "motif_jaccard": 1.0
+                }
+              }
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "operation": "compare",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "variants": [
+            {
+              "id": "locked",
+              "identity_id": "AUTH-01",
+              "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+              "palette": {
+                "surface": "#112234",
+                "ink": "#FFFFFF",
+                "accent": "#FFCC00"
+              },
+              "typography": {
+                "body": {
+                  "family": "Inter",
+                  "size": 16.0,
+                  "weight": 500,
+                  "line_height": 1.5,
+                  "tracking": 0.0,
+                  "style": "normal"
+                }
+              },
+              "geometry": {
+                "radius": 12.0,
+                "stroke_width": 2.0,
+                "motifs": [
+                  "circles",
+                  "lines"
+                ]
+              }
+            },
+            {
+              "id": "shift",
+              "identity_id": "AUTH-01",
+              "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+              "palette": {
+                "surface": "#112233",
+                "ink": "#FFFFFF",
+                "accent": "#FFCC01"
+              },
+              "typography": {
+                "body": {
+                  "family": "Inter",
+                  "size": 16.0,
+                  "weight": 500,
+                  "line_height": 1.5,
+                  "tracking": 0.0,
+                  "style": "normal"
+                }
+              },
+              "geometry": {
+                "radius": 12.0,
+                "stroke_width": 2.0,
+                "motifs": [
+                  "circles",
+                  "lines"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "selected": "shift",
+          "ranking": [
+            "shift",
+            "locked"
+          ],
+          "variants": [
+            {
+              "gates": {
+                "locked_tokens": true
+              }
+            },
+            {
+              "gates": {
+                "locked_tokens": false
+              }
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "operation": "compare",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "variants": [
+            {
+              "id": "missing",
+              "identity_id": "AUTH-01",
+              "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+              "palette": {
+                "ink": "#FFFFFF",
+                "accent": "#FFCC00"
+              },
+              "typography": {
+                "body": {
+                  "family": "Inter",
+                  "size": 16.0,
+                  "weight": 500,
+                  "line_height": 1.5,
+                  "tracking": 0.0,
+                  "style": "normal"
+                }
+              },
+              "geometry": {
+                "radius": 12.0,
+                "stroke_width": 2.0,
+                "motifs": [
+                  "circles",
+                  "lines"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "abstain": true,
+          "selected": null,
+          "variants": [
+            {
+              "status": "abstain_missing_evidence",
+              "gates": {
+                "locked_tokens": null,
+                "palette": null
+              }
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "operation": "compare",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "variants": [
+            {
+              "id": "badgeom",
+              "identity_id": "AUTH-01",
+              "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+              "palette": {
+                "surface": "#112233",
+                "ink": "#FFFFFF",
+                "accent": "#FFCC00"
+              },
+              "typography": {
+                "body": {
+                  "family": "Inter",
+                  "size": 16.0,
+                  "weight": 500,
+                  "line_height": 1.5,
+                  "tracking": 0.0,
+                  "style": "normal"
+                }
+              },
+              "geometry": {
+                "radius": 100,
+                "stroke_width": 2.0,
+                "motifs": [
+                  "circles",
+                  "lines"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "abstain": true,
+          "variants": [
+            {
+              "status": "review_required",
+              "gates": {
+                "geometry": false,
+                "locked_tokens": true
+              }
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "operation": "compare",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "variants": [
+            {
+              "id": "badtype",
+              "identity_id": "AUTH-01",
+              "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+              "palette": {
+                "surface": "#112233",
+                "ink": "#FFFFFF",
+                "accent": "#FFCC00"
+              },
+              "typography": {
+                "body": {
+                  "family": "Inter",
+                  "size": 48,
+                  "weight": 500,
+                  "line_height": 1.5,
+                  "tracking": 0.0,
+                  "style": "normal"
+                }
+              },
+              "geometry": {
+                "radius": 12.0,
+                "stroke_width": 2.0,
+                "motifs": [
+                  "circles",
+                  "lines"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "abstain": true,
+          "variants": [
+            {
+              "gates": {
+                "typography": false,
+                "locked_tokens": true
+              }
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "operation": "propose_revision",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "variant": {
+            "id": "shift",
+            "identity_id": "AUTH-01",
+            "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC01"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "candidate_review_required",
+          "promoted": false,
+          "proposed_profile": {
+            "revision": 2,
+            "parent_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+            "identity_id": "AUTH-01",
+            "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          }
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "operation": "propose_revision",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "variant": {
+            "id": "locked",
+            "identity_id": "AUTH-01",
+            "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+            "palette": {
+              "surface": "#112234",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "status": "abstain_no_revision",
+          "proposed_profile": null,
+          "proposed_profile_sha256": null,
+          "promoted": false
+        }
+      },
+      "tipo": "oraculo_independente"
+    },
+    {
+      "entrada": {
+        "dados": {
+          "operation": "compare",
+          "profile": {
+            "schema": "motriz.identidade-visual/v1",
+            "identity_id": "AUTH-01",
+            "revision": 1,
+            "parent_sha256": null,
+            "source_sha256": "abababababababababababababababababababababababababababababababab",
+            "palette": {
+              "surface": "#112233",
+              "ink": "#FFFFFF",
+              "accent": "#FFCC00"
+            },
+            "typography": {
+              "body": {
+                "family": "Inter",
+                "size": 16.0,
+                "weight": 500,
+                "line_height": 1.5,
+                "tracking": 0.0,
+                "style": "normal"
+              }
+            },
+            "geometry": {
+              "radius": 12.0,
+              "stroke_width": 2.0,
+              "motifs": [
+                "circles",
+                "lines"
+              ]
+            },
+            "locked_tokens": [
+              "geometry.motifs",
+              "palette.surface",
+              "typography.body.family"
+            ]
+          },
+          "profile_sha256": "2150bf845ffa1d27c63531213e5ed7148127ec35aa640be018d4a65e8ab781a7",
+          "variants": [
+            {
+              "id": "wrong",
+              "identity_id": "OTHER",
+              "source_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+              "palette": {
+                "surface": "#112233",
+                "ink": "#FFFFFF",
+                "accent": "#FFCC00"
+              },
+              "typography": {
+                "body": {
+                  "family": "Inter",
+                  "size": 16.0,
+                  "weight": 500,
+                  "line_height": 1.5,
+                  "tracking": 0.0,
+                  "style": "normal"
+                }
+              },
+              "geometry": {
+                "radius": 12.0,
+                "stroke_width": 2.0,
+                "motifs": [
+                  "circles",
+                  "lines"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "abstain": true,
+          "variants": [
+            {
+              "gates": {
+                "identity_id": false
+              },
+              "status": "review_required"
+            }
+          ]
+        }
+      },
+      "tipo": "oraculo_independente"
+    }
+  ]
+}

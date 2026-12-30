@@ -1,0 +1,27 @@
+{
+  "deterministic": true,
+  "tf32_disabled": true,
+  "results": [
+    {
+      "name": "metal",
+      "kind": "ref",
+      "cpu_psnr": 4.165719032287598,
+      "gpu_psnr": 4.165715217590332,
+      "cpu_gpu_mae": 0.0016886392841115594
+    },
+    {
+      "name": "plasma",
+      "kind": "blur",
+      "cpu_psnr": 4.618809700012207,
+      "gpu_psnr": 4.618811130523682,
+      "cpu_gpu_mae": 0.0013326009502634406
+    },
+    {
+      "name": "neon",
+      "kind": "blur",
+      "cpu_psnr": 38.7672004699707,
+      "gpu_psnr": 38.7672004699707,
+      "cpu_gpu_mae": 0.0
+    }
+  ]
+}

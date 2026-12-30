@@ -1,0 +1,37 @@
+{
+  "line_segments": 2,
+  "pixels_changed": 3374,
+  "outside_mask": 0,
+  "new_clip": 0,
+  "psnr_before": 23.850023458236706,
+  "psnr_after": 25.639321085553618,
+  "protection_cases": [
+    {
+      "case": "circle",
+      "segments": 0,
+      "pixels": 0
+    },
+    {
+      "case": "ellipse",
+      "segments": 0,
+      "pixels": 0
+    },
+    {
+      "case": "neutral",
+      "segments": 0,
+      "pixels": 0
+    },
+    {
+      "case": "flat",
+      "segments": 0,
+      "pixels": 0
+    },
+    {
+      "case": "noise",
+      "segments": 0,
+      "pixels": 0
+    }
+  ],
+  "core_sha256": "1fe3930b4a69355de5bda7f13dd228dce092ee0b42fb3b5892bf577942c8efde",
+  "optimization_4k_byte_identical": true
+}

@@ -1,0 +1,1234 @@
+[
+  {
+    "expected": true,
+    "id": "clean",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "missing-license",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "blank-license",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "  ",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "contradictory",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ],
+        [
+          "t",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "t",
+          "licenca": "Todos os direitos reservados",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "duplicate-id",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "credentials",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://x:y@example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": true,
+    "id": "unrelated",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "t",
+          "licenca": "",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "url-space",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://exam ple.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "invalid-port",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org:99999/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": true,
+    "id": "tracking-equivalent",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ],
+        [
+          "t",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a?utm_source=z"
+        },
+        {
+          "id": "t",
+          "licenca": "CC0",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": true,
+    "id": "chain",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "mid"
+        ],
+        [
+          "mid",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "mid"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "unknown-edge",
+    "input": {
+      "feito_de": [
+        [
+          "q",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "cycle",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ],
+        [
+          "doc",
+          "s"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "no-explicit-license",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "UNKNOWN",
+          "url": "https://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "url-nonweb",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "ftp://example.org/a"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": false,
+    "id": "embedded-control",
+    "input": {
+      "feito_de": [
+        [
+          "s",
+          "doc"
+        ]
+      ],
+      "itens": [
+        {
+          "id": "s",
+          "licenca": "CC0",
+          "url": "https://example.org/a\nb"
+        },
+        {
+          "id": "doc"
+        }
+      ],
+      "peca": "doc"
+    },
+    "motor": "ariadne"
+  },
+  {
+    "expected": true,
+    "id": "clean",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": false,
+    "id": "missing-translation",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": false,
+    "id": "empty-translation",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": false,
+    "id": "ambiguous-destination",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "n",
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": false,
+    "id": "empty-role",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": ""
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": false,
+    "id": "extra-role",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": "n",
+        "outro": "v"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": false,
+    "id": "heldout-contradicts",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "privado"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": true,
+    "id": "constant-ambiguous-training",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "a"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "y",
+              "a"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "z",
+              "b"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "b"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": true,
+    "id": "clean-more",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "d"
+            ],
+            [
+              "tag",
+              "w",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "w",
+            "origem": "d"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": false,
+    "id": "non-string-translation",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": "m",
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": 42,
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  },
+  {
+    "expected": false,
+    "id": "empty-role-literal",
+    "input": {
+      "demonstracoes": [
+        {
+          "passos": [
+            [
+              "read",
+              "a"
+            ],
+            [
+              "tag",
+              "x",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "x",
+            "origem": "a"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "b"
+            ],
+            [
+              "tag",
+              "y",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "y",
+            "origem": "b"
+          }
+        },
+        {
+          "passos": [
+            [
+              "read",
+              "c"
+            ],
+            [
+              "tag",
+              "z",
+              "publico"
+            ]
+          ],
+          "vinculos": {
+            "destino": "z",
+            "origem": "c"
+          }
+        }
+      ],
+      "novo": {
+        "destino": [],
+        "origem": "n"
+      },
+      "papeis": [
+        "origem",
+        "destino"
+      ],
+      "traducao": {
+        "read": "ler",
+        "tag": "marcar"
+      }
+    },
+    "motor": "proteu"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "candidatos": [
+    {
+      "slug": "wiener-calibrado-raster",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia-nao-ativar",
+      "arquivos": {
+        "diagnostico_estrutural.py": "58a511f41d685a90840c844344ad808452f8c3045dfc24f18296c5f1c982f816",
+        "motor.json": "6e2cd06aa13a4f5bc0c887ab77164e0485023686159f41e55944e5d84a1a242a",
+        "motor.py": "adb21e6437ad1d456d84670c1414771c8e61b70f73e6e228266482e41ef2c88c",
+        "prova-executor-extra.json": "2ba901f9c07f6cf5e8915449f9fbae9e6b6519076e8bf95ef3d70ec9ce8185bd",
+        "prova_de_fabrica.json": "a0f7a0a479c1bdc8f79fe88353187303a2ba44170ac5b4e968ea560c8585ec80",
+        "qa-wiener-calibrado.json": "00ac20cc26e7b0fac3cc0a8d2875c9e7ae02c06b2a80fd0f7cf643e00861426d",
+        "wiener_calibrado.py": "1add6a8da2c79b31a1f21b626ebff735b781511213770ecfa9312ba3999bb227"
+      },
+      "core_sha256": "1add6a8da2c79b31a1f21b626ebff735b781511213770ecfa9312ba3999bb227",
+      "quality_gate": "PASS sintético somente com PSF/ruido calibrados, guarda estrutural e auditoria; nao valida autenticidade calibracao nem recuperacao optica em imagem real",
+      "runtime_validado": "executor MOTRIZ Python CIS numpy/cv2",
+      "runtime_instalado_motriz": "EXE atual sem cv2; nao ativado",
+      "qa_core": 20,
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300,
+      "provas_executor_extra": 9,
+      "escopo": "opcao Wiener calibrado separada, luminancia linear, diagnostico independente e abstensao; nunca global automática",
+      "consumidores": [
+        "CIS",
+        "FOTON"
+      ]
+    }
+  ]
+}

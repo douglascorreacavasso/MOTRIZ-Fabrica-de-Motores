@@ -1,0 +1,38 @@
+{
+  "nome": "UltraSharp x4 (candidato privado não comercial)",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "RRDBNet ESRGAN x4; pesos Kim2091 CC-BY-NC-SA-4.0 externos. Execução real comprovada, fidelity gate REPROVADO, uso privado não comercial opt-in duplo; não distribuir pesos nem ativar automaticamente.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.12",
+    "torch 2.11+cu128",
+    "numpy",
+    "MOTRIZ_ULTRASHARP_WEIGHTS checkpoint externo SHA fixo, NC-SA-4.0"
+  ],
+  "limites": {
+    "ms_por_chamada": 45000,
+    "memoria_mb": 4096,
+    "rede": false
+  },
+  "origem": "Kim2091/UltraSharp (pesos CC BY-NC-SA 4.0) e xinntao/ESRGAN arquitetura Apache 2.0",
+  "autor": "Douglas Corrêa Cavasso (integração)",
+  "exemplos": []
+}

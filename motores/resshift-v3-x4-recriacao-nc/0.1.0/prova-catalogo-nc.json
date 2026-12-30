@@ -1,0 +1,9 @@
+{
+  "native_executor_negative": 5,
+  "raw_guard_extra": true,
+  "positive_existing_executor_proof": true,
+  "existing_positive_seconds": 19.41261100769043,
+  "no_model_loaded_in_catalog_test": true,
+  "no_gpu": true,
+  "note": "CPU positive existing proof 64\u2192256 and six negatives verified; no retest of weights required"
+}

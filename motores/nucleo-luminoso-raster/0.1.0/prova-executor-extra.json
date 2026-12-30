@@ -1,0 +1,12 @@
+{
+  "executor_extra": 5,
+  "diagnostico_sem_alterar": true,
+  "protege_exato": true,
+  "intensidade0_identidade": true,
+  "novo_clip": 0,
+  "fora_da_mascara": 0,
+  "recusa_sem_optin_e_mascara_invalida": true,
+  "psnr_antes": 23.874406195606213,
+  "psnr_depois": 25.467085742351937,
+  "pixels_alterados": 3010
+}

@@ -1,0 +1,26 @@
+{
+  "candidatos": [
+    {
+      "slug": "diagnostico-raster-estrutural-4k",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia-analisador",
+      "arquivos": {
+        "diagnostico_4k.py": "2961c10d6957df0a47f15c4ab8b3c065a95a4b9614ee791c0e7c0b668a60d526",
+        "diagnostico_estrutural.py": "58a511f41d685a90840c844344ad808452f8c3045dfc24f18296c5f1c982f816",
+        "motor.json": "f038f76de8cbc1c7073a46cb4eb13166c3fbf110a011e2e66aefa5265b74b346",
+        "motor.py": "7c7c524f5983300da745c9eec3af6f178cb4e828f37d5a20ac736fc316849466",
+        "prova-executor-extra.json": "4b16ac0e143157d5f18b979130b6bca990a854173c27c7fc1bcd1d7fcfe9650f",
+        "prova_de_fabrica.json": "7d6b1236f9d46be80459ec26a57fedf2961eb540cd994add193a6658561d3fd9"
+      },
+      "runtime_validado": "executor MOTRIZ nativo Python CIS numpy/cv2",
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300,
+      "provas_executor_extra": 3,
+      "escopo": "somente analisadores 4k e estrutural; abstensao sempre; nao escreve imagem, nao infere origem nem resolucao optica",
+      "consumidores": [
+        "FOTON",
+        "CIS"
+      ]
+    }
+  ]
+}

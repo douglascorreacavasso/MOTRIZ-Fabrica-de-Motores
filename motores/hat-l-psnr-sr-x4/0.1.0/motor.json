@@ -1,0 +1,40 @@
+{
+  "nome": "HAT-L PSNR SR x4 (candidato opt-in)",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Modelo oficial HAT-L ImageNet-pretrain x4 (não GAN), cinco controles superiores bicúbico; CPU e CUDA comprovados em recortes. Novos pixels estimados; não restaura detalhe óptico original. Não aplicar automaticamente em imagens 4K.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.12",
+    "torch 2.11+cu128 (validado)",
+    "numpy",
+    "einops==0.8.1",
+    "MOTRIZ_HATL_WEIGHTS: 165774123 bytes SHA-256 5992bd...",
+    "CUDA opcional explícita; CPU padrão"
+  ],
+  "limites": {
+    "ms_por_chamada": 45000,
+    "memoria_mb": 4096,
+    "rede": false
+  },
+  "origem": "XPixelGroup/HAT (Apache-2.0); adaptador opt-in",
+  "autor": "Douglas Corrêa Cavasso (integração)",
+  "exemplos": []
+}

@@ -1,0 +1,72 @@
+{
+  "candidatos": [
+    {
+      "slug": "diffir-real-sr-x1-recriacao",
+      "versao": "0.1.0",
+      "estado": "candidata-experimental-nao-ativar",
+      "licenca": "Apache-2.0 código oficial Zj-BinXia/DiffIR; pesos externos",
+      "quality_gate": "REPROVADO fidelidade geral; apenas recriacao estetica opt-in; sem recuperacao optica",
+      "runtime_validado": "torch2.11+cu128, CPU e CUDA anteriores; executor CPU 2 variantes + 5 recusas",
+      "provas_executor": 7,
+      "peso_externo": {
+        "v1": {
+          "bytes": 212969739,
+          "sha256": "7dfcc36186bf1b4cd24e0b7d30927f4c2e5a61fb70a73eb7e11f581a34183536"
+        },
+        "v2": {
+          "bytes": 212976539,
+          "sha256": "f27aeb8461fff8f04bf1a14d59290329daaf93cd1eff721ae0c31393ae36650f"
+        }
+      },
+      "arquivos": {
+        "benchmark-diffir.json": "45f34784f59bb337d531fd311f3a64904173865eebd8f77473869d95c9cd35b5",
+        "LICENSE-DiffIR": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+        "motor.json": "5632f2777103a70562877aff044999d9b6e67fa8602902e3ead66f6ab871aa75",
+        "motor.py": "bc16a82901b26809d87ab154b3d772cc9a8146accd06fd6abf80b43717cddf40",
+        "preflight-diffir.json": "093b93c6581217188b6bdc626845e6fdf5b133fa808cbfdcf8e00483e2277391",
+        "prova-diffir-gpu.json": "50e203f727e2379c264b950d0a0507eb9e1e12bebd9388636b84d8e8330524c3",
+        "prova-executor-cpu.json": "53994e3365cefc6dd7a280525184857f886a202b38a263d18b7bf6a5bedb3764",
+        "qa-adapter-diffir.json": "9e19df3a195a8f9b4671464e80965667eeda160555795dcf7a068f37ff1db9cc",
+        "README.md": "1518e208417fd56428f4a83236cdc7fa342244c3714600315d803d839007e66c",
+        "source-provenance.json": "832b71c71bd9d8ca68ae6bf146a8560c35fa3796c14d3f4c60b4a32fe01ea22e"
+      },
+      "runtime_instalado_motriz": "EXE atual sem torch; nao ativado",
+      "uso": "x1 dimensoes preservadas, aceite explicito de recriacao, CPU padrao, CUDA autorizada, guardas de faixa"
+    },
+    {
+      "slug": "resshift-v3-x4-recriacao-nc",
+      "versao": "0.1.0",
+      "estado": "candidata-experimental-nao-ativar",
+      "licenca": "S-Lab 1.0 nao comercial; adaptador independente; fonte oficial e pesos externos, nao redistribuir comercialmente",
+      "quality_gate": "REPROVADO fidelidade estrutural e fusao residual; recriacao estimada x4 explicitamente opt-in",
+      "runtime_validado": "CPU executor externo 64x64 para 256x256 19.41s, GPU anterior; neste contrato CPU somente",
+      "provas_executor": 7,
+      "provas_catalogo_adicionais": 6,
+      "peso_externo": {
+        "model": {
+          "bytes": 477917058,
+          "sha256": "878da888bbbe10b8b0d4ff179c2de3059fd8a4cf2c705942a77a7f3b23ea1efd"
+        },
+        "vq": {
+          "bytes": 221364711,
+          "sha256": "e967eaa2c380152811c53e312990d6967a8a957c4f7590f19490ec72110b2889"
+        }
+      },
+      "arquivos": {
+        "benchmark-fusao-resshift.json": "fa8f0f4070709483ddcfa41c502d21394c38ef297b87a18b82d789294755ddb7",
+        "benchmark-resshift.json": "999da9d4c21bfb483af660632fd2ebada20a48973fd4d5821eebb2e048a65311",
+        "LICENSE-RESSHIFT": "cfd654022bdc44fdd809670d50239bcb1ebf2f4a661dca7e328f93c269538246",
+        "motor.json": "b3cc7b0b31502e3682238aa62a19872ef7a8543037df0562db64f35ab93ff97a",
+        "motor.py": "8e6047ad7730f382bf3735b5b4615a9a55dd59072617f73f151e688ba17529b8",
+        "prova-catalogo-nc.json": "1e08873e8698bd462326f9584547ca0a5eaf17d3aef56680e55e862aef6070ba",
+        "prova-cpu-smoke.json": "c821012e02ac7a6928302df9c405d522ac7e740a20b7eb3eb5f8ad3d82699cb5",
+        "prova-cuda.json": "174f29fca50c45dac47f7932237ca45752cd79795b69859002652549763ff405",
+        "prova-executor.json": "c89a6435d314a0b2ebf230e1cf34e37a1b9044ef434695d11de7ef696936f7f3",
+        "README.md": "da7007baa156f9531b555ef501b0a910b0c3e602499138ce56188efbec11c090",
+        "source-provenance.json": "2b3386c1f2c02bdf505774e09c20c077fb8c3de8dc242f8ccd373a94426fce44"
+      },
+      "runtime_instalado_motriz": "runtime externo e fonte/pesos licenciados obrigatorios; nao ativado",
+      "uso": "duplo aceite recreacao experimental/nao comercial, CPU somente, faixa bruta auditada"
+    }
+  ]
+}

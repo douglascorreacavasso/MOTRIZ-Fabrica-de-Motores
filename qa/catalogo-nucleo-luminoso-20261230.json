@@ -1,0 +1,29 @@
+{
+  "candidatos": [
+    {
+      "slug": "nucleo-luminoso-raster",
+      "versao": "0.1.0",
+      "estado": "candidata-dependencia-nao-ativar",
+      "arquivos": {
+        "motor.json": "ce723af8a160390c3ee76f29c2ab7596eaa0f0b0624512fe90f37dd5ad707435",
+        "motor.py": "1714860674e5e0cfae85b0eb6dde1cbb9bca3691820a02a037e69db7ff962109",
+        "nucleo_luminoso.py": "1fe3930b4a69355de5bda7f13dd228dce092ee0b42fb3b5892bf577942c8efde",
+        "prova-executor-extra.json": "4055b2c1bb44daf65ff7c08ce4e63e06c13eb3ccc1a42d045d13e710942d4597",
+        "prova-motriz-luminoso-sintetica.json": "07b806e7deae109b02e85f2f8013476908ee60d5bfb5f7d9049890cefc29734f",
+        "prova-otimizacao-4k.json": "c83b31f5ef10871a8e7ab0a3b4756883cb6eb8afc6c387c621aa890bac16964f",
+        "prova_de_fabrica.json": "883b48d09a2903ea455fa6f9d595635c8e5b405fb0a5fa7ffe8db7dcb0c22453"
+      },
+      "runtime_validado": "executor MOTRIZ Python CIS numpy/cv2",
+      "runtime_instalado_motriz": "EXE sem cv2; nao ativado",
+      "quality_gate": "PASS sintetico linhas luminosas, abstencao curvas/neutro/ruido/liso, clipping zero, 4K otimizado byte identico; nao garante recuperacao optica",
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300,
+      "provas_executor_extra": 5,
+      "escopo": "diagnóstico e correção explícita do núcleo luminoso reto; preserva halo/extremidades, sem ampliar, não aplica automaticamente",
+      "consumidores": [
+        "FOTON",
+        "CIS"
+      ]
+    }
+  ]
+}

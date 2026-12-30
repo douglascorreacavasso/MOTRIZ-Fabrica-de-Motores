@@ -1,0 +1,15 @@
+{
+  "slug": "ultrasharp-x4-privado-experimental",
+  "cpu_only": true,
+  "native_executor_positive": true,
+  "positive_error": null,
+  "negative_gates_passed": true,
+  "negative_gate_count": 4,
+  "ms": 4605.220199999167,
+  "memory_tracemalloc_kb": 66099,
+  "output_size": [
+    64,
+    64
+  ],
+  "factory_6_proofs": "not run: dependency candidates not active"
+}

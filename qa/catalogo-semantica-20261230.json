@@ -1,0 +1,42 @@
+{
+  "candidatos": [
+    {
+      "slug": "triagem-necessidade-raster",
+      "versao": "0.1.0",
+      "estado": "candidata-diagnostico-nao-ativar",
+      "arquivos": {
+        "motor.json": "fedab56dc9c25f2fefe5fc4cf12026d3181d0e4b9cff44ef5f5871b4d9d2c57d",
+        "motor.py": "311d8b80134317407d0bd74a42b3918433a7eb365ded4c0f7465cb1fcb136247",
+        "prova_de_fabrica.json": "607fb19d288545106c48496327747a03d2e376a357e25701f36ff0e89801cc18",
+        "triagem_necessidade.py": "4b24753caca2510a9816f91b16bc180e7be60b63be11a39faf6ea32ee3d70509"
+      },
+      "core_canonico_sha256": "c4504086a14ad3092b072fe9b7b78bde02f6861037b1871abea7983c52897124",
+      "core_portavel_sha256": "4b24753caca2510a9816f91b16bc180e7be60b63be11a39faf6ea32ee3d70509",
+      "adaptacao": "reuso relativo sem duplicacao dos cores estruturais",
+      "quality_gate": "diagnostico e hipoteses somente; nao autenticacao nem classificacao automatica; nao renderiza",
+      "runtime_validado": "executor MOTRIZ Python CIS numpy/cv2",
+      "runtime_instalado_motriz": "EXE sem cv2; nao ativado",
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300
+    },
+    {
+      "slug": "interpretacao-semantica-raster",
+      "versao": "0.1.0",
+      "estado": "candidata-diagnostico-nao-ativar",
+      "arquivos": {
+        "interpretacao_semantica.py": "13e54f52883ecd17f85b7846bd820d424922435f981f122bb68cb301570ef025",
+        "motor.json": "88a138e3adab890b3210efefb1e4562adb09ae001afb81460b53935f76c5bc0b",
+        "motor.py": "dc0be555d082a5153783b0098184acc5952075c04ac0830a4249a253b5d0c522",
+        "prova_de_fabrica.json": "2d81221b7e2412f4e24f5d91256ddb72cd1a9f6c9359b3db6a66c60da4511977"
+      },
+      "core_canonico_sha256": "002a44b74738164bf0edec58969ccc00f5ef1a1b9eaed59b7f51698ba507b7e5",
+      "core_portavel_sha256": "13e54f52883ecd17f85b7846bd820d424922435f981f122bb68cb301570ef025",
+      "adaptacao": "normalizacao shape HoughLinesP OpenCV",
+      "quality_gate": "diagnostico e hipoteses somente; nao autenticacao nem classificacao automatica; nao renderiza",
+      "runtime_validado": "executor MOTRIZ Python CIS numpy/cv2",
+      "runtime_instalado_motriz": "EXE sem cv2; nao ativado",
+      "provas_fabrica": 6,
+      "estresse_chamadas": 300
+    }
+  ]
+}

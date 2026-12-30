@@ -1,0 +1,248 @@
+{
+  "nome": "Cinema Float32 Óptico SDR (suave e neon)",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Mesmo núcleo CIS/FOTON: linearizacao real sRGB float32, bloom multiescala a partir de brilhos existentes, halation discreta e joelho suave próprio. Não ACES/AgX, não amplia nem recupera detalhe ausente; perfis suave/neon opt-in.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10",
+    "numpy",
+    "opencv-python (cv2)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "MOTRIZ candidato CIS/FOTON cinema 20261230",
+  "autor": "Douglas Corrêa Cavasso",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "perfil": "suave",
+          "intensidade": 0.55,
+          "aceita_tratamento_estetico": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 2,
+          "altura": 2,
+          "grade": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "ampliacao": false,
+          "recuperacao_optica": false,
+          "tratamento_estetico": true
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "perfil": "neon",
+          "intensidade": 1,
+          "aceita_tratamento_estetico": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 2,
+          "altura": 2,
+          "grade": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "ampliacao": false,
+          "recuperacao_optica": false,
+          "tratamento_estetico": true
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              [
+                20,
+                15,
+                5
+              ],
+              [
+                200,
+                100,
+                50
+              ]
+            ],
+            [
+              [
+                130,
+                0,
+                220
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          ],
+          "perfil": "neon",
+          "intensidade": 0,
+          "aceita_tratamento_estetico": true
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 2,
+          "altura": 2,
+          "grade": [
+            [
+              [
+                20,
+                15,
+                5
+              ],
+              [
+                200,
+                100,
+                50
+              ]
+            ],
+            [
+              [
+                130,
+                0,
+                220
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          ],
+          "ampliacao": false,
+          "recuperacao_optica": false,
+          "tratamento_estetico": true
+        }
+      }
+    }
+  ]
+}

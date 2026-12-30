@@ -1,0 +1,239 @@
+{
+  "nome": "Realce seletivo de detalhes raster",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Mesmo motor CIS/FOTON de realce de bordas e microcontraste de estruturas existentes, sem reconstrução óptica; grade RGB 1–256 por eixo no contrato MOTRIZ.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10",
+    "numpy",
+    "opencv-python (cv2)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "origem": "motriz-candidato-cis-foton-realce-r1",
+  "autor": "Douglas Corrêa Cavasso",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "intensidade": 1
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 2,
+          "altura": 2,
+          "grade": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "pixels_realce_detalhes": 0,
+          "detalhe_optico_recuperado": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              [
+                100,
+                70,
+                45
+              ],
+              [
+                100,
+                70,
+                45
+              ]
+            ],
+            [
+              [
+                100,
+                70,
+                45
+              ],
+              [
+                100,
+                70,
+                45
+              ]
+            ]
+          ],
+          "intensidade": 1
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 2,
+          "altura": 2,
+          "grade": [
+            [
+              [
+                100,
+                70,
+                45
+              ],
+              [
+                100,
+                70,
+                45
+              ]
+            ],
+            [
+              [
+                100,
+                70,
+                45
+              ],
+              [
+                100,
+                70,
+                45
+              ]
+            ]
+          ],
+          "pixels_realce_detalhes": 0,
+          "detalhe_optico_recuperado": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "grade": [
+            [
+              [
+                30,
+                50,
+                70
+              ],
+              [
+                240,
+                100,
+                130
+              ]
+            ],
+            [
+              [
+                20,
+                30,
+                40
+              ],
+              [
+                10,
+                50,
+                70
+              ]
+            ]
+          ],
+          "intensidade": 0
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "largura": 2,
+          "altura": 2,
+          "grade": [
+            [
+              [
+                30,
+                50,
+                70
+              ],
+              [
+                240,
+                100,
+                130
+              ]
+            ],
+            [
+              [
+                20,
+                30,
+                40
+              ],
+              [
+                10,
+                50,
+                70
+              ]
+            ]
+          ],
+          "pixels_realce_detalhes": 0,
+          "detalhe_optico_recuperado": false
+        }
+      }
+    }
+  ]
+}

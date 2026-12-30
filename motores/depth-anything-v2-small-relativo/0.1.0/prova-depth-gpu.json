@@ -1,0 +1,57 @@
+{
+  "runtime": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "strict_load": true,
+  "weights_only": true,
+  "input_size": 196,
+  "type": "relative monocular depth, artistic images are uncertain, not metric/physical",
+  "results": [
+    {
+      "name": "official",
+      "source": "demo01.jpg",
+      "shape": [
+        279,
+        420
+      ],
+      "min": 0.0,
+      "max": 4.883220195770264,
+      "std": 0.998182475566864,
+      "seconds": 0.26527920000080485,
+      "peak_gpu_MiB": 130.39453125,
+      "finite": true,
+      "physical_depth_claim": false,
+      "cpu_gpu_mean_abs_delta": 7.006799569353461e-05
+    },
+    {
+      "name": "portal",
+      "source": "ilustracao-de-um-fundo-cosmico-com-luzes-laser-de-neon-laranja_181624-19567.avif",
+      "shape": [
+        236,
+        420
+      ],
+      "min": 0.5696597099304199,
+      "max": 3.134751319885254,
+      "std": 0.7014846801757812,
+      "seconds": 0.0754544000083115,
+      "peak_gpu_MiB": 135.78076171875,
+      "finite": true,
+      "physical_depth_claim": false
+    },
+    {
+      "name": "plasma",
+      "source": "77f23d526c6d1ccfbb4704ea839c5301.jpg",
+      "shape": [
+        177,
+        420
+      ],
+      "min": 1.4584980010986328,
+      "max": 3.373417854309082,
+      "std": 0.47498393058776855,
+      "seconds": 0.07541389999096282,
+      "peak_gpu_MiB": 145.99072265625,
+      "finite": true,
+      "physical_depth_claim": false
+    }
+  ],
+  "applied": false
+}
