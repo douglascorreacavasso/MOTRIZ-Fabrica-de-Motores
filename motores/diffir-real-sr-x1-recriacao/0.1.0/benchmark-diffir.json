@@ -1,0 +1,292 @@
+[
+  {
+    "name": "plasma",
+    "control": true,
+    "metrics": {
+      "input": {
+        "psnr": 32.244530137283284,
+        "mae": 3.968295627170139,
+        "edge_median_symmetric_px": 0.47749999165534973,
+        "edge_density_ref": 0.13425699869791666,
+        "edge_density_result": 0.08045789930555555,
+        "laplacian_relative": 0.41815878918338906,
+        "mean_rgb_delta": [
+          -0.026055230034714327,
+          0.02554660373263573,
+          -0.026353624131928655
+        ]
+      },
+      "v1": {
+        "psnr": 24.03792462318547,
+        "mae": 11.612440321180555,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.13425699869791666,
+        "edge_density_result": 0.1471015082465278,
+        "laplacian_relative": 1.3316234669830294,
+        "mean_rgb_delta": [
+          -2.446763780381943,
+          -2.9995185004340215,
+          3.6104668511284785
+        ]
+      },
+      "v2": {
+        "psnr": 23.204003122512162,
+        "mae": 12.749394169560185,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.13425699869791666,
+        "edge_density_result": 0.15565999348958334,
+        "laplacian_relative": 1.5651284371809218,
+        "mean_rgb_delta": [
+          -2.1188286675347143,
+          -4.378919813368057,
+          6.0535888671875
+        ]
+      },
+      "hatl": {
+        "psnr": 35.38407315364813,
+        "mae": 2.8290879991319446,
+        "edge_median_symmetric_px": 0.0,
+        "edge_density_ref": 0.13425699869791666,
+        "edge_density_result": 0.10984293619791667,
+        "laplacian_relative": 0.6372515168027616,
+        "mean_rgb_delta": [
+          -0.00018988715277146184,
+          -0.03097873263888573,
+          0.05426703559027146
+        ]
+      }
+    }
+  },
+  {
+    "name": "metal",
+    "control": true,
+    "metrics": {
+      "input": {
+        "psnr": 25.98096324884551,
+        "mae": 6.633133499710648,
+        "edge_median_symmetric_px": 1.1621500253677368,
+        "edge_density_ref": 0.11772325303819445,
+        "edge_density_result": 0.0576171875,
+        "laplacian_relative": 0.247933834844922,
+        "mean_rgb_delta": [
+          -0.0279541015625,
+          -0.04922146267361427,
+          -0.041029188368071345
+        ]
+      },
+      "v1": {
+        "psnr": 25.010541904722665,
+        "mae": 7.959596987123843,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.11772325303819445,
+        "edge_density_result": 0.07805040147569445,
+        "laplacian_relative": 0.6941318215797774,
+        "mean_rgb_delta": [
+          1.1300048828125,
+          1.898878309461793,
+          2.694091796875
+        ]
+      },
+      "v2": {
+        "psnr": 25.26571036223141,
+        "mae": 7.640534577546297,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.11772325303819445,
+        "edge_density_result": 0.0790066189236111,
+        "laplacian_relative": 0.7768809245892002,
+        "mean_rgb_delta": [
+          1.0991753472222001,
+          1.54705810546875,
+          2.161478678385407
+        ]
+      },
+      "hatl": {
+        "psnr": 26.54814152237343,
+        "mae": 5.726189507378472,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.11772325303819445,
+        "edge_density_result": 0.08643256293402778,
+        "laplacian_relative": 0.7769719837941111,
+        "mean_rgb_delta": [
+          0.6006808810763857,
+          0.5870768229166572,
+          0.6154988606770644
+        ]
+      }
+    }
+  },
+  {
+    "name": "neon",
+    "control": true,
+    "metrics": {
+      "input": {
+        "psnr": 36.46983015508623,
+        "mae": 1.2806758174189814,
+        "edge_median_symmetric_px": 0.47749999165534973,
+        "edge_density_ref": 0.009799533420138888,
+        "edge_density_result": 0.007744683159722222,
+        "laplacian_relative": 0.5541753188022739,
+        "mean_rgb_delta": [
+          -0.009365505642364269,
+          0.0026584201388892836,
+          0.0318400065104143
+        ]
+      },
+      "v1": {
+        "psnr": 32.48133628423852,
+        "mae": 3.049815990306713,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.009799533420138888,
+        "edge_density_result": 0.011522081163194444,
+        "laplacian_relative": 3.0821997889801143,
+        "mean_rgb_delta": [
+          1.5521375868055571,
+          0.5700344509548607,
+          -0.5519341362847232
+        ]
+      },
+      "v2": {
+        "psnr": 32.36288384618354,
+        "mae": 3.4289030852141202,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.009799533420138888,
+        "edge_density_result": 0.014322916666666666,
+        "laplacian_relative": 3.3073206538060065,
+        "mean_rgb_delta": [
+          2.7318115234375,
+          0.8322007921006964,
+          -0.059583875868057135
+        ]
+      },
+      "hatl": {
+        "psnr": 38.09215477896628,
+        "mae": 1.0362526222511574,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.009799533420138888,
+        "edge_density_result": 0.008544921875,
+        "laplacian_relative": 0.6803200597120229,
+        "mean_rgb_delta": [
+          4.747178819286546e-05,
+          -0.009908040364582149,
+          -0.026021321614585702
+        ]
+      }
+    }
+  },
+  {
+    "name": "real-corredor",
+    "control": false,
+    "metrics": {
+      "input": {
+        "psnr": 361.20199909921956,
+        "mae": 0.0,
+        "edge_median_symmetric_px": 0.0,
+        "edge_density_ref": 0.023064507378472224,
+        "edge_density_result": 0.023064507378472224,
+        "laplacian_relative": 1.0,
+        "mean_rgb_delta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "v1": {
+        "psnr": 31.844611619344654,
+        "mae": 3.691028736255787,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.023064507378472224,
+        "edge_density_result": 0.020060221354166668,
+        "laplacian_relative": 1.6617397380933798,
+        "mean_rgb_delta": [
+          1.3202785915798643,
+          -0.7628106011284714,
+          -0.7249959309895857
+        ]
+      },
+      "v2": {
+        "psnr": 32.00923216405787,
+        "mae": 3.8399522569444446,
+        "edge_median_symmetric_px": 0.9549999833106995,
+        "edge_density_ref": 0.023064507378472224,
+        "edge_density_result": 0.020534939236111112,
+        "laplacian_relative": 1.695394711664358,
+        "mean_rgb_delta": [
+          2.52801513671875,
+          0.34138319227430713,
+          0.2643093532986107
+        ]
+      },
+      "hatl": {
+        "psnr": 42.50242684988416,
+        "mae": 1.0229537398726851,
+        "edge_median_symmetric_px": 0.47749999165534973,
+        "edge_density_ref": 0.023064507378472224,
+        "edge_density_result": 0.01568603515625,
+        "laplacian_relative": 0.6359397332116723,
+        "mean_rgb_delta": [
+          0.00013563368055713454,
+          -0.013949924045139284,
+          -0.012051052517364269
+        ]
+      }
+    }
+  },
+  {
+    "name": "real-metal",
+    "control": false,
+    "metrics": {
+      "input": {
+        "psnr": 361.20199909921956,
+        "mae": 0.0,
+        "edge_median_symmetric_px": 0.0,
+        "edge_density_ref": 0.0606689453125,
+        "edge_density_result": 0.0606689453125,
+        "laplacian_relative": 1.0,
+        "mean_rgb_delta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "v1": {
+        "psnr": 33.60151964135527,
+        "mae": 3.523876048900463,
+        "edge_median_symmetric_px": 0.0,
+        "edge_density_ref": 0.0606689453125,
+        "edge_density_result": 0.058817545572916664,
+        "laplacian_relative": 1.1692503801101946,
+        "mean_rgb_delta": [
+          0.5651312934027715,
+          -0.09616427951388573,
+          0.6187065972222143
+        ]
+      },
+      "v2": {
+        "psnr": 32.53624449223165,
+        "mae": 4.070845992476852,
+        "edge_median_symmetric_px": 0.0,
+        "edge_density_ref": 0.0606689453125,
+        "edge_density_result": 0.06349012586805555,
+        "laplacian_relative": 1.461523640494598,
+        "mean_rgb_delta": [
+          0.36894395616319287,
+          0.5002034505208286,
+          0.9544609917534643
+        ]
+      },
+      "hatl": {
+        "psnr": 36.93732638502056,
+        "mae": 2.0667317708333335,
+        "edge_median_symmetric_px": 0.47749999165534973,
+        "edge_density_ref": 0.0606689453125,
+        "edge_density_result": 0.050835503472222224,
+        "laplacian_relative": 0.7676078206593487,
+        "mean_rgb_delta": [
+          0.020161946614578596,
+          0.010708279079864269,
+          0.009521484375
+        ]
+      }
+    }
+  }
+]

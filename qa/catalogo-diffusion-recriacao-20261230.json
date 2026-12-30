@@ -1,0 +1,37 @@
+{
+  "candidatos": [
+    {
+      "slug": "diffir-real-sr-x1-recriacao",
+      "versao": "0.1.0",
+      "estado": "candidata-experimental-nao-ativar",
+      "licenca": "Apache-2.0 código oficial Zj-BinXia/DiffIR; pesos externos",
+      "quality_gate": "REPROVADO fidelidade geral; apenas recriacao estetica opt-in; sem recuperacao optica",
+      "runtime_validado": "torch2.11+cu128, CPU e CUDA anteriores; executor CPU 2 variantes + 5 recusas",
+      "provas_executor": 7,
+      "peso_externo": {
+        "v1": {
+          "bytes": 212969739,
+          "sha256": "7dfcc36186bf1b4cd24e0b7d30927f4c2e5a61fb70a73eb7e11f581a34183536"
+        },
+        "v2": {
+          "bytes": 212976539,
+          "sha256": "f27aeb8461fff8f04bf1a14d59290329daaf93cd1eff721ae0c31393ae36650f"
+        }
+      },
+      "arquivos": {
+        "benchmark-diffir.json": "45f34784f59bb337d531fd311f3a64904173865eebd8f77473869d95c9cd35b5",
+        "LICENSE-DiffIR": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+        "motor.json": "5632f2777103a70562877aff044999d9b6e67fa8602902e3ead66f6ab871aa75",
+        "motor.py": "bc16a82901b26809d87ab154b3d772cc9a8146accd06fd6abf80b43717cddf40",
+        "preflight-diffir.json": "093b93c6581217188b6bdc626845e6fdf5b133fa808cbfdcf8e00483e2277391",
+        "prova-diffir-gpu.json": "50e203f727e2379c264b950d0a0507eb9e1e12bebd9388636b84d8e8330524c3",
+        "prova-executor-cpu.json": "53994e3365cefc6dd7a280525184857f886a202b38a263d18b7bf6a5bedb3764",
+        "qa-adapter-diffir.json": "9e19df3a195a8f9b4671464e80965667eeda160555795dcf7a068f37ff1db9cc",
+        "README.md": "1518e208417fd56428f4a83236cdc7fa342244c3714600315d803d839007e66c",
+        "source-provenance.json": "832b71c71bd9d8ca68ae6bf146a8560c35fa3796c14d3f4c60b4a32fe01ea22e"
+      },
+      "runtime_instalado_motriz": "EXE atual sem torch; nao ativado",
+      "uso": "x1 dimensoes preservadas, aceite explicito de recriacao, CPU padrao, CUDA autorizada, guardas de faixa"
+    }
+  ]
+}

@@ -58,3 +58,4 @@ motores/depth-anything-v2-small-relativo/** -text whitespace=cr-at-eol,-blank-at
 motores/scunet-real-psnr-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/nafnet-gopro-width32-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
 motores/ultrasharp-x4-privado-experimental/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/diffir-real-sr-x1-recriacao/** -text whitespace=cr-at-eol,-blank-at-eof

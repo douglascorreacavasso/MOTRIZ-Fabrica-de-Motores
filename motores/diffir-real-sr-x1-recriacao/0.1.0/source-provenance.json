@@ -1,0 +1,20 @@
+{
+  "official_source": "https://github.com/Zj-BinXia/DiffIR",
+  "license": "Apache-2.0",
+  "source_files_sha256": {
+    "DiffIR/archs/S2_arch.py": "f317e123fd6be70b4aa40189307b42cf9a417286b4c4966c65d731c4a1061e3b",
+    "DiffIR/archs/common.py": "a5ed2f676e826b2380bae75cb8d1d484c84276d627e228578d195eccd8d5c30c",
+    "DiffIR/archs/attention.py": "b820ce59b1247d608e21d7fd9ed985af6e8ef99817a34ada8c9c8033b8ff308d",
+    "ldm/ddpm.py": "b37720d5962f4ecb288814c13d374286f7f1f499b36e23c4832a972319cb4567",
+    "ldm/ddim.py": "fc4d16cf5bf8d6d877417868819b476085d45f82c52d7cc4be7ccf962ec04ce1",
+    "ldm/util.py": "5ed0d2cf71ecb6e8c2b8db0d275e11a9767d937bbcc745d754b36593d11eed05",
+    "ldm/util2.py": "5dd19ed7536cc9095ab5d3ca4c09bde5283c0779207a1aa019c05565a2502dca"
+  },
+  "adaptation": "namespace import to skip training-only package initialization and registration metadata only",
+  "model": "RealworldSR-DiffIRS2-GANx1 V1/V2",
+  "official_weights": "https://drive.google.com/drive/folders/1G3Ep0xd-uBpIXGZFdWzH1uVCOpJaqkOF?usp=drive_link",
+  "weights_external": true,
+  "source_zip_sha256": "0ece1256b33e2bebe31971cbc5d3e511a498147a9a03161cf49aeed989acf390",
+  "motor_sha256": "bc16a82901b26809d87ab154b3d772cc9a8146accd06fd6abf80b43717cddf40",
+  "status": "candidate functional recreation, fidelity rejected, do not auto apply"
+}

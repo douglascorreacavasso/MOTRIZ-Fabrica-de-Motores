@@ -1,0 +1,178 @@
+{
+  "device": "NVIDIA GeForce RTX 3060",
+  "strict": true,
+  "seed": 20261230,
+  "scale": 1,
+  "results": [
+    {
+      "variant": "v1",
+      "sample": "plasma",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": -0.08184771239757538,
+      "raw_max": 1.0624927282333374,
+      "raw_outside_0_1": 0.04709427445023148,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 11.172338415075231,
+      "seconds": 1.3256585597991943,
+      "peak_allocated_mb": 273.1484375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v1",
+      "sample": "metal",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": 0.1673123985528946,
+      "raw_max": 1.0431959629058838,
+      "raw_outside_0_1": 0.054371021412037035,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 5.222559045862268,
+      "seconds": 0.09066343307495117,
+      "peak_allocated_mb": 273.1484375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v1",
+      "sample": "neon",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": -0.08099709451198578,
+      "raw_max": 0.9752331376075745,
+      "raw_outside_0_1": 0.001408329716435185,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 3.165317111545139,
+      "seconds": 0.08652329444885254,
+      "peak_allocated_mb": 273.1484375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v1",
+      "sample": "real-corredor",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": -0.004341187421232462,
+      "raw_max": 1.029923677444458,
+      "raw_outside_0_1": 0.00054931640625,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 3.691028736255787,
+      "seconds": 0.08463597297668457,
+      "peak_allocated_mb": 273.1484375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v1",
+      "sample": "real-metal",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": -0.00741723645478487,
+      "raw_max": 1.028617024421692,
+      "raw_outside_0_1": 0.00021023220486111112,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 3.523876048900463,
+      "seconds": 0.09029650688171387,
+      "peak_allocated_mb": 273.1484375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v2",
+      "sample": "plasma",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": -0.11714494973421097,
+      "raw_max": 1.1237865686416626,
+      "raw_outside_0_1": 0.06722457320601852,
+      "raw_outside_minus01_11": 4.295066550925926e-05,
+      "mae_input": 12.374803331163195,
+      "seconds": 0.09028816223144531,
+      "peak_allocated_mb": 274.8984375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v2",
+      "sample": "metal",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": 0.1459556519985199,
+      "raw_max": 1.0820256471633911,
+      "raw_outside_0_1": 0.05712890625,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 5.456090856481482,
+      "seconds": 0.09125208854675293,
+      "peak_allocated_mb": 274.8984375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v2",
+      "sample": "neon",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": -0.06988788396120071,
+      "raw_max": 1.016679286956787,
+      "raw_outside_0_1": 0.0023758499710648147,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 3.534222638165509,
+      "seconds": 0.08420991897583008,
+      "peak_allocated_mb": 274.8984375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v2",
+      "sample": "real-corredor",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": -0.004673637915402651,
+      "raw_max": 1.0334084033966064,
+      "raw_outside_0_1": 0.00025544343171296296,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 3.8399522569444446,
+      "seconds": 0.09000039100646973,
+      "peak_allocated_mb": 274.8984375,
+      "peak_reserved_mb": 366.0
+    },
+    {
+      "variant": "v2",
+      "sample": "real-metal",
+      "shape": [
+        384,
+        384,
+        3
+      ],
+      "raw_min": -0.02546558901667595,
+      "raw_max": 1.0328667163848877,
+      "raw_outside_0_1": 0.0024120189525462963,
+      "raw_outside_minus01_11": 0.0,
+      "mae_input": 4.070845992476852,
+      "seconds": 0.08835148811340332,
+      "peak_allocated_mb": 274.8984375,
+      "peak_reserved_mb": 366.0
+    }
+  ]
+}

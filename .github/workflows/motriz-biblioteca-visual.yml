@@ -69,6 +69,9 @@ jobs:
             motores/ultrasharp-x4-privado-experimental/
             qa/catalogo-modelos-visuais-v2-20261230.json
             testes/test_modelos_visuais_v2.py
+            motores/diffir-real-sr-x1-recriacao/
+            qa/catalogo-diffusion-recriacao-20261230.json
+            testes/test_diffusion_recriacao.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -83,3 +86,5 @@ jobs:
       - run: python -B -X utf8 -m unittest discover -s testes -p test_geometria_evidenciada.py
 
       - run: python -B -X utf8 -m unittest discover -s testes -p test_modelos_visuais_v2.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_diffusion_recriacao.py

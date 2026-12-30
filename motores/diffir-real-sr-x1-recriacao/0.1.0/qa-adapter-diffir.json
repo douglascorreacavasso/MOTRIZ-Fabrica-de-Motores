@@ -1,0 +1,28 @@
+{
+  "positive": [
+    {
+      "variant": "v1",
+      "shape": [
+        32,
+        32
+      ],
+      "seconds": 3.0300567150115967,
+      "raw_min": -0.0013637607917189598,
+      "raw_max": 0.36097490787506104
+    },
+    {
+      "variant": "v2",
+      "shape": [
+        32,
+        32
+      ],
+      "seconds": 0.5423052310943604,
+      "raw_min": -0.011555798351764679,
+      "raw_max": 0.4178372621536255
+    }
+  ],
+  "negative_rejections": 4,
+  "cpu": true,
+  "passed": true,
+  "fidelity_gate_passed": false
+}

@@ -1,0 +1,44 @@
+{
+  "nome": "DiffIR prior latente x1 V1/V2 (recriação experimental opt-in)",
+  "versao": "0.1.0",
+  "categoria": "design",
+  "descricao": "Modelo oficial DiffIR RealSR x1 V1/V2, prior latente por difusão de 4 passos condicionado à imagem e gerador GAN treinado. CPU/CUDA comprovados; fidelidade reprovada nos controles e corredor, recorte metal passa composição mas não comprova recuperação óptica. Mantém dimensões. Apenas ensaio de recriação estimada; não aplicar automaticamente.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "etapas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.12",
+    "torch 2.11+cu128 (validado)",
+    "numpy",
+    "einops==0.8.1",
+    "tqdm",
+    "PIL",
+    "MOTRIZ_DIFFIR_SOURCE: código oficial Apache-2.0, SHA de 7 módulos em motor.py",
+    "MOTRIZ_DIFFIR_V1: 212969739 bytes SHA-256 7dfcc36186bf1b4cd24e0b7d30927f4c2e5a61fb70a73eb7e11f581a34183536",
+    "MOTRIZ_DIFFIR_V2: 212976539 bytes SHA-256 f27aeb8461fff8f04bf1a14d59290329daaf93cd1eff721ae0c31393ae36650f",
+    "CUDA opcional explícita; CPU padrão"
+  ],
+  "limites": {
+    "ms_por_chamada": 45000,
+    "memoria_mb": 4096,
+    "rede": false
+  },
+  "origem": "Zj-BinXia/DiffIR ICCV2023 (Apache-2.0 código oficial); adaptador candidato opt-in",
+  "autor": "Douglas Corrêa Cavasso (integração)",
+  "exemplos": []
+}
