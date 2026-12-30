@@ -1,0 +1,38 @@
+name: Runtime hidden imports R3 — candidate QA
+on:
+  push:
+    branches: [research/runtime-html-parser-r3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-orphans:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build isolated distribution payload
+        id: build
+        run: python ferramentas_instalador/construir.py --projeto . --saida dist-r3-qa
+      - name: Native factory with actual frozen executor (public fixtures)
+        run: python qa/supermotor-r1/test_public_orphans_r3.py --payload "${{ steps.build.outputs.payload }}" --out qa-r3-public-orphans.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r3-public-orphans-proof
+          path: qa-r3-public-orphans.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: r3-payload-candidate
+          path: ${{ steps.build.outputs.payload }}
+          retention-days: 3
+          compression-level: 6
+          if-no-files-found: error
