@@ -1,0 +1,347 @@
+{
+  "schema": "motriz.orca.inspection.witness.v1",
+  "upstream_url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.5/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.5.AppImage",
+  "package_sha256": "9b54233d2d9bea7f670a5a80db4b4c27c8368e9f07950832caf476ea811586d6",
+  "version": "2.5.5",
+  "cases": {
+    "cube": {
+      "exit_code": 0,
+      "stdout_sha256": "cc92ca2d7e1949146f483fe81b4fc0ea309b12a2f7e7edaaedee9842781fea1d",
+      "fixture_sha256": "fe8d3de8959fd8cc7b24f2499c0fdf353cd97c97e6968ab9ddb3e3b730f2bfc5",
+      "payload": {
+        "note": "Lengths in mm. bbox_object and the plane normals and centers are in object coordinates: the parts as currently transformed, without the instance transformation. --ground-face-normal and --ground-face-point take values in these coordinates. area_mm2 uses instance 0's scale, bbox_world is instance 0 on the plate.",
+        "objects": [
+          {
+            "bbox_object": {
+              "max": [
+                20.0,
+                20.0,
+                20.0
+              ],
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "size": [
+                20.0,
+                20.0,
+                20.0
+              ]
+            },
+            "bbox_world": {
+              "max": [
+                110.0,
+                110.0,
+                20.0
+              ],
+              "min": [
+                90.0,
+                90.0,
+                0.0
+              ],
+              "size": [
+                20.0,
+                20.0,
+                20.0
+              ]
+            },
+            "instance_count": 1,
+            "instance_offset": [
+              90.0,
+              90.0,
+              0.0
+            ],
+            "name": "cube.stl",
+            "plane_count": 6,
+            "planes": [
+              {
+                "area_mm2": 400.0,
+                "center": [
+                  10.000000000000002,
+                  10.000000000000002,
+                  0.0
+                ],
+                "normal": [
+                  0.0,
+                  0.0,
+                  -1.0
+                ]
+              },
+              {
+                "area_mm2": 400.0,
+                "center": [
+                  19.999999999999996,
+                  10.000000000000002,
+                  10.000000000000004
+                ],
+                "normal": [
+                  1.0,
+                  -0.0,
+                  0.0
+                ]
+              },
+              {
+                "area_mm2": 400.0,
+                "center": [
+                  10.000000000000002,
+                  19.999999999999996,
+                  10.0
+                ],
+                "normal": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "area_mm2": 400.0,
+                "center": [
+                  10.000000000000002,
+                  3.944304526105059e-31,
+                  10.000000000000002
+                ],
+                "normal": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ]
+              },
+              {
+                "area_mm2": 400.0,
+                "center": [
+                  10.000000000000002,
+                  10.000000000000002,
+                  20.0
+                ],
+                "normal": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "area_mm2": 400.0,
+                "center": [
+                  3.944304526105059e-31,
+                  10.000000000000002,
+                  10.000000000000002
+                ],
+                "normal": [
+                  -1.0,
+                  -0.0,
+                  -0.0
+                ]
+              }
+            ],
+            "triangle_count": 12
+          }
+        ]
+      }
+    },
+    "cuboid": {
+      "exit_code": 0,
+      "stdout_sha256": "5017a9c8660da4b603dba6a889bedecc87f502fb1c9ea4ec465fb217ce6cec45",
+      "fixture_sha256": "ceb90658bca12f5ae43c7f0f7a8f15978cd9f2a2e36fdece63787c316ea380c9",
+      "payload": {
+        "note": "Lengths in mm. bbox_object and the plane normals and centers are in object coordinates: the parts as currently transformed, without the instance transformation. --ground-face-normal and --ground-face-point take values in these coordinates. area_mm2 uses instance 0's scale, bbox_world is instance 0 on the plate.",
+        "objects": [
+          {
+            "bbox_object": {
+              "max": [
+                10.0,
+                5.0,
+                4.0
+              ],
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "size": [
+                10.0,
+                5.0,
+                4.0
+              ]
+            },
+            "bbox_world": {
+              "max": [
+                105.0,
+                102.5,
+                4.0
+              ],
+              "min": [
+                95.0,
+                97.5,
+                0.0
+              ],
+              "size": [
+                10.0,
+                5.0,
+                4.0
+              ]
+            },
+            "instance_count": 1,
+            "instance_offset": [
+              95.0,
+              97.5,
+              0.0
+            ],
+            "name": "cuboid.stl",
+            "plane_count": 6,
+            "planes": [
+              {
+                "area_mm2": 50.0,
+                "center": [
+                  5.000000000000001,
+                  2.5000000000000004,
+                  0.0
+                ],
+                "normal": [
+                  0.0,
+                  0.0,
+                  -1.0
+                ]
+              },
+              {
+                "area_mm2": 50.0,
+                "center": [
+                  5.000000000000001,
+                  2.5000000000000004,
+                  4.0
+                ],
+                "normal": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "area_mm2": 40.0,
+                "center": [
+                  5.000000000000001,
+                  5.0,
+                  2.0000000000000004
+                ],
+                "normal": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "area_mm2": 40.0,
+                "center": [
+                  5.000000000000001,
+                  9.860761315262648e-32,
+                  2.0000000000000004
+                ],
+                "normal": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ]
+              },
+              {
+                "area_mm2": 20.0,
+                "center": [
+                  10.0,
+                  2.5000000000000004,
+                  2.0
+                ],
+                "normal": [
+                  1.0,
+                  -0.0,
+                  0.0
+                ]
+              },
+              {
+                "area_mm2": 20.0,
+                "center": [
+                  9.860761315262648e-32,
+                  2.5000000000000004,
+                  2.0000000000000004
+                ],
+                "normal": [
+                  -1.0,
+                  -0.0,
+                  -0.0
+                ]
+              }
+            ],
+            "triangle_count": 12
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "exit_code": 250,
+      "stdout_sha256": "4f3da7ac4709a66f6502e5aec26a43290afc33933097ed63d03c384ad24e9fcc",
+      "fixture_sha256": "cfb8fa41ce72c1ae8ce084cd5044d9e92a501b9d0918042f9e4fe8c36156654b",
+      "payload": null
+    },
+    "unpainted": {
+      "exit_code": 0,
+      "stdout_sha256": "7fa3e496ad75e3c5cbc6020f31f75f3a47292ae9ed3f3cb59c9c1b65199d05c8",
+      "fixture_sha256": "fe8d3de8959fd8cc7b24f2499c0fdf353cd97c97e6968ab9ddb3e3b730f2bfc5",
+      "payload": {
+        "frame": "mesh_local",
+        "note": "Coordinates are mesh-local (each volume's own frame). Paint gizmos operate in this frame.",
+        "objects": [
+          {
+            "index": 0,
+            "name": "cube.stl",
+            "volumes": [
+              {
+                "bbox_mesh_local": {
+                  "max": [
+                    10.0,
+                    10.0,
+                    10.0
+                  ],
+                  "min": [
+                    -10.0,
+                    -10.0,
+                    -10.0
+                  ],
+                  "size": [
+                    20.0,
+                    20.0,
+                    20.0
+                  ]
+                },
+                "index": 0,
+                "is_model_part": true,
+                "n_facets": 12,
+                "name": "cube.stl",
+                "painted_facets_total": 0,
+                "paints": {
+                  "fuzzy_skin": {
+                    "empty": true
+                  },
+                  "mmu_segmentation": {
+                    "empty": true
+                  },
+                  "seam": {
+                    "empty": true
+                  },
+                  "supports": {
+                    "empty": true
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "objects": 1,
+          "painted_facets_total": 0,
+          "volumes": 1,
+          "volumes_with_paint": 0
+        }
+      }
+    }
+  },
+  "physical_validation": false,
+  "dispatch": false
+}
