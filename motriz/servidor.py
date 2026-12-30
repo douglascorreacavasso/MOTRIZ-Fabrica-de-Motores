@@ -105,6 +105,7 @@ def criar(fab, federacao_qa=None):
                     if p=="/api/supermotor/processor/pause":return self._env(processor.pause(d))
                     if p=="/api/supermotor/processor/resume":return self._env(processor.resume(d))
                     if p=="/api/supermotor/processor/bim-authorize":return self._env(processor.authorize_bim(d))
+                    if p=="/api/supermotor/processor/campaign-authorize":return self._env(processor.authorize_campaign(d))
                     if p=="/api/supermotor/processor/importar-grafo":return self._env(processor.import_consultive_graph(d))
                     if p=="/api/supermotor/preparar":return self._env(serial.prepare(d))
                     if p=="/api/supermotor/analisar":return self._env(serial.analyze(d))
@@ -166,7 +167,7 @@ def subir(raiz, porta=8765, raiz_programas=None):
     fab = Fabrica(raiz, raiz_programas); srv = ThreadingHTTPServer(("127.0.0.1", porta), criar(fab)); srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     qdir=os.path.join(fab.dir_dados,"fila_experiencias");os.makedirs(qdir,exist_ok=True)
-    cap={"schema":"motriz-supermotor-processor/1","host":"127.0.0.1","port":srv.server_address[1],"pid":os.getpid(),"processor_available":True,"candidate":"r1"}
+    cap={"schema":"motriz-supermotor-processor/1","host":"127.0.0.1","port":srv.server_address[1],"pid":os.getpid(),"processor_available":True,"candidate":"r2","campaign_schema":"motriz-campaign/1"}
     tmp=os.path.join(qdir,"runtime-capability.tmp")
     with open(tmp,"w",encoding="utf8") as h:json.dump(cap,h,ensure_ascii=False)
     os.replace(tmp,os.path.join(qdir,"runtime-capability.json"))

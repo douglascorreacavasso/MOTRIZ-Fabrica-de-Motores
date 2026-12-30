@@ -4,6 +4,7 @@ from . import contrato as C, provas as P
 from .criativo import guard
 from .fila_experiencias import digest
 from .supermotor_serial import STAGES,SUPER
+from .campanha_geracao import Campaign
 DRIFT="detector-deriva-esquema-tabular"
 DRIFT_HASHES={
   "motor.json": "ea6638d462d0870f7bd6cec68feab8fc917f9bc235df89b2047003a4227f7747",
@@ -18,12 +19,12 @@ class Processor:
         self.root=pathlib.Path(self.fab.dir_dados)/"fila_experiencias"
         self.path=self.root/"processor.json";self.bim_file=self.root/"bim-authorization.json";self.lock=threading.RLock();self.worker=None;self.pause_flag=threading.Event()
         self.state={"state":"idle","mode":None,"batch_size":0,"completed":[],"lease":None,"current":None}
-        self.corrupt=False
+        self.corrupt=False;self.campaign=Campaign(self.root)
         if self.path.exists():
             try:
                 d=json.loads(self.path.read_text("utf8"))
                 if d.get("schema")!=1 or not isinstance(d.get("status"),dict) or d.get("sha256")!=digest(d["status"]):raise ValueError("checkpoint divergente")
-                self.state=d["status"]
+                self.state=d["status"];self.campaign.recovery(self.state.get("mode"))
                 if self.state.get("state") in ("running","waiting_resources","pause_requested"):self.state=dict(self.state,state="paused_recovery",lease=None);self._save()
             except (OSError,ValueError,TypeError,KeyError):
                 self.corrupt=True;self.state=dict(self.state,state="held",reason="checkpoint_corrupt_preserved")
@@ -49,6 +50,11 @@ class Processor:
         d=dict(d);source=d.pop("source","ui")
         if source not in ("ui","bim") or (source=="bim" and not self.bim_authorized()):raise ValueError("supervisão BIM não autorizada")
         return d,source
+    def authorize_campaign(self,d):
+        with self.lock:
+            if self.worker and self.worker.is_alive():raise ValueError("aguarde tarefa atual")
+            return self.campaign.authorize(d)
+    def _metadata_pending(self):return bool(self.serial.fila.pending_metadata(1))
     def import_consultive_graph(self,d):
         if d!={"confirmed":True}:raise ValueError("confirmação")
         with self.lock:
@@ -70,16 +76,20 @@ class Processor:
         return tasks
 
     def status(self):
-        with self.lock:return {"processor":dict(self.state),"queue":self.serial.fila.status(),"bim_authorized":self.bim_authorized(),"audited_pending":len(self._audit_tasks()),"automatic_publication":False,"scope":"audited packages + consultative metadata; R24 generated series with independent examples and native full proof, registration only in frozen app"}
+        with self.lock:return {"processor":dict(self.state),"queue":self.serial.fila.status(),"bim_authorized":self.bim_authorized(),"audited_pending":len(self._audit_tasks()),"automatic_publication":False,"campaign":self.campaign.status(self._metadata_pending()),"scope":"audited packages + consultative metadata; R24 generated series with independent examples and native full proof, registration only in frozen app"}
     def start(self,d):
         d,source=self._source(d)
-        if source=="bim" and (d.get("mode")!="auditado" or d.get("batch_size")!=1 or not self._audit_tasks()):raise ValueError("BIM limitado ao auditado/lote1")
         if not isinstance(d,dict) or not {"confirmed","mode","batch_size"}<=set(d) or set(d)-{"confirmed","mode","batch_size","seed"} or d.get("confirmed") is not True or d["mode"] not in ("auditado","triagem","series-r24") or type(d["batch_size"]) is not int or not 1<=d["batch_size"]<=3:raise ValueError("modo, confirmação e lote 1..3")
         seed=d.get("seed")
         if seed is not None and (d["mode"]!="series-r24" or type(seed) is not int or not 0<=seed<=2**31-1):raise ValueError("semente incompatível")
         with self.lock:
             if self.corrupt:raise ValueError("checkpoint corrompido: revisão manual")
             if self.worker and self.worker.is_alive():raise ValueError("já processando")
+            if source=="bim":
+                if d["mode"]=="auditado":
+                    if d["batch_size"]!=1 or not self._audit_tasks():raise ValueError("BIM limitado ao auditado/lote1")
+                else:self.campaign.reserve_batch(d["mode"],d["batch_size"],seed,self._metadata_pending())
+            elif d["mode"]=="series-r24":seed=self.campaign.reserve_seed(seed,"ui")
             self.pause_flag.clear();self.state={"state":"running","mode":d["mode"],"batch_size":d["batch_size"],"completed":[],"lease":uuid.uuid4().hex,"current":None,"source":source,"seed":seed}
             self._save();self.worker=threading.Thread(target=self._run,daemon=True);self.worker.start()
             return self.status()
@@ -88,22 +98,28 @@ class Processor:
         if source=="bim" and (self.state.get("mode")!="auditado" or self.state.get("batch_size")!=1):raise ValueError("BIM fora do escopo")
         if d!={"confirmed":True}:raise ValueError("confirmação")
         with self.lock:
+            if source=="ui":self.campaign.manual_pause()
             self.pause_flag.set()
             if self.worker and self.worker.is_alive():self._update(state="pause_requested")
             return self.status()
     def resume(self,d):
         d,source=self._source(d)
-        if source=="bim" and (self.state.get("mode")!="auditado" or self.state.get("batch_size")!=1 or self.state.get("state")!="paused_recovery"):raise ValueError("BIM só retoma checkpoint de reboot")
+        if source=="bim":
+            audit=self.state.get("mode")=="auditado" and self.state.get("batch_size")==1
+            triage=self.state.get("mode")=="triagem" and self.state.get("source")=="bim" and self.campaign.data.get("status")=="running" and self.campaign.data.get("enabled") is True and not self.campaign.data.get("manual_paused") and time.time()<self.campaign.data["deadline"]
+            if self.state.get("state")!="paused_recovery" or not(audit or triage):raise ValueError("BIM só retoma checkpoint de reboot autorizado")
         if d!={"confirmed":True}:raise ValueError("confirmação")
         with self.lock:
             if self.worker and self.worker.is_alive():raise ValueError("já processando")
             if self.state.get("state") not in ("paused","paused_recovery","held","error"):raise ValueError("checkpoint não pausado")
+            if self.state.get("mode")=="series-r24":raise ValueError("série interrompida: nova semente e autorização")
             # Preserve completed task IDs; resumed task methods idempotent.
             self.pause_flag.clear();self._update(state="running",lease=uuid.uuid4().hex)
             self.worker=threading.Thread(target=self._run,daemon=True);self.worker.start();return self.status()
     def _resource(self):
         while not self.pause_flag.is_set():
             try:
+                if self.state.get("source")=="bim" and self.state.get("mode")!="auditado" and time.time()>=self.campaign.data["deadline"]:raise TimeoutError("orçamento de campanha expirado")
                 guard()
                 if self.pause_flag.is_set():return False
                 self._update(state="running");return True
@@ -166,15 +182,24 @@ class Processor:
         import re
         reports=[]
         approved=[x for x in res.get("results",[]) if x.get("status")=="approved_fixture"]
-        for x in approved[:self.state["batch_size"]]:
+        known=set()
+        for row in self.fab.b.q("SELECT slug FROM motores WHERE slug LIKE ?",("cain-r24-%",)):
+            src=self.serial.root/"motores"/row["slug"]/"0.1.0"/"prova_cain_fixture.json"
+            if src.is_file():known.add(tuple(json.loads(src.read_text("utf8"))["recipe"]["path"]))
+        attempts=0
+        for x in approved:
+            if attempts>=self.state["batch_size"]:break
             if self.pause_flag.is_set():break
             guard();rid=x.get("recipe_sha")
             if not isinstance(rid,str) or not re.fullmatch(r"[a-f0-9]{64}",rid):raise ValueError("receita inválida")
             pkg=g.package(rid);source=pkg.parent;slug="cain-r24-"+rid
             proof=json.loads((source/"proof.json").read_text("utf8"));recipe=proof["recipe"]
+            if tuple(recipe["path"]) in known:
+                reports.append({"id":rid,"state":"held_semantic_variant"});continue
             stage=g.root/"full-proof"/rid
             if stage.exists():
                 reports.append({"id":rid,"state":"existing_full_proof_workspace"});continue
+            attempts+=1
             stage.mkdir(parents=True);shutil.copy2(source/"motor.py",stage/"motor.py");shutil.copy2(source/"proof.json",stage/"prova_cain_fixture.json")
             c=json.loads((source/"motor.json").read_text("utf8"))
             inputs=[[2,4,6,8],[1,1,9,1,1],[-8,3,11,-2,7],[0.125,0.25,0.375,9.0]]
@@ -200,6 +225,7 @@ class Processor:
                 if self.fab.registrar_embarcados()!=[slug]:raise ValueError("registro CAIN incompleto")
             finally:self.fab.cfg=prev
             q.transition(ident,"registrado",{"receipt_sha256":rec,"slug":slug,"version":"0.1.0"})
+            known.add(tuple(recipe["path"]))
             reports.append({"id":rid,"state":"candidate_registered","slug":slug,"publication":"external_verification_required"})
         return {"state":"series_generation","generated":len(res.get("results",[])),"approved_fixture":len(approved),"full_reports":reports,"publication":"external_verification_required","activated":False}
     def _prepare_once(self):
@@ -217,6 +243,11 @@ class Processor:
                 if not self._resource():break
                 self._update(current=id);result=fn();self._mark(id,result)
                 if self.pause_flag.is_set():break
+            if self.state.get("source")=="bim" and mode!="auditado":
+                success=not self.pause_flag.is_set() and (mode=="triagem" or any(r.get("state")=="candidate_registered" for task in self.state["completed"] for r in task["result"].get("full_reports",[])))
+                self.campaign.finish(success,self._metadata_pending(),"sem novo motor aprovado" if not success else None)
             self._update(state="paused" if self.pause_flag.is_set() else "completed",current=None,lease=None)
-        except (ValueError,OSError,RuntimeError) as exc:self._update(state="held",reason=str(exc)[:220],lease=None)
-        except Exception as exc:self._update(state="error",reason=type(exc).__name__+": "+str(exc)[:180],lease=None)
+        except (ValueError,OSError,RuntimeError) as exc:
+            self.campaign.finish(False,self._metadata_pending(),str(exc));self._update(state="held",reason=str(exc)[:220],lease=None)
+        except Exception as exc:
+            self.campaign.finish(False,self._metadata_pending(),str(exc));self._update(state="error",reason=type(exc).__name__+": "+str(exc)[:180],lease=None)
