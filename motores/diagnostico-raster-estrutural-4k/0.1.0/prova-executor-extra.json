@@ -1,0 +1,15 @@
+{
+  "executor_checks": 3,
+  "sem_alteracao": true,
+  "abstencao": true,
+  "cobertura_integral": true,
+  "classes": [
+    "detalhe_existente_preservar",
+    "4k_redundante_provavel",
+    "proteger_area_lisa"
+  ],
+  "core_sha256": {
+    "diagnostico_4k.py": "2961c10d6957df0a47f15c4ab8b3c065a95a4b9614ee791c0e7c0b668a60d526",
+    "diagnostico_estrutural.py": "58a511f41d685a90840c844344ad808452f8c3045dfc24f18296c5f1c982f816"
+  }
+}
