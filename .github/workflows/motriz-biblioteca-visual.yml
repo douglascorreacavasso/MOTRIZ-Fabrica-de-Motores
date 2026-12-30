@@ -50,6 +50,12 @@ jobs:
             motores/realce-detalhes-raster/
             qa/catalogo-realce-raster-20261230.json
             testes/test_realce_detalhes_raster.py
+            motores/hat-real-sr-x4/
+            motores/hat-fusao-residual-seletiva/
+            motores/cinema-float32-optico/
+            qa/catalogo-hat-experimental-20261230.json
+            qa/catalogo-cinema-float32-20261230.json
+            testes/test_cinema_fusao_candidatos.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -58,3 +64,5 @@ jobs:
       - run: python -B -X utf8 -m unittest discover -s testes -p test_biblioteca_visual_candidata.py
 
       - run: python -B -X utf8 -m unittest discover -s testes -p test_realce_detalhes_raster.py
+
+      - run: python -B -X utf8 -m unittest discover -s testes -p test_cinema_fusao_candidatos.py
