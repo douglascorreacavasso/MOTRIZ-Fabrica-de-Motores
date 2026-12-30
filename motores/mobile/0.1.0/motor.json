@@ -1,0 +1,134 @@
+{
+  "nome": "MÓBILE",
+  "versao": "0.1.0",
+  "categoria": "origami",
+  "origem": "fundido",
+  "descricao": "Móbile de origamis que fica reto: ordem das peças, tamanho das varetas e onde amarrar cada fio.",
+  "entradas": [
+    {
+      "nome": "pecas",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "nome, largura_cm e massa_g ou folha_cm2"
+    },
+    {
+      "nome": "vareta_g_por_cm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "padrão 0,02"
+    },
+    {
+      "nome": "folga_cm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "espaço entre as peças"
+    },
+    {
+      "nome": "fio_cm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "comprimento do fio"
+    },
+    {
+      "nome": "papel",
+      "tipo": "texto",
+      "obrigatorio": false,
+      "descricao": "sulfite, origami, seda, kraft, couche, cartolina, colorplus, metalizado ou aluminio"
+    },
+    {
+      "nome": "gramatura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "g/m², padrão 75"
+    },
+    {
+      "nome": "umidade",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "%, padrão 50"
+    },
+    {
+      "nome": "temperatura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "°C, padrão 20"
+    },
+    {
+      "nome": "altitude",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "m"
+    },
+    {
+      "nome": "gravidade",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "m/s²"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "tudo o que o motor calculou"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [],
+  "pais": [
+    "pluma"
+  ],
+  "pecas": [
+    "equilíbrio de alavanca"
+  ],
+  "linguagem": "JavaScript",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 6000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "pecas": [
+          {
+            "nome": "A",
+            "largura_cm": 8,
+            "massa_g": 1
+          },
+          {
+            "nome": "B",
+            "largura_cm": 8,
+            "massa_g": 3
+          }
+        ],
+        "vareta_g_por_cm": 0
+      },
+      "esperado": {
+        "massa_total_g": 4,
+        "varetas": [
+          {
+            "comprimento_cm": 10,
+            "amarrar_a_cm": 7.5,
+            "sobra_de_giro_graus": 0
+          }
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "ORIGAMI",
+    "MOTRIZ",
+    "ROBOFICINA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Junta sempre os dois ramos mais leves e amarra cada vareta no ponto em que os dois lados pesam igual.",
+  "limites_honestos": [
+    "Não conta o vento.",
+    "O fio é considerado sem peso."
+  ],
+  "como_ligar": "Pese cada origami no PLUMA e desenhe as varetas de cima para baixo."
+}
