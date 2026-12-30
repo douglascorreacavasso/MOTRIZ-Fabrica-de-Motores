@@ -40,3 +40,11 @@ jobs:
           name: supermotor-real-entrypoint-proof
           path: qa-supermotor-entrypoint.json
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: supermotor-payload-candidate
+          path: ${{ steps.build.outputs.payload }}
+          retention-days: 3
+          compression-level: 6
+          if-no-files-found: error
