@@ -1,0 +1,820 @@
+{
+  "nome": "GÊMEO VISUAL",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "proprio",
+  "descricao": "Comparação visual conservadora de miniaturas RGB 8x8 com indicadores auditáveis; não remove arquivos.",
+  "entradas": [
+    {
+      "nome": "imagem_a",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "pixels_rgb 8x8x3, dimensoes_origem [w,h], sha256_arquivo opcional declarado"
+    },
+    {
+      "nome": "imagem_b",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "mesma estrutura"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "estado",
+      "tipo": "texto"
+    },
+    {
+      "nome": "candidato_visual",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "autoriza_exclusao",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "distancia_estrutural",
+      "tipo": "numero"
+    },
+    {
+      "nome": "mae_normalizado",
+      "tipo": "numero"
+    },
+    {
+      "nome": "distancia_cdf",
+      "tipo": "numero"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "estrutural_max",
+      "padrao": 0.15,
+      "faixa": [
+        0,
+        1
+      ]
+    },
+    {
+      "nome": "mae_max",
+      "padrao": 0.1,
+      "faixa": [
+        0,
+        1
+      ]
+    },
+    {
+      "nome": "cdf_max",
+      "padrao": 0.12,
+      "faixa": [
+        0,
+        1
+      ]
+    },
+    {
+      "nome": "aspecto_min",
+      "padrao": 0.9,
+      "faixa": [
+        0,
+        1
+      ]
+    }
+  ],
+  "capacidades": [
+    "comparação diferenças estruturais",
+    "MAE RGB normalizado",
+    "CDF RGB",
+    "relação de aspecto",
+    "hash da miniatura",
+    "comparação de SHA declarado",
+    "resumo de contraste e luminosidade"
+  ],
+  "pais": [
+    "fotonstudio-estud-fotografia",
+    "scan3dfotogrametria"
+  ],
+  "vem_de": "Conceitos CDF e comparação alinhada do FOTON; avaliação fotográfica SCAN3D. Implementação original independente.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "imagem_a": {
+          "pixels_rgb": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "dimensoes_origem": [
+            100,
+            100
+          ]
+        },
+        "imagem_b": {
+          "pixels_rgb": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "dimensoes_origem": [
+            200,
+            200
+          ]
+        }
+      },
+      "esperado": {
+        "estado": "miniatura_igual",
+        "candidato_visual": true,
+        "autoriza_exclusao": false,
+        "distancia_estrutural": 0,
+        "mae_normalizado": 0,
+        "distancia_cdf": 0
+      }
+    }
+  ],
+  "serve_pra": [
+    "MegaVisi",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "embarcado": false,
+  "limites_honestos": [
+    "Miniatura idêntica não prova imagem original idêntica.",
+    "SHA informado deve ser calculado independentemente nos arquivos pelo chamador.",
+    "Sem detecção robusta de recorte/giro ou similaridade semântica.",
+    "Limiar inicial ilustrativo; exige calibrar com corpus rotulado. Sem classificação definitiva de qualidade fotográfica.",
+    "Nunca autoriza exclusão; sem acesso a arquivos."
+  ],
+  "como_ligar": "Chamador decodifica em modo estrito, aplica EXIF, compõe política de alpha, reduz para 8x8 com filtro de área e preserva dimensões originais orientadas; enviar somente pixels RGB e sha256 calculado. Usar candidato para revisão."
+}
