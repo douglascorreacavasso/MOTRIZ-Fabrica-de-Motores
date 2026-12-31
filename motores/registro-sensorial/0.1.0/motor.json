@@ -1,0 +1,113 @@
+{
+  "nome": "REGISTRO SENSORIAL",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "proprio",
+  "descricao": "Audita registros ambientais offline para projetos civis.",
+  "entradas": [
+    {
+      "nome": "amostras",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "intervalo_max_s",
+      "tipo": "numero",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "consistente",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "avisos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "series",
+      "tipo": "lista"
+    },
+    {
+      "nome": "contagem_erros",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "validação metadados",
+    "lacunas temporais",
+    "duplicações",
+    "resumos ambientais"
+  ],
+  "pais": [
+    "metron"
+  ],
+  "vem_de": "MÉTRON 0.1.0: ficha de medidas; adaptação original para séries ambientais auditáveis.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "amostras": [
+          {
+            "sensor": "s1",
+            "tipo": "temperatura",
+            "unidade": "C",
+            "valor": 20,
+            "timestamp_s": 0
+          },
+          {
+            "sensor": "s1",
+            "tipo": "temperatura",
+            "unidade": "C",
+            "valor": 24,
+            "timestamp_s": 3
+          }
+        ],
+        "intervalo_max_s": 5
+      },
+      "esperado": {
+        "consistente": true,
+        "erros": [],
+        "series": [
+          {
+            "sensor": "s1",
+            "tipo": "temperatura",
+            "unidade": "C",
+            "quantidade": 2,
+            "minimo": 20,
+            "maximo": 24,
+            "media": 22,
+            "lacunas": []
+          }
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato independente para revisão; sem ativação",
+  "embarcado": false,
+  "como_funciona": "Audita registros ambientais offline para projetos civis.",
+  "limites_honestos": [
+    "Não processa posição, orientação, navegação ou comandos a dispositivos.",
+    "Intervalos devem ser configurados conforme dados da aplicação civil."
+  ],
+  "como_ligar": "Integração futura através do contrato MOTRIZ e executar(entrada,parametros), após revisão."
+}
