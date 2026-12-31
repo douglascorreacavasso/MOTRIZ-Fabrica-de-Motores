@@ -1,0 +1,218 @@
+{
+  "nome": "SENTINELA DE ESTEIRAS",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "descricao": "Verifica a consistência declarada de planos multiesteiras e recibos encadeados, sem executar ou planejar ações.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true,
+      "descricao": "plano com nós, conexões tipadas, externas, limites; evidências opcionais"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "plano_valido",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros_plano",
+      "tipo": "lista"
+    },
+    {
+      "nome": "sha256_plano",
+      "tipo": "texto"
+    },
+    {
+      "nome": "camadas_declaradas",
+      "tipo": "lista"
+    },
+    {
+      "nome": "limites_declarados",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "recibos_consistentes_declarados",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "problemas_recibos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "recibos_conferidos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "recibos_pendentes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "execucao_confirmada",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "autoriza_execucao",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "ligações tipadas direcionais",
+    "ciclo e portas faltantes",
+    "junção entre esteiras",
+    "conflito de recursos não ordenados",
+    "limites conservadores de soma",
+    "vínculo de recibos pelo hash do plano e entradas/saídas"
+  ],
+  "pais": [
+    "fabricade-receita-receitas-v32",
+    "convergencia-competencias",
+    "blackboard-operacional",
+    "ripstudio-planeja-core"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "plano": {
+            "nos": [
+              {
+                "id": "a",
+                "esteira": "r1",
+                "motor": "abstrato",
+                "versao": "1.0.0",
+                "entradas": {
+                  "i": "inteiro"
+                },
+                "saidas": {
+                  "o": "inteiro"
+                },
+                "recursos_exclusivos": [],
+                "custo_ms": 10,
+                "memoria_mb": 5,
+                "juncao": "nenhuma"
+              },
+              {
+                "id": "b",
+                "esteira": "r2",
+                "motor": "abstrato",
+                "versao": "1.0.0",
+                "entradas": {
+                  "i": "inteiro"
+                },
+                "saidas": {
+                  "o": "texto"
+                },
+                "recursos_exclusivos": [],
+                "custo_ms": 10,
+                "memoria_mb": 5,
+                "juncao": "nenhuma"
+              },
+              {
+                "id": "j",
+                "esteira": "fim",
+                "motor": "abstrato",
+                "versao": "1.0.0",
+                "entradas": {
+                  "a": "numero",
+                  "b": "texto"
+                },
+                "saidas": {
+                  "o": "objeto"
+                },
+                "recursos_exclusivos": [],
+                "custo_ms": 10,
+                "memoria_mb": 5,
+                "juncao": "todos"
+              }
+            ],
+            "conexoes": [
+              {
+                "origem": "@entrada",
+                "saida": "x",
+                "destino": "a",
+                "entrada": "i"
+              },
+              {
+                "origem": "@entrada",
+                "saida": "x",
+                "destino": "b",
+                "entrada": "i"
+              },
+              {
+                "origem": "a",
+                "saida": "o",
+                "destino": "j",
+                "entrada": "a"
+              },
+              {
+                "origem": "b",
+                "saida": "o",
+                "destino": "j",
+                "entrada": "b"
+              }
+            ],
+            "externas": {
+              "x": {
+                "tipo": "inteiro",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            },
+            "limites": {
+              "ms": 100,
+              "memoria_mb": 100
+            }
+          },
+          "evidencias": []
+        }
+      },
+      "esperado": {
+        "plano_valido": true,
+        "camadas_declaradas": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "j"
+          ]
+        ],
+        "recibos_consistentes_declarados": false,
+        "recibos_pendentes": [
+          "a",
+          "b",
+          "j"
+        ],
+        "execucao_confirmada": false,
+        "autoriza_execucao": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "FOTRIZ",
+    "RIP",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "embarcado": false,
+  "limites_honestos": [
+    "Verificador apenas de contrato declarado, não verifica código, capacidade do motor, existência ou integridade real de arquivos.",
+    "Soma de memória e tempo são estimativas declaradas conservadoras, não medições nem cronograma.",
+    "Tipos são rasos; não verifica esquema interno de objeto/lista.",
+    "Não infere dependências ausentes, autorização, êxito real nem autenticidade de recibos.",
+    "Recursos exclusivos devem ser declarados completos; ausência de conflito não prova segurança."
+  ],
+  "como_ligar": "FOTRIZ propõe plano por mecanismos existentes; verificador recebe contrato puro e retorna erros. Host autentica fontes, confere evidência de forma independente, aprova e executa por ferramentas já existentes; consulta sentinela de novo com os recibos. Nunca use este retorno como autorização."
+}
