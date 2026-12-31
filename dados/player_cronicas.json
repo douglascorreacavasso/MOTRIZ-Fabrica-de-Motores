@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-cronicas-spectrum",
+    "pilar": "cronicas",
+    "tipo": "motor",
+    "sequencia": [
+      "spectrum"
+    ]
+  },
+  {
+    "slug": "player-cronicas-texturefield",
+    "pilar": "cronicas",
+    "tipo": "motor",
+    "sequencia": [
+      "textureField"
+    ]
+  },
+  {
+    "slug": "player-cronicas-prism",
+    "pilar": "cronicas",
+    "tipo": "supermotor",
+    "sequencia": [
+      "spectrum",
+      "textureField",
+      "prism"
+    ]
+  },
+  {
+    "slug": "player-cronicas-sequence",
+    "pilar": "cronicas",
+    "tipo": "motor",
+    "sequencia": [
+      "sequence"
+    ]
+  },
+  {
+    "slug": "player-cronicas-counterproof",
+    "pilar": "cronicas",
+    "tipo": "motor",
+    "sequencia": [
+      "counterproof"
+    ]
+  },
+  {
+    "slug": "player-cronicas-verdict",
+    "pilar": "cronicas",
+    "tipo": "supermotor",
+    "sequencia": [
+      "sequence",
+      "counterproof",
+      "verdict"
+    ]
+  }
+]

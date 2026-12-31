@@ -1,0 +1,108 @@
+{
+  "nome": "PLAYER · Linha de tempo",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Localiza inversões nas evidências e distingue sequências parciais.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "complete",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "errors",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "ordered",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 1,
+          "correct": 1,
+          "mode": 0
+        }
+      },
+      "esperado": {
+        "ordered": true,
+        "complete": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 1,
+          "correct": 1,
+          "mode": 0
+        }
+      },
+      "esperado": {
+        "ordered": false,
+        "errors": [
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "nome": "PLAYER · Supermotor Acareação",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Cruza cronologia, pares de prova e hipótese de acordo com o objetivo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "solved",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 1,
+          "correct": 1,
+          "mode": 0
+        }
+      },
+      "esperado": {
+        "solved": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 0,
+          "correct": 1,
+          "mode": 0
+        }
+      },
+      "esperado": {
+        "solved": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 1,
+          "correct": 1,
+          "mode": 1
+        }
+      },
+      "esperado": {
+        "solved": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            2,
+            0
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 1,
+          "correct": 1,
+          "mode": 2
+        }
+      },
+      "esperado": {
+        "solved": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            2,
+            0,
+            3
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 1,
+          "correct": 1,
+          "mode": 2
+        }
+      },
+      "esperado": {
+        "solved": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "nome": "PLAYER · Supermotor Prisma",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina distribuição tonal e textura para dosar ganho, contraste e halo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "gain",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "halo",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "rgb": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "width": 2
+        }
+      },
+      "esperado": {
+        "gain": 1.09,
+        "halo": 0.86
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "rgb": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "width": 2
+        }
+      },
+      "esperado": {
+        "halo": 0.35
+      }
+    }
+  ]
+}

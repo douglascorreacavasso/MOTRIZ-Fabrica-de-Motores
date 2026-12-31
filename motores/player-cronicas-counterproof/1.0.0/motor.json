@@ -1,0 +1,97 @@
+{
+  "nome": "PLAYER · Contraprova",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Exige ambos os documentos para contradizer uma afirmação de precedência.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "contradiction",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "supported",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            2,
+            0
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 1,
+          "correct": 1,
+          "mode": 2
+        }
+      },
+      "esperado": {
+        "contradiction": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "times": [
+            31,
+            10,
+            27,
+            44
+          ],
+          "claim": [
+            0,
+            2
+          ],
+          "order": [
+            1,
+            0
+          ],
+          "required": [
+            1,
+            2
+          ],
+          "answer": 1,
+          "correct": 1,
+          "mode": 2
+        }
+      },
+      "esperado": {
+        "contradiction": false,
+        "supported": false
+      }
+    }
+  ]
+}

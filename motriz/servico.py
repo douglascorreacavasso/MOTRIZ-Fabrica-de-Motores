@@ -626,7 +626,8 @@ def executar(entrada, parametros=None):
         json.dump(dados, open(arq, "w", encoding="utf-8"), ensure_ascii=False)
         return {"arquivo": arq, "motores": len(dados["motores"]), "nos": len(dados["nos"]), "arestas": len(dados["arestas"]), "programas": len(dados["programas"]), "deixados_de_fora": omit}
     def importar_base(self, arq):
-        dados = json.load(open(arq, encoding="utf-8"))
+        with open(arq, encoding="utf-8") as fonte:
+            dados = json.load(fonte)
         from .banco import _trava
         # A single transaction: no partially imported catalogue and no fsync per row.
         with _trava, self.b.con:

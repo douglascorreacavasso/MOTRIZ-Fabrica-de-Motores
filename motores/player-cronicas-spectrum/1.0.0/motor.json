@@ -1,0 +1,106 @@
+{
+  "nome": "PLAYER · Janela tonal",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Percentis de luminância e fração de extremos de uma imagem.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "clipped",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "high",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "low",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "rgb": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "width": 2
+        }
+      },
+      "esperado": {
+        "high": 0,
+        "clipped": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "rgb": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "width": 2
+        }
+      },
+      "esperado": {
+        "high": 255,
+        "low": 0
+      }
+    }
+  ]
+}

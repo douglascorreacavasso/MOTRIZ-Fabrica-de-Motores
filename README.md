@@ -1,8 +1,18 @@
 # MOTRIZ · Fábrica de Motores
 
+## PLAYER · Cartas de Véspera
+
+O catálogo contém 419 motores. O [registro de Crônicas](dados/player_cronicas.json) descreve quatro motores e dois supermotores ativos.
+
+**Prisma** combina a janela tonal com a diferença média entre vizinhos de uma amostra RGB. Os percentis limitam a influência de pontos isolados. A saída inclui ganho e contraste usados pelo PLAYER, indicadores de detalhe e sugestões opcionais de halo e contorno. A estimativa não avalia a qualidade artística.
+
+**Acareação** verifica se os registros necessários foram apresentados e testa a ordem temporal. A indicação de precedência só pode ser refutada com os dois eventos presentes. Os casos são anotados manualmente. O motor não interpreta português livre.
+
+O grafo inclui os oito perfis visuais, as combinações aceitas e a contagem de rejeições por modo. Para refazer as provas use `python -B gerar_cronicas.py` com Node 22.15+ e `python -B -m unittest testes.test_catalogo_041`. A [fonte compartilhada](dados/cronicas.js) também roda no navegador.
+
 ## PLAYER · Véu da cidade
 
-O catálogo contém 413 motores. O [registro de vigilância](dados/player_vigia.json) descreve quatro motores e dois supermotores ativos. Facho calcula o campo visual com oclusão nos cantos. Passagem encontra o caminho mais curto. Reverberação mede a distância do som pelos corredores. Suspeita acumula e reduz alerta.
+O [registro de vigilância](dados/player_vigia.json) descreve quatro motores e dois supermotores ativos. Facho calcula o campo visual com oclusão nos cantos. Passagem encontra o caminho mais curto. Reverberação mede a distância do som pelos corredores. Suspeita acumula e reduz alerta.
 
 O supermotor **Sentinela** combina esses sinais. **Rastro** incorpora Sentinela e decide entre seguir a patrulha, investigar ou buscar a última posição conhecida. A memória de três turnos e os alcances são regras de jogo ajustáveis. A simulação usa células quadradas e turnos discretos.
 
