@@ -357,7 +357,33 @@ TELAS.config = async () => {
     <div style="margin-top:10px"><span class="btn pri" id="salvar">Salvar</span></div><div id="cfgmsg" class="mu" style="margin-top:6px"></div></div>
     <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Base aprendida (para subir no GitHub)</h3>
     <div class="mu">Grava <code>dados/base_aprendida.json</code> com motores, versões, programas e grafo. Motores e programas de pastas privadas ficam de fora. Hoje há ${c.privados || 0} motor(es) privados.</div>
-    <div style="margin-top:8px"><span class="btn pri" id="expbase">Exportar base para o repositório</span></div><div id="expmsg" class="mu" style="margin-top:6px"></div></div>`;
+    <div style="margin-top:8px"><span class="btn pri" id="expbase">Exportar base para o repositório</span></div><div id="expmsg" class="mu" style="margin-top:6px"></div></div>
+    <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Atualização segura do catálogo</h3>
+    <div class="mu">Compare a base embarcada com o catálogo deste PC. Registre apenas motores próprios ausentes, como candidatos. Provas, aprendizagem e versões locais nunca são substituídas.</div>
+    <button class="btn" id="base-preview">Comparar sem alterar</button> <button class="btn pri" id="base-register" disabled>Registrar candidatos</button>
+    <div role="status" id="base-status" class="mu"></div><div id="base-items"></div></div>`;
+  let basePlan=null, baseBusy=false;
+  const baseBtn=$("#base-register"),baseMsg=$("#base-status");
+  $("#base-preview").onclick=async()=>{
+    if(baseBusy)return;baseBusy=true;basePlan=null;baseBtn.disabled=true;
+    baseMsg.textContent="Comparando catálogo sem alterar…";
+    try{const j=await api("base-reconciliacao");basePlan=j;
+      baseMsg.textContent=j.contagens.candidato+" novos candidatos, "+j.contagens.preservado+" preservados, "+j.contagens.revisar+" exigem revisão.";
+      $("#base-items").innerHTML=j.itens.filter(i=>i.estado!=="preservado").map(i=>'<div class="mu">'+esc(i.slug)+' @ '+esc(i.versao)+' · '+esc(i.motivo)+'</div>').join("");
+      baseBtn.disabled=!j.contagens.candidato;
+    }catch(e){baseMsg.textContent=e.message;}finally{baseBusy=false;}
+  };
+  baseBtn.onclick=async()=>{
+    if(baseBusy||!basePlan||!basePlan.contagens.candidato)return;
+    if(!confirm("Registrar "+basePlan.contagens.candidato+" candidatos sem ativar?"))return;
+    baseBusy=true;baseBtn.disabled=true;
+    try{const status=await cainApi("status");
+      const r=await fetch("/api/base-reconciliacao",{method:"POST",headers:{"Content-Type":"application/json","X-CAIN-CSRF":status.token},body:JSON.stringify({confirmed:true,plano_sha256:basePlan.plano_sha256})});
+      const j=await r.json();if(!r.ok||j.erro)throw Error(j.erro||"Resposta inválida");
+      baseMsg.textContent=j.registrados+" candidatos registrados. Nenhuma ativação; execute o Banco de Provas antes de usar.";
+      basePlan=null;$("#base-items").textContent="";await rodape();
+    }catch(e){baseMsg.textContent=e.message;}finally{baseBusy=false;}
+  };
   $("#expbase").onclick = async () => { $("#expmsg").textContent = "Exportando…"; const r = await api("exportar_base", { so_publico: true }); if (r.erro) return $("#expmsg").innerHTML = `<span class="er">${esc(r.erro)}</span>`;
     $("#expmsg").innerHTML = `<span class="ok">● ${r.motores} motores · ${r.nos} nós · ${r.arestas} ligações · ${r.programas} programas</span><br>De fora (privados): ${r.deixados_de_fora.motores || 0} motores, ${r.deixados_de_fora.programas || 0} programas, ${r.deixados_de_fora.nos || 0} nós.`; };
   $("#salvar").onclick = async () => { const r = await api("config", { raizes: $("#rz").value, raizes_publicas: $("#rpub").value, max_por_programa: $("#mpp").value, limite_s: $("#lim").value, max_arquivos: $("#maq").value });

@@ -43,6 +43,9 @@ def criar(fab, federacao_qa=None):
                     self.send_header("Content-Type", "application/octet-stream")
                     self.send_header("Content-Disposition", "attachment; filename="+arq.name)
                     self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
+                if p == "/api/base-reconciliacao":
+                    from .reconciliacao_publica import preview
+                    return self._env(preview(fab))
                 if p == "/api/motores": return self._env(fab.motores())
                 if p == "/api/resumo-catalogo": return self._env(fab.resumo_catalogo())
                 if p.startswith("/api/motor/"): return self._env(fab.detalhe(p.split("/")[-1]))
@@ -78,6 +81,17 @@ def criar(fab, federacao_qa=None):
         def do_POST(self):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
             p = urlparse(self.path).path; n = int(self.headers.get("Content-Length") or 0)
+            if p == "/api/base-reconciliacao":
+                origem = "http://" + self.headers.get("Host", "")
+                if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token:
+                    return self._env({"erro": "origem/token inválidos"}, 403)
+                if not 0 < n <= 256: return self._env({"erro": "entrada limitada"}, 400)
+                import sqlite3
+                try:
+                    from .reconciliacao_publica import register
+                    return self._env(register(fab, json.loads(self.rfile.read(n))))
+                except (ValueError, OSError, TypeError, sqlite3.DatabaseError):
+                    return self._env({"erro": "reconciliação recusada; gere nova prévia"}, 409)
             if p == "/api/fusao/eco-fixture":
                 origem = "http://"+self.headers.get("Host", "")
                 if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token:
