@@ -55,6 +55,29 @@ class Processor:
             if self.worker and self.worker.is_alive():raise ValueError("aguarde tarefa atual")
             return self.campaign.authorize(d)
     def _metadata_pending(self):return bool(self.serial.fila.pending_metadata(1))
+    def bind_contract_review(self,service):
+        """Trusted host wiring only; never exposed as an API operation."""
+        with self.lock:
+            if self.corrupt or (self.worker and self.worker.is_alive()):raise ValueError("revisão bloqueada por checkpoint/trabalho ativo")
+            if not callable(getattr(service,"review",None)) or not callable(getattr(service,"receipt",None)):raise ValueError("serviço de revisão inválido")
+            self.contract_review_service=service
+    def review_contract(self,d):
+        # Independent, user-authorized fixture review, never authorizes a campaign.
+        with self.lock:
+            if self.corrupt or (self.worker and self.worker.is_alive()):raise ValueError("revisão bloqueada por checkpoint/trabalho ativo")
+            cam=self.campaign.status(self._metadata_pending())
+            if cam.get("pending") is True or cam.get("manual_paused") is True:raise ValueError("campanha pendente ou pausa preservada")
+            guard()
+            svc=getattr(self,"contract_review_service",None)
+            if svc is None:raise ValueError("revisão de contrato ainda não configurada pelo host")
+            out=svc.review(d)
+            self.last_contract_review={"candidate_id":out["receipt"]["candidate_id"],"state":out["native"]["state"],"receipt_sha256":out["native"]["receipt_sha256"],"activated":False,"published":False}
+            return out
+    def contract_review_receipt(self,d):
+        if not isinstance(d,dict) or set(d)!={"confirmed","candidate_id"} or d.get("confirmed") is not True:raise ValueError("identidade de recibo")
+        svc=getattr(self,"contract_review_service",None)
+        if svc is None:raise ValueError("revisão de contrato ainda não configurada pelo host")
+        return svc.receipt(d["candidate_id"])
     def import_consultive_graph(self,d):
         if d!={"confirmed":True}:raise ValueError("confirmação")
         with self.lock:
@@ -76,7 +99,7 @@ class Processor:
         return tasks
 
     def status(self):
-        with self.lock:return {"processor":dict(self.state),"queue":self.serial.fila.status(),"bim_authorized":self.bim_authorized(),"audited_pending":len(self._audit_tasks()),"automatic_publication":False,"campaign":self.campaign.status(self._metadata_pending()),"scope":"audited packages + consultative metadata; R24 generated series with independent examples and native full proof, registration only in frozen app"}
+        with self.lock:return {"processor":dict(self.state),"queue":self.serial.fila.status(),"bim_authorized":self.bim_authorized(),"audited_pending":len(self._audit_tasks()),"automatic_publication":False,"campaign":self.campaign.status(self._metadata_pending()),"contract_review_pending":self.serial.fila.pending_contract_count(),"contract_review_enabled":getattr(self,"contract_review_service",None) is not None,"last_contract_review":getattr(self,"last_contract_review",None),"scope":"audited packages + consultative metadata; R24 generated series with independent examples and native full proof, registration only in frozen app"}
     def start(self,d):
         d,source=self._source(d)
         if not isinstance(d,dict) or not {"confirmed","mode","batch_size"}<=set(d) or set(d)-{"confirmed","mode","batch_size","seed"} or d.get("confirmed") is not True or d["mode"] not in ("auditado","triagem","series-r24") or type(d["batch_size"]) is not int or not 1<=d["batch_size"]<=3:raise ValueError("modo, confirmação e lote 1..3")

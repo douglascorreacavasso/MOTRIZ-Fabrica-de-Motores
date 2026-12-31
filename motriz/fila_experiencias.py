@@ -33,7 +33,17 @@ class Fila:
                 if not old:raise ValueError("transição inválida")
                 if old["state"]=="hold":
                     if st!=old.get("resume_state") or e["evidence"].get("resume_confirmed") is not True:raise ValueError("retomada inválida")
-                elif STATES.index(st)!=STATES.index(old["state"])+1:raise ValueError("transição inválida")
+                elif STATES.index(st)!=STATES.index(old["state"])+1:
+                    # A contract-only review may test the supplied candidate without
+                    # falsely claiming an improvement occurred.
+                    ev=e["evidence"]; receipt=ev.get("review_receipt")
+                    if not (old["state"]=="selecionado" and st=="testado" and
+                            old["metadata"].get("kind")=="contract" and ev.get("review_only") is True and
+                            ev.get("factory_verified") is True and ev.get("fixture_only") is True and hashok(ev.get("receipt_sha256")) and
+                            isinstance(receipt,dict) and digest(receipt)==ev["receipt_sha256"] and receipt.get("candidate_id")==sid and
+                            receipt.get("registered") is False and receipt.get("activated") is False and receipt.get("published") is False and
+                            type(ev.get("checks")) is int and type(ev.get("passed_checks")) is int and 0<ev["checks"]==ev["passed_checks"]<=100):
+                        raise ValueError("transição inválida")
                 rows[sid]=dict(old,state=st,last_evidence=e["evidence"])
             else:raise ValueError("estado")
             seen.add(e["event_sha256"]);prev=e["event_sha256"]
@@ -84,6 +94,32 @@ class Fila:
             if sid not in rows:raise ValueError("desconhecido")
             if rows[sid]["state"]==state and rows[sid]["last_evidence"]==evidence:return {"added":0}
             self._append(d,sid,state,evidence);self._save(d);return {"added":1,"state":state}
+    def commit_contract_review(self,sid,expected_head,expected_receipt,selection,result):
+        """Atomic selected+tested or selected+hold; no registration/activation.
+        Only called by the pinned contract-review processor, never by raw POST."""
+        if not all(hashok(x) for x in (sid,expected_head,expected_receipt)) or not isinstance(selection,dict) or not isinstance(result,dict):
+            raise ValueError("identidade de revisão")
+        if selection.get("receipt_sha256")!=expected_receipt or selection.get("review_only") is not True or not hashok(selection.get("authorization_sha256")):
+            raise ValueError("seleção não autorizada")
+        if result.get("review_only") is not True or not hashok(result.get("receipt_sha256")) or result.get("fixture_only") is not True:
+            raise ValueError("prova de revisão")
+        receipt=result.get("review_receipt")
+        if not isinstance(receipt,dict) or digest(receipt)!=result["receipt_sha256"] or receipt.get("candidate_id")!=sid or receipt.get("registered") is not False or receipt.get("activated") is not False or receipt.get("published") is not False:raise ValueError("recibo durável divergente")
+        passed=result.get("factory_verified") is True and type(result.get("checks")) is int and type(result.get("passed_checks")) is int and 0<result["checks"]<=100 and result.get("passed_checks")==result["checks"]
+        if not passed and not isinstance(result.get("reason"),str):raise ValueError("revisão não comprovada")
+        with self.lock:
+            d=self._read();rows=self._replay(d);head=d["events"][-1]["event_sha256"] if d["events"] else "0"*64
+            row=rows.get(sid)
+            if head!=expected_head or not row or row["state"] not in ("descoberto","selecionado") or row["metadata"].get("kind")!="contract" or row["metadata"].get("receipt_sha256")!=expected_receipt:
+                raise ValueError("fila alterada ou revisão já iniciada")
+            if row["state"]=="descoberto":self._append(d,sid,"selecionado",selection)
+            self._append(d,sid,"testado" if passed else "hold",result)
+            # One replay validation and one atomic replace, no partial selection.
+            self._save(d)
+            return {"state":"testado" if passed else "hold","id":sid,"receipt_sha256":d["events"][-1]["event_sha256"],"registered":False,"activated":False,"published":False}
+    def pending_contract_count(self):
+        with self.lock:
+            return sum(x["state"] in ("descoberto","selecionado") and x["metadata"].get("kind")=="contract" for x in self._replay(self._read()).values())
     def pending_metadata(self,limit=3):
         with self.lock:
             rows=self._replay(self._read())
