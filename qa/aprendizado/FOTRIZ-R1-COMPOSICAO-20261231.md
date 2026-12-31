@@ -15,3 +15,5 @@ Foram chamados os motores MÉTRON e VEREDITO 0.1.0 canônicos via executor.py do
 
 ## Gate
 Revisão por MOTRIZ/BIM/RIP, validar catálogo/contrato real, autorização, recurso e prova independente de composição. Para incorporar como aprendizado, registrar cada regra no grafo com origem hash, condição, contraexemplo, teste, revisão e estado candidate_for_review. Sem alteração automática de registros do catálogo ou promoção.
+## Complemento QA desktop
+Janela Tk 8.6 instanciada no Windows em estado withdraw, mantendo-a invisível durante todo teste; botão executou motores reais, bloqueou durante execução e apresentou recibos e status verified. Suíte Windows final 31/31, 2,237s. Não houve inspeção visual humana. Regra adicional: smoke nativo sem interferir no ambiente compartilhado deve validar estado do botão e recibos em fixture isolada, não apenas importar o toolkit. Manifesto de entrega SHA256 ab3509c32cc20aaff0454e9968509681bb6c3d8b81aca88f3d3188ff44fd14ac. Nenhum código do novo programa publicado.
