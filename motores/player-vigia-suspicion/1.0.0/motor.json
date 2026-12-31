@@ -1,0 +1,98 @@
+{
+  "nome": "PLAYER · Suspeita",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Integra exposição, som, contato e recuperação por turno.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "alert",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "caught",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 4,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5,
+          "visible": true,
+          "heard": false,
+          "close": false
+        }
+      },
+      "esperado": {
+        "alert": 54,
+        "caught": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 4,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5,
+          "visible": false,
+          "heard": false,
+          "close": true
+        }
+      },
+      "esperado": {
+        "alert": 100,
+        "caught": true
+      }
+    }
+  ]
+}

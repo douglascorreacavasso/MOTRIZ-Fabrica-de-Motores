@@ -1,0 +1,113 @@
+{
+  "nome": "PLAYER · Facho",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Interseção de células com o raio de visão e oclusão de cantos.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "visible",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 4,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "visible": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 6,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 0,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "visible": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 6,
+          "face": [
+            -1,
+            0
+          ],
+          "range": 6,
+          "noise": 0,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "visible": false
+      }
+    }
+  ]
+}

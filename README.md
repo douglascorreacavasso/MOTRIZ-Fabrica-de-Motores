@@ -1,8 +1,17 @@
 # MOTRIZ · Fábrica de Motores
 
+## PLAYER · Véu da cidade
+
+O catálogo contém 413 motores. O [registro de vigilância](dados/player_vigia.json) descreve quatro motores e dois supermotores ativos. Facho calcula o campo visual com oclusão nos cantos. Passagem encontra o caminho mais curto. Reverberação mede a distância do som pelos corredores. Suspeita acumula e reduz alerta.
+
+O supermotor **Sentinela** combina esses sinais. **Rastro** incorpora Sentinela e decide entre seguir a patrulha, investigar ou buscar a última posição conhecida. A memória de três turnos e os alcances são regras de jogo ajustáveis. A simulação usa células quadradas e turnos discretos.
+
+A fonte comum fica em [vigia.js](dados/vigia.js). Execute `python -B gerar_vigia.py` na raiz com Node 22.15+ para montar os pacotes e repetir as provas. O teste `python -B -m unittest testes.test_catalogo_041` verifica a importação limpa e a execução dos contratos.
+
+
 ## PLAYER · Oito marés
 
-O catálogo contém 407 motores. O [registro de ondas](dados/player_ondas.json) inclui quatro novos motores e dois supermotores, todos ativos na versão 1.0.0. As sequências ficam no registro e nas arestas do grafo. Cada supermotor incorpora os componentes para funcionar isolado sob a guarda do Node.
+O [registro de ondas](dados/player_ondas.json) inclui quatro novos motores e dois supermotores, todos ativos na versão 1.0.0. As sequências ficam no registro e nas arestas do grafo. Cada supermotor incorpora os componentes para funcionar isolado sob a guarda do Node.
 
 * **Égide** calcula a distância mínima relativa no intervalo, separa impactos de rasantes e aplica a carga do capacitor. Um passo pode tirar no máximo uma vida.
 * **Farol** usa a varredura relativa para testar 16 direções e a espera. A cadência responde ao número de saídas, à fase e à vida. O PLAYER projeta 0,4 segundo em linha reta. Curvas, feixes e fragmentações futuras podem invalidar essa estimativa.

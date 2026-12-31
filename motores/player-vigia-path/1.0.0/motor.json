@@ -1,0 +1,119 @@
+{
+  "nome": "PLAYER · Passagem",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Busca de menor caminho em quatro direções sem atravessar divisórias.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "distance",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "step",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 4,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "distance": 6
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 6,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 0,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "distance": 1,
+        "step": 6
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            "..#..",
+            "..#..",
+            "..#.."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 4,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "distance": -1,
+        "step": 5
+      }
+    }
+  ]
+}

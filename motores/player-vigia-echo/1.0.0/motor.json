@@ -1,0 +1,86 @@
+{
+  "nome": "PLAYER · Reverberação",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Alcance de ruído pelos corredores transitáveis.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "heard",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 4,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "heard": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 6,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "heard": true
+      }
+    }
+  ]
+}

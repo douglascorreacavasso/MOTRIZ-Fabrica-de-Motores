@@ -1,0 +1,124 @@
+{
+  "nome": "PLAYER · Supermotor Rastro",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Seleciona entre investigação, memória e patrulha e calcula o próximo passo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "memory",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "step",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "target",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 4,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "step": 10,
+        "memory": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 6,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "target": 9,
+        "memory": 3
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 4,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 2,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "step": 6,
+        "memory": 1
+      }
+    }
+  ]
+}

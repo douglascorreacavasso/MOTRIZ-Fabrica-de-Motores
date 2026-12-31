@@ -1,0 +1,113 @@
+{
+  "nome": "PLAYER · Supermotor Sentinela",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Compõe visão, propagação e evidência acumulada.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "alert",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 6,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 0,
+          "alert": 0,
+          "hidden": true,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "alert": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 6,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 0,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "alert": 54
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "map": [
+            ".....",
+            "..#..",
+            "....."
+          ],
+          "to": 9,
+          "face": [
+            1,
+            0
+          ],
+          "range": 6,
+          "noise": 6,
+          "alert": 0,
+          "hidden": false,
+          "post": 10,
+          "last": 6,
+          "memory": 0,
+          "from": 5
+        }
+      },
+      "esperado": {
+        "alert": 16
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "player-vigia-sight",
+    "pilar": "vigia",
+    "tipo": "motor",
+    "sequencia": [
+      "sight"
+    ]
+  },
+  {
+    "slug": "player-vigia-path",
+    "pilar": "vigia",
+    "tipo": "motor",
+    "sequencia": [
+      "path"
+    ]
+  },
+  {
+    "slug": "player-vigia-echo",
+    "pilar": "vigia",
+    "tipo": "motor",
+    "sequencia": [
+      "path",
+      "echo"
+    ]
+  },
+  {
+    "slug": "player-vigia-suspicion",
+    "pilar": "vigia",
+    "tipo": "motor",
+    "sequencia": [
+      "suspicion"
+    ]
+  },
+  {
+    "slug": "player-vigia-sentry",
+    "pilar": "vigia",
+    "tipo": "supermotor",
+    "sequencia": [
+      "sight",
+      "path",
+      "echo",
+      "suspicion",
+      "sentry"
+    ]
+  },
+  {
+    "slug": "player-vigia-tracker",
+    "pilar": "vigia",
+    "tipo": "supermotor",
+    "sequencia": [
+      "sight",
+      "path",
+      "echo",
+      "suspicion",
+      "sentry",
+      "tracker"
+    ]
+  }
+]
