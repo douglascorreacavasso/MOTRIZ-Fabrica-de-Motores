@@ -1,0 +1,140 @@
+{
+  "nome": "ECO DOCUMENTAL",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "proprio",
+  "descricao": "Compara documentos declarados, conteúdo textual normalizado e estrutura.",
+  "entradas": [
+    {
+      "nome": "doc_a",
+      "tipo": "objeto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "doc_b",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "estado",
+      "tipo": "texto"
+    },
+    {
+      "nome": "sha256_normalizado_a",
+      "tipo": "texto"
+    },
+    {
+      "nome": "sha256_normalizado_b",
+      "tipo": "texto"
+    },
+    {
+      "nome": "titulos_ordenados_iguais",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "secoes_a",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "secoes_b",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "tokens_a",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "tokens_b",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "jaccard_trigramas",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "cobertura_textual_a",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "cobertura_textual_b",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "avisos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "autoriza_exclusao",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "equivalencia_integral_comprovada",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "normalização Unicode",
+    "assinatura textual e estrutural",
+    "cobertura bilateral de trigramas",
+    "sinaliza extração incompleta"
+  ],
+  "pais": [
+    "metron",
+    "documentacaobase-engines"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "doc_a": {
+          "extracao_completa": true,
+          "secoes": [
+            {
+              "titulo": "Manual",
+              "texto": "Este documento descreve passos de exemplo para revisar dados de uma oficina didática."
+            }
+          ]
+        },
+        "doc_b": {
+          "extracao_completa": true,
+          "secoes": [
+            {
+              "titulo": "Manual",
+              "texto": "Este documento descreve passos de exemplo para revisar dados de uma oficina didática."
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "estado": "conteudo_normalizado_declarado_igual",
+        "titulos_ordenados_iguais": true,
+        "jaccard_trigramas": 1,
+        "autoriza_exclusao": false,
+        "equivalencia_integral_comprovada": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "MegaVisi",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "embarcado": false,
+  "limites_honestos": [
+    "Não lê arquivos; extração completa é informação declarada.",
+    "Não compara tabelas, imagens, metadados, comentários, fórmulas ou layout por si; normalização perde distinções de caixa/espaço.",
+    "Trigramas ignoram multiplicidade e ordem global; resultado parcial exige revisão."
+  ],
+  "como_ligar": "Enviar objetos extracao_completa booleano, secoes [{titulo,texto}]; não enviar dados privados a serviços externos; conservar indicação de extração parcial."
+}
