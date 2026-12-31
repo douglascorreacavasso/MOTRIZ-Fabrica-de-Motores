@@ -1,0 +1,96 @@
+{
+  "nome": "UNIDADE DECLARADA",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "proprio",
+  "descricao": "Normaliza unidades de medidas declaradas civis.",
+  "entradas": [
+    {
+      "nome": "medidas",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "consistente",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "resultados",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "compatibilidade de dimensão",
+    "normalização",
+    "valores inválidos"
+  ],
+  "pais": [
+    "metron"
+  ],
+  "vem_de": "MÉTRON: ficha de medidas, adaptação para unidades explícitas.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "medidas": [
+          {
+            "id": "a",
+            "dimensao": "comprimento",
+            "valor": 500,
+            "unidade": "mm"
+          },
+          {
+            "id": "b",
+            "dimensao": "temperatura",
+            "valor": 0,
+            "unidade": "C"
+          }
+        ]
+      },
+      "esperado": {
+        "consistente": true,
+        "resultados": [
+          {
+            "id": "a",
+            "dimensao": "comprimento",
+            "valor_canonico": 0.5,
+            "unidade_canonica": "m"
+          },
+          {
+            "id": "b",
+            "dimensao": "temperatura",
+            "valor_canonico": 273.15,
+            "unidade_canonica": "K"
+          }
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato para revisão",
+  "embarcado": false,
+  "como_funciona": "Normaliza unidades de medidas declaradas civis.",
+  "limites_honestos": [
+    "Não compõe fórmulas físicas, não dimensiona, não interpreta unidades desconhecidas."
+  ],
+  "como_ligar": "Executar via contrato após revisão; sem ativação automática."
+}
