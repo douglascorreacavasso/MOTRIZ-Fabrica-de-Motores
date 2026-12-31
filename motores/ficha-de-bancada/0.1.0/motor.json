@@ -1,0 +1,118 @@
+{
+  "nome": "FICHA DE BANCADA",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "descricao": "Audita compatibilidade declarada de fonte e módulo didáticos comuns de bancada, não críticos, sem controlar equipamentos.",
+  "entradas": [
+    {
+      "nome": "pares",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "Até 500 pares {fonte,modulo}; fichas com id, classe, fonte_documental, faixa_v=[mín,máx], corrente_max_ma, interface {nome,versao,conector}"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "pares",
+      "tipo": "lista"
+    },
+    {
+      "nome": "resumo",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "autoriza_ligacao_fisica",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "seguranca_eletrica_comprovada",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "compatibilidade declarada de intervalos",
+    "comparação de correntes declaradas",
+    "identidade documental de rótulo, protocolo e versão",
+    "rejeição de campo desconhecido",
+    "proveniência obrigatória"
+  ],
+  "pais": [
+    "trama-passiva",
+    "unidade-declarada",
+    "pecas-rastreaveis"
+  ],
+  "vem_de": "Complementa candidatos TRAMA PASSIVA, UNIDADE DECLARADA e PEÇAS RASTREÁVEIS sem replicar topologia ou inventário.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "pares": [
+          {
+            "fonte": {
+              "id": "aula-fonte-A",
+              "classe": "alimentacao_didatica",
+              "fonte_documental": "ficha sintética A",
+              "faixa_v": [
+                4.9,
+                5.1
+              ],
+              "corrente_max_ma": 500,
+              "interface": {
+                "nome": "alimentacao_cc",
+                "versao": "A",
+                "conector": "rótulo X"
+              }
+            },
+            "modulo": {
+              "id": "aula-indicador-B",
+              "classe": "indicador_didatico",
+              "fonte_documental": "ficha sintética B",
+              "faixa_v": [
+                4.5,
+                5.5
+              ],
+              "corrente_max_ma": 150,
+              "interface": {
+                "nome": "alimentacao_cc",
+                "versao": "A",
+                "conector": "rótulo X"
+              }
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "resumo": {
+          "compativel_no_declarado": 1,
+          "incompativel_no_declarado": 0,
+          "indeterminado": 0
+        },
+        "autoriza_ligacao_fisica": false,
+        "seguranca_eletrica_comprovada": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "embarcado": false,
+  "limites_honestos": [
+    "Escopo limitado a fichas de bancada didática não crítica, faixa >0–24V e corrente >0–2000mA como filtro documental, NÃO como limite seguro.",
+    "Não verifica fonte real, pinagem, polaridade, sinalização elétrica, transientes, proteção, fuga, isolamento, aquecimento, protocolos reais, cargas simultâneas ou conformidade técnica.",
+    "Rótulo igual não prova interoperabilidade física. Fonte documental é declarada, não autenticada.",
+    "Não dimensiona, não recomenda ligação e não controla dispositivos."
+  ],
+  "como_ligar": "Enviar apenas dados de fichas de componentes didáticos não críticos para obter lacunas e os critérios declarados. Revisão independente por responsável técnico antes de qualquer uso físico."
+}
