@@ -37,7 +37,8 @@ jobs:
           python qa/supermotor-r1/test_entrypoint_campaign_r2.py --payload "${{ steps.build.outputs.payload }}" --out qa-review-entrypoint.json
       - name: Frozen QA harness (only fixed civil source)
         run: |
-          python -m PyInstaller --noconfirm --clean --onedir --contents-directory "." --console --name MOTRIZ-ReviewQA --paths . --distpath dist-review-fixture --workpath build-review-fixture --specpath build-review-fixture --collect-all numpy --collect-all webview --hidden-import clr --add-data "qa/contract-review-fixture;qa/contract-review-fixture" --add-data "motriz/cain_creative_assets;motriz/cain_creative_assets" --add-data "motriz/cain_r24_assets;motriz/cain_r24_assets" qa/native_contract_review_fixture.py
+          python -m PyInstaller --noconfirm --clean --onedir --contents-directory "." --console --name MOTRIZ-ReviewQA --paths "$PWD" --distpath dist-review-fixture --workpath build-review-fixture --specpath build-review-fixture --collect-all numpy --collect-all webview --hidden-import clr --add-data "$PWD/qa/contract-review-fixture;qa/contract-review-fixture" --add-data "$PWD/motriz/cain_creative_assets;motriz/cain_creative_assets" --add-data "$PWD/motriz/cain_r24_assets;motriz/cain_r24_assets" qa/native_contract_review_fixture.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "dist-review-fixture/MOTRIZ-ReviewQA/MOTRIZ-ReviewQA.exe" > qa-contract-review-frozen.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $proof=Get-Content -Raw qa-contract-review-frozen.json | ConvertFrom-Json
