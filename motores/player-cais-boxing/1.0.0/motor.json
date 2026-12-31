@@ -1,0 +1,70 @@
+{
+  "nome": "PLAYER · Supermotor Manopla",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula ângulos de ombro e cotovelo no instante do golpe.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "extension",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "impact",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "tick": 10,
+          "wind": 10,
+          "recover": 12,
+          "prev": 0,
+          "target": 1,
+          "seconds": 0,
+          "rate": 19
+        }
+      },
+      "esperado": {
+        "impact": true,
+        "extension": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "tick": 0,
+          "wind": 10,
+          "recover": 12,
+          "prev": 0,
+          "target": 1,
+          "seconds": 0,
+          "rate": 19
+        }
+      },
+      "esperado": {
+        "impact": false,
+        "extension": 0
+      }
+    }
+  ]
+}

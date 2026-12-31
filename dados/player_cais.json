@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-cais-twill",
+    "pilar": "cais",
+    "tipo": "motor",
+    "sequencia": [
+      "twill"
+    ]
+  },
+  {
+    "slug": "player-cais-finishthread",
+    "pilar": "cais",
+    "tipo": "motor",
+    "sequencia": [
+      "finishThread"
+    ]
+  },
+  {
+    "slug": "player-cais-textile",
+    "pilar": "cais",
+    "tipo": "supermotor",
+    "sequencia": [
+      "twill",
+      "finishThread",
+      "textile"
+    ]
+  },
+  {
+    "slug": "player-cais-stroke",
+    "pilar": "cais",
+    "tipo": "motor",
+    "sequencia": [
+      "stroke"
+    ]
+  },
+  {
+    "slug": "player-cais-guardblend",
+    "pilar": "cais",
+    "tipo": "motor",
+    "sequencia": [
+      "guardBlend"
+    ]
+  },
+  {
+    "slug": "player-cais-boxing",
+    "pilar": "cais",
+    "tipo": "supermotor",
+    "sequencia": [
+      "stroke",
+      "guardBlend",
+      "boxing"
+    ]
+  }
+]

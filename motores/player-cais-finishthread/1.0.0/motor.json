@@ -1,0 +1,66 @@
+{
+  "nome": "PLAYER · Acabamento",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Converte altura e vizinhança em normal, rugosidade e tom.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "rough",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "tone",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "h": 0.5,
+          "left": 0,
+          "right": 0,
+          "up": 0,
+          "down": 0,
+          "base": 0.8
+        }
+      },
+      "esperado": {
+        "rough": 204
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "h": 1,
+          "left": 0,
+          "right": 0,
+          "up": 0,
+          "down": 0,
+          "base": 0.8
+        }
+      },
+      "esperado": {
+        "tone": 250
+      }
+    }
+  ]
+}

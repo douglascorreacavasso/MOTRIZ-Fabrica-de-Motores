@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Supermotor Tecelagem",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Amostra a sarja periódica e calcula os três mapas.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "rough",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "tone",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": 0,
+          "y": 0,
+          "base": 0.8
+        }
+      },
+      "esperado": {
+        "rough": 182,
+        "tone": 240
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 8,
+          "y": 0,
+          "base": 0.8
+        }
+      },
+      "esperado": {
+        "rough": 186,
+        "tone": 235
+      }
+    }
+  ]
+}

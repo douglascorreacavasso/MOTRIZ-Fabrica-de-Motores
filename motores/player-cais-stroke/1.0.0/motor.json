@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Extensão",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Sincroniza preparação, impacto e retorno.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "extension",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "impact",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "tick": 10,
+          "wind": 10,
+          "recover": 12
+        }
+      },
+      "esperado": {
+        "impact": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "tick": 0,
+          "wind": 10,
+          "recover": 12
+        }
+      },
+      "esperado": {
+        "extension": 0
+      }
+    }
+  ]
+}
