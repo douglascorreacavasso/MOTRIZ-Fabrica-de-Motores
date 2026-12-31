@@ -1,0 +1,161 @@
+{
+  "nome": "TRILHA DE QUADROS",
+  "versao": "0.1.0",
+  "categoria": "percepcao",
+  "origem": "proprio",
+  "descricao": "Compara sequências temporais de assinaturas de miniaturas declaradas.",
+  "entradas": [
+    {
+      "nome": "video_a",
+      "tipo": "objeto",
+      "obrigatorio": true
+    },
+    {
+      "nome": "video_b",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "estado",
+      "tipo": "texto"
+    },
+    {
+      "nome": "pares",
+      "tipo": "lista"
+    },
+    {
+      "nome": "amostras_compartilhadas",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "casamentos_ordenados",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "assinaturas_distintas_casadas",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "fracao_a",
+      "tipo": "numero"
+    },
+    {
+      "nome": "fracao_b",
+      "tipo": "numero"
+    },
+    {
+      "nome": "razao_duracoes",
+      "tipo": "numero"
+    },
+    {
+      "nome": "cobertura_a",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "cobertura_b",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "avisos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "autoriza_exclusao",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "equivalencia_integral_comprovada",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "lacuna_max_s",
+      "padrao": 10,
+      "faixa": [
+        0.001,
+        10000000
+      ]
+    }
+  ],
+  "capacidades": [
+    "alinhamento LCS",
+    "duração",
+    "lacunas",
+    "cobertura temporal",
+    "assinaturas pouco distintas"
+  ],
+  "pais": [
+    "gemeo-visual",
+    "comparar-temporizacao-fala"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "video_a": {
+          "duracao_s": 10,
+          "amostras": [
+            {
+              "tempo_s": 0,
+              "sha256_miniatura": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "tempo_s": 5,
+              "sha256_miniatura": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            {
+              "tempo_s": 10,
+              "sha256_miniatura": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          ]
+        },
+        "video_b": {
+          "duracao_s": 10,
+          "amostras": [
+            {
+              "tempo_s": 0,
+              "sha256_miniatura": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "tempo_s": 5,
+              "sha256_miniatura": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            {
+              "tempo_s": 10,
+              "sha256_miniatura": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "estado": "sequencia_amostral_compativel",
+        "casamentos_ordenados": 3,
+        "autoriza_exclusao": false,
+        "equivalencia_integral_comprovada": false
+      }
+    }
+  ],
+  "serve_pra": [
+    "MegaVisi",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "embarcado": false,
+  "limites_honestos": [
+    "Somente hashes exatos declarados de miniaturas, sem decodificação de vídeo; reencodificação pode alterar hashes.",
+    "Ordem compatível e duração não provam conteúdo integral, áudio ou quadros não amostrados.",
+    "A camada chamadora precisa calcular assinaturas consistentes e validar timestamps."
+  ],
+  "como_ligar": "Enviar objetos duracao_s, amostras [{tempo_s,sha256_miniatura}]; declarar lacuna_max_s conforme amostragem e conservar referências dos quadros."
+}
