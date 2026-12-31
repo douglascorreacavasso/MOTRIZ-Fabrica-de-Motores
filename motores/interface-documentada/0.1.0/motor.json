@@ -1,0 +1,96 @@
+{
+  "nome": "INTERFACE DOCUMENTADA",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "proprio",
+  "descricao": "Audita cobertura de documentação para interfaces civis de software.",
+  "entradas": [
+    {
+      "nome": "contrato",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "documentacao",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "completo",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "campos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "cobertura",
+      "tipo": "numero"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "campos faltantes e extras",
+    "tipo e obrigatoriedade",
+    "descrição e exemplo"
+  ],
+  "pais": [
+    "metron"
+  ],
+  "vem_de": "MÉTRON apresenta entradas/saídas fixas; auditoria trata correspondência de campos documentais.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "contrato": [
+          {
+            "interface": "leitura",
+            "campo": "nome",
+            "tipo": "texto",
+            "obrigatorio": true
+          }
+        ],
+        "documentacao": [
+          {
+            "interface": "leitura",
+            "campo": "nome",
+            "tipo": "texto",
+            "obrigatorio": true,
+            "descricao": "Nome",
+            "exemplo": "A"
+          }
+        ]
+      },
+      "esperado": {
+        "completo": true,
+        "cobertura": 1
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato para revisão",
+  "embarcado": false,
+  "como_funciona": "Audita cobertura de documentação para interfaces civis de software.",
+  "limites_honestos": [
+    "Não verifica implementação ou interpretação semântica dos exemplos. Não controla interfaces físicas."
+  ],
+  "como_ligar": "Executar via contrato após revisão; sem ativação automática."
+}
