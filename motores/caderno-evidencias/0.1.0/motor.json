@@ -1,0 +1,98 @@
+{
+  "nome": "CADERNO DE EVIDÊNCIAS",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "proprio",
+  "descricao": "Audita a documentação declarada de requisitos.",
+  "entradas": [
+    {
+      "nome": "requisitos",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "evidencias",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "completo",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "requisitos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "faltantes",
+      "tipo": "lista"
+    },
+    {
+      "nome": "cobertura",
+      "tipo": "numero"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "cobertura documental",
+    "referências órfãs",
+    "duplicação de identificadores",
+    "metadado SHA-256"
+  ],
+  "pais": [
+    "roboficinaestado-robos"
+  ],
+  "vem_de": "ROBOFICINA estado-robos preserva identidades; este motor reconcilia requisitos e evidências declarados.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "requisitos": [
+          {
+            "id": "a",
+            "descricao": "Manual didático"
+          }
+        ],
+        "evidencias": [
+          {
+            "id": "e",
+            "requisito": "a",
+            "origem": "manual",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      },
+      "esperado": {
+        "completo": true,
+        "faltantes": [],
+        "cobertura": 1
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato para revisão",
+  "embarcado": false,
+  "como_funciona": "Audita a documentação declarada de requisitos.",
+  "limites_honestos": [
+    "Não lê arquivos e não confirma que os hashes declarados correspondem ao conteúdo; apenas verifica sintaxe e cobertura."
+  ],
+  "como_ligar": "Executar via contrato após revisão; sem ativação automática."
+}
