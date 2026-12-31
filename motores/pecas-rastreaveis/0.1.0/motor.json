@@ -1,0 +1,105 @@
+{
+  "nome": "PEÇAS RASTREÁVEIS",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "proprio",
+  "descricao": "Concilia ficha técnica de componentes com inventário documental de robôs civis.",
+  "entradas": [
+    {
+      "nome": "ficha",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "inventario",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "consistente",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "pecas",
+      "tipo": "lista"
+    },
+    {
+      "nome": "tipos_documentados",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "faltam_total",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "sobram_total",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "proveniência documental",
+    "diferença de quantidades",
+    "id duplicado",
+    "itens sem ficha"
+  ],
+  "pais": [
+    "roboficinaestado-robos",
+    "charneira"
+  ],
+  "vem_de": "ROBOFICINA estado-robos: registro de entidades; CHARNEIRA 0.1.0: uso de ficha de material. Implementação original de reconciliação.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "ficha": [
+          {
+            "id": "p1",
+            "quantidade": 2,
+            "descricao": "suporte didático",
+            "fonte": "ficha A"
+          }
+        ],
+        "inventario": [
+          {
+            "id": "p1",
+            "quantidade": 2
+          }
+        ]
+      },
+      "esperado": {
+        "consistente": true,
+        "tipos_documentados": 1,
+        "faltam_total": 0,
+        "sobram_total": 0
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato independente para revisão; sem ativação",
+  "embarcado": false,
+  "como_funciona": "Concilia ficha técnica de componentes com inventário documental de robôs civis.",
+  "limites_honestos": [
+    "Não valida qualidade, compatibilidade, carga, montagem física ou segurança de peças.",
+    "Não controla equipamento."
+  ],
+  "como_ligar": "Integração futura através do contrato MOTRIZ e executar(entrada,parametros), após revisão."
+}
