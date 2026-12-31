@@ -1,0 +1,92 @@
+{
+  "nome": "FAIXA DOCUMENTAL",
+  "versao": "0.1.0",
+  "categoria": "material",
+  "origem": "proprio",
+  "descricao": "Conferência de medidas e incerteza de objetos civis não críticos.",
+  "entradas": [
+    {
+      "nome": "medidas",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "valido",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "itens",
+      "tipo": "lista"
+    },
+    {
+      "nome": "resumo",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "todos_dentro",
+      "tipo": "booleano"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "classificação dentro, fora e indeterminada",
+    "incerteza explícita",
+    "origem por registro"
+  ],
+  "pais": [
+    "charneira"
+  ],
+  "vem_de": "Fichas de material em CHARNEIRA; classificação intervalar independente.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "medidas": [
+          {
+            "id": "a",
+            "nominal_mm": 20,
+            "tolerancia_mm": 1,
+            "medido_mm": 20,
+            "incerteza_mm": 0.5,
+            "fonte": "ficha"
+          }
+        ]
+      },
+      "esperado": {
+        "valido": true,
+        "todos_dentro": true,
+        "resumo": {
+          "dentro": 1,
+          "fora": 0,
+          "indeterminado": 0
+        }
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato para revisão",
+  "embarcado": false,
+  "como_funciona": "Conferência de medidas e incerteza de objetos civis não críticos.",
+  "limites_honestos": [
+    "Não dimensiona peças e não determina tolerâncias; não certifica segurança física."
+  ],
+  "como_ligar": "Executar via contrato após revisão; sem ativação automática."
+}
