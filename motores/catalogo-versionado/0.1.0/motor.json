@@ -1,0 +1,100 @@
+{
+  "nome": "CATÁLOGO VERSIONADO",
+  "versao": "0.1.0",
+  "categoria": "memoria",
+  "origem": "proprio",
+  "descricao": "Revisa versões e descrições de registros de catálogo documentais.",
+  "entradas": [
+    {
+      "nome": "anterior",
+      "tipo": "lista",
+      "obrigatorio": true
+    },
+    {
+      "nome": "atual",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "consistente",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "diferencas",
+      "tipo": "lista"
+    },
+    {
+      "nome": "alertas",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "retrocesso de versão",
+    "alteração sem versão",
+    "remoção e novos itens"
+  ],
+  "pais": [
+    "roboficinaestado-robos"
+  ],
+  "vem_de": "Inspirado em identidades de registros ROBOFICINA estado-robos.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "anterior": [
+          {
+            "id": "a",
+            "versao": "1.0.0",
+            "descricao": "A"
+          }
+        ],
+        "atual": [
+          {
+            "id": "a",
+            "versao": "1.1.0",
+            "descricao": "B"
+          }
+        ]
+      },
+      "esperado": {
+        "consistente": true,
+        "alertas": [],
+        "diferencas": [
+          {
+            "id": "a",
+            "anterior": "1.0.0",
+            "atual": "1.1.0",
+            "estado": "nova_versao"
+          }
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato para revisão",
+  "embarcado": false,
+  "como_funciona": "Revisa versões e descrições de registros de catálogo documentais.",
+  "limites_honestos": [
+    "Não verifica código, apenas metadados documentais; somente SemVer X.Y.Z estável."
+  ],
+  "como_ligar": "Executar via contrato após revisão; sem ativação automática."
+}
