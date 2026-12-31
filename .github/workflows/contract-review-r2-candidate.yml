@@ -10,8 +10,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
-      - name: Preserve verified LF bytes
-        run: git config --global core.autocrlf false
+      - name: Preserve audited R2 parent CRLF
+        run: git config --global core.autocrlf true
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
