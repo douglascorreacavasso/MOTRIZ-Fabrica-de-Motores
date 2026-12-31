@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Supermotor Passada",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Compõe apoio, altura do quadril e alcance articular.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "limited",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "cycle": 0,
+          "pace": 1,
+          "height": 0.83,
+          "offset": 0
+        }
+      },
+      "esperado": {
+        "limited": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cycle": 0,
+          "pace": 1,
+          "height": 1,
+          "offset": 0
+        }
+      },
+      "esperado": {
+        "limited": true
+      }
+    }
+  ]
+}

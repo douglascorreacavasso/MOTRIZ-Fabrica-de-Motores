@@ -1,0 +1,56 @@
+{
+  "nome": "PLAYER · Janela de guarda",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Distingue esquiva, aparo, bloqueio e quebra de guarda a 60 Hz.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "response",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "guard": 9,
+          "dash": 0,
+          "energy": 16
+        }
+      },
+      "esperado": {
+        "response": "parry"
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "guard": 10,
+          "dash": 0,
+          "energy": 16
+        }
+      },
+      "esperado": {
+        "response": "block"
+      }
+    }
+  ]
+}

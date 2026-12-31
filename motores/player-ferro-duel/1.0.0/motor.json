@@ -1,0 +1,72 @@
+{
+  "nome": "PLAYER · Supermotor Riposta",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Aplica defesa e custo de vigor apenas quando o golpe alcança o alvo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "cost",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "response",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "guard": 9,
+          "dash": 0,
+          "energy": 16,
+          "dx": 0,
+          "dz": 1,
+          "yaw": 0,
+          "range": 1,
+          "arc": 1
+        }
+      },
+      "esperado": {
+        "response": "parry",
+        "cost": 5
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "guard": 9,
+          "dash": 0,
+          "energy": 16,
+          "dx": 0,
+          "dz": 2,
+          "yaw": 0,
+          "range": 1,
+          "arc": 1
+        }
+      },
+      "esperado": {
+        "response": "miss",
+        "cost": 0
+      }
+    }
+  ]
+}

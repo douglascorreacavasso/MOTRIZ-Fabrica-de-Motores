@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Joelho",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Resolve dois segmentos de 445 mm com compensação do tornozelo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "hip",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "limited",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "reach": 0,
+          "height": 0.89
+        }
+      },
+      "esperado": {
+        "hip": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "reach": 0,
+          "height": 1
+        }
+      },
+      "esperado": {
+        "limited": true
+      }
+    }
+  ]
+}

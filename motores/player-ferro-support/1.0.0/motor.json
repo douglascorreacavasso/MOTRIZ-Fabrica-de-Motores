@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Apoio",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Divide a passada em apoio linear e balanço com elevação suave.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "lift",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "reach",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "cycle": 0,
+          "pace": 1
+        }
+      },
+      "esperado": {
+        "reach": 0.23
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cycle": 0,
+          "pace": 0
+        }
+      },
+      "esperado": {
+        "lift": 0
+      }
+    }
+  ]
+}

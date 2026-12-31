@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-ferro-support",
+    "pilar": "ferro",
+    "tipo": "motor",
+    "sequencia": [
+      "support"
+    ]
+  },
+  {
+    "slug": "player-ferro-legik",
+    "pilar": "ferro",
+    "tipo": "motor",
+    "sequencia": [
+      "legIK"
+    ]
+  },
+  {
+    "slug": "player-ferro-stride",
+    "pilar": "ferro",
+    "tipo": "supermotor",
+    "sequencia": [
+      "support",
+      "legIK",
+      "stride"
+    ]
+  },
+  {
+    "slug": "player-ferro-timing",
+    "pilar": "ferro",
+    "tipo": "motor",
+    "sequencia": [
+      "timing"
+    ]
+  },
+  {
+    "slug": "player-ferro-archit",
+    "pilar": "ferro",
+    "tipo": "motor",
+    "sequencia": [
+      "arcHit"
+    ]
+  },
+  {
+    "slug": "player-ferro-duel",
+    "pilar": "ferro",
+    "tipo": "supermotor",
+    "sequencia": [
+      "arcHit",
+      "timing",
+      "duel"
+    ]
+  }
+]
