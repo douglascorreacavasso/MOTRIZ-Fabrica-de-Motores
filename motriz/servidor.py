@@ -5,7 +5,7 @@ from urllib.parse import urlparse, unquote
 from .servico import Fabrica
 from . import design as D, janela
 WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
-def criar(fab, federacao_qa=None, contract_review_profile=None):
+def criar(fab, federacao_qa=None, contract_review_profile=None, structural_idea_profile=None):
     if federacao_qa is not None:
         from .federacao_r24 import FederacaoQA
         if type(federacao_qa) is not FederacaoQA:raise ValueError('perfil Federação QA explícito')
@@ -22,6 +22,11 @@ def criar(fab, federacao_qa=None, contract_review_profile=None):
         from .contract_review_service import HostProfile
         if type(contract_review_profile) is not HostProfile:raise ValueError("perfil de revisão nativo explícito")
         processor.bind_contract_review(contract_review_profile.build(serial.fila,fab))
+    from .idea_service import IdeaHostProfile
+    if structural_idea_profile is None:structural_idea_profile=IdeaHostProfile.from_native_registry(fab)
+    if structural_idea_profile is not None:
+        if type(structural_idea_profile) is not IdeaHostProfile:raise ValueError("perfil de ideia estrutural explícito")
+        processor.bind_structural_idea(structural_idea_profile.build(serial.fila,fab,creative))
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def _env(self, obj, cod=200):
@@ -112,6 +117,9 @@ def criar(fab, federacao_qa=None, contract_review_profile=None):
                     if p=="/api/supermotor/processor/campaign-authorize":return self._env(processor.authorize_campaign(d))
                     if p=="/api/supermotor/processor/revisar-contrato":return self._env(processor.review_contract(d))
                     if p=="/api/supermotor/processor/recibo-revisao-contrato":return self._env(processor.contract_review_receipt(d))
+                    if p=="/api/supermotor/processor/propor-ideia-estrutural":return self._env(processor.propose_structural_idea(d))
+                    if p=="/api/supermotor/processor/recibo-ideia-estrutural":return self._env(processor.structural_idea_receipt(d))
+                    if p=="/api/supermotor/processor/planejar-ideia-estrutural":return self._env(processor.plan_structural_idea(d))
                     if p=="/api/supermotor/processor/importar-grafo":return self._env(processor.import_consultive_graph(d))
                     if p=="/api/supermotor/preparar":return self._env(serial.prepare(d))
                     if p=="/api/supermotor/analisar":return self._env(serial.analyze(d))

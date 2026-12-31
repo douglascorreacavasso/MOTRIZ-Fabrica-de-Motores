@@ -85,6 +85,31 @@ class Processor:
             guard()
             from .grafo_experiencias import import_graph
             return import_graph(self.fab)
+    def bind_structural_idea(self,service):
+        """Trusted startup metadata-only review. Separate from campaign and catalog."""
+        with self.lock:
+            if self.corrupt or (self.worker and self.worker.is_alive()):raise ValueError("ideia bloqueada por checkpoint/trabalho ativo")
+            if not all(callable(getattr(service,n,None)) for n in ("propose","receipt","status","plan")):raise ValueError("serviço de ideia inválido")
+            self.structural_idea_service=service
+    def propose_structural_idea(self,d):
+        with self.lock:
+            if self.corrupt or (self.worker and self.worker.is_alive()):raise ValueError("ideia bloqueada por checkpoint/trabalho ativo")
+            svc=getattr(self,"structural_idea_service",None)
+            if svc is None:raise ValueError("serviço de ideia não configurado pelo host")
+            return svc.propose(d)
+    def structural_idea_receipt(self,d):
+        svc=getattr(self,"structural_idea_service",None)
+        if svc is None:raise ValueError("serviço de ideia não configurado pelo host")
+        return svc.receipt(d)
+    def plan_structural_idea(self,d):
+        with self.lock:
+            if self.corrupt or (self.worker and self.worker.is_alive()):raise ValueError("proposta bloqueada por checkpoint/trabalho ativo")
+            svc=getattr(self,"structural_idea_service",None)
+            if svc is None:raise ValueError("serviço de ideia não configurado pelo host")
+            return svc.plan(d)
+    def structural_idea_status(self):
+        svc=getattr(self,"structural_idea_service",None)
+        return svc.status() if svc is not None else {"enabled":False,"ticket_count":0,"head":None}
     def _audit_tasks(self):
         tasks=[]
         try:
@@ -101,7 +126,7 @@ class Processor:
     def status(self):
         with self.lock:
             queue,metadata_pending,contract_pending=self.serial.fila.status_bundle()
-            return {"processor":dict(self.state),"queue":queue,"bim_authorized":self.bim_authorized(),"audited_pending":len(self._audit_tasks()),"automatic_publication":False,"campaign":self.campaign.status(metadata_pending),"contract_review_pending":contract_pending,"contract_review_enabled":getattr(self,"contract_review_service",None) is not None,"last_contract_review":getattr(self,"last_contract_review",None),"scope":"audited packages + consultative metadata; R24 generated series with independent examples and native full proof, registration only in frozen app"}
+            return {"processor":dict(self.state),"queue":queue,"nonexecutable_ideas":self.structural_idea_status(),"bim_authorized":self.bim_authorized(),"audited_pending":len(self._audit_tasks()),"automatic_publication":False,"campaign":self.campaign.status(metadata_pending),"contract_review_pending":contract_pending,"contract_review_enabled":getattr(self,"contract_review_service",None) is not None,"last_contract_review":getattr(self,"last_contract_review",None),"scope":"audited packages + consultative metadata; R24 generated series with independent examples and native full proof, registration only in frozen app"}
     def start(self,d):
         d,source=self._source(d)
         if not isinstance(d,dict) or not {"confirmed","mode","batch_size"}<=set(d) or set(d)-{"confirmed","mode","batch_size","seed"} or d.get("confirmed") is not True or d["mode"] not in ("auditado","triagem","series-r24") or type(d["batch_size"]) is not int or not 1<=d["batch_size"]<=3:raise ValueError("modo, confirmação e lote 1..3")

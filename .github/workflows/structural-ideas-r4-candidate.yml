@@ -1,0 +1,85 @@
+name: MOTRIZ R4 structural ideas candidate
+on:
+  push:
+    branches: [candidatos/motriz-r4-ideias-estruturais-20261231]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Preserve audited CRLF
+        run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Official dependencies
+        run: python -m pip install pywebview==6.2.1 numpy==2.2.6 psutil pyinstaller
+      - name: R2 and R3 source regression
+        run: |
+          python -m unittest discover -s tests -p 'test_campaign*_r2.py' -v
+          python qa/supermotor-r1/test_http_queue.py
+          python qa/supermotor-r1/test_processor_series.py
+          python qa/native_contract_review_fixture.py > qa-r4-contract-review-source.json
+      - name: R4 actual native source HTTP and CAIN gate
+        run: |
+          python qa/native_structural_idea_fixture.py > qa-r4-ideas-source-summary.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Move-Item -LiteralPath PROVA-R4-IDEIAS.json -Destination qa-r4-ideas-source.json
+          $proof=Get-Content -Raw qa-r4-ideas-source.json | ConvertFrom-Json
+          if ($proof.passed -ne 24 -or $proof.tickets -ne 72 -or $proof.live_changes -or $proof.proposal.status -ne "proposal_for_review" -or $proof.proposal.proposal.buildable -or $proof.abstention.status -ne "awaiting_semantic_contract") { throw "Source proof invalid" }
+      - name: Official candidate build no release
+        id: build
+        run: python ferramentas_instalador/construir.py --projeto . --saida dist-ideas-r4
+      - name: Existing real entrypoint state preservation
+        run: |
+          python -m pip install playwright
+          python qa/supermotor-r1/test_entrypoint_campaign_r2.py --payload "${{ steps.build.outputs.payload }}" --out qa-r4-entrypoint.json
+      - name: Frozen R3 review regression
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --contents-directory "." --console --name MOTRIZ-ReviewQA --paths "$PWD" --distpath dist-review-fixture --workpath build-review-fixture --specpath build-review-fixture --collect-all numpy --collect-all webview --hidden-import clr --add-data "$PWD/qa/contract-review-fixture;qa/contract-review-fixture" --add-data "$PWD/motriz/cain_creative_assets;motriz/cain_creative_assets" --add-data "$PWD/motriz/cain_r24_assets;motriz/cain_r24_assets" --add-data "$PWD/motriz/glifos.json;motriz" --add-data "$PWD/motriz/executor.mjs;motriz" --add-data "$PWD/web;web" qa/native_contract_review_fixture.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "dist-review-fixture/MOTRIZ-ReviewQA/MOTRIZ-ReviewQA.exe" > qa-r4-contract-review-frozen.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $proof=Get-Content -Raw qa-r4-contract-review-frozen.json | ConvertFrom-Json
+          if (-not $proof.frozen -or $proof.passed -ne 6 -or -not $proof.campaign_unchanged) { throw "Frozen R3 proof invalid" }
+      - name: Frozen R4 idea and native CAIN fixture
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --contents-directory "." --console --name MOTRIZ-IdeaQA --paths "$PWD" --distpath dist-idea-fixture --workpath build-idea-fixture --specpath build-idea-fixture --collect-all numpy --collect-all webview --hidden-import clr --add-data "$PWD/motriz/cain_creative_assets;motriz/cain_creative_assets" --add-data "$PWD/motriz/cain_r24_assets;motriz/cain_r24_assets" --add-data "$PWD/motriz/glifos.json;motriz" --add-data "$PWD/motriz/executor.mjs;motriz" --add-data "$PWD/web;web" qa/native_structural_idea_fixture.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "dist-idea-fixture/MOTRIZ-IdeaQA/MOTRIZ-IdeaQA.exe" > qa-r4-ideas-frozen-summary.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Move-Item -LiteralPath PROVA-R4-IDEIAS.json -Destination qa-r4-ideas-frozen.json
+          $proof=Get-Content -Raw qa-r4-ideas-frozen.json | ConvertFrom-Json
+          if (-not $proof.frozen -or $proof.passed -ne 24 -or $proof.tickets -ne 72 -or $proof.live_changes -or $proof.proposal.status -ne "proposal_for_review" -or $proof.proposal.proposal.buildable -or $proof.abstention.status -ne "awaiting_semantic_contract") { throw "Frozen R4 proof invalid" }
+      - name: Candidate hashes
+        run: |
+          $main=Get-FileHash "${{ steps.build.outputs.payload }}/MOTRIZ.exe" -Algorithm SHA256
+          $qa=Get-FileHash "dist-idea-fixture/MOTRIZ-IdeaQA/MOTRIZ-IdeaQA.exe" -Algorithm SHA256
+          @{baseline="5ef7c552c5fe750398b9ec4b92c0b29f7d82a922"; candidate=$main.Hash; qa=$qa.Hash; release=$false} | ConvertTo-Json | Set-Content qa-r4-sha256.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motriz-r4-structural-ideas-proof
+          path: |
+            qa-r4-contract-review-source.json
+            qa-r4-contract-review-frozen.json
+            qa-r4-ideas-source.json
+            qa-r4-ideas-frozen.json
+            qa-r4-entrypoint.json
+            qa-r4-sha256.json
+          if-no-files-found: warn
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: motriz-r4-structural-ideas-payload-candidate
+          path: ${{ steps.build.outputs.payload }}
+          if-no-files-found: error
+          retention-days: 3
