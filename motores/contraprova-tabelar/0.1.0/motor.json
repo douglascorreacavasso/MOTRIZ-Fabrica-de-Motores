@@ -1,0 +1,86 @@
+{
+  "nome": "CONTRAPROVA TABULAR",
+  "versao": "0.1.0",
+  "categoria": "padroes",
+  "origem": "proprio",
+  "descricao": "Compara saídas abstratas declaradas de exercícios e simulações não físicas.",
+  "entradas": [
+    {
+      "nome": "casos",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "passou",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "resultados",
+      "tipo": "lista"
+    },
+    {
+      "nome": "aprovados",
+      "tipo": "inteiro"
+    },
+    {
+      "nome": "divergencias",
+      "tipo": "lista"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "tolerância absoluta e relativa",
+    "registros inválidos",
+    "divergências individuais"
+  ],
+  "pais": [
+    "metron"
+  ],
+  "vem_de": "MÉTRON unifica fichas de medidas; este motor compara pares de valores esperados e observados.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "casos": [
+          {
+            "id": "ex1",
+            "esperado": 100,
+            "observado": 101,
+            "tol_rel": 0.02
+          }
+        ]
+      },
+      "esperado": {
+        "passou": true,
+        "aprovados": 1,
+        "divergencias": []
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato para revisão",
+  "embarcado": false,
+  "como_funciona": "Compara saídas abstratas declaradas de exercícios e simulações não físicas.",
+  "limites_honestos": [
+    "Não simula física, hardware ou movimento; não garante adequação do critério escolhido."
+  ],
+  "como_ligar": "Executar via contrato após revisão; sem ativação automática."
+}
