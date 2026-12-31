@@ -1,0 +1,7 @@
+# OFICINA P05 — reuso de contratos civis em bancada virtual
+
+TRAMA PASSIVA blob e8d49068fb56f2e80967d10f04a8a8f7b67d9214 e PEÇAS RASTREÁVEIS blob e7e4d463d93a6d3affea2d342e68f4a6eb042584 foram consumidos byte a byte. A primeira função validou unidades/terminais/referências R/C/L e topologia, não comportamento elétrico; a segunda reconciliou ficha e inventário declarados de caixas virtuais. O consumidor só admite álgebra normalizada da cadeia resistiva ideal, sem tensão/corrente/potência ou instruções físicas. Ramificações/RCL não são simuladas.
+
+41/41 testes do consumidor, 15/15 smoke desktop oculto. Casos: base documental consistente; inventário faltante, unidade de componente errada, intervalo fora e sobreposição candidata bloqueiam aceitação e exigem revisão. A rede passiva duplicada/incompatível foi recusada; duas extremidades da cadeia ideal verificadas. Referências consultivas de arquitetura civil, não autorização de fabricação. Nenhuma peça/ativo/projeto de terceiros, perfil, dado de dispositivo ou hardware copiado/acionado.
+
+Aprendizado: vincular inventário e validação documental ao recibo da geometria e fonte; nenhum resultado consistente autoriza implementação física. CATÁLOGO ≠ peça comprovada; ausência ou licença incerta nunca deve virar zero ou autorização. Mantidos módulos originais. Manifesto consumidor 7f9f9b21ca26d3b1b90d1da13325b8c5235969aa0bee1f95fdc7b3a5241a3b0f. Apenas nota sanitizada neste branch, sem fonte do programa novo.
