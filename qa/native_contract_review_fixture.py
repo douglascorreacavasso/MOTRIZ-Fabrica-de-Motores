@@ -44,7 +44,47 @@ class Provider:
    item=res[i] if i<len(res) else {};got=item.get("saida",{})
    checks.append({"case":i+1,"passed":item.get("ok") is True and isinstance(got,dict) and all(got.get(k)==v for k,v in x["expected"].items())})
   return {"checks":len(cases),"passed_checks":sum(x["passed"] for x in checks),"fixture_only":True,"details":checks,"memory_kb":raw.get("memoria_kb",0)}
+def queue_snapshot_qa():
+ """Synthetic 195 and 5000 candidate ledgers; every status is a fresh validated snapshot."""
+ from motriz.fila_experiencias import STATES
+ class MemoryLedger:
+  def __init__(self,raw):self.raw=raw;self.reads=0
+  def exists(self):return True
+  def read_text(self,*args):self.reads+=1;return self.raw
+ class CountedFila(Fila):
+  def __init__(self,root):super().__init__(root);self.replays=0
+  def _replay(self,d):self.replays+=1;return super()._replay(d)
+ def data(n):
+  f=Fila(".");d={"schema":1,"events":[]}
+  for i in range(n):
+   sid=digest(["qa-fixture",i]);r=digest(["qa-receipt",i])
+   row={"sha256":sid,"receipt_sha256":r,"kind":"contract" if i%3==0 else "metadata","label":f"fixture_{i}","category":"civil","origin":"proprio","authorized":True,"protected":False,"priority":i%101,"source_status":"generated"}
+   f._append(d,sid,"descoberto",row)
+   if i%10==0:f._append(d,sid,"hold",{"receipt_sha256":r,"reason":"fixture"})
+   elif i%10==1:f._append(d,sid,"selecionado",{"receipt_sha256":r})
+  return d
+ out=[]
+ for n in (195,5000):
+  d=data(n);legacy=Fila(".");rows=legacy._replay(d)
+  counts={x:0 for x in (*STATES,"hold")}
+  for row in rows.values():counts[row["state"]]+=1
+  sample=sorted(rows.values(),key=lambda x:(-x["metadata"]["priority"],x["id"]))[:30]
+  expected={"counts":counts,"total":n,"event_count":len(d["events"]),"head":d["events"][-1]["event_sha256"],"sample":[{"id":x["id"],"state":x["state"],"label":x["metadata"]["label"],"kind":x["metadata"]["kind"],"priority":x["metadata"]["priority"],"reason":x["last_evidence"].get("reason")} for x in sample]}
+  active=[x for x in rows.values() if x["state"] in ("descoberto","selecionado")]
+  expected_meta=any(x["metadata"]["kind"]=="metadata" for x in active)
+  expected_contracts=sum(x["metadata"]["kind"]=="contract" for x in active)
+  f=CountedFila(".");f.ledger=MemoryLedger(json.dumps(d,ensure_ascii=False,separators=(",",":")))
+  assert f.status_bundle()==(expected,expected_meta,expected_contracts) and f.replays==1 and f.ledger.reads==1
+  assert f.status()==expected and bool(f.pending_metadata(1))==expected_meta and f.pending_contract_count()==expected_contracts
+  d["events"][-1]["evidence"]["reason"]="tampered"
+  f.ledger.raw=json.dumps(d)
+  try:f.status_bundle();raise AssertionError("corrupt chain accepted")
+  except ValueError:pass
+  f.ledger.raw=json.dumps(data(n+1));assert f.status_bundle()[0]["total"]==n+1
+  out.append({"candidates":n,"status_exact":True,"reads":1,"replays":1,"tamper_rejected":True,"fresh_mutation_observed":True})
+ return out
 def main():
+ queue_snapshot_proof=queue_snapshot_qa()
  fixtures=ROOT/"qa"/"contract-review-fixture";assert verified_folder(fixtures)
  sid=digest(["synthetic-native-review",SOURCE,CONTRACT])
  ev={"identity":sid,"slug":"trama-passiva","version":"0.1.0","source_sha256":SOURCE,"contract_sha256":CONTRACT,"rights":"own_public_civil_fixture","review_only":True}
@@ -90,7 +130,7 @@ def main():
    assert campaign.path.read_bytes()==original_campaign and q.current(sid)=="testado"
    assert all(b.q("SELECT count(*) AS n FROM "+t)[0]["n"]==0 for t in ("motores","versoes","provas"))
    assert all(result["native"][k] is False for k in ("registered","activated","published"))
-   proof={"schema":"motriz-native-contract-review-frozen-qa/1","frozen":bool(getattr(sys,"frozen",False)),"before":1,"after":0,"native_receipt":result["native"],"checks":result["proof"]["checks"],"passed":result["proof"]["passed_checks"],"no_catalog_rows":True,"campaign_unchanged":True,"rollback_preconditions":4,"durable_receipt":True,"replay_denied":True,"source_sha256":SOURCE,"contract_sha256":CONTRACT}
+   proof={"schema":"motriz-native-contract-review-frozen-qa/1","frozen":bool(getattr(sys,"frozen",False)),"before":1,"after":0,"native_receipt":result["native"],"checks":result["proof"]["checks"],"passed":result["proof"]["passed_checks"],"no_catalog_rows":True,"campaign_unchanged":True,"rollback_preconditions":4,"durable_receipt":True,"replay_denied":True,"source_sha256":SOURCE,"contract_sha256":CONTRACT,"queue_snapshot":queue_snapshot_proof}
    print(json.dumps(proof,ensure_ascii=True),flush=True)
   finally:
    if srv:srv.shutdown();srv.server_close()

@@ -1,5 +1,5 @@
 """Append-only hash-linked candidate workflow; metadata only, never executes content."""
-import json, hashlib, pathlib, os, re, threading
+import json, hashlib, pathlib, os, re, threading, heapq
 STATES=("descoberto","selecionado","melhorado","testado","aprovado","registrado","publicado")
 HASH=re.compile(r"[a-f0-9]{64}\Z")
 LABEL=re.compile(r"[a-zA-Z0-9_-]{1,80}\Z")
@@ -10,11 +10,13 @@ class Fila:
         self.root=pathlib.Path(basedir).resolve()/"fila_experiencias"
         self.lock=threading.RLock()
         self.ledger=self.root/"ledger.json"
-    def _read(self):
-        if not self.ledger.exists():return {"schema":1,"events":[]}
+    def _read_replayed(self):
+        if not self.ledger.exists():return {"schema":1,"events":[]},{}
         d=json.loads(self.ledger.read_text("utf8"))
         if d.get("schema")!=1 or not isinstance(d.get("events"),list):raise ValueError("fila inválida")
-        self._replay(d);return d
+        return d,self._replay(d)
+    def _read(self):
+        return self._read_replayed()[0]
     def _replay(self,d):
         rows={};prev="0"*64;seen=set()
         for e in d["events"]:
@@ -140,9 +142,19 @@ class Fila:
             if selected:self._save(d)
             return {"selected":len(selected),"ids":selected}
 
-    def status(self):
+    def status_bundle(self):
+        """One fresh hash-chain validation, no cache. Consistent counts from one ledger revision."""
         with self.lock:
-            d=self._read();rows=self._replay(d);counts={s:0 for s in (*STATES,"hold")}
-            for x in rows.values():counts[x["state"]]+=1
-            sample=sorted(rows.values(),key=lambda x:(-x["metadata"]["priority"],x["id"]))[:30]
-            return {"counts":counts,"total":len(rows),"event_count":len(d["events"]),"head":d["events"][-1]["event_sha256"] if d["events"] else None,"sample":[{"id":x["id"],"state":x["state"],"label":x["metadata"]["label"],"kind":x["metadata"]["kind"],"priority":x["metadata"]["priority"],"reason":x["last_evidence"].get("reason")} for x in sample]}
+            d,rows=self._read_replayed();counts={s:0 for s in (*STATES,"hold")}
+            metadata_pending=False;contract_pending=0
+            for x in rows.values():
+                counts[x["state"]]+=1
+                if x["state"] in ("descoberto","selecionado"):
+                    kind=x["metadata"]["kind"]
+                    metadata_pending=metadata_pending or kind=="metadata"
+                    contract_pending+=kind=="contract"
+            sample=heapq.nsmallest(30,rows.values(),key=lambda x:(-x["metadata"]["priority"],x["id"]))
+            status={"counts":counts,"total":len(rows),"event_count":len(d["events"]),"head":d["events"][-1]["event_sha256"] if d["events"] else None,"sample":[{"id":x["id"],"state":x["state"],"label":x["metadata"]["label"],"kind":x["metadata"]["kind"],"priority":x["metadata"]["priority"],"reason":x["last_evidence"].get("reason")} for x in sample]}
+            return status,metadata_pending,contract_pending
+    def status(self):
+        return self.status_bundle()[0]

@@ -99,7 +99,9 @@ class Processor:
         return tasks
 
     def status(self):
-        with self.lock:return {"processor":dict(self.state),"queue":self.serial.fila.status(),"bim_authorized":self.bim_authorized(),"audited_pending":len(self._audit_tasks()),"automatic_publication":False,"campaign":self.campaign.status(self._metadata_pending()),"contract_review_pending":self.serial.fila.pending_contract_count(),"contract_review_enabled":getattr(self,"contract_review_service",None) is not None,"last_contract_review":getattr(self,"last_contract_review",None),"scope":"audited packages + consultative metadata; R24 generated series with independent examples and native full proof, registration only in frozen app"}
+        with self.lock:
+            queue,metadata_pending,contract_pending=self.serial.fila.status_bundle()
+            return {"processor":dict(self.state),"queue":queue,"bim_authorized":self.bim_authorized(),"audited_pending":len(self._audit_tasks()),"automatic_publication":False,"campaign":self.campaign.status(metadata_pending),"contract_review_pending":contract_pending,"contract_review_enabled":getattr(self,"contract_review_service",None) is not None,"last_contract_review":getattr(self,"last_contract_review",None),"scope":"audited packages + consultative metadata; R24 generated series with independent examples and native full proof, registration only in frozen app"}
     def start(self,d):
         d,source=self._source(d)
         if not isinstance(d,dict) or not {"confirmed","mode","batch_size"}<=set(d) or set(d)-{"confirmed","mode","batch_size","seed"} or d.get("confirmed") is not True or d["mode"] not in ("auditado","triagem","series-r24") or type(d["batch_size"]) is not int or not 1<=d["batch_size"]<=3:raise ValueError("modo, confirmação e lote 1..3")
