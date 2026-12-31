@@ -1,0 +1,148 @@
+{
+  "nome": "PLAYER · Prioridade",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Pondera distância, função e fração de vida para escolher o alvo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "target",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "self": {
+            "x": 1,
+            "y": 2,
+            "role": 1,
+            "hp": 12,
+            "max": 18,
+            "atk": 14
+          },
+          "allies": [
+            {
+              "x": 1,
+              "y": 2,
+              "role": 1,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "role": 0,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 3,
+              "y": 2,
+              "role": 2,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            }
+          ],
+          "foes": [
+            {
+              "x": 3,
+              "y": 2,
+              "role": 2,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "role": 0,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            }
+          ],
+          "defense": 0
+        }
+      },
+      "esperado": {
+        "target": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "self": {
+            "x": 1,
+            "y": 2,
+            "role": 1,
+            "hp": 12,
+            "max": 18,
+            "atk": 14
+          },
+          "allies": [
+            {
+              "x": 1,
+              "y": 2,
+              "role": 1,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "role": 0,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 3,
+              "y": 2,
+              "role": 2,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            }
+          ],
+          "foes": [
+            {
+              "x": 3,
+              "y": 2,
+              "role": 2,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            }
+          ],
+          "defense": 0
+        }
+      },
+      "esperado": {
+        "target": 0
+      }
+    }
+  ]
+}

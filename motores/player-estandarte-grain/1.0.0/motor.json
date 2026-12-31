@@ -1,0 +1,68 @@
+{
+  "nome": "PLAYER · Grão",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Estima rugosidade com desvio local e luminância.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "mean",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "pixels": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "width": 2,
+          "strength": 2,
+          "base": 0.5
+        }
+      },
+      "esperado": {
+        "mean": 128
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pixels": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "width": 2,
+          "strength": 2,
+          "base": 1
+        }
+      },
+      "esperado": {
+        "mean": 255
+      }
+    }
+  ]
+}

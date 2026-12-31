@@ -1,8 +1,18 @@
 # MOTRIZ · Fábrica de Motores
 
+## PLAYER · Nove Casas
+
+O catálogo contém 431 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+
+**Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
+
+**Estandarte** combina Formação e Prioridade. Recalcula os bônus de classe com os sobreviventes e escolhe um alvo segundo distância, resistência e função. O grafo registra 81 séries de 100 batalhas e quatro perfis de superfície.
+
+Execute `python -B gerar_estandarte.py` com Node 22.15+ e `python -B -m unittest testes.test_catalogo_041`. A [fonte compartilhada](dados/estandarte.js) roda também no navegador.
+
 ## PLAYER · Linha de Retorno
 
-O catálogo contém 425 motores. O [registro de Resgate](dados/player_resgate.json) descreve quatro motores e dois supermotores ativos.
+O [registro de Resgate](dados/player_resgate.json) descreve quatro motores e dois supermotores ativos.
 
 **Horizonte** calcula a primeira cobertura com Anteparo e limita a Interseção dos drones à parte livre do raio. Usa retângulos e discos no plano horizontal da arena. A malha 3D é visual.
 

@@ -1,0 +1,74 @@
+{
+  "nome": "PLAYER · Declive",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Converte diferenças centrais de altura em normais tangentes RGBA.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "normal",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "pixels": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "width": 2,
+          "strength": 2,
+          "base": 0.5
+        }
+      },
+      "esperado": {
+        "normal": {
+          "0": 128,
+          "1": 128,
+          "2": 255
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pixels": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "width": 2,
+          "strength": 2,
+          "base": 0.5
+        }
+      },
+      "esperado": {
+        "normal": {
+          "0": 14
+        }
+      }
+    }
+  ]
+}

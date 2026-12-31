@@ -1,0 +1,162 @@
+{
+  "nome": "PLAYER · Formação",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula diversidade e bônus de proteção dos combatentes vivos.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "armor",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "power",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "self": {
+            "x": 1,
+            "y": 2,
+            "role": 1,
+            "hp": 12,
+            "max": 18,
+            "atk": 14
+          },
+          "allies": [
+            {
+              "x": 1,
+              "y": 2,
+              "role": 1,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "role": 0,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 3,
+              "y": 2,
+              "role": 2,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            }
+          ],
+          "foes": [
+            {
+              "x": 3,
+              "y": 2,
+              "role": 2,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "role": 0,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            }
+          ],
+          "defense": 0
+        }
+      },
+      "esperado": {
+        "power": 4,
+        "armor": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "self": {
+            "x": 1,
+            "y": 2,
+            "role": 1,
+            "hp": 12,
+            "max": 18,
+            "atk": 14
+          },
+          "allies": [
+            {
+              "x": 1,
+              "y": 2,
+              "role": 1,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "role": 0,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "role": 0,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            }
+          ],
+          "foes": [
+            {
+              "x": 3,
+              "y": 2,
+              "role": 2,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "role": 0,
+              "hp": 12,
+              "max": 18,
+              "atk": 14
+            }
+          ],
+          "defense": 0
+        }
+      },
+      "esperado": {
+        "power": 0,
+        "armor": 3
+      }
+    }
+  ]
+}

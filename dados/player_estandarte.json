@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-estandarte-slope",
+    "pilar": "estandarte",
+    "tipo": "motor",
+    "sequencia": [
+      "slope"
+    ]
+  },
+  {
+    "slug": "player-estandarte-grain",
+    "pilar": "estandarte",
+    "tipo": "motor",
+    "sequencia": [
+      "grain"
+    ]
+  },
+  {
+    "slug": "player-estandarte-patina",
+    "pilar": "estandarte",
+    "tipo": "supermotor",
+    "sequencia": [
+      "slope",
+      "grain",
+      "patina"
+    ]
+  },
+  {
+    "slug": "player-estandarte-formation",
+    "pilar": "estandarte",
+    "tipo": "motor",
+    "sequencia": [
+      "formation"
+    ]
+  },
+  {
+    "slug": "player-estandarte-priority",
+    "pilar": "estandarte",
+    "tipo": "motor",
+    "sequencia": [
+      "priority"
+    ]
+  },
+  {
+    "slug": "player-estandarte-banner",
+    "pilar": "estandarte",
+    "tipo": "supermotor",
+    "sequencia": [
+      "formation",
+      "priority",
+      "banner"
+    ]
+  }
+]
