@@ -1,8 +1,18 @@
 # MOTRIZ · Fábrica de Motores
 
+## PLAYER · Linha de Retorno
+
+O catálogo contém 425 motores. O [registro de Resgate](dados/player_resgate.json) descreve quatro motores e dois supermotores ativos.
+
+**Horizonte** calcula a primeira cobertura com Anteparo e limita a Interseção dos drones à parte livre do raio. Usa retângulos e discos no plano horizontal da arena. A malha 3D é visual.
+
+**Ancoradouro** combina Lastro com Janela contínua. O crédito só é liberado após dois segundos válidos no perímetro. Cabe ao jogo encerrar a missão e persistir o saldo uma única vez.
+
+O grafo inclui as 57 extrações de teste e suas condições. Para refazer as provas use `python -B gerar_resgate.py` com Node 22.15+ e `python -B -m unittest testes.test_catalogo_041`. A [fonte compartilhada](dados/resgate.js) roda também no navegador.
+
 ## PLAYER · Cartas de Véspera
 
-O catálogo contém 419 motores. O [registro de Crônicas](dados/player_cronicas.json) descreve quatro motores e dois supermotores ativos.
+O [registro de Crônicas](dados/player_cronicas.json) descreve quatro motores e dois supermotores ativos.
 
 **Prisma** combina a janela tonal com a diferença média entre vizinhos de uma amostra RGB. Os percentis limitam a influência de pontos isolados. A saída inclui ganho e contraste usados pelo PLAYER, indicadores de detalhe e sugestões opcionais de halo e contorno. A estimativa não avalia a qualidade artística.
 

@@ -1,0 +1,144 @@
+{
+  "nome": "PLAYER · Supermotor Ancoradouro",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Libera o saldo após validar peso, sobrevivência, prazo, contrato e permanência.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "bank",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "complete",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "bag": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              15
+            ]
+          ],
+          "capacity": 5,
+          "inside": true,
+          "ready": true,
+          "damage": false,
+          "hold": 1.75,
+          "dt": 0.25,
+          "health": 30,
+          "remaining": 5
+        }
+      },
+      "esperado": {
+        "bank": 25
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "bag": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              15
+            ]
+          ],
+          "capacity": 4,
+          "inside": true,
+          "ready": true,
+          "damage": false,
+          "hold": 1.75,
+          "dt": 0.25,
+          "health": 30,
+          "remaining": 5
+        }
+      },
+      "esperado": {
+        "bank": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "bag": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              15
+            ]
+          ],
+          "capacity": 5,
+          "inside": true,
+          "ready": true,
+          "damage": false,
+          "hold": 1.75,
+          "dt": 0.25,
+          "health": 30,
+          "remaining": -1
+        }
+      },
+      "esperado": {
+        "bank": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "bag": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              15
+            ]
+          ],
+          "capacity": 5,
+          "inside": true,
+          "ready": true,
+          "damage": false,
+          "hold": 1.75,
+          "dt": 0.25,
+          "health": 0,
+          "remaining": 5
+        }
+      },
+      "esperado": {
+        "complete": false
+      }
+    }
+  ]
+}

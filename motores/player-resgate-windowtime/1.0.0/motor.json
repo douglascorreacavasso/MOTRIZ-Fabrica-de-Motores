@@ -1,0 +1,90 @@
+{
+  "nome": "PLAYER · Janela contínua",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Exige permanência sem dano, interrupção ou saída da área.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "complete",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "hold",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "bag": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              15
+            ]
+          ],
+          "capacity": 5,
+          "inside": true,
+          "ready": true,
+          "damage": false,
+          "hold": 1.75,
+          "dt": 0.25,
+          "health": 30,
+          "remaining": 5
+        }
+      },
+      "esperado": {
+        "complete": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "bag": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              15
+            ]
+          ],
+          "capacity": 5,
+          "inside": true,
+          "ready": true,
+          "damage": true,
+          "hold": 1.75,
+          "dt": 0.25,
+          "health": 30,
+          "remaining": 5
+        }
+      },
+      "esperado": {
+        "hold": 0
+      }
+    }
+  ]
+}

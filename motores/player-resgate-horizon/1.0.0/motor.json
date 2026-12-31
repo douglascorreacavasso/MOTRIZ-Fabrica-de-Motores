@@ -1,0 +1,99 @@
+{
+  "nome": "PLAYER · Supermotor Horizonte",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Limita o teste de interseção ao trecho livre antes da primeira parede.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "blocked",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "hit",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": 0,
+          "z": 0,
+          "yaw": 0,
+          "range": 20,
+          "walls": [
+            [
+              0,
+              -6,
+              1,
+              1
+            ]
+          ],
+          "targets": [
+            [
+              0,
+              -9,
+              1
+            ],
+            [
+              0,
+              -4,
+              1
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "hit": 1,
+        "blocked": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 0,
+          "z": 0,
+          "yaw": 0,
+          "range": 20,
+          "walls": [
+            [
+              0,
+              -6,
+              1,
+              1
+            ]
+          ],
+          "targets": [
+            [
+              0,
+              -9,
+              1
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "hit": -1,
+        "blocked": true
+      }
+    }
+  ]
+}

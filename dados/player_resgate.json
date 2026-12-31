@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-resgate-cover",
+    "pilar": "resgate",
+    "tipo": "motor",
+    "sequencia": [
+      "cover"
+    ]
+  },
+  {
+    "slug": "player-resgate-intercept",
+    "pilar": "resgate",
+    "tipo": "motor",
+    "sequencia": [
+      "intercept"
+    ]
+  },
+  {
+    "slug": "player-resgate-horizon",
+    "pilar": "resgate",
+    "tipo": "supermotor",
+    "sequencia": [
+      "cover",
+      "intercept",
+      "horizon"
+    ]
+  },
+  {
+    "slug": "player-resgate-payload",
+    "pilar": "resgate",
+    "tipo": "motor",
+    "sequencia": [
+      "payload"
+    ]
+  },
+  {
+    "slug": "player-resgate-windowtime",
+    "pilar": "resgate",
+    "tipo": "motor",
+    "sequencia": [
+      "windowTime"
+    ]
+  },
+  {
+    "slug": "player-resgate-harbor",
+    "pilar": "resgate",
+    "tipo": "supermotor",
+    "sequencia": [
+      "payload",
+      "windowTime",
+      "harbor"
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "nome": "PLAYER · Anteparo",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula a distância até a primeira cobertura retangular em um plano.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "stop",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": 0,
+          "z": 0,
+          "yaw": 0,
+          "range": 20,
+          "walls": [
+            [
+              0,
+              -6,
+              1,
+              1
+            ]
+          ],
+          "targets": [
+            [
+              0,
+              -9,
+              1
+            ],
+            [
+              0,
+              -4,
+              1
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "stop": 5
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 3,
+          "z": 0,
+          "yaw": 0,
+          "range": 20,
+          "walls": [
+            [
+              0,
+              -6,
+              1,
+              1
+            ]
+          ],
+          "targets": [
+            [
+              0,
+              -9,
+              1
+            ],
+            [
+              0,
+              -4,
+              1
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "stop": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "nome": "PLAYER · Lastro",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Soma a massa e o valor dos itens e modula a velocidade pela ocupação.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "mass",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "over",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "spare",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "bag": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              15
+            ]
+          ],
+          "capacity": 5,
+          "inside": true,
+          "ready": true,
+          "damage": false,
+          "hold": 1.75,
+          "dt": 0.25,
+          "health": 30,
+          "remaining": 5
+        }
+      },
+      "esperado": {
+        "mass": 5,
+        "spare": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "bag": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              15
+            ]
+          ],
+          "capacity": 4,
+          "inside": true,
+          "ready": true,
+          "damage": false,
+          "hold": 1.75,
+          "dt": 0.25,
+          "health": 30,
+          "remaining": 5
+        }
+      },
+      "esperado": {
+        "over": true
+      }
+    }
+  ]
+}
