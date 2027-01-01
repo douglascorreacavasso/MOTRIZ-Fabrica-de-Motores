@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Supermotor Contracena",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Compõe inclinação, respiração e reações.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "tilt",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "time": 0,
+          "actor": 0,
+          "stress": 0,
+          "elapsed": 0,
+          "active": 1,
+          "mood": 1
+        }
+      },
+      "esperado": {
+        "tilt": 2
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "time": 0,
+          "actor": 0,
+          "stress": 0,
+          "elapsed": 0,
+          "active": 1,
+          "mood": -1
+        }
+      },
+      "esperado": {
+        "tilt": -2
+      }
+    }
+  ]
+}

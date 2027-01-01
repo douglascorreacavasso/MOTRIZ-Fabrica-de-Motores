@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 467 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 473 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -338,3 +338,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## Ferro e Bruma
 
 [Seis módulos ativos](dados/player_ferro.json) usam a [mesma fonte do PLAYER](dados/ferro.js). Passada combina Apoio e Joelho para posicionar a bota em duas fases de marcha. Riposta testa o Setor de corte antes de aplicar a Janela de guarda. Cada passo de defesa equivale a 1/60 de segundo. Recrie os contratos e provas com `python -B gerar_ferro.py`. A base registra os resultados de 45 encontros com modos variados e o controle por inatividade.
+
+## Duas Margens · WEB-053
+
+[Sequências de execução](dados/player_margens.json) e [fonte portátil](dados/margens.js). O supermotor Atuação combina tensão facial com articulação por classe de letra. O supermotor Contracena combina olhar e respiração com um aceno defasado em 380 ms para o ouvinte. O atraso é um ajuste expressivo experimental. O PLAYER compara 360 entradas por supermotor e preserva o histórico no grafo. Para gerar as provas, execute `python gerar_margens.py`.

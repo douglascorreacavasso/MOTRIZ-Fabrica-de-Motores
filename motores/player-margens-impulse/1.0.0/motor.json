@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Resposta corporal",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Atrasa o aceno de quem escuta.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "lean",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "nod",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "elapsed": 0,
+          "active": 1,
+          "mood": 1
+        }
+      },
+      "esperado": {
+        "nod": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "elapsed": 0.2,
+          "active": 0,
+          "mood": 1
+        }
+      },
+      "esperado": {
+        "lean": 0
+      }
+    }
+  ]
+}

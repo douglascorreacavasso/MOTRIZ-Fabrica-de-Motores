@@ -1,0 +1,63 @@
+{
+  "nome": "PLAYER · Tensão facial",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Modula olhos, arco e sorriso por tensão e humor.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "brow",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "cheek",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "smile",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "mood": 1,
+          "stress": 0
+        }
+      },
+      "esperado": {
+        "cheek": 1,
+        "smile": 6
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "mood": -1,
+          "stress": 0
+        }
+      },
+      "esperado": {
+        "brow": 6
+      }
+    }
+  ]
+}

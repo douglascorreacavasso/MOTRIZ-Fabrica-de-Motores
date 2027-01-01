@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Atenção mútua",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Desvia o olhar sob pressão e regula a respiração.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "breath",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "gaze",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "time": 0,
+          "actor": 0,
+          "stress": 0
+        }
+      },
+      "esperado": {
+        "gaze": 2
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "time": 0,
+          "actor": 0,
+          "stress": 1
+        }
+      },
+      "esperado": {
+        "breath": 0
+      }
+    }
+  ]
+}

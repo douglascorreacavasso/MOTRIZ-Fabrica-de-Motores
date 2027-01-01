@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-margens-affect",
+    "pilar": "margens",
+    "tipo": "motor",
+    "sequencia": [
+      "affect"
+    ]
+  },
+  {
+    "slug": "player-margens-viseme",
+    "pilar": "margens",
+    "tipo": "motor",
+    "sequencia": [
+      "viseme"
+    ]
+  },
+  {
+    "slug": "player-margens-acting",
+    "pilar": "margens",
+    "tipo": "supermotor",
+    "sequencia": [
+      "affect",
+      "viseme",
+      "acting"
+    ]
+  },
+  {
+    "slug": "player-margens-attention",
+    "pilar": "margens",
+    "tipo": "motor",
+    "sequencia": [
+      "attention"
+    ]
+  },
+  {
+    "slug": "player-margens-impulse",
+    "pilar": "margens",
+    "tipo": "motor",
+    "sequencia": [
+      "impulse"
+    ]
+  },
+  {
+    "slug": "player-margens-blocking",
+    "pilar": "margens",
+    "tipo": "supermotor",
+    "sequencia": [
+      "attention",
+      "impulse",
+      "blocking"
+    ]
+  }
+]

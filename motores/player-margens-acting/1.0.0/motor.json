@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Supermotor Atuação",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Coordena expressão, lábios e queixo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "jaw",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "smile",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "mood": 1,
+          "stress": 0,
+          "sound": 2,
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "jaw": 9
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "mood": 1,
+          "stress": 0,
+          "sound": 0,
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "smile": 6
+      }
+    }
+  ]
+}

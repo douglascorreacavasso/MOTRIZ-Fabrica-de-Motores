@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Vogais e pausas",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Projeta a abertura e o arredondamento por classe de letra.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "jaw",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "sound": 2,
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "jaw": 9
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "sound": 1,
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "jaw": 0
+      }
+    }
+  ]
+}
