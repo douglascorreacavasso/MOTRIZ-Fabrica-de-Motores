@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Tração zigomática",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Desloca bochechas e comissuras em milímetros.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "lift",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "smile": 1,
+          "strain": 0
+        }
+      },
+      "esperado": {
+        "lift": 4
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "smile": 1,
+          "strain": 1
+        }
+      },
+      "esperado": {
+        "lift": 2
+      }
+    }
+  ]
+}

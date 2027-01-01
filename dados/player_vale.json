@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-vale-eyelid",
+    "pilar": "vale",
+    "tipo": "motor",
+    "sequencia": [
+      "eyelid"
+    ]
+  },
+  {
+    "slug": "player-vale-zygoma",
+    "pilar": "vale",
+    "tipo": "motor",
+    "sequencia": [
+      "zygoma"
+    ]
+  },
+  {
+    "slug": "player-vale-facefield",
+    "pilar": "vale",
+    "tipo": "supermotor",
+    "sequencia": [
+      "eyelid",
+      "zygoma",
+      "faceField"
+    ]
+  },
+  {
+    "slug": "player-vale-textile",
+    "pilar": "vale",
+    "tipo": "motor",
+    "sequencia": [
+      "textile"
+    ]
+  },
+  {
+    "slug": "player-vale-seam",
+    "pilar": "vale",
+    "tipo": "motor",
+    "sequencia": [
+      "seam"
+    ]
+  },
+  {
+    "slug": "player-vale-tailoring",
+    "pilar": "vale",
+    "tipo": "supermotor",
+    "sequencia": [
+      "textile",
+      "seam",
+      "tailoring"
+    ]
+  }
+]

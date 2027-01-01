@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Supermotor Alfaiataria",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina tecido e costura para relevo do uniforme.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "height",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "ridge",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "warp": 1,
+          "weft": 0,
+          "edge": 1,
+          "tension": 0
+        }
+      },
+      "esperado": {
+        "height": 0.65
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "warp": 1,
+          "weft": 0,
+          "edge": 0,
+          "tension": 0
+        }
+      },
+      "esperado": {
+        "ridge": 0
+      }
+    }
+  ]
+}

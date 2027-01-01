@@ -1,0 +1,56 @@
+{
+  "nome": "PLAYER · Supermotor Relevo facial anatômico",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina campos palpebral e zigomático para controlar vértices.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "arch",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "blink": 0,
+          "strain": 0,
+          "smile": 1
+        }
+      },
+      "esperado": {
+        "arch": 2
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "blink": 0,
+          "strain": 0,
+          "smile": 0
+        }
+      },
+      "esperado": {
+        "arch": 0
+      }
+    }
+  ]
+}

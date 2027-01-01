@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Tensão da costura",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Estima saliência da borda e amplitude de dobra.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "fold",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "ridge",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "edge": 1,
+          "tension": 0
+        }
+      },
+      "esperado": {
+        "ridge": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "edge": 1,
+          "tension": 1
+        }
+      },
+      "esperado": {
+        "fold": 0.7
+      }
+    }
+  ]
+}
