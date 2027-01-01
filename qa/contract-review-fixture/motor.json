@@ -1,0 +1,111 @@
+{
+  "nome": "TRAMA PASSIVA",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "descricao": "Verifica consistência de documentação de componentes passivos e redes de conexão.",
+  "entradas": [
+    {
+      "nome": "componentes",
+      "tipo": "lista",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "consistente",
+      "tipo": "booleano"
+    },
+    {
+      "nome": "erros",
+      "tipo": "lista"
+    },
+    {
+      "nome": "avisos",
+      "tipo": "lista"
+    },
+    {
+      "nome": "redes",
+      "tipo": "objeto"
+    },
+    {
+      "nome": "ilhas",
+      "tipo": "lista"
+    },
+    {
+      "nome": "componentes_validos",
+      "tipo": "inteiro"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [
+    "referências únicas",
+    "compatibilidade unidade-tipo",
+    "terminais e redes",
+    "ilhas documentais"
+  ],
+  "pais": [
+    "metron"
+  ],
+  "vem_de": "MÉTRON 0.1.0: perfil de grafos; adaptação original para redes passivas, sem copiar código.",
+  "linguagem": "Python",
+  "dependencias": [
+    "python>=3.10 (biblioteca padrão)"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "componentes": [
+          {
+            "ref": "R1",
+            "tipo": "R",
+            "valor": 100,
+            "unidade": "ohm",
+            "terminais": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "ref": "R2",
+            "tipo": "R",
+            "valor": 200,
+            "unidade": "ohm",
+            "terminais": [
+              "b",
+              "a"
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "consistente": true,
+        "componentes_validos": 2,
+        "ilhas": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "MOTRIZ"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Candidato independente para revisão; sem ativação",
+  "embarcado": false,
+  "como_funciona": "Verifica consistência de documentação de componentes passivos e redes de conexão.",
+  "limites_honestos": [
+    "Não simula potência, corrente, tensão ou funcionamento físico.",
+    "Não certifica montagem nem suporta componentes ativos."
+  ],
+  "como_ligar": "Integração futura através do contrato MOTRIZ e executar(entrada,parametros), após revisão."
+}

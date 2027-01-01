@@ -1,0 +1,227 @@
+{
+  "nome": "Supermotor serial · proveniência e decisão",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "autor": "Douglas Corrêa Cavasso",
+  "licenca": "própria do autor",
+  "descricao": "Composição serial tipada de três motores especializados: detecta escopo/necessidade, triangula inventários por identidade, qualifica evidência declarada com baseline; abstém-se ou bloqueia conflitos e nunca ativa/escreve. Rastreia hashes de entradas/saídas por estágio.",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 300,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "perfil_serial": "inventario.contexto/v1→inventario.qualificacao/v1",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "contexto": {
+            "tipo": "inventario-motriz",
+            "origem": "proprio",
+            "autorizado": true,
+            "protegido": false
+          },
+          "catalogo": [],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "publicado": [],
+          "evidencias": {
+            "a@0.1.0": {
+              "origem_confirmada": true,
+              "hash_verificado": true,
+              "gates_ok": 6,
+              "gates_total": 6,
+              "runtime": "aprovado",
+              "baseline": 0.5,
+              "candidato": 0.8,
+              "casos_independentes": 10
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "revisao",
+          "decisoes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "decisao": "candidato_revisao_humana"
+            }
+          ],
+          "autoativacao": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "contexto": {
+            "tipo": "inventario-motriz",
+            "origem": "proprio",
+            "autorizado": true,
+            "protegido": false
+          },
+          "catalogo": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "publicado": [],
+          "evidencias": {
+            "a@0.1.0": {
+              "origem_confirmada": true,
+              "hash_verificado": true,
+              "gates_ok": 6,
+              "gates_total": 6,
+              "runtime": "aprovado",
+              "baseline": 0.5,
+              "candidato": 0.8,
+              "casos_independentes": 10
+            }
+          }
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "revisao",
+          "decisoes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "decisao": "bloqueado_conflito"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "contexto": {
+            "tipo": "inventario-motriz",
+            "origem": "proprio",
+            "autorizado": false,
+            "protegido": false
+          },
+          "catalogo": [],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "publicado": []
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "decisoes": [],
+          "autoativacao": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "contexto": {
+            "tipo": "inventario-motriz",
+            "origem": "proprio",
+            "autorizado": true,
+            "protegido": false
+          },
+          "catalogo": [],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "inválido"
+            }
+          ],
+          "publicado": []
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "falha_sem_efeitos",
+          "decisoes": [],
+          "autoativacao": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "contexto": {
+            "tipo": "inventario-motriz",
+            "origem": "proprio",
+            "autorizado": true,
+            "protegido": false
+          },
+          "catalogo": [],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "publicado": [],
+          "evidencias": {}
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "revisao",
+          "decisoes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "decisao": "pendente_evidencia"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "pais": [
+    "detector-necessidade-inventario",
+    "catalogo-reconciliacao-proveniencia",
+    "qualificacao-evidencia-candidato"
+  ]
+}

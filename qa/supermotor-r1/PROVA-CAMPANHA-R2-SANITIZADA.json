@@ -1,0 +1,32 @@
+{
+  "candidate": "R2",
+  "commit_under_test": "e8b780becf63cc7cb94e4249cc450fae0c2e9c13",
+  "ci_run": 52833748758,
+  "ci_artifact_sha256": "1e35b788a6705f7ad16e5a5f3d88ad344bfe4279ef024fd57b28816d6701b997",
+  "frozen_exe_sha256": "8b268019e0e6e0ed2d50b5734aff05fe00b0cb679f4d52cb5bef505f05493202",
+  "payload_sha256": "ae26001ccfd0b191a5fde143741f93b054742a66b265051721d76b8ed8cecd24",
+  "gate_unit_tests": 10,
+  "processor_integration_tests": 2,
+  "ci_campaign_terminal": "completed",
+  "ci_excess_budget_rejected": true,
+  "clone_live": {
+    "motor_count": 625,
+    "player_active_preserved": 30,
+    "protected_preboot_exact": 2793,
+    "all_baseline_tables_preserved": true,
+    "historical_seed_replay_rejected": true,
+    "campaign_completed": true,
+    "budget_repeat_rejected": true
+  },
+  "overlay_live": {
+    "runtime_files_backup": 1143,
+    "changed_runtime_files": 4,
+    "protected_files_exact": 3242,
+    "all_baseline_tables_preserved": true,
+    "catalogue_motors": 625,
+    "player_active_preserved": 30,
+    "native_capability_verified": true,
+    "campaign_default_disabled": true
+  },
+  "scope": "synthetic + isolated native queue/profile proof; no private source, credentials, weights, arbitrary hardware, or autonomous publication"
+}

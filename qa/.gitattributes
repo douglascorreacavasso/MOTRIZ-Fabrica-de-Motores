@@ -1,0 +1,2 @@
+# Preserve exact fixture bytes independently of existing Windows R2 parent pins.
+contract-review-fixture/** -text

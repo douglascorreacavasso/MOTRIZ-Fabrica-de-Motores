@@ -1,0 +1,109 @@
+{
+  "nome": "Detector · necessidade de inventário",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "autor": "Douglas Corrêa Cavasso",
+  "licenca": "própria do autor",
+  "descricao": "Detecta contexto autorizado e necessidade de reconciliação; abstém-se de escopo protegido, fora de escopo ou vazio.",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 300,
+    "memoria_mb": 128,
+    "rede": false
+  },
+  "perfil_serial": "inventario.contexto/v1→inventario.triplo/v1",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "contexto": {
+            "tipo": "inventario-motriz",
+            "origem": "proprio",
+            "autorizado": true,
+            "protegido": false
+          },
+          "catalogo": [],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "publicado": []
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "rota": "reconciliar"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "contexto": {
+            "tipo": "inventario-motriz",
+            "origem": "proprio",
+            "autorizado": true,
+            "protegido": true
+          },
+          "catalogo": [],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "publicado": []
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "rota": "abster",
+          "motivo": "origem_nao_autorizada"
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "contexto": {
+            "tipo": "inventario-motriz",
+            "origem": "proprio",
+            "autorizado": true,
+            "protegido": false
+          },
+          "catalogo": [],
+          "pacotes": [],
+          "publicado": []
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "rota": "abster",
+          "motivo": "sem_dados"
+        }
+      }
+    }
+  ]
+}

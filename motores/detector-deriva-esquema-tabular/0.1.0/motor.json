@@ -1,0 +1,211 @@
+{
+  "nome": "Detector · deriva de esquema tabular",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "proprio",
+  "autor": "Douglas Corrêa Cavasso",
+  "licenca": "própria do autor",
+  "descricao": "Detecta necessidade de validação por deriva de esquema: presença obrigatória inferida sobre todas as linhas, tipos, campos novos e nulos. Abstém-se de amostras insuficientes. Complementa ingestão CSV/JSON existente; não lê, escreve, converte ou promove dados.",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "referencia_conceitual": "metadado consultivo E: assinatura ingest.py; não reutiliza código nem presume licença",
+  "lacuna": "fabricade-regras-ingest já cobre ingestão multi-formato; este motor opera após ingestão, compara esquemas",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "baseline": [
+            {
+              "id": 1,
+              "x": "a"
+            },
+            {
+              "id": 2
+            },
+            {
+              "id": 3,
+              "x": "b"
+            }
+          ],
+          "amostra": [
+            {
+              "id": 4
+            },
+            {
+              "id": 5,
+              "x": "c"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "estavel",
+          "alteracoes": [],
+          "alterou_dados": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "baseline": [
+            {
+              "id": 1,
+              "x": "a"
+            },
+            {
+              "id": 2
+            },
+            {
+              "id": 3,
+              "x": "b"
+            }
+          ],
+          "amostra": [
+            {
+              "novo": 1,
+              "x": "a"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "deriva",
+          "alteracoes": [
+            {
+              "campo": "id",
+              "codigo": "obrigatorio_ausente",
+              "severidade": "erro"
+            },
+            {
+              "campo": "novo",
+              "codigo": "campo_novo",
+              "severidade": "aviso"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "baseline": [
+            {
+              "id": 1,
+              "x": "a"
+            },
+            {
+              "id": 2
+            },
+            {
+              "id": 3,
+              "x": "b"
+            }
+          ],
+          "amostra": [
+            {
+              "id": true
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "deriva",
+          "alteracoes": [
+            {
+              "campo": "id",
+              "codigo": "tipo_novo",
+              "severidade": "erro",
+              "tipos": [
+                "booleano"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "baseline": [
+            {
+              "id": 1
+            }
+          ],
+          "amostra": [
+            {
+              "id": 2
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "abstencao",
+          "motivo": "amostras_insuficientes",
+          "alteracoes": []
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "baseline": [
+            {
+              "id": 1,
+              "x": "a"
+            },
+            {
+              "id": 2
+            },
+            {
+              "id": 3,
+              "x": "b"
+            }
+          ],
+          "amostra": [
+            {
+              "id": null
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "deriva",
+          "alteracoes": [
+            {
+              "campo": "id",
+              "codigo": "nulo_novo",
+              "severidade": "erro"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

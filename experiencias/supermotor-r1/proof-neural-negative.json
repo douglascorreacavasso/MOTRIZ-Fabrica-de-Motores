@@ -1,0 +1,36 @@
+{
+  "source": "CAIN original laboratory MLP + MOTRIZ ReceiverNeural candidate",
+  "training_fixtures": 100,
+  "cycles": 10,
+  "holdout_independent": 40,
+  "internal_training": {
+    "status": "candidate_validation",
+    "attempt": 1,
+    "generation": 1,
+    "before": 0.6942652148511218,
+    "candidate": 0.6801226143294601,
+    "accepted": true,
+    "loss": 0.6801226143294601,
+    "train": 80,
+    "validation": 20,
+    "weights_sha": "d8321debb57e65c0b2773d7f1a9586ca33353f9ff236fd50ebcefbcc27fd16fa",
+    "independent_acceptance_required": true
+  },
+  "snapshot_integrity_replay": true,
+  "forged_receipt_refused": true,
+  "external": {
+    "evaluated": 40,
+    "correct": 25,
+    "false_positive": 15,
+    "false_negative": 0,
+    "baseline_rule_correct": 40
+  },
+  "adopted": false,
+  "reason": "Synthetic receipts only; deterministic safety gate optimal on fixture. Model never writes live weights or replaces gate.",
+  "saved_sha": "7d6e087ef36fd1a69c78b3168df2a35201c6368f18e61ad5a5142f8a9c9fb425",
+  "initial_sha": "9bba00ea6603dea84a06872c7e65c21cf3193c7635f3468ab1c132d446f9424e",
+  "manifest_assets_verified": 33,
+  "lab_sha256": "eb488366866eebba1969a01944adedaac1341d4977123b57d0a5e161c351888c",
+  "receiver_github_blob": "b12de177e1c39994bd9a038071a339e58d39c351",
+  "receiver_sha256": "f164cc3c313c01825edbb300bd6d32657405b5c4c8b35492b36f89fe2b8b9d00"
+}

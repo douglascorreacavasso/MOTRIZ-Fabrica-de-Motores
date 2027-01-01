@@ -1,0 +1,114 @@
+{
+  "inbox": {
+    "added": 64,
+    "duplicates": 0,
+    "held_outside_scope": 0,
+    "count": 64
+  },
+  "replay": {
+    "added": 0,
+    "duplicates": 64,
+    "held_outside_scope": 0,
+    "count": 64
+  },
+  "fixture_pipeline_states": {
+    "descoberto": 0,
+    "selecionado": 0,
+    "melhorado": 0,
+    "testado": 0,
+    "aprovado": 0,
+    "registrado": 0,
+    "publicado": 1,
+    "hold": 0
+  },
+  "native_status_stages": [
+    {
+      "slug": "detector-necessidade-inventario",
+      "version": "0.1.0",
+      "input": "inventario.contexto/v1",
+      "output": "inventario.triplo/v1",
+      "bundle_verified": true,
+      "registered": false,
+      "proved": false
+    },
+    {
+      "slug": "catalogo-reconciliacao-proveniencia",
+      "version": "0.1.0",
+      "input": "inventario.triplo/v1",
+      "output": "inventario.reconciliado/v1",
+      "bundle_verified": true,
+      "registered": false,
+      "proved": false
+    },
+    {
+      "slug": "qualificacao-evidencia-candidato",
+      "version": "0.1.0",
+      "input": "inventario.reconciliado/v1",
+      "output": "inventario.qualificacao/v1",
+      "bundle_verified": true,
+      "registered": false,
+      "proved": false
+    }
+  ],
+  "native_lifecycle_counts": {
+    "descoberto": 64,
+    "selecionado": 0,
+    "melhorado": 0,
+    "testado": 0,
+    "aprovado": 0,
+    "registrado": 4,
+    "publicado": 0,
+    "hold": 0
+  },
+  "negative_neural_graph_saved": true,
+  "prepare": {
+    "state": "candidate",
+    "registered": [
+      "detector-necessidade-inventario",
+      "catalogo-reconciliacao-proveniencia",
+      "qualificacao-evidencia-candidato",
+      "supermotor-proveniencia-serial"
+    ],
+    "proofs": {
+      "detector-necessidade-inventario": 6,
+      "catalogo-reconciliacao-proveniencia": 6,
+      "qualificacao-evidencia-candidato": 6,
+      "supermotor-proveniencia-serial": 6
+    },
+    "package": "supermotor-proveniencia-serial-0.1.0.motor",
+    "evidence": "supermotor-proveniencia-r1-evidencias.json",
+    "activated": false
+  },
+  "analysis": {
+    "state": "analysis_only",
+    "result": {
+      "resultados": [
+        {
+          "ok": true,
+          "saida": {
+            "resultado": {
+              "estado": "abstencao",
+              "motivo": "sem_dados",
+              "decisoes": [],
+              "rastreio": [
+                {
+                  "estagio": "detectar",
+                  "entrada_sha256": "e4af4394d5c47b72f8595bfd6559b85c5999fc987ef77a4d4a0f501bb6e53f48",
+                  "saida_sha256": "cc7f0613da6789bc1df67b03937f7330a21cc284ffe0e8e850a51c4e59ec6f89",
+                  "ok": true
+                }
+              ],
+              "autoativacao": false
+            }
+          },
+          "ms": 0.15659999917261302
+        }
+      ],
+      "memoria_kb": 335
+    },
+    "activated": false
+  },
+  "registry_candidate": true,
+  "no_activation": true,
+  "export_exists": true
+}
