@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 515 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 521 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -370,3 +370,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## Farol de Âmbar · WEB-012
 
 [Catálogo](dados/player_farol.json) e [funções](dados/farol.js). Vigia do farol limita o alcance e ordena os invasores pelo avanço. Tiro de área calcula a altura normalizada e o dano radial do morteiro. Repita as provas com `python gerar_farol.py`.
+
+## Campanhas WEB-013, WEB-047 e WEB-050
+
+[Catálogo](dados/player_trinca.json) e [funções](dados/trinca.js). Impacto protegido combina força e cobertura. Celeiro calcula produção e estoque com teto de 200 unidades. Repita as provas com `python gerar_trinca.py`.

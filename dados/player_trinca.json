@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-trinca-ward",
+    "pilar": "trinca",
+    "tipo": "motor",
+    "sequencia": [
+      "ward"
+    ]
+  },
+  {
+    "slug": "player-trinca-forcescale",
+    "pilar": "trinca",
+    "tipo": "motor",
+    "sequencia": [
+      "forceScale"
+    ]
+  },
+  {
+    "slug": "player-trinca-clash",
+    "pilar": "trinca",
+    "tipo": "supermotor",
+    "sequencia": [
+      "ward",
+      "forceScale",
+      "clash"
+    ]
+  },
+  {
+    "slug": "player-trinca-harvest",
+    "pilar": "trinca",
+    "tipo": "motor",
+    "sequencia": [
+      "harvest"
+    ]
+  },
+  {
+    "slug": "player-trinca-supply",
+    "pilar": "trinca",
+    "tipo": "motor",
+    "sequencia": [
+      "supply"
+    ]
+  },
+  {
+    "slug": "player-trinca-reserve",
+    "pilar": "trinca",
+    "tipo": "supermotor",
+    "sequencia": [
+      "harvest",
+      "supply",
+      "reserve"
+    ]
+  }
+]

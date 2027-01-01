@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Impacto protegido",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Aplica cobertura e arredonda o dano final.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "damage",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "cover": 0,
+          "power": 0.5
+        }
+      },
+      "esperado": {
+        "damage": 10
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cover": 1,
+          "power": 0.5
+        }
+      },
+      "esperado": {
+        "damage": 5
+      }
+    }
+  ]
+}

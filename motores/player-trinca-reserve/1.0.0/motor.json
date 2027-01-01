@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Celeiro",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina produção e limite do estoque.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "total",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "workers": 0.5,
+          "stock": 0.5
+        }
+      },
+      "esperado": {
+        "total": 104
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "workers": 0.5,
+          "stock": 1
+        }
+      },
+      "esperado": {
+        "total": 200
+      }
+    }
+  ]
+}

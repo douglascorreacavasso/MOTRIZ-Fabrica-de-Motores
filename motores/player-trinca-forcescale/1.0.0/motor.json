@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Escala de ataque",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Converte força em pontos.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "raw",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "power": 0.5
+        }
+      },
+      "esperado": {
+        "raw": 10
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "power": 1
+        }
+      },
+      "esperado": {
+        "raw": 20
+      }
+    }
+  ]
+}

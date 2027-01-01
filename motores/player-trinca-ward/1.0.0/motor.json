@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Cobertura do terreno",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Fração de dano recebida.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "factor",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "cover": 0
+        }
+      },
+      "esperado": {
+        "factor": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cover": 1
+        }
+      },
+      "esperado": {
+        "factor": 0.5
+      }
+    }
+  ]
+}

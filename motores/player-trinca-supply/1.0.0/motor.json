@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Inventário de vila",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Converte estoque normalizado em unidades.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "available",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "stock": 0.5
+        }
+      },
+      "esperado": {
+        "available": 100
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "stock": 0
+        }
+      },
+      "esperado": {
+        "available": 0
+      }
+    }
+  ]
+}
