@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Abertura silábica",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Envelope contínuo de fala em mm.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "gap",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "opening": 1,
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "gap": 11
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "opening": 0,
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "gap": 0
+      }
+    }
+  ]
+}

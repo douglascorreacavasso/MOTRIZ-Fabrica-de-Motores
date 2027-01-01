@@ -1,0 +1,66 @@
+{
+  "nome": "PLAYER · Supermotor Articulação labial",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Projeta a abertura no arco preservando as comissuras.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "lower",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "space",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "upper",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "side": 0,
+          "opening": 1,
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "space": 11,
+        "lower": 10.3
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "side": 1,
+          "opening": 1,
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "space": 0,
+        "upper": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-revisao-liparc",
+    "pilar": "revisao",
+    "tipo": "motor",
+    "sequencia": [
+      "lipArc"
+    ]
+  },
+  {
+    "slug": "player-revisao-syllable",
+    "pilar": "revisao",
+    "tipo": "motor",
+    "sequencia": [
+      "syllable"
+    ]
+  },
+  {
+    "slug": "player-revisao-mouthaction",
+    "pilar": "revisao",
+    "tipo": "supermotor",
+    "sequencia": [
+      "lipArc",
+      "syllable",
+      "mouthAction"
+    ]
+  },
+  {
+    "slug": "player-revisao-stridecurve",
+    "pilar": "revisao",
+    "tipo": "motor",
+    "sequencia": [
+      "strideCurve"
+    ]
+  },
+  {
+    "slug": "player-revisao-swordcurve",
+    "pilar": "revisao",
+    "tipo": "motor",
+    "sequencia": [
+      "swordCurve"
+    ]
+  },
+  {
+    "slug": "player-revisao-fieldaction",
+    "pilar": "revisao",
+    "tipo": "supermotor",
+    "sequencia": [
+      "strideCurve",
+      "swordCurve",
+      "fieldAction"
+    ]
+  }
+]

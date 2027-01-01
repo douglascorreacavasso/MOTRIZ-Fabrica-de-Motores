@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Movimento de combate",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina percurso e golpe em fases independentes.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "distance",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "swing",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "phase": 0,
+          "strike": 0
+        }
+      },
+      "esperado": {
+        "distance": 0,
+        "swing": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "phase": 1,
+          "strike": 0.5
+        }
+      },
+      "esperado": {
+        "distance": 1,
+        "swing": 1
+      }
+    }
+  ]
+}

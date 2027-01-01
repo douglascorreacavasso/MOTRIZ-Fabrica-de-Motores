@@ -1,0 +1,57 @@
+{
+  "nome": "PLAYER · Arco do lábio",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Espessuras em mm do centro à comissura.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "lower",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "upper",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "side": 0
+        }
+      },
+      "esperado": {
+        "lower": 10.3
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "side": 1
+        }
+      },
+      "esperado": {
+        "upper": 0,
+        "lower": 0
+      }
+    }
+  ]
+}

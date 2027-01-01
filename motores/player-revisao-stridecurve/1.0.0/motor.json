@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Percurso suave",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Interpolação sem salto nas extremidades.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "distance",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "phase": 0
+        }
+      },
+      "esperado": {
+        "distance": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "distance": 0.5
+      }
+    }
+  ]
+}

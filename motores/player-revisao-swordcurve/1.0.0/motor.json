@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Arco do golpe",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Intensidade do gesto de ataque.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "swing",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "strike": 0
+        }
+      },
+      "esperado": {
+        "swing": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "strike": 0.5
+        }
+      },
+      "esperado": {
+        "swing": 1
+      }
+    }
+  ]
+}
