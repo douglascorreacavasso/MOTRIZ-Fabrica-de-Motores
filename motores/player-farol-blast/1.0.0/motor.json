@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Queda radial",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula potência conforme afastamento do centro.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "power",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "radius": 0
+        }
+      },
+      "esperado": {
+        "power": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "radius": 0.5
+        }
+      },
+      "esperado": {
+        "power": 0.75
+      }
+    }
+  ]
+}

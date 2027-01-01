@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-farol-watchrange",
+    "pilar": "farol",
+    "tipo": "motor",
+    "sequencia": [
+      "watchRange"
+    ]
+  },
+  {
+    "slug": "player-farol-danger",
+    "pilar": "farol",
+    "tipo": "motor",
+    "sequencia": [
+      "danger"
+    ]
+  },
+  {
+    "slug": "player-farol-sentry",
+    "pilar": "farol",
+    "tipo": "supermotor",
+    "sequencia": [
+      "watchRange",
+      "danger",
+      "sentry"
+    ]
+  },
+  {
+    "slug": "player-farol-parabola",
+    "pilar": "farol",
+    "tipo": "motor",
+    "sequencia": [
+      "parabola"
+    ]
+  },
+  {
+    "slug": "player-farol-blast",
+    "pilar": "farol",
+    "tipo": "motor",
+    "sequencia": [
+      "blast"
+    ]
+  },
+  {
+    "slug": "player-farol-mortar",
+    "pilar": "farol",
+    "tipo": "supermotor",
+    "sequencia": [
+      "parabola",
+      "blast",
+      "mortar"
+    ]
+  }
+]

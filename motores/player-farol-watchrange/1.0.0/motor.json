@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Vigia de raio",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Confere alcance inclusive no limite.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "inside",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "distance": 0.4,
+          "reach": 0.4
+        }
+      },
+      "esperado": {
+        "inside": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "distance": 0.6,
+          "reach": 0.4
+        }
+      },
+      "esperado": {
+        "inside": false
+      }
+    }
+  ]
+}

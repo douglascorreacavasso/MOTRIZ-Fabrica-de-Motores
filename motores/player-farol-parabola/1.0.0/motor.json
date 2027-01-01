@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Elevação do morteiro",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Normaliza altura do projétil.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "height",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "phase": 0
+        }
+      },
+      "esperado": {
+        "height": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "phase": 0.5
+        }
+      },
+      "esperado": {
+        "height": 1
+      }
+    }
+  ]
+}

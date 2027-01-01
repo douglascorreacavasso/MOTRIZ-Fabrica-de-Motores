@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 509 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 515 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -366,3 +366,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## Fala e movimento · WEB-051 e WEB-011
 
 [Catálogo](dados/player_revisao.json) e [funções](dados/revisao.js). Articulação labial combina arco do lábio e abertura silábica em milímetros. Movimento de combate interpola o percurso e o golpe em fases separadas. A fala é aproximada pelo texto. Verifique a abertura e o fechamento da boca, a passagem dos personagens e a coerência do mapa antes de aprovar uma cena. Execute `python gerar_revisao.py` para repetir as provas.
+
+## Farol de Âmbar · WEB-012
+
+[Catálogo](dados/player_farol.json) e [funções](dados/farol.js). Vigia do farol limita o alcance e ordena os invasores pelo avanço. Tiro de área calcula a altura normalizada e o dano radial do morteiro. Repita as provas com `python gerar_farol.py`.

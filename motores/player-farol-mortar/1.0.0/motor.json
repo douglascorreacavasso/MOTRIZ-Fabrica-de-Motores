@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Tiro de área",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina arco e atenuação da explosão.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "height",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "power",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "phase": 0,
+          "radius": 0
+        }
+      },
+      "esperado": {
+        "height": 0,
+        "power": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "phase": 0.5,
+          "radius": 1
+        }
+      },
+      "esperado": {
+        "height": 1,
+        "power": 0
+      }
+    }
+  ]
+}

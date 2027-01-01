@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Risco de travessia",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Prioriza avanço com desempate por armadura.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "priority",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "progress": 0.5,
+          "armor": 0
+        }
+      },
+      "esperado": {
+        "priority": 0.5
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "progress": 0.5,
+          "armor": 1
+        }
+      },
+      "esperado": {
+        "priority": 0.51
+      }
+    }
+  ]
+}

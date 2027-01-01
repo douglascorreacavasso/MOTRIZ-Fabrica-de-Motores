@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Supermotor Vigia do farol",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Ordena alvos dentro de alcance.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "score",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "distance": 0.4,
+          "reach": 0.4,
+          "progress": 0.5,
+          "armor": 0
+        }
+      },
+      "esperado": {
+        "score": 0.5
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "distance": 0.9,
+          "reach": 0.4,
+          "progress": 0.5,
+          "armor": 0
+        }
+      },
+      "esperado": {
+        "score": -1
+      }
+    }
+  ]
+}
