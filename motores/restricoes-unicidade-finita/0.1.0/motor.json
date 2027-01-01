@@ -1,0 +1,170 @@
+{
+  "nome": "Restricoes Unicidade Finita",
+  "versao": "0.1.0",
+  "categoria": "raciocinio",
+  "origem": "proprio",
+  "autor": "Projeto MOTRIZ",
+  "licenca": "propria do autor (candidato)",
+  "descricao": "Resolve atribuicoes finitas com restricoes de valores diferentes, propagacao e busca limitada. Certifica unicidade somente com busca completa, registra multiplicidade por duas testemunhas e distingue inviabilidade de limite.",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "capacidades": [
+    "restricoes_all_different",
+    "propagacao",
+    "unicidade_com_prova",
+    "abstencao_por_limite"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "dominios": {
+            "a": [
+              "1"
+            ],
+            "b": [
+              "1",
+              "2"
+            ]
+          },
+          "grupos": [
+            [
+              "a",
+              "b"
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "unica",
+          "solucoes": [
+            {
+              "a": "1",
+              "b": "2"
+            }
+          ],
+          "busca_completa": true,
+          "executou": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "dominios": {
+            "a": [
+              "1",
+              "2"
+            ],
+            "b": [
+              "1",
+              "2"
+            ]
+          },
+          "grupos": [
+            [
+              "a",
+              "b"
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "multipla",
+          "solucoes": [
+            {
+              "a": "1",
+              "b": "2"
+            },
+            {
+              "a": "2",
+              "b": "1"
+            }
+          ],
+          "busca_completa": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "dominios": {
+            "a": [
+              "1"
+            ],
+            "b": [
+              "1"
+            ]
+          },
+          "grupos": [
+            [
+              "a",
+              "b"
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "impossivel",
+          "solucoes": [],
+          "busca_completa": true
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "dominios": {
+            "a": [
+              "1",
+              "2"
+            ],
+            "b": [
+              "1",
+              "2"
+            ]
+          },
+          "grupos": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "orcamento": 1
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "inconclusiva",
+          "solucoes": [],
+          "limite_atingido": true,
+          "busca_completa": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Motores estruturais R5
+on:
+  push:
+    paths:
+      - 'motores/diagnostico-precedencia-evidencia/**'
+      - 'motores/restricoes-unicidade-finita/**'
+      - 'testes/test_motores_estruturais_r5.py'
+      - '.github/workflows/motores-estruturais-r5.yml'
+  pull_request:
+    paths:
+      - 'motores/diagnostico-precedencia-evidencia/**'
+      - 'motores/restricoes-unicidade-finita/**'
+      - 'testes/test_motores_estruturais_r5.py'
+      - '.github/workflows/motores-estruturais-r5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-native-tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+      fail-fast: false
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B testes/test_motores_estruturais_r5.py
