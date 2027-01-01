@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "player-asa-closeststep",
+    "pilar": "asa",
+    "tipo": "motor",
+    "sequencia": [
+      "closestStep"
+    ]
+  },
+  {
+    "slug": "player-asa-radiuscheck",
+    "pilar": "asa",
+    "tipo": "motor",
+    "sequencia": [
+      "radiusCheck"
+    ]
+  },
+  {
+    "slug": "player-asa-sweep",
+    "pilar": "asa",
+    "tipo": "supermotor",
+    "sequencia": [
+      "closestStep",
+      "radiusCheck",
+      "sweep"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Aproximação",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula o instante de menor separação no intervalo de um passo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "t",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": -10,
+          "y": 0,
+          "vx": 20,
+          "vy": 0
+        }
+      },
+      "esperado": {
+        "t": 0.5
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": -10,
+          "y": 0,
+          "vx": 0,
+          "vy": 0
+        }
+      },
+      "esperado": {
+        "t": 0
+      }
+    }
+  ]
+}
