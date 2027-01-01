@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Prioridade de resgate",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Verifica saúde do aliado e reserva de energia.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "heal",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "energy": 1,
+          "ally": 0.4
+        }
+      },
+      "esperado": {
+        "heal": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "energy": 0.4,
+          "ally": 0.4
+        }
+      },
+      "esperado": {
+        "heal": false
+      }
+    }
+  ]
+}

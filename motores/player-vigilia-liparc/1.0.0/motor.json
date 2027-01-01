@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Comissura móvel",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Regula cantos e separação dos lábios.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "lift",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "part",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "pain": 0,
+          "alarm": 0,
+          "joy": 1
+        }
+      },
+      "esperado": {
+        "lift": 5
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pain": 0,
+          "alarm": 0,
+          "joy": 0
+        }
+      },
+      "esperado": {
+        "part": 1
+      }
+    }
+  ]
+}

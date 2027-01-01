@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-vigilia-lidarc",
+    "pilar": "vigilia",
+    "tipo": "motor",
+    "sequencia": [
+      "lidArc"
+    ]
+  },
+  {
+    "slug": "player-vigilia-liparc",
+    "pilar": "vigilia",
+    "tipo": "motor",
+    "sequencia": [
+      "lipArc"
+    ]
+  },
+  {
+    "slug": "player-vigilia-mimic",
+    "pilar": "vigilia",
+    "tipo": "supermotor",
+    "sequencia": [
+      "lidArc",
+      "lipArc",
+      "mimic"
+    ]
+  },
+  {
+    "slug": "player-vigilia-pulsezone",
+    "pilar": "vigilia",
+    "tipo": "motor",
+    "sequencia": [
+      "pulseZone"
+    ]
+  },
+  {
+    "slug": "player-vigilia-aidchoice",
+    "pilar": "vigilia",
+    "tipo": "motor",
+    "sequencia": [
+      "aidChoice"
+    ]
+  },
+  {
+    "slug": "player-vigilia-partyplan",
+    "pilar": "vigilia",
+    "tipo": "supermotor",
+    "sequencia": [
+      "pulseZone",
+      "aidChoice",
+      "partyPlan"
+    ]
+  }
+]

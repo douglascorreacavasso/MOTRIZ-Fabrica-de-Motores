@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Supermotor Coordenação de dupla",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Ordena esquiva, cura e ataque.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "cast",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "evade",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "progress": 0,
+          "danger": 1,
+          "energy": 1,
+          "ally": 0.4
+        }
+      },
+      "esperado": {
+        "cast": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "progress": 0.9,
+          "danger": 1,
+          "energy": 1,
+          "ally": 0.4
+        }
+      },
+      "esperado": {
+        "evade": true
+      }
+    }
+  ]
+}

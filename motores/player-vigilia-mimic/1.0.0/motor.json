@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Supermotor Mímica orbital e labial",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Coordena abertura, dobra, arco e boca.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "arch",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "blink": 0,
+          "pain": 0,
+          "alarm": 0,
+          "joy": 1
+        }
+      },
+      "esperado": {
+        "arch": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "blink": 0,
+          "pain": 0,
+          "alarm": 1,
+          "joy": 1
+        }
+      },
+      "esperado": {
+        "arch": 4
+      }
+    }
+  ]
+}
