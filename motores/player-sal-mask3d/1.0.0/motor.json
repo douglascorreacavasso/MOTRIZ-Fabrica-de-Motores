@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Supermotor Máscara 3D",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Coordena olhos, boca, queixo e maçãs.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "cheek",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "chin",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "blink": 0,
+          "pain": 0,
+          "focus": 0,
+          "joy": 0
+        }
+      },
+      "esperado": {
+        "chin": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "blink": 0,
+          "pain": 0,
+          "focus": 0,
+          "joy": 1
+        }
+      },
+      "esperado": {
+        "cheek": 0.004
+      }
+    }
+  ]
+}

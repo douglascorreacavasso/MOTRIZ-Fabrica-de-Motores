@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Duelo",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina torção, avanço e absorção.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "offset",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "twist",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "pain": 1,
+          "guard": 0,
+          "phase": 0
+        }
+      },
+      "esperado": {
+        "offset": -0.24
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pain": 1,
+          "guard": 1,
+          "phase": 0
+        }
+      },
+      "esperado": {
+        "twist": 0.45
+      }
+    }
+  ]
+}

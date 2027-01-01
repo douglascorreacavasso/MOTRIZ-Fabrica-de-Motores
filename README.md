@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 473 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 479 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -342,3 +342,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## Duas Margens · WEB-053
 
 [Sequências de execução](dados/player_margens.json) e [fonte portátil](dados/margens.js). O supermotor Atuação combina tensão facial com articulação por classe de letra. O supermotor Contracena combina olhar e respiração com um aceno defasado em 380 ms para o ouvinte. O atraso é um ajuste expressivo experimental. O PLAYER compara 360 entradas por supermotor e preserva o histórico no grafo. Para gerar as provas, execute `python gerar_margens.py`.
+
+## Sal da Lua · WEB-008
+
+[Sequências](dados/player_sal.json) e [funções](dados/sal.js). Máscara 3D compõe órbita e tensão labial. Duelo compõe estocada e absorção de impacto. As entradas normalizadas aceitam valores finitos entre 0 e 1. A saída chin está em metros e twist em radianos. Para repetir as provas execute `python gerar_sal.py`. O teste de paridade no PLAYER compara 600 casos por supermotor e outros 600 casos inválidos por supermotor.

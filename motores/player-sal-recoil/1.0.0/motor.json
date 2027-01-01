@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Absorção",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Amortece o recuo sob proteção.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "back",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "brace",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "pain": 1,
+          "guard": 0
+        }
+      },
+      "esperado": {
+        "back": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pain": 1,
+          "guard": 1
+        }
+      },
+      "esperado": {
+        "brace": 0.45
+      }
+    }
+  ]
+}

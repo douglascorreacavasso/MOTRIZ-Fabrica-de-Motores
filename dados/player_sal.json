@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-sal-orbital",
+    "pilar": "sal",
+    "tipo": "motor",
+    "sequencia": [
+      "orbital"
+    ]
+  },
+  {
+    "slug": "player-sal-labial",
+    "pilar": "sal",
+    "tipo": "motor",
+    "sequencia": [
+      "labial"
+    ]
+  },
+  {
+    "slug": "player-sal-mask3d",
+    "pilar": "sal",
+    "tipo": "supermotor",
+    "sequencia": [
+      "orbital",
+      "labial",
+      "mask3d"
+    ]
+  },
+  {
+    "slug": "player-sal-lunge",
+    "pilar": "sal",
+    "tipo": "motor",
+    "sequencia": [
+      "lunge"
+    ]
+  },
+  {
+    "slug": "player-sal-recoil",
+    "pilar": "sal",
+    "tipo": "motor",
+    "sequencia": [
+      "recoil"
+    ]
+  },
+  {
+    "slug": "player-sal-duelpose",
+    "pilar": "sal",
+    "tipo": "supermotor",
+    "sequencia": [
+      "lunge",
+      "recoil",
+      "duelPose"
+    ]
+  }
+]

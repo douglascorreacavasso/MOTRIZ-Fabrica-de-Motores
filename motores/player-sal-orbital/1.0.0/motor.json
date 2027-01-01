@@ -1,0 +1,56 @@
+{
+  "nome": "PLAYER · Órbita dinâmica",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Abertura ocular e inclinação por esforço.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "open",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "blink": 0,
+          "pain": 0,
+          "focus": 0
+        }
+      },
+      "esperado": {
+        "open": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "blink": 1,
+          "pain": 0,
+          "focus": 0
+        }
+      },
+      "esperado": {
+        "open": 0
+      }
+    }
+  ]
+}
