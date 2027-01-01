@@ -116,7 +116,8 @@ class NativeReview(unittest.TestCase):
     def test_schema_additive_old_database(self):
         old=Path(self.tmp.name)/"old.db"
         import sqlite3
-        with sqlite3.connect(old) as db:
+        from contextlib import closing
+        with closing(sqlite3.connect(old)) as db, db:
             db.execute("CREATE TABLE nos(id INTEGER PRIMARY KEY AUTOINCREMENT,tipo TEXT,nome TEXT,dados TEXT,peso REAL DEFAULT 1,criado REAL,UNIQUE(tipo,nome))")
             db.execute("INSERT INTO nos(tipo,nome,dados,peso,criado) VALUES ('fixture','existing','{}',7,0)")
         b=Banco(str(old));orig=b.q("SELECT * FROM nos")
