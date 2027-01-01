@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Sombra submentoniana",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Suaviza a luz sob a mandíbula.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "occlusion",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "depth": 0
+        }
+      },
+      "esperado": {
+        "occlusion": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "depth": 1
+        }
+      },
+      "esperado": {
+        "occlusion": 0.38
+      }
+    }
+  ]
+}

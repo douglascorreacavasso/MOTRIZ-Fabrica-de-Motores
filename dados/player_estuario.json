@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-estuario-neckfit",
+    "pilar": "estuario",
+    "tipo": "motor",
+    "sequencia": [
+      "neckFit"
+    ]
+  },
+  {
+    "slug": "player-estuario-throatdrop",
+    "pilar": "estuario",
+    "tipo": "motor",
+    "sequencia": [
+      "throatDrop"
+    ]
+  },
+  {
+    "slug": "player-estuario-collarfit",
+    "pilar": "estuario",
+    "tipo": "supermotor",
+    "sequencia": [
+      "neckFit",
+      "throatDrop",
+      "collarFit"
+    ]
+  },
+  {
+    "slug": "player-estuario-chinshade",
+    "pilar": "estuario",
+    "tipo": "motor",
+    "sequencia": [
+      "chinShade"
+    ]
+  },
+  {
+    "slug": "player-estuario-softlight",
+    "pilar": "estuario",
+    "tipo": "motor",
+    "sequencia": [
+      "softLight"
+    ]
+  },
+  {
+    "slug": "player-estuario-portraitlight",
+    "pilar": "estuario",
+    "tipo": "supermotor",
+    "sequencia": [
+      "chinShade",
+      "softLight",
+      "portraitLight"
+    ]
+  }
+]

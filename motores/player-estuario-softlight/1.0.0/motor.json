@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Luz bilateral",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Adapta iluminação a estatísticas de retrato.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "fill",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "ratio": 1,
+          "contrast": 0
+        }
+      },
+      "esperado": {
+        "fill": 1.4
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "ratio": 0,
+          "contrast": 0
+        }
+      },
+      "esperado": {
+        "fill": 0
+      }
+    }
+  ]
+}

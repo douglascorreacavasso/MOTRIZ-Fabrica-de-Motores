@@ -1,0 +1,56 @@
+{
+  "nome": "PLAYER · Supermotor Retrato fotométrico",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina luz bilateral com oclusão de proximidade.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "gain",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "depth": 0,
+          "ratio": 1,
+          "contrast": 0
+        }
+      },
+      "esperado": {
+        "gain": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "depth": 1,
+          "ratio": 1,
+          "contrast": 0
+        }
+      },
+      "esperado": {
+        "gain": 0.62
+      }
+    }
+  ]
+}

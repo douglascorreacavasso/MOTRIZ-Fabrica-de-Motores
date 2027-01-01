@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Folga cervical",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Coordena largura e queda da gola em mm.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "y",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "build": 0,
+          "front": 0
+        }
+      },
+      "esperado": {
+        "y": -136
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "build": 0,
+          "front": 1
+        }
+      },
+      "esperado": {
+        "y": -188
+      }
+    }
+  ]
+}

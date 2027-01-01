@@ -1,0 +1,56 @@
+{
+  "nome": "PLAYER · Decote elíptico",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula raios em mm por porte.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "rx",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "rz",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "build": 0
+        }
+      },
+      "esperado": {
+        "rx": 76
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "build": 1
+        }
+      },
+      "esperado": {
+        "rz": 90
+      }
+    }
+  ]
+}

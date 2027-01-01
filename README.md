@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 497 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 503 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -358,3 +358,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## A Guarda do Vale · WEB-051
 
 [Catálogo](dados/player_vale.json) e [funções](dados/vale.js). Relevo facial anatômico combina o fechamento palpebral e a tração zigomática. Alfaiataria combina altura, rugosidade e tensão da fibra para os mapas de tecido. As entradas variam entre 0 e 1 e os deslocamentos faciais usam milímetros. Para refazer as provas execute `python gerar_vale.py`.
+
+## Cartas do Estuário · WEB-011
+
+[Catálogo](dados/player_estuario.json) e [funções](dados/estuario.js). Folga cervical combina Decote elíptico e Desnível frontal. As medidas estão em milímetros na escala dos retratos do PLAYER. Retrato fotométrico combina Sombra submentoniana e Luz bilateral. As relações de luz são parâmetros artísticos derivados de amostras de retratos. Para refazer os testes de fábrica execute `python gerar_estuario.py`.

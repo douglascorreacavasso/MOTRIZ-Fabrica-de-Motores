@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Desnível frontal",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Baixa a borda junto à garganta.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "drop",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "front": 0
+        }
+      },
+      "esperado": {
+        "drop": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "front": 1
+        }
+      },
+      "esperado": {
+        "drop": 52
+      }
+    }
+  ]
+}
