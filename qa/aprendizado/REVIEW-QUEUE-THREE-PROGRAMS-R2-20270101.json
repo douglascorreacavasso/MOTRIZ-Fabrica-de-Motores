@@ -1,0 +1,710 @@
+{
+  "schema": "motriz.review-evidence-queue-candidate/1",
+  "native_contract": {
+    "branch": "candidate/motriz-review-evidence-three-programs-20270101",
+    "commit": "4280b264ef3865c8b8978b77e1f45f83805b0b2a",
+    "native_ci": "53172986847",
+    "endpoint": "POST /api/experiencias/revisar",
+    "human_confirmation_required": true,
+    "confirmation_omitted": true,
+    "scope": "synthetic-civil-software",
+    "actual_submission": false
+  },
+  "inventory": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "main_commit": "c676911385b7c5f45da698f379ca65d4e9c66479",
+    "directory_names_537_not_runnable_count": 537,
+    "review_branch_names_531": 531,
+    "fotriz_reference_commit": "7eeae3cc5383a05c20f69d3db0ad3c7cdbc6fe2f",
+    "fotriz_reference_document": "qa/aprendizado/FOTRIZ-R2-FABRICAS-20261231.md"
+  },
+  "records": [
+    {
+      "id": "player_pbr_archive",
+      "record": {
+        "schema": "motriz.review-evidence.v1",
+        "scope": "synthetic-civil-software",
+        "program": "PLAYER",
+        "capability": "material-trio",
+        "revision": "5d9b362fd960d367d73d91b4f60ebe4d80886be0",
+        "fixture_sha256": "68c27eb8d66dd4b153e21dfa4711b546286feece895c0c1890abf5a25174532b",
+        "proof_sha256": "373e1a32d440a7cb6462924a091d73b9a6b3c2177feeaac8c999af7a7d4b21e1",
+        "ci_run_id": "53183595307",
+        "outcome": "passed",
+        "checks_total": 3,
+        "checks_passed": 3
+      },
+      "fixture": {
+        "schema": "motriz.fixture-source-pins/1",
+        "repo": "douglascorreacavasso/PLAYER---criar-jogos",
+        "revision": "5d9b362fd960d367d73d91b4f60ebe4d80886be0",
+        "files": [
+          {
+            "path": "PROGRAMA_V1/tests/atlas_learning_cc0_integrated.py",
+            "git_blob": "e8279f063e0e9c61a1eba533d3ab0cc4943919b1",
+            "sha256": "e9aed04d5dd0881d46faa4621801aa90b79a7efbda56ebd09063440144644243"
+          },
+          {
+            "path": "PROGRAMA_V1/tests/atlas_rotas_3d_r9_archive_browser.py",
+            "git_blob": "f67a4aedaa3ee4a23d8787d65606c7ee06247612",
+            "sha256": "38efa4b9f3e02cd112c0409b273fc57c7af9bc64afa3fee1e309fd8a78689e28"
+          },
+          {
+            "path": "PROGRAMA_V1/tests/atlas_interacoes_3d_r11_archive_browser.py",
+            "git_blob": "39491eb124ed911d0003311671684c9e7e4daf4f",
+            "sha256": "1e668a95596b444ac2a93ff55fc57d87a5d776037e98c1987fff2df33ab010c1"
+          },
+          {
+            "path": "PROGRAMA_V1/web/assets/pbr-cc0-reference/MANIFEST.json",
+            "git_blob": "fa3e8168900b5ebab156b98b516b044c76dd510b",
+            "sha256": "aa3719ae2da2c4bb010583d34a21e6bb6b7eb1b33cdf2c8e8de4fb3a3916b8af"
+          }
+        ]
+      },
+      "proof": {
+        "schema": "motriz.github-ci-observation/1",
+        "repo": "douglascorreacavasso/PLAYER---criar-jogos",
+        "pr": 68,
+        "revision": "5d9b362fd960d367d73d91b4f60ebe4d80886be0",
+        "run_id": "53183595307",
+        "run_conclusion": "success",
+        "selected_successful_commands": [
+          {
+            "job_id": "164692665950",
+            "job": "learned-native-and-archive-integrity",
+            "step": "Run python -B PROGRAMA_V1/tests/atlas_learning_cc0_integrated.py",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164692666237",
+            "job": "prior-regression",
+            "step": "Run python PROGRAMA_V1/tests/atlas_rotas_3d_r9_archive_browser.py",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164692666237",
+            "job": "prior-regression",
+            "step": "Run python PROGRAMA_V1/tests/atlas_interacoes_3d_r11_archive_browser.py",
+            "conclusion": "success"
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact_id": "18419583458",
+            "name": "player-atlas-r5-r16-triplets",
+            "sha256": "57411cdbf4f44e948a752f4773c0ba8b2b4a8abc06942a221cdb70ccfc4bffd1",
+            "bytes": 25205321,
+            "commit": "5d9b362fd960d367d73d91b4f60ebe4d80886be0"
+          },
+          {
+            "artifact_id": "18417779677",
+            "name": "player-verified-learning-cc0",
+            "sha256": "f41f6502ffe720f8429d827734bd8a870206055c99f9fd97dde8d43308dd4b53",
+            "bytes": 1311121,
+            "commit": "5d9b362fd960d367d73d91b4f60ebe4d80886be0"
+          }
+        ],
+        "artifact_bytes_reverified": false,
+        "origin": "connector GitHub run/job metadata; archive hashes declared by GitHub; no claim receipt",
+        "limitation": "8 mapas arquivo; metal procedural, 5 em vault não baixados; nenhuma certificação N10 ou superioridade física."
+      },
+      "objective": "Reusar mapas CC0 pinados e materiais nativos, automatizar A/B mantendo geometria/pose/luz, sem substituir metal quando canal não disponível.",
+      "limitation": "8 mapas arquivo; metal procedural, 5 em vault não baixados; nenhuma certificação N10 ou superioridade física.",
+      "review_state": "candidate_not_submitted",
+      "count_unit": "selected successful GitHub test command steps, not individual assertions"
+    },
+    {
+      "id": "player_frozen_heldout",
+      "record": {
+        "schema": "motriz.review-evidence.v1",
+        "scope": "synthetic-civil-software",
+        "program": "PLAYER",
+        "capability": "game-replay",
+        "revision": "5d9b362fd960d367d73d91b4f60ebe4d80886be0",
+        "fixture_sha256": "cf52dc1cdf35eba6d62722bc86921259ba97c80b2afa5278de8ceb4e6ba489d1",
+        "proof_sha256": "48f59d65ecb89904d2880b98b0ff7afedd84a419fc9369e533f87de5d8269ce3",
+        "ci_run_id": "53183595307",
+        "outcome": "passed",
+        "checks_total": 7,
+        "checks_passed": 7
+      },
+      "fixture": {
+        "schema": "motriz.fixture-source-pins/1",
+        "repo": "douglascorreacavasso/PLAYER---criar-jogos",
+        "revision": "5d9b362fd960d367d73d91b4f60ebe4d80886be0",
+        "files": [
+          {
+            "path": "PROGRAMA_V1/tests/atlas_platform_observed_r2_heldout.test.js",
+            "git_blob": "8d078b5832db13f8b75c16e33cb2327f4c3eeda0",
+            "sha256": "b88374e2e08477cda59da1cbf8e34730f96f99a1e224dcc00ef3176971a906f2"
+          },
+          {
+            "path": "PROGRAMA_V1/tests/atlas_platform_observed_r3_heldout.test.js",
+            "git_blob": "fde14e238d482396c8109bfa1f149a1dc20f6efc",
+            "sha256": "53a85c01ed807d26ccbc22c3417d3925d34bc1aff0a40611231cdc569bee8e0c"
+          },
+          {
+            "path": "PROGRAMA_V1/tests/atlas_platform_observed_r4_heldout.test.js",
+            "git_blob": "e3f7fed47d310155f71694de97b5a3fc993a2c71",
+            "sha256": "036141d7b97929fcee8c3f97cb539e76a21dfbb2912668d900486a13a47ca1e2"
+          },
+          {
+            "path": "PROGRAMA_V1/tests/atlas_platform_observed_r4_memory.py",
+            "git_blob": "a2a8b442cc5e74e4ed728700521f18e13a69d12e",
+            "sha256": "6d235b9f188788e4fc1bf4f31afb58eeab7a01103552b7a5443f0e1b31d2ac68"
+          },
+          {
+            "path": "docs/benchmark/WEB022-engine-fixture-heldout-r4.json",
+            "git_blob": "7c07d5b331af69387aa8fabe481dbcb709b3e8dd",
+            "sha256": "15ca2f8e5cf1d8c1f105f6a18bccc6b25cb7124408f39a800c0acbb020d96051"
+          },
+          {
+            "path": "PROGRAMA_V1/web/data/player_learning_graph.json",
+            "git_blob": "204b356a389ca9eec9c31abd92afc297160d49d6",
+            "sha256": "248af8e1c21c31a2d86ecf877b48ecb31c6854844b33018de5ea6eff6d7ee3a4"
+          }
+        ]
+      },
+      "proof": {
+        "schema": "motriz.github-ci-observation/1",
+        "repo": "douglascorreacavasso/PLAYER---criar-jogos",
+        "pr": 68,
+        "revision": "5d9b362fd960d367d73d91b4f60ebe4d80886be0",
+        "run_id": "53183595307",
+        "run_conclusion": "success",
+        "selected_successful_commands": [
+          {
+            "job_id": "164692665950",
+            "job": "learned-native-and-archive-integrity",
+            "step": "Run node --test PROGRAMA_V1/tests/atlas_plataformas_r19.test.js PROGRAMA_V1/tests/atlas_platform_observed*.test.js",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164692665950",
+            "job": "learned-native-and-archive-integrity",
+            "step": "Run python -B PROGRAMA_V1/tests/atlas_platform_observed_memory.py",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164692665950",
+            "job": "learned-native-and-archive-integrity",
+            "step": "Run python -B PROGRAMA_V1/tests/atlas_platform_observed_r3_memory.py",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164692665950",
+            "job": "learned-native-and-archive-integrity",
+            "step": "Run python -B PROGRAMA_V1/tests/atlas_platform_observed_r4_memory.py",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164692665950",
+            "job": "learned-native-and-archive-integrity",
+            "step": "Run python PROGRAMA_V1/tests/atlas_platform_observed_browser.py",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164692665950",
+            "job": "learned-native-and-archive-integrity",
+            "step": "Run python PROGRAMA_V1/tests/atlas_platform_observed_r2_browser.py",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164692665950",
+            "job": "learned-native-and-archive-integrity",
+            "step": "Run python PROGRAMA_V1/tests/atlas_platform_observed_r3_browser.py",
+            "conclusion": "success"
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact_id": "18417779677",
+            "name": "player-verified-learning-cc0",
+            "sha256": "f41f6502ffe720f8429d827734bd8a870206055c99f9fd97dde8d43308dd4b53",
+            "bytes": 1311121,
+            "commit": "5d9b362fd960d367d73d91b4f60ebe4d80886be0"
+          }
+        ],
+        "artifact_bytes_reverified": false,
+        "origin": "connector GitHub run/job metadata; archive hashes declared by GitHub; no claim receipt",
+        "limitation": "QA PASS inclui rejeições R1/invalid R3; ganhos parciais no R2/R3/R4, sem paridade, não treinar pesos globalmente."
+      },
+      "objective": "Reusar seleção de perfil de melhoria por baseline congelada e heldout, recusando negativos/invalid cases; preservar grafo PLAYER já existente.",
+      "limitation": "QA PASS inclui rejeições R1/invalid R3; ganhos parciais no R2/R3/R4, sem paridade, não treinar pesos globalmente.",
+      "review_state": "candidate_not_submitted",
+      "count_unit": "selected successful GitHub test command steps, not individual assertions"
+    },
+    {
+      "id": "robo_reference_catalog",
+      "record": {
+        "schema": "motriz.review-evidence.v1",
+        "scope": "synthetic-civil-software",
+        "program": "ROBOFICINA",
+        "capability": "reference-catalog",
+        "revision": "e334c6cef444a408c2e74ae95df805e57d85d9d8",
+        "fixture_sha256": "1c41627ba38c65b7b94ac117c93bf5ee8eaf300238db71354cf72482a11416cb",
+        "proof_sha256": "d4cb865a238d18eab82260066e2c8e77cc00231babae18af435c7acb33d2998b",
+        "ci_run_id": "53186986779",
+        "outcome": "passed",
+        "checks_total": 6,
+        "checks_passed": 6
+      },
+      "fixture": {
+        "schema": "motriz.fixture-source-pins/1",
+        "repo": "douglascorreacavasso/ROBOFICINA",
+        "revision": "e334c6cef444a408c2e74ae95df805e57d85d9d8",
+        "files": [
+          {
+            "path": "candidate/catalogo-referencias-foco-r2/test-public.mjs",
+            "git_blob": "6c9d7f61abdf42201efbe49d6bccd5e2fad27923",
+            "sha256": "fb8889949c499ff0d1e7b60fe6e0c289c384139531955903c120bcd8db1df3bd"
+          },
+          {
+            "path": "candidate/catalogo-referencias-foco-r2/test_patch.py",
+            "git_blob": "e1f3ac5b1c713d9b1757256df23b0960c65615d0",
+            "sha256": "25df75f9681118d6a0441ba0560bce5aa9bda4b32c146ece83837c2171e07b59"
+          },
+          {
+            "path": "candidate/catalogo-referencias-foco-r2/test-browser.mjs",
+            "git_blob": "c7b720a36b10661e1ebb084dd75d17785f7b252e",
+            "sha256": "5f22cbdf6629f0829d0bc625c8b7f0070c437902cca09a0042832914fee2e791"
+          },
+          {
+            "path": "candidate/catalogo-referencias-foco-r2/catalogo-referencias-integradas.mjs",
+            "git_blob": "d02e350821c6a4a9375918bd154dcd3f005aae4e",
+            "sha256": "93a55599e0918696ab50469c11337d5865315160d0d85fccd0821e7d5f653b03"
+          },
+          {
+            "path": "candidate/catalogo-referencias-foco-r2/foco-estudo.mjs",
+            "git_blob": "c2c2679f1730fdae020ae81af042401a4e49d966",
+            "sha256": "e38a3f53f516daa344c1b114b5888c60226112bd5833ffdae3d1af3eae9fa66d"
+          }
+        ]
+      },
+      "proof": {
+        "schema": "motriz.github-ci-observation/1",
+        "repo": "douglascorreacavasso/ROBOFICINA",
+        "pr": 26,
+        "revision": "e334c6cef444a408c2e74ae95df805e57d85d9d8",
+        "run_id": "53186986779",
+        "run_conclusion": "success",
+        "selected_successful_commands": [
+          {
+            "job_id": "164703394913",
+            "job": "fixture (windows-latest)",
+            "step": "Run node test-public.mjs",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164703394913",
+            "job": "fixture (windows-latest)",
+            "step": "Run python -B -m unittest -v test_patch",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164703394913",
+            "job": "fixture (windows-latest)",
+            "step": "Run node test-browser.mjs",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164703395249",
+            "job": "fixture (ubuntu-latest)",
+            "step": "Run node test-public.mjs",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164703395249",
+            "job": "fixture (ubuntu-latest)",
+            "step": "Run python -B -m unittest -v test_patch",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164703395249",
+            "job": "fixture (ubuntu-latest)",
+            "step": "Run node test-browser.mjs",
+            "conclusion": "success"
+          }
+        ],
+        "artifacts": [],
+        "artifact_bytes_reverified": false,
+        "origin": "connector GitHub run/job metadata; archive hashes declared by GitHub; no claim receipt",
+        "limitation": "Fixtures sintéticos; nenhuma geometria privada, montagem física, fabricação ou atuação autorizada."
+      },
+      "objective": "Reusar catálogo unificado de referências, estudo focado de uma única malha, etiquetas não editáveis, origem/direitos e CAS; não chamar referências como modelos editáveis.",
+      "limitation": "Fixtures sintéticos; nenhuma geometria privada, montagem física, fabricação ou atuação autorizada.",
+      "review_state": "candidate_not_submitted",
+      "count_unit": "selected successful GitHub test command steps, not individual assertions"
+    },
+    {
+      "id": "bim_rip_native_review_gap",
+      "record": {
+        "schema": "motriz.review-evidence.v1",
+        "scope": "synthetic-civil-software",
+        "program": "BIM",
+        "capability": "review-bridge",
+        "revision": "7c70fc657f822341debbdd66c26b48780d71343f",
+        "fixture_sha256": "4a619f7f0d2cb314f6c8995412291762448541df1c20b053d6cf51a1c7b728c0",
+        "proof_sha256": "c04c087405ef60a91ca93e5daa28481b80432ea30c0e4ed735ced6e12b0cd240",
+        "ci_run_id": "53185249645",
+        "outcome": "blocked",
+        "checks_total": 1,
+        "checks_passed": 0
+      },
+      "fixture": {
+        "schema": "motriz.fixture-source-pins/1",
+        "repo": "douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada",
+        "revision": "7c70fc657f822341debbdd66c26b48780d71343f",
+        "files": [
+          {
+            "path": "src/core/rip-functional-acceptance-contract.cjs",
+            "git_blob": "396c74a8c1f7b10430eb057518af07cca98f39e7",
+            "sha256": "255790a4e655fb761b60f9e244a210da76a9a57cd17723860378edccecd11bee"
+          },
+          {
+            "path": "testes/rip-functional-acceptance-contract.test.cjs",
+            "git_blob": "97644780c61d1d343bc4345e75ad0ff50e8aa020",
+            "sha256": "77e5f62d47cdbbd7e69c75b85b66be8f826c9083c12f1d08b3ee2ae6859b483a"
+          },
+          {
+            "path": "documentos/RIP_CONTRATO_ACEITACAO_FUNCIONAL_R1.md",
+            "git_blob": "c0c6eb3fb3aef5de06433974a45abe218f9ed5ed",
+            "sha256": "4cc31970b76de02e246bcb1b748b64eb063996f9ef244b04cec3adf5e66cccf2"
+          }
+        ]
+      },
+      "proof": {
+        "schema": "motriz.github-ci-observation/1",
+        "repo": "douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada",
+        "pr": 14,
+        "revision": "7c70fc657f822341debbdd66c26b48780d71343f",
+        "run_id": "53185249645",
+        "run_conclusion": "success",
+        "selected_successful_commands": [
+          {
+            "job_id": "164697895301",
+            "job": "contract (ubuntu-latest)",
+            "step": "Run node --test testes/rip-functional-acceptance-contract.test.cjs",
+            "conclusion": "success"
+          },
+          {
+            "job_id": "164697895732",
+            "job": "contract (windows-latest)",
+            "step": "Run node --test testes/rip-functional-acceptance-contract.test.cjs",
+            "conclusion": "success"
+          }
+        ],
+        "artifacts": [],
+        "artifact_bytes_reverified": false,
+        "origin": "connector GitHub run/job metadata; archive hashes declared by GitHub; no claim receipt",
+        "limitation": "RIP PR14 verde em fixture Linux/Windows; não prova integração real BIM↔RIP/Windows MegaVisi. Entrada BIM deliberadamente blocked 0/1, prova RIP apenas fonte contextual; tipo fonte RIP não suportado pelo schema atual.",
+        "missing_required_check": "BIM native bridge integration end-to-end not measured by RIP PR14"
+      },
+      "objective": "Aproveitar contrato RIP como componente consultivo para BIM planejar prova independente; obter teste nativo da ponte real com provider autorizado antes de aprovar tarefa.",
+      "limitation": "RIP PR14 verde em fixture Linux/Windows; não prova integração real BIM↔RIP/Windows MegaVisi. Entrada BIM deliberadamente blocked 0/1, prova RIP apenas fonte contextual; tipo fonte RIP não suportado pelo schema atual.",
+      "review_state": "candidate_not_submitted",
+      "count_unit": "one required consumer bridge check absent"
+    }
+  ],
+  "bindings": {
+    "metron": {
+      "motor_id": "metron",
+      "version": "0.1.0",
+      "source_commit": "c676911385b7c5f45da698f379ca65d4e9c66479",
+      "files": [
+        {
+          "path": "motores/metron/0.1.0/motor.json",
+          "git_blob": "185ed4a91bdef33203a3a41be3772aaf5898b94a",
+          "size": 3084
+        },
+        {
+          "path": "motores/metron/0.1.0/motor.py",
+          "git_blob": "9e82f6351fc95120f503eced6632c563791a31ac",
+          "size": 1729
+        },
+        {
+          "path": "motores/metron/0.1.0/p_grafo.py",
+          "git_blob": "7a97981984ca265ab98d9f849e7ab2600c232958",
+          "size": 2214
+        },
+        {
+          "path": "motores/metron/0.1.0/p_num.py",
+          "git_blob": "237de96fa197bbcf478cb3c847c417d525f180ba",
+          "size": 3130
+        },
+        {
+          "path": "motores/metron/0.1.0/prova_de_fabrica.json",
+          "git_blob": "a68488d14746c0e0801a115d5968547cba301ad8",
+          "size": 1109
+        }
+      ],
+      "native_proof_present": true,
+      "binding_status": "candidate_reuse_not_executed"
+    },
+    "veredito": {
+      "motor_id": "veredito",
+      "version": "0.1.0",
+      "source_commit": "c676911385b7c5f45da698f379ca65d4e9c66479",
+      "files": [
+        {
+          "path": "motores/veredito/0.1.0/motor.json",
+          "git_blob": "2a9cd1f20d8f83f44a1f94d23308ed087b570efd",
+          "size": 5723
+        },
+        {
+          "path": "motores/veredito/0.1.0/motor.py",
+          "git_blob": "14e43b8ded2ff5a6121226ef18771e5549a5b483",
+          "size": 1888
+        },
+        {
+          "path": "motores/veredito/0.1.0/p_ab.py",
+          "git_blob": "7e99e8f8a1ba35ccb016418c9588137acd356c23",
+          "size": 834
+        },
+        {
+          "path": "motores/veredito/0.1.0/p_estat.py",
+          "git_blob": "62b775bc07ae8f6c42b323d2b34e5ce82078e119",
+          "size": 1822
+        },
+        {
+          "path": "motores/veredito/0.1.0/prova_de_fabrica.json",
+          "git_blob": "ffdf1006a73b2813967b4b82deee61cec73d9176",
+          "size": 1109
+        }
+      ],
+      "native_proof_present": true,
+      "binding_status": "candidate_reuse_not_executed"
+    },
+    "luz-material-visual": {
+      "motor_id": "luz-material-visual",
+      "version": "0.1.0",
+      "source_commit": "c676911385b7c5f45da698f379ca65d4e9c66479",
+      "files": [
+        {
+          "path": "motores/luz-material-visual/0.1.0/motor.json",
+          "git_blob": "36078915889beea1682c9441e5567ee794fb1307",
+          "size": 2345
+        },
+        {
+          "path": "motores/luz-material-visual/0.1.0/motor.py",
+          "git_blob": "428e084800851e4ce81064b2cce40225113a57c4",
+          "size": 6001
+        },
+        {
+          "path": "motores/luz-material-visual/0.1.0/prova_de_fabrica.json",
+          "git_blob": "89aa25dd3f2a5aeeed7fb05120c247c7bc5ff92e",
+          "size": 1448
+        }
+      ],
+      "native_proof_present": true,
+      "binding_status": "candidate_reuse_not_executed"
+    },
+    "texturas-procedurais": {
+      "motor_id": "texturas-procedurais",
+      "version": "0.1.0",
+      "source_commit": "c676911385b7c5f45da698f379ca65d4e9c66479",
+      "files": [
+        {
+          "path": "motores/texturas-procedurais/0.1.0/motor.json",
+          "git_blob": "848fab62caa87a9ba2688f95437b0a6b0e196253",
+          "size": 2075
+        },
+        {
+          "path": "motores/texturas-procedurais/0.1.0/motor.py",
+          "git_blob": "dc9f02faa09e57e1518ba4627d27003d10dd35c0",
+          "size": 6194
+        },
+        {
+          "path": "motores/texturas-procedurais/0.1.0/prova_de_fabrica.json",
+          "git_blob": "14c36fad7ff34370d56ee82b7e7ef1f2dd32ead2",
+          "size": 1449
+        }
+      ],
+      "native_proof_present": true,
+      "binding_status": "candidate_reuse_not_executed"
+    },
+    "composicao-visual": {
+      "motor_id": "composicao-visual",
+      "version": "0.1.0",
+      "source_commit": "c676911385b7c5f45da698f379ca65d4e9c66479",
+      "files": [
+        {
+          "path": "motores/composicao-visual/0.1.0/motor.json",
+          "git_blob": "92904f759ad512883056bd2fed4f46a7395f7b20",
+          "size": 5426
+        },
+        {
+          "path": "motores/composicao-visual/0.1.0/motor.py",
+          "git_blob": "3d278d35ba32e706cf6803495787b2c29bd37f17",
+          "size": 17407
+        },
+        {
+          "path": "motores/composicao-visual/0.1.0/prova_de_fabrica.json",
+          "git_blob": "24f6a4b077f135364ae4430837a15d73bdcbe374",
+          "size": 1447
+        }
+      ],
+      "native_proof_present": true,
+      "binding_status": "candidate_reuse_not_executed"
+    },
+    "scan3dfotogrametria": {
+      "motor_id": "scan3dfotogrametria",
+      "version": "0.1.0",
+      "source_commit": "c676911385b7c5f45da698f379ca65d4e9c66479",
+      "files": [
+        {
+          "path": "motores/scan3dfotogrametria/0.1.0/fonte/fotogrametria.py",
+          "git_blob": "ac420bd8c231b2ba2875f858a371b7dd77da9a25",
+          "size": 40338
+        },
+        {
+          "path": "motores/scan3dfotogrametria/0.1.0/motor.json",
+          "git_blob": "ec080a809b587ee1ded9217a28f2b0725c004be8",
+          "size": 2049
+        }
+      ],
+      "native_proof_present": false,
+      "binding_status": "hold_mined_source_only"
+    }
+  },
+  "mini_factories": [
+    {
+      "id": "visual-ab-review",
+      "state": "candidate_recipe_not_executed",
+      "evidence_ids": [
+        "player_pbr_archive",
+        "player_frozen_heldout"
+      ],
+      "reuse": [
+        "texturas-procedurais",
+        "luz-material-visual",
+        "composicao-visual",
+        "metron",
+        "veredito"
+      ],
+      "stages": [
+        {
+          "id": "intake",
+          "operation": "verify_manifest_license_sha_and_scope",
+          "requires": "trusted admission adapter"
+        },
+        {
+          "id": "appearance",
+          "operation": "reuse existing texture/render compositor only",
+          "motors": [
+            "texturas-procedurais",
+            "luz-material-visual",
+            "composicao-visual"
+          ]
+        },
+        {
+          "id": "evaluate",
+          "operation": "measure controlled output and independent A/B",
+          "motors": [
+            "metron",
+            "veredito"
+          ]
+        }
+      ],
+      "constraints": "Only licensed CC0/own materials, exact pose/camera/geometry; no real artistic/physical certification or N10, retain negative heldout."
+    },
+    {
+      "id": "reference-study-review",
+      "state": "candidate_recipe_not_executed",
+      "evidence_ids": [
+        "robo_reference_catalog"
+      ],
+      "reuse": [
+        "metron",
+        "veredito"
+      ],
+      "stages": [
+        {
+          "id": "reference",
+          "operation": "reuse ROBO PR26 catalog/rights/CAS source-only adapter; do not clone original assets"
+        },
+        {
+          "id": "measure",
+          "operation": "typed numeric geometry metrics from authorized synthetic observation",
+          "motors": [
+            "metron"
+          ]
+        },
+        {
+          "id": "compare",
+          "operation": "validate independent measured outputs, uncertainty remains",
+          "motors": [
+            "veredito"
+          ]
+        }
+      ],
+      "constraints": "Catalog and reference study not physical hardware, no fabrication/actuation proof. scan3dfotogrametria mined source lacks native prova_de_fabrica; not bound. Unknown dimension/rights HOLD."
+    },
+    {
+      "id": "functional-proof-review",
+      "state": "candidate_recipe_blocked",
+      "evidence_ids": [
+        "bim_rip_native_review_gap"
+      ],
+      "reuse": [
+        "metron",
+        "veredito"
+      ],
+      "stages": [
+        {
+          "id": "contract",
+          "operation": "reuse RIP PR14 functional gate, review-only"
+        },
+        {
+          "id": "observe",
+          "operation": "trusted native Windows GUI fixture capability required; unavailable in evidence"
+        },
+        {
+          "id": "compare",
+          "operation": "equal-corpus repeatable metrics, independent consequence check",
+          "motors": [
+            "metron",
+            "veredito"
+          ]
+        }
+      ],
+      "constraints": "No report can become approval by count; preserve bridge/queue, require provider authorization, no production release."
+    }
+  ],
+  "missing_capability": {
+    "id": "review-source-attestation-adapter",
+    "state": "request_only_not_native_registered",
+    "reason": "Existing review evidence receipts explicitly store declared metadata with origin_verified=false. Need trusted independent repository/revision/CI/job/artifact verification and source→consumer distinction (RIP proof is not BIM runtime proof). Reuse existing review API and RIP contract; avoid inventing duplicate general verifier motor.",
+    "input_ports": [
+      "trusted_source_repository",
+      "source_revision",
+      "fixture_manifest_sha256",
+      "proof_digest",
+      "declared_check_unit",
+      "consumer_capability",
+      "human_scope"
+    ],
+    "output_ports": [
+      "verified_origin_observation",
+      "unverified_or_blocked_reason",
+      "typed_scope"
+    ],
+    "negative": [
+      "mismatched revision/artifact",
+      "source-only evidence passed off as runtime",
+      "duplicate identity conflicting proof",
+      "heldout fail cannot become a pass",
+      "unapproved network/files/provider"
+    ],
+    "required_next": "Check native capability registry and authorize narrow read-only verification; do not dispatch or train."
+  },
+  "flags": {
+    "actual_submission": false,
+    "origin_verified_by_native": false,
+    "trained": false,
+    "graph_mutated": false,
+    "motor_created": false,
+    "promoted": false,
+    "physical_test": false
+  }
+}
