@@ -1,0 +1,56 @@
+{
+  "nome": "PLAYER · Margem de segurança",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Mede a distância assinada até o limite de uma área circular.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "outside",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "x": 3,
+          "z": 4,
+          "radius": 5
+        }
+      },
+      "esperado": {
+        "outside": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "x": 5,
+          "z": 4,
+          "radius": 5
+        }
+      },
+      "esperado": {
+        "outside": true
+      }
+    }
+  ]
+}

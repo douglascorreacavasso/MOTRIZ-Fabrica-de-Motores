@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Supermotor Vendaval",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina fechamento, margem e dano periódico a 60 Hz.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "damage",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "tick": 60,
+          "delay": 30,
+          "duration": 60,
+          "initial": 20,
+          "x": 11,
+          "z": 0
+        }
+      },
+      "esperado": {
+        "damage": 4
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "tick": 60,
+          "delay": 30,
+          "duration": 60,
+          "initial": 20,
+          "x": 10,
+          "z": 0
+        }
+      },
+      "esperado": {
+        "damage": 0
+      }
+    }
+  ]
+}

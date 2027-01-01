@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "player-ilha-closingring",
+    "pilar": "ilha",
+    "tipo": "motor",
+    "sequencia": [
+      "closingRing"
+    ]
+  },
+  {
+    "slug": "player-ilha-exposure",
+    "pilar": "ilha",
+    "tipo": "motor",
+    "sequencia": [
+      "exposure"
+    ]
+  },
+  {
+    "slug": "player-ilha-storm",
+    "pilar": "ilha",
+    "tipo": "supermotor",
+    "sequencia": [
+      "closingRing",
+      "exposure",
+      "storm"
+    ]
+  }
+]

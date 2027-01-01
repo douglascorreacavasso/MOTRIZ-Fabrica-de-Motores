@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 452 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 455 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -310,6 +310,10 @@ incluindo rejeição de entrada/consentimento, histórico, feedback e interface
 HTTP/Playwright de composição e adaptação. Nenhum registro de motor, versão,
 grafo ou prova da fábrica principal foi modificado durante esses testes.
 O instalador local preserva as sementes existentes quando encontra o banco local e desativa fechamento automático. O fluxo central externo deve reproduzir esta regra antes de publicar atualizações em main. A PR candidata não publica release.
+
+## Ilha do Vento
+
+[Três módulos ativos](dados/player_ilha.json). Vendaval combina Cerco e Margem de segurança. Usa passos inteiros a 60 Hz e calcula dano a cada 30 passos fora do perímetro. As provas incluem tangência na borda. Recrie os contratos com `python -B gerar_ilha.py`.
 
 ## Asa de Cobre
 

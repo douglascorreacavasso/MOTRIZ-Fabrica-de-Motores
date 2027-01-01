@@ -12,7 +12,7 @@ class CatalogTests(unittest.TestCase):
    for t,rows in data.items():
     self.assertEqual(len(f.b.q('SELECT * FROM '+t)),len(rows))
    actual=f.resumo_catalogo()
-   self.assertEqual(actual['motores'],452);self.assertEqual(actual['extraidos'],320)
+   self.assertEqual(actual['motores'],455);self.assertEqual(actual['extraidos'],320)
    pillars=json.loads((R/'dados/player_pilares.json').read_bytes())
    self.assertEqual(len(set(r['slug'] for r in pillars)),30)
    for name in ['textura','complexidade','historia']:
@@ -50,7 +50,10 @@ class CatalogTests(unittest.TestCase):
    asa=json.loads((R/'dados/player_asa.json').read_bytes())
    self.assertEqual(len(asa),3)
    self.assertEqual(sum(d['tipo']=='supermotor' for d in asa),1)
-   for d in ondas+vigia+cronicas+resgate+estandarte+ferro+cais+palco+asa:
+   ilha=json.loads((R/'dados/player_ilha.json').read_bytes())
+   self.assertEqual(len(ilha),3)
+   self.assertEqual(sum(d['tipo']=='supermotor' for d in ilha),1)
+   for d in ondas+vigia+cronicas+resgate+estandarte+ferro+cais+palco+asa+ilha:
     slug=d['slug']
     version,folder=f.versao_pasta(slug)
     self.assertEqual(version,'1.0.0')
