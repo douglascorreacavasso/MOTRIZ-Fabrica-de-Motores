@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Trajetória de partícula",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Integra dispersão radial, queda e opacidade.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "alpha",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "x",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "seed": 0,
+          "phase": 0,
+          "radius": 30
+        }
+      },
+      "esperado": {
+        "x": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "seed": 0,
+          "phase": 1,
+          "radius": 30
+        }
+      },
+      "esperado": {
+        "alpha": 0
+      }
+    }
+  ]
+}

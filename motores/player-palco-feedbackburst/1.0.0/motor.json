@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Supermotor Resposta",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Distribui trajetórias respeitando preferência e carga.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "count",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "reduced": 0,
+          "load": 0,
+          "phase": 0.5,
+          "radius": 30
+        }
+      },
+      "esperado": {
+        "count": 12
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "reduced": 0,
+          "load": 1,
+          "phase": 0.5,
+          "radius": 30
+        }
+      },
+      "esperado": {
+        "count": 3
+      }
+    }
+  ]
+}

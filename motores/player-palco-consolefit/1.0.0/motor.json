@@ -1,0 +1,63 @@
+{
+  "nome": "PLAYER · Supermotor Painel",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula contraste, espaçamento e capacidade da faixa.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "gap",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "size",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "width": 375,
+          "height": 812,
+          "large": 0,
+          "rgb": 0
+        }
+      },
+      "esperado": {
+        "gap": 6,
+        "size": 44
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "width": 900,
+          "height": 812,
+          "large": 0,
+          "rgb": 0
+        }
+      },
+      "esperado": {
+        "gap": 10
+      }
+    }
+  ]
+}

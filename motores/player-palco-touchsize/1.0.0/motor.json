@@ -1,0 +1,56 @@
+{
+  "nome": "PLAYER · Alvo tátil",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Dimensiona ações a partir de tela e preferência.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "size",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "width": 375,
+          "height": 812,
+          "large": 0
+        }
+      },
+      "esperado": {
+        "size": 44
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "width": 375,
+          "height": 812,
+          "large": 1
+        }
+      },
+      "esperado": {
+        "size": 48
+      }
+    }
+  ]
+}

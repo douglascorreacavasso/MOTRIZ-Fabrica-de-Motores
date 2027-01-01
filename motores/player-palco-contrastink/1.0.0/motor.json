@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Contraste",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Seleciona tinta clara ou escura pela luminância relativa.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "ink",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "rgb": 0
+        }
+      },
+      "esperado": {
+        "ink": "#ffffff"
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "rgb": 16777215
+        }
+      },
+      "esperado": {
+        "ink": "#000000"
+      }
+    }
+  ]
+}

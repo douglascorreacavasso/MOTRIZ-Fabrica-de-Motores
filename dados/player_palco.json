@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-palco-touchsize",
+    "pilar": "palco",
+    "tipo": "motor",
+    "sequencia": [
+      "touchSize"
+    ]
+  },
+  {
+    "slug": "player-palco-contrastink",
+    "pilar": "palco",
+    "tipo": "motor",
+    "sequencia": [
+      "contrastInk"
+    ]
+  },
+  {
+    "slug": "player-palco-consolefit",
+    "pilar": "palco",
+    "tipo": "supermotor",
+    "sequencia": [
+      "touchSize",
+      "contrastInk",
+      "consoleFit"
+    ]
+  },
+  {
+    "slug": "player-palco-motionbudget",
+    "pilar": "palco",
+    "tipo": "motor",
+    "sequencia": [
+      "motionBudget"
+    ]
+  },
+  {
+    "slug": "player-palco-sparkpath",
+    "pilar": "palco",
+    "tipo": "motor",
+    "sequencia": [
+      "sparkPath"
+    ]
+  },
+  {
+    "slug": "player-palco-feedbackburst",
+    "pilar": "palco",
+    "tipo": "supermotor",
+    "sequencia": [
+      "motionBudget",
+      "sparkPath",
+      "feedbackBurst"
+    ]
+  }
+]
