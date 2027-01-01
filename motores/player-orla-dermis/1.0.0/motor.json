@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Pigmentação local",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Varia tom e rugosidade por grão e rubor.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "red",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "tone",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "grain": 0,
+          "flush": 0
+        }
+      },
+      "esperado": {
+        "tone": 0.91
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "grain": 0,
+          "flush": 1
+        }
+      },
+      "esperado": {
+        "red": 0.12
+      }
+    }
+  ]
+}

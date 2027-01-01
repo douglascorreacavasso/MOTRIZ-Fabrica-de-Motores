@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-orla-dermis",
+    "pilar": "orla",
+    "tipo": "motor",
+    "sequencia": [
+      "dermis"
+    ]
+  },
+  {
+    "slug": "player-orla-weave9",
+    "pilar": "orla",
+    "tipo": "motor",
+    "sequencia": [
+      "weave9"
+    ]
+  },
+  {
+    "slug": "player-orla-relief9",
+    "pilar": "orla",
+    "tipo": "supermotor",
+    "sequencia": [
+      "dermis",
+      "weave9",
+      "relief9"
+    ]
+  },
+  {
+    "slug": "player-orla-gaze9",
+    "pilar": "orla",
+    "tipo": "motor",
+    "sequencia": [
+      "gaze9"
+    ]
+  },
+  {
+    "slug": "player-orla-follow9",
+    "pilar": "orla",
+    "tipo": "motor",
+    "sequencia": [
+      "follow9"
+    ]
+  },
+  {
+    "slug": "player-orla-acting9",
+    "pilar": "orla",
+    "tipo": "supermotor",
+    "sequencia": [
+      "gaze9",
+      "follow9",
+      "acting9"
+    ]
+  }
+]

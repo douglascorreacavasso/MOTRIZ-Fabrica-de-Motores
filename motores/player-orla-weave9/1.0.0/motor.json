@@ -1,0 +1,58 @@
+{
+  "nome": "PLAYER · Fibra de âmbar",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Cruza fibra e grão para produzir relevo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "relief",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "sheen",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "grain": 0,
+          "fiber": 0
+        }
+      },
+      "esperado": {
+        "relief": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "grain": 0,
+          "fiber": 1
+        }
+      },
+      "esperado": {
+        "sheen": 0.22
+      }
+    }
+  ]
+}
