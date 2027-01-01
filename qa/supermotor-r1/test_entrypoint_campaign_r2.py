@@ -51,7 +51,7 @@ def main():
        time.sleep(1)
      else:raise RuntimeError("entrypoint did not serve status")
      assert len(status["stages"])==3 and all(x["bundle_verified"] for x in status["stages"]),status
-     cap=json.loads((profile/"dados/fila_experiencias/runtime-capability.json").read_text("utf8"));assert cap["candidate"]=="r2" and cap["campaign_schema"]=="motriz-campaign/1" and cap["schema"]=="motriz-supermotor-processor/1" and cap["port"]==port and cap["processor_available"] and "token" not in cap
+     cap=json.loads((profile/"dados/fila_experiencias/runtime-capability.json").read_text("utf8"));assert cap["candidate"]=="r4" and cap["contract_review_enabled"] is False and json.load(urllib.request.urlopen(base+"/api/supermotor/processor/status",timeout=5))["contract_review_enabled"] is False and cap["campaign_schema"]=="motriz-campaign/1" and cap["schema"]=="motriz-supermotor-processor/1" and cap["port"]==port and cap["processor_available"] and "token" not in cap
      with sync_playwright() as p:
       browser=p.chromium.launch(channel="msedge",headless=True)
       page=browser.new_page();page.goto(base,wait_until="networkidle",timeout=60000)

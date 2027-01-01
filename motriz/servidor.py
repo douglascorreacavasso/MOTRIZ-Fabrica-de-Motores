@@ -174,14 +174,15 @@ def criar(fab, federacao_qa=None, contract_review_profile=None, structural_idea_
     if federacao_qa is not None:
         from .federacao_r24 import attach
         return attach(H, federacao_qa, WEB)
+    H.contract_review_enabled = getattr(processor,"contract_review_service",None) is not None
     return H
-def subir(raiz, porta=8765, raiz_programas=None):
+def subir(raiz, porta=8765, raiz_programas=None, *, contract_review_profile=None):
     """Sobe o servidor local (só 127.0.0.1) numa thread e devolve (servidor, url, fabrica)."""
     import threading
-    fab = Fabrica(raiz, raiz_programas); srv = ThreadingHTTPServer(("127.0.0.1", porta), criar(fab)); srv.daemon_threads = True
+    fab = Fabrica(raiz, raiz_programas); handler=criar(fab,contract_review_profile=contract_review_profile); srv = ThreadingHTTPServer(("127.0.0.1", porta), handler); srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     qdir=os.path.join(fab.dir_dados,"fila_experiencias");os.makedirs(qdir,exist_ok=True)
-    cap={"schema":"motriz-supermotor-processor/1","host":"127.0.0.1","port":srv.server_address[1],"pid":os.getpid(),"processor_available":True,"candidate":"r2","campaign_schema":"motriz-campaign/1"}
+    cap={"schema":"motriz-supermotor-processor/1","host":"127.0.0.1","port":srv.server_address[1],"pid":os.getpid(),"processor_available":True,"candidate":"r4","campaign_schema":"motriz-campaign/1","contract_review_enabled":handler.contract_review_enabled}
     tmp=os.path.join(qdir,"runtime-capability.tmp")
     with open(tmp,"w",encoding="utf8") as h:json.dump(cap,h,ensure_ascii=False)
     os.replace(tmp,os.path.join(qdir,"runtime-capability.json"))
@@ -204,7 +205,7 @@ def _mostrar_aberta(porta, raiz):
         with urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{porta}/api/mostrar_janela", data=json.dumps({"raiz": raiz}).encode("utf-8")), timeout=12) as r: d = json.loads(r.read())
         return bool(d.get("ok")) if d.get("mesma") else None
     except Exception: return None
-def iniciar(raiz, porta=8765, abrir=True, raiz_programas=None, so_servidor=False):
+def iniciar(raiz, porta=8765, abrir=True, raiz_programas=None, so_servidor=False, *, contract_review_profile=None):
     """Abre o MOTRIZ como programa local: servidor interno + janela própria. Fechou a janela, o programa termina.
     Se ESTE MOTRIZ (mesma pasta) já estiver aberto, só traz a janela dele para a frente. Porta ocupada por outro: usa a próxima livre."""
     import time
@@ -219,7 +220,7 @@ def iniciar(raiz, porta=8765, abrir=True, raiz_programas=None, so_servidor=False
         if time.time() >= fim: break
         time.sleep(.5)
     porta = next((p for p in portas if not _ocupada(p)), porta)
-    try: srv, url, fab = subir(raiz, porta, raiz_programas)
+    try: srv, url, fab = subir(raiz, porta, raiz_programas,contract_review_profile=contract_review_profile)
     except OSError as e: return janela.avisar(f"Não consegui iniciar o MOTRIZ: a porta {porta} está em uso por outro programa.\n\n{e}")
     print(f"MOTRIZ · Fábrica de Motores rodando em {url}")
     try:

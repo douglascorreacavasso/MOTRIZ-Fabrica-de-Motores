@@ -34,7 +34,17 @@ class ReviewService:
   provider=self.proof_provider
   if provider is None or not callable(getattr(provider,"verify",None)) or not callable(getattr(provider,"run",None)):raise ValueError("provedor nativo isolado indisponível")
   bundle_root=self.root/"bundles";folder=bundle_root/sid
-  return review_one(self.fila,obj["evidence"],obj["grant"],bundle_root,folder,obj["suite"],verify_rights=self.verify_rights,verify_catalog_clear=self.verify_catalog_clear,verify_runner=provider.verify,run_native_fixture=provider.run)
+  # Review authority must still exist after the independently bounded fixture runs.
+  # No HTTP path/grant. The fixed record may be explicitly revoked by the trusted host.
+  auth_digest=digest(obj)
+  def authorized_catalog_clear(slug,version):
+   try:
+    if not p.is_file() or p.resolve(strict=True)!=p or p.is_symlink() or getattr(p.lstat(),'st_file_attributes',0)&0x400 or not 0<p.stat().st_size<=256000:return False
+    current=json.loads(p.read_text(encoding="utf8"))
+    if digest(current)!=auth_digest or self.verify_registry(sid,auth_digest) is not True:return False
+    return self.verify_catalog_clear(slug,version) is True
+   except (OSError,ValueError,TypeError):return False
+  return review_one(self.fila,obj["evidence"],obj["grant"],bundle_root,folder,obj["suite"],verify_rights=self.verify_rights,verify_catalog_clear=authorized_catalog_clear,verify_runner=provider.verify,run_native_fixture=provider.run)
  def receipt(self,sid):
   """Recover exact successful/held review receipt after crash without replay."""
   if not hashok(sid):raise ValueError("identidade")
