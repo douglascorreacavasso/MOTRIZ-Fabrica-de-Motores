@@ -1,0 +1,59 @@
+{
+  "nome": "PLAYER · Dicção visual",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Alterna abertura e repouso da mandíbula durante uma fala escrita.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "jaw",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "speaking",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "elapsed": 0,
+          "units": 30
+        }
+      },
+      "esperado": {
+        "speaking": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "elapsed": 4,
+          "units": 30
+        }
+      },
+      "esperado": {
+        "jaw": 0,
+        "speaking": false
+      }
+    }
+  ]
+}

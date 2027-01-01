@@ -1,0 +1,59 @@
+{
+  "nome": "PLAYER · Depoimento",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Preserva indícios e detecta novidades.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "mask",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "newFacts",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "mask": 1,
+          "add": 2
+        }
+      },
+      "esperado": {
+        "mask": 3,
+        "newFacts": 2
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "mask": 1,
+          "add": 1
+        }
+      },
+      "esperado": {
+        "newFacts": 0
+      }
+    }
+  ]
+}

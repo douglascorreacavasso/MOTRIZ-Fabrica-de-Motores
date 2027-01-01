@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Expressão",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina olhar, fala, respiração e inclinação emocional.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "tilt",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "time": 0,
+          "actor": 0,
+          "elapsed": 0,
+          "units": 30,
+          "mood": 1
+        }
+      },
+      "esperado": {
+        "tilt": 3
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "time": 0,
+          "actor": 0,
+          "elapsed": 0,
+          "units": 30,
+          "mood": -1
+        }
+      },
+      "esperado": {
+        "tilt": -3
+      }
+    }
+  ]
+}

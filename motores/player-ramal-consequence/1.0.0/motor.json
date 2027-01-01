@@ -1,0 +1,62 @@
+{
+  "nome": "PLAYER · Supermotor Consequência",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Libera alternativas pela combinação de confiança e indícios.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "unlocked",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "trust": 2,
+          "delta": 2,
+          "mask": 1,
+          "add": 2,
+          "threshold": 2,
+          "need": 3
+        }
+      },
+      "esperado": {
+        "unlocked": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "trust": 2,
+          "delta": 2,
+          "mask": 1,
+          "add": 2,
+          "threshold": 2,
+          "need": 4
+        }
+      },
+      "esperado": {
+        "unlocked": false
+      }
+    }
+  ]
+}

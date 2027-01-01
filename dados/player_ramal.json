@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-ramal-blinkcycle",
+    "pilar": "ramal",
+    "tipo": "motor",
+    "sequencia": [
+      "blinkCycle"
+    ]
+  },
+  {
+    "slug": "player-ramal-articulation",
+    "pilar": "ramal",
+    "tipo": "motor",
+    "sequencia": [
+      "articulation"
+    ]
+  },
+  {
+    "slug": "player-ramal-performancepose",
+    "pilar": "ramal",
+    "tipo": "supermotor",
+    "sequencia": [
+      "blinkCycle",
+      "articulation",
+      "performancePose"
+    ]
+  },
+  {
+    "slug": "player-ramal-affinity",
+    "pilar": "ramal",
+    "tipo": "motor",
+    "sequencia": [
+      "affinity"
+    ]
+  },
+  {
+    "slug": "player-ramal-testimony",
+    "pilar": "ramal",
+    "tipo": "motor",
+    "sequencia": [
+      "testimony"
+    ]
+  },
+  {
+    "slug": "player-ramal-consequence",
+    "pilar": "ramal",
+    "tipo": "supermotor",
+    "sequencia": [
+      "affinity",
+      "testimony",
+      "consequence"
+    ]
+  }
+]

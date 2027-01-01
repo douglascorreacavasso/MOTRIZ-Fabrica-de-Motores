@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Olhar",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Coordena as pálpebras e o desvio do olhar.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "lid",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "time": 0,
+          "actor": 0
+        }
+      },
+      "esperado": {
+        "lid": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "time": 1.57,
+          "actor": 0
+        }
+      },
+      "esperado": {
+        "lid": 1
+      }
+    }
+  ]
+}
