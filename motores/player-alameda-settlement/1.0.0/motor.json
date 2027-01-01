@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Ocupação urbana",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Limita a ocupação pela água e pelas moradias.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "capacity",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "supply": 0.5,
+          "housing": 1
+        }
+      },
+      "esperado": {
+        "capacity": 30
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "supply": 0.5,
+          "housing": 0.25
+        }
+      },
+      "esperado": {
+        "capacity": 15
+      }
+    }
+  ]
+}

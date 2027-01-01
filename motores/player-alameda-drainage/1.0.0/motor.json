@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Drenagem urbana",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula o excedente após retenção em áreas verdes.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "excess",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "rain": 0.5,
+          "green": 0.25
+        }
+      },
+      "esperado": {
+        "excess": 15
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "rain": 0.5,
+          "green": 1
+        }
+      },
+      "esperado": {
+        "excess": 0
+      }
+    }
+  ]
+}

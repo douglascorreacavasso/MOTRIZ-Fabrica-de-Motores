@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Jardins de chuva",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Capacidade de retenção.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "absorbed",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "green": 0.25
+        }
+      },
+      "esperado": {
+        "absorbed": 15
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "green": 0
+        }
+      },
+      "esperado": {
+        "absorbed": 0
+      }
+    }
+  ]
+}

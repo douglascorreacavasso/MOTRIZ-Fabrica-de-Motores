@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-alameda-taps",
+    "pilar": "alameda",
+    "tipo": "motor",
+    "sequencia": [
+      "taps"
+    ]
+  },
+  {
+    "slug": "player-alameda-homes",
+    "pilar": "alameda",
+    "tipo": "motor",
+    "sequencia": [
+      "homes"
+    ]
+  },
+  {
+    "slug": "player-alameda-settlement",
+    "pilar": "alameda",
+    "tipo": "supermotor",
+    "sequencia": [
+      "taps",
+      "homes",
+      "settlement"
+    ]
+  },
+  {
+    "slug": "player-alameda-runoff",
+    "pilar": "alameda",
+    "tipo": "motor",
+    "sequencia": [
+      "runoff"
+    ]
+  },
+  {
+    "slug": "player-alameda-gardens",
+    "pilar": "alameda",
+    "tipo": "motor",
+    "sequencia": [
+      "gardens"
+    ]
+  },
+  {
+    "slug": "player-alameda-drainage",
+    "pilar": "alameda",
+    "tipo": "supermotor",
+    "sequencia": [
+      "runoff",
+      "gardens",
+      "drainage"
+    ]
+  }
+]

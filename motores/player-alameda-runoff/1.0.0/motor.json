@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Carga pluvial",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Demanda de drenagem.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "load",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "rain": 0.5
+        }
+      },
+      "esperado": {
+        "load": 30
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "rain": 1
+        }
+      },
+      "esperado": {
+        "load": 60
+      }
+    }
+  ]
+}

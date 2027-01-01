@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Oferta residencial",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Unidades de moradia construídas.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "beds",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "housing": 1
+        }
+      },
+      "esperado": {
+        "beds": 60
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "housing": 0
+        }
+      },
+      "esperado": {
+        "beds": 0
+      }
+    }
+  ]
+}
