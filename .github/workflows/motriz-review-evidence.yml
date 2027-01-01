@@ -1,0 +1,29 @@
+name: MOTRIZ review evidence contract
+on:
+  push:
+    branches: ['candidate/motriz-review-evidence-three-programs-20270101']
+  pull_request:
+    paths: ['motriz/evidence_review.py','motriz/banco.py','motriz/servidor.py','testes/test_evidence_review.py','.github/workflows/motriz-review-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-contract:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -B -X utf8 testes/test_evidence_review.py

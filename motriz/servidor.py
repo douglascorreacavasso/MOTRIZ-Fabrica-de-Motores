@@ -14,6 +14,8 @@ def criar(fab, federacao_qa=None):
     creative = Criativo(fab)
     from .geracao_r24 import Gerador
     gerador = Gerador(creative)
+    from .evidence_review import EvidenceReview, InvalidEvidence, EvidenceConflict, parse_json, MAX_BYTES
+    review = EvidenceReview(fab.b)
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def _env(self, obj, cod=200):
@@ -26,6 +28,20 @@ def criar(fab, federacao_qa=None):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
             u = urlparse(self.path); p = unquote(u.path)
             try:
+                if p.startswith("/api/experiencias/"):
+                    from urllib.parse import parse_qs
+                    if p == "/api/experiencias/status" and not u.query:
+                        return self._env(review.status())
+                    if p == "/api/experiencias/recibo":
+                        q = parse_qs(u.query, keep_blank_values=True)
+                        if set(q) != {"sha256"} or len(q["sha256"]) != 1:
+                            return self._env({"erro": "digest obrigatório"}, 400)
+                        try:
+                            item = review.lookup(q["sha256"][0])
+                            return self._env(item if item is not None else {"erro":"recibo não localizado"}, 200 if item is not None else 404)
+                        except EvidenceConflict: return self._env({"erro":"recibo divergente"},409)
+                        except InvalidEvidence: return self._env({"erro":"digest inválido"},400)
+                    return self._env({"erro":"rota consultiva desconhecida"},404)
                 if p in ("/api/fusao/status", "/api/fusao/catalog"):
                     from .fusao_unificada import CatalogoUnificado
                     view = CatalogoUnificado(fab.dir_dados, os.path.join(WEB, "fusao-public-catalog.json"))
@@ -77,6 +93,28 @@ def criar(fab, federacao_qa=None):
             self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
         def do_POST(self):
             if not self._host_ok(): return self._env({"erro": "host não permitido"}, 403)
+            if urlparse(self.path).path.startswith("/api/experiencias/"):
+                u = urlparse(self.path)
+                if u.path != "/api/experiencias/revisar" or u.query:
+                    return self._env({"erro":"rota consultiva desconhecida"},404)
+                origem = "http://" + self.headers.get("Host", "")
+                if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token:
+                    return self._env({"erro":"origem/token inválidos"},403)
+                if self.headers.get("Transfer-Encoding") or self.headers.get_content_type() != "application/json":
+                    return self._env({"erro":"JSON sem transferência fragmentada exigido"},400)
+                try:
+                    n = int(self.headers.get("Content-Length") or 0)
+                except ValueError: return self._env({"erro":"comprimento inválido"},400)
+                if not 0 < n <= MAX_BYTES:
+                    return self._env({"erro":"entrada limitada"},413)
+                try:
+                    self.connection.settimeout(5)
+                    raw = self.rfile.read(n)
+                    if len(raw) != n: raise InvalidEvidence("entrada incompleta")
+                    return self._env(review.submit(parse_json(raw)))
+                except EvidenceConflict: return self._env({"erro":"identidade/recibo divergente"},409)
+                except InvalidEvidence as e: return self._env({"erro":str(e)},400)
+                except (TimeoutError, OSError): self.close_connection = True; return
             p = urlparse(self.path).path; n = int(self.headers.get("Content-Length") or 0)
             if p == "/api/fusao/eco-fixture":
                 origem = "http://"+self.headers.get("Host", "")
