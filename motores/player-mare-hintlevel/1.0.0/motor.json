@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Nível da pista",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Graduar de orientação indireta a instrução explícita.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "level",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "requests": 0
+        }
+      },
+      "esperado": {
+        "level": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "requests": 4
+        }
+      },
+      "esperado": {
+        "level": 2
+      }
+    }
+  ]
+}

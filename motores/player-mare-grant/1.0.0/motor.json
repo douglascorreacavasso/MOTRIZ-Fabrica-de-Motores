@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Aquisição",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Registra o item sem apagar descobertas.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "next",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "state": 1,
+          "bit": 2
+        }
+      },
+      "esperado": {
+        "next": 3
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "state": 2,
+          "bit": 2
+        }
+      },
+      "esperado": {
+        "next": 2
+      }
+    }
+  ]
+}

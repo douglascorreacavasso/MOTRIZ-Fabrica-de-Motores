@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Pré-requisito",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula as condições ausentes e impede repetição.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "missing",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "ready",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "state": 0,
+          "bit": 2,
+          "need": 1
+        }
+      },
+      "esperado": {
+        "missing": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "state": 1,
+          "bit": 2,
+          "need": 1
+        }
+      },
+      "esperado": {
+        "ready": true
+      }
+    }
+  ]
+}

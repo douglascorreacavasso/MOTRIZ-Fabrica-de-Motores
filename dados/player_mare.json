@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-mare-available",
+    "pilar": "mare",
+    "tipo": "motor",
+    "sequencia": [
+      "available"
+    ]
+  },
+  {
+    "slug": "player-mare-grant",
+    "pilar": "mare",
+    "tipo": "motor",
+    "sequencia": [
+      "grant"
+    ]
+  },
+  {
+    "slug": "player-mare-discovery",
+    "pilar": "mare",
+    "tipo": "supermotor",
+    "sequencia": [
+      "available",
+      "grant",
+      "discovery"
+    ]
+  },
+  {
+    "slug": "player-mare-routes",
+    "pilar": "mare",
+    "tipo": "motor",
+    "sequencia": [
+      "routes"
+    ]
+  },
+  {
+    "slug": "player-mare-hintlevel",
+    "pilar": "mare",
+    "tipo": "motor",
+    "sequencia": [
+      "hintLevel"
+    ]
+  },
+  {
+    "slug": "player-mare-guide",
+    "pilar": "mare",
+    "tipo": "supermotor",
+    "sequencia": [
+      "routes",
+      "hintLevel",
+      "guide"
+    ]
+  }
+]

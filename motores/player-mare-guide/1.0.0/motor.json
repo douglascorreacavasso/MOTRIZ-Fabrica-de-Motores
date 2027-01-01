@@ -1,0 +1,72 @@
+{
+  "nome": "PLAYER · Supermotor Guia",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Seleciona o próximo passo possível e o grau de ajuda.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "action",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "steps",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "state": 0,
+          "needs": [
+            0,
+            1,
+            2
+          ],
+          "goal": 4,
+          "requests": 0
+        }
+      },
+      "esperado": {
+        "action": 0,
+        "steps": 3
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "state": 1,
+          "needs": [
+            0,
+            1,
+            2
+          ],
+          "goal": 4,
+          "requests": 0
+        }
+      },
+      "esperado": {
+        "action": 1,
+        "steps": 2
+      }
+    }
+  ]
+}
