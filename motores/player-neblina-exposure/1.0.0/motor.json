@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Exposição na trilha",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Compensa perda pelo nível de proteção.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "cold",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "rain": 0,
+          "cover": 0
+        }
+      },
+      "esperado": {
+        "cold": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "rain": 1,
+          "cover": 0.5
+        }
+      },
+      "esperado": {
+        "cold": 2
+      }
+    }
+  ]
+}

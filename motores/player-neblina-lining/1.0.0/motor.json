@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Proteção do viajante",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Isolamento pessoal e abrigo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "saved",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "cover": 0
+        }
+      },
+      "esperado": {
+        "saved": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cover": 1
+        }
+      },
+      "esperado": {
+        "saved": 2
+      }
+    }
+  ]
+}

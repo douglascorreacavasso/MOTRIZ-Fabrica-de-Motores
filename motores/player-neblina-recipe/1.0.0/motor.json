@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Insumo da receita",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Quantidade necessária.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "n",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "need": 0.25
+        }
+      },
+      "esperado": {
+        "n": 4
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "need": 1
+        }
+      },
+      "esperado": {
+        "n": 16
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-neblina-drizzle",
+    "pilar": "neblina",
+    "tipo": "motor",
+    "sequencia": [
+      "drizzle"
+    ]
+  },
+  {
+    "slug": "player-neblina-lining",
+    "pilar": "neblina",
+    "tipo": "motor",
+    "sequencia": [
+      "lining"
+    ]
+  },
+  {
+    "slug": "player-neblina-exposure",
+    "pilar": "neblina",
+    "tipo": "supermotor",
+    "sequencia": [
+      "drizzle",
+      "lining",
+      "exposure"
+    ]
+  },
+  {
+    "slug": "player-neblina-supply",
+    "pilar": "neblina",
+    "tipo": "motor",
+    "sequencia": [
+      "supply"
+    ]
+  },
+  {
+    "slug": "player-neblina-recipe",
+    "pilar": "neblina",
+    "tipo": "motor",
+    "sequencia": [
+      "recipe"
+    ]
+  },
+  {
+    "slug": "player-neblina-craft",
+    "pilar": "neblina",
+    "tipo": "supermotor",
+    "sequencia": [
+      "supply",
+      "recipe",
+      "craft"
+    ]
+  }
+]

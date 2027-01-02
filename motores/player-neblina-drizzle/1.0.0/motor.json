@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Chuva da serra",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Perda térmica por chuva.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "loss",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "rain": 0
+        }
+      },
+      "esperado": {
+        "loss": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "rain": 1
+        }
+      },
+      "esperado": {
+        "loss": 3
+      }
+    }
+  ]
+}

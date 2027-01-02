@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Reserva de insumo",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula a falta e preserva o estoque insuficiente.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "left",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "missing",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "stock": 0.5,
+          "need": 0.25
+        }
+      },
+      "esperado": {
+        "left": 4,
+        "missing": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "stock": 0,
+          "need": 0.25
+        }
+      },
+      "esperado": {
+        "left": 0,
+        "missing": 4
+      }
+    }
+  ]
+}
