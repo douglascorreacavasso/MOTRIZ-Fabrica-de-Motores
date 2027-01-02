@@ -1,0 +1,158 @@
+{
+  "nome": "OctoPrint · progresso observado por identidade",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "descricao": "Compara exclusivamente dois instantâneos de progresso do mesmo trabalho e detecta regressão ou troca de arquivo; não estimula impressão e não converte progresso em qualidade.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "status",
+      "tipo": "texto"
+    },
+    {
+      "nome": "delta_bytes",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "percentual_atual",
+      "tipo": "numero"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "origem": "implementação independente de contrato público documentado; nenhuma fonte AGPL incorporada",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "referencias": [
+    "https://docs.octoprint.org/en/main/api/job.html",
+    "https://github.com/OctoPrint/OctoPrint/tree/7ec56f4b563c3d410651f188ddf71403fae34764"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "anterior": {
+            "id": "jobA",
+            "pos": 10,
+            "total": 100,
+            "t": 1
+          },
+          "atual": {
+            "id": "jobA",
+            "pos": 50,
+            "total": 100,
+            "t": 2
+          }
+        }
+      },
+      "esperado": {
+        "status": "avanco",
+        "delta_bytes": 40,
+        "percentual_atual": 50
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "anterior": {
+            "id": "jobA",
+            "pos": 10,
+            "total": 100,
+            "t": 1
+          },
+          "atual": {
+            "id": "jobA",
+            "pos": 10,
+            "total": 100,
+            "t": 2
+          }
+        }
+      },
+      "esperado": {
+        "status": "sem_avanco",
+        "delta_bytes": 0,
+        "percentual_atual": 10
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "anterior": {
+            "id": "jobA",
+            "pos": 30,
+            "total": 100,
+            "t": 1
+          },
+          "atual": {
+            "id": "jobA",
+            "pos": 20,
+            "total": 100,
+            "t": 2
+          }
+        }
+      },
+      "esperado": {
+        "status": "regressao",
+        "delta_bytes": -10,
+        "percentual_atual": 20
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "anterior": {
+            "id": "jobA",
+            "pos": 10,
+            "total": 100,
+            "t": 1
+          },
+          "atual": {
+            "id": "jobB",
+            "pos": 50,
+            "total": 100,
+            "t": 2
+          }
+        }
+      },
+      "esperado": {
+        "status": "identidade_diferente",
+        "delta_bytes": null
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "anterior": {
+            "id": "jobA",
+            "pos": 10,
+            "total": 100,
+            "t": 2
+          },
+          "atual": {
+            "id": "jobA",
+            "pos": 20,
+            "total": 100,
+            "t": 1
+          }
+        }
+      },
+      "esperado": {
+        "status": "cronologia_invalida",
+        "delta_bytes": null
+      }
+    }
+  ]
+}
