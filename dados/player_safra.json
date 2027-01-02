@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-safra-rainfall",
+    "pilar": "safra",
+    "tipo": "motor",
+    "sequencia": [
+      "rainfall"
+    ]
+  },
+  {
+    "slug": "player-safra-soil",
+    "pilar": "safra",
+    "tipo": "motor",
+    "sequencia": [
+      "soil"
+    ]
+  },
+  {
+    "slug": "player-safra-irrigation",
+    "pilar": "safra",
+    "tipo": "supermotor",
+    "sequencia": [
+      "rainfall",
+      "soil",
+      "irrigation"
+    ]
+  },
+  {
+    "slug": "player-safra-ripening",
+    "pilar": "safra",
+    "tipo": "motor",
+    "sequencia": [
+      "ripening"
+    ]
+  },
+  {
+    "slug": "player-safra-dryheat",
+    "pilar": "safra",
+    "tipo": "motor",
+    "sequencia": [
+      "dryHeat"
+    ]
+  },
+  {
+    "slug": "player-safra-season",
+    "pilar": "safra",
+    "tipo": "supermotor",
+    "sequencia": [
+      "ripening",
+      "dryHeat",
+      "season"
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Secagem diária",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Perda de umidade por calor.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "loss",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "heat": 0
+        }
+      },
+      "esperado": {
+        "loss": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "heat": 1
+        }
+      },
+      "esperado": {
+        "loss": 2
+      }
+    }
+  ]
+}

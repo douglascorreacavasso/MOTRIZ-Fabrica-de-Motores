@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Estágio de cultivo",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Converte o ciclo em etapas de jogo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "steps",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "stage": 0.5
+        }
+      },
+      "esperado": {
+        "steps": 2
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "stage": 1
+        }
+      },
+      "esperado": {
+        "steps": 4
+      }
+    }
+  ]
+}

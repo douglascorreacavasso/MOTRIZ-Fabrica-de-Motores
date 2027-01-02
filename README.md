@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 527 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 533 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -378,3 +378,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## Baía das Acácias · WEB-014
 
 [Catálogo](dados/player_alameda.json) e [funções](dados/alameda.js). Ocupação urbana limita as casas abastecidas. Drenagem urbana calcula o excedente pluvial após retenção nos jardins. Os coeficientes são ficcionais. Execute `python gerar_alameda.py` para refazer as provas.
+
+## Sítio das Andorinhas · WEB-015
+
+[Catálogo](dados/player_safra.json) e [funções](dados/safra.js). Quatro motores simulam chuva, umidade, calor e maturação. Os dois supermotores combinam essas regras para irrigar e avançar um dia na horta. Os ciclos são simplificações para o jogo. Execute `python gerar_safra.py` para refazer as provas.

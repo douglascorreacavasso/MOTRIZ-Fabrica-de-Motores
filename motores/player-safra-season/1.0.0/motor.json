@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Ciclo da horta",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula o estágio e a perda diária para a simulação.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "loss",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "steps",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "stage": 0.5,
+          "heat": 0
+        }
+      },
+      "esperado": {
+        "steps": 2,
+        "loss": 1
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "stage": 1,
+          "heat": 1
+        }
+      },
+      "esperado": {
+        "steps": 4,
+        "loss": 2
+      }
+    }
+  ]
+}

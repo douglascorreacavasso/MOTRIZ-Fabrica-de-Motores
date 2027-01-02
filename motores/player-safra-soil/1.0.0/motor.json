@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Umidade retida",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Reserva do solo.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "held",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "moisture": 0
+        }
+      },
+      "esperado": {
+        "held": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "moisture": 0.5
+        }
+      },
+      "esperado": {
+        "held": 1
+      }
+    }
+  ]
+}

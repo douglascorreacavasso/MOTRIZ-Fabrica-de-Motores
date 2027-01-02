@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Irrigação da horta",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina umidade e chuva, limitando saturação.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "grows",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "water",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "rain": 0,
+          "moisture": 0
+        }
+      },
+      "esperado": {
+        "water": 0,
+        "grows": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "rain": 1,
+          "moisture": 1
+        }
+      },
+      "esperado": {
+        "water": 2,
+        "grows": true
+      }
+    }
+  ]
+}
