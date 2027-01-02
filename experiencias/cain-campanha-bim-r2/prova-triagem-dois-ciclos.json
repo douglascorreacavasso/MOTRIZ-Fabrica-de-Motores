@@ -1,0 +1,44 @@
+{
+  "scope": "BIM native supervised metadata triage, no legacy execution or new motor",
+  "cycles": [
+    {
+      "mode": "triagem",
+      "status": "completed",
+      "batches": 3,
+      "batch_size": 1,
+      "checkpoint_sha256": "c4f5ea5ae67b4a76d627bf1693115181e96c1e6832d154a40a6d96075ebdca48",
+      "before": {
+        "selecionado": 4,
+        "descoberto": 94,
+        "hold": 7
+      },
+      "after": {
+        "selecionado": 1,
+        "descoberto": 94,
+        "hold": 10
+      },
+      "motor_created": 0,
+      "verified": "checkpoint native hashed and local receipt saved"
+    },
+    {
+      "mode": "triagem",
+      "status": "completed",
+      "batches": 3,
+      "batch_size": 1,
+      "before": {
+        "selecionado": 1,
+        "descoberto": 94,
+        "hold": 10
+      },
+      "after": {
+        "selecionado": 0,
+        "descoberto": 92,
+        "hold": 13
+      },
+      "motor_created": 0,
+      "verified": "native API status terminal observed; subsequent checkpoint copy unavailable due disconnect",
+      "checkpoint_sha256": null
+    }
+  ],
+  "no_activation": true
+}

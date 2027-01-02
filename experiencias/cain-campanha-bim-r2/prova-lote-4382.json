@@ -1,0 +1,16 @@
+{
+  "source": "bim_native_scheduler",
+  "seed": 4382,
+  "campaign_mode": "series-r24",
+  "native_runtime_sha256": "8b268019e0e6e0ed2d50b5734aff05fe00b0cb679f4d52cb5bef505f05493202",
+  "native_processor_terminal": "completed",
+  "recipes_generated": 2,
+  "fixture_approved": 2,
+  "semantic_variant_held": 1,
+  "registered_candidate": "cain-r24-b8cd139857e9ed652aa920495089fc9b720d8568617b0cdaeddf166e68620950",
+  "version": "0.1.0",
+  "factory_gates": 6,
+  "native_db_proof_approved": true,
+  "activated": false,
+  "scope": "synthetic numeric series; not arbitrary legacy data or new learned weights"
+}

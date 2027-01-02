@@ -1,0 +1,126 @@
+{
+  "recipe": {
+    "path": [
+      "filtrar",
+      "normalizar",
+      "suavizar",
+      "estatistica",
+      "classificar"
+    ],
+    "params": {
+      "desvios_corte": 1.5,
+      "janela": 4,
+      "limiar": 0.65
+    },
+    "request_sha": "c61c92adba4cadcdf7cfd0e220406a4e6f2b9bc7baf7611e01d3bf718d50cb80",
+    "state": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "route": "base_no_evidence",
+    "used": 79,
+    "recipe_sha": "b8cd139857e9ed652aa920495089fc9b720d8568617b0cdaeddf166e68620950"
+  },
+  "parent_pins": {
+    "eco": [
+      "0.1.0",
+      "0b010667df0fe4e2b41e6fc8fec7315f7af16af1206eb94fb4a2237ba37cc2de"
+    ],
+    "limiar": [
+      "0.1.1",
+      "7c53c482d3296a6c5730372b4510e24ce395dea2d48fc47cfa28346981061fc6"
+    ]
+  },
+  "catalog": {
+    "motor_count": 625,
+    "version_count": 697,
+    "catalog_sha": "37c20d955009a60da78082c85c818ddc6cbf4e0afa78565a4ff4e3e4f0753496",
+    "known_parent_recipes": [
+      [
+        "acaso",
+        "filtrar",
+        "suavizar",
+        "estatistica"
+      ],
+      [
+        "normalizar",
+        "estatistica",
+        "classificar"
+      ]
+    ]
+  },
+  "source_sha": "1f235d620729999e92df5f198d491d306043d09a729e269d9224fa1b876a452d",
+  "contract_sha": "1c441dcbde074b778cbc03ace65efc9c18cf227afe70ac9b40c9c7eca1934a25",
+  "checks": [
+    {
+      "case": 0,
+      "pass": true,
+      "kind": "oracle"
+    },
+    {
+      "case": 1,
+      "pass": true,
+      "kind": "oracle"
+    },
+    {
+      "case": 2,
+      "pass": true,
+      "kind": "oracle"
+    },
+    {
+      "case": 3,
+      "pass": true,
+      "kind": "oracle"
+    },
+    {
+      "case": 4,
+      "pass": true,
+      "kind": "oracle"
+    },
+    {
+      "case": 5,
+      "pass": true,
+      "kind": "oracle"
+    },
+    {
+      "case": 6,
+      "pass": true,
+      "kind": "oracle"
+    },
+    {
+      "case": 7,
+      "pass": true,
+      "kind": "oracle"
+    },
+    {
+      "case": 8,
+      "pass": true,
+      "kind": "negative"
+    },
+    {
+      "case": 9,
+      "pass": true,
+      "kind": "negative"
+    },
+    {
+      "case": 10,
+      "pass": true,
+      "kind": "negative"
+    },
+    {
+      "case": 11,
+      "pass": true,
+      "kind": "negative"
+    }
+  ],
+  "passed": true,
+  "status": "candidate",
+  "no_activation": true,
+  "scope": "pure numeric series only",
+  "validity_label": 1,
+  "cycle": 2,
+  "receipt": "455f40284681d0595e003f327ae5dd4d8f16b8b25f78f0aeadbb7a75659a7db7"
+}
