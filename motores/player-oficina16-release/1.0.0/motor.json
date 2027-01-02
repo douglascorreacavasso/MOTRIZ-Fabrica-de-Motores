@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Liberação de peça",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Conclui o processamento antes da saída.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "ready",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "busy": 0
+        }
+      },
+      "esperado": {
+        "ready": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "busy": 1
+        }
+      },
+      "esperado": {
+        "ready": false
+      }
+    }
+  ]
+}

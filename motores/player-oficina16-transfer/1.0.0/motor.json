@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Transferência na doca",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Bloqueia a saída antes de sobrepor peças.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "blocked",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "move",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "busy": 0,
+          "occupied": 0
+        }
+      },
+      "esperado": {
+        "move": true,
+        "blocked": false
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "busy": 0,
+          "occupied": 1
+        }
+      },
+      "esperado": {
+        "move": false,
+        "blocked": true
+      }
+    }
+  ]
+}

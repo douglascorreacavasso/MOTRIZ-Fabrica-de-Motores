@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 533 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 539 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -382,3 +382,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## Sítio das Andorinhas · WEB-015
 
 [Catálogo](dados/player_safra.json) e [funções](dados/safra.js). Quatro motores simulam chuva, umidade, calor e maturação. Os dois supermotores combinam essas regras para irrigar e avançar um dia na horta. Os ciclos são simplificações para o jogo. Execute `python gerar_safra.py` para refazer as provas.
+
+## Oficina das Marés · WEB-016
+
+[Catálogo](dados/player_oficina16.json) e [funções](dados/oficina16.js). Transferência na doca verifica a liberação da peça e a disponibilidade do próximo trecho. Ritmo da doca calcula o tempo médio por entrega para o pedido. Execute `python gerar_oficina16.py` para refazer as provas.

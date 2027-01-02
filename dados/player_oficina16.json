@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-oficina16-release",
+    "pilar": "oficina16",
+    "tipo": "motor",
+    "sequencia": [
+      "release"
+    ]
+  },
+  {
+    "slug": "player-oficina16-vacancy",
+    "pilar": "oficina16",
+    "tipo": "motor",
+    "sequencia": [
+      "vacancy"
+    ]
+  },
+  {
+    "slug": "player-oficina16-transfer",
+    "pilar": "oficina16",
+    "tipo": "supermotor",
+    "sequencia": [
+      "release",
+      "vacancy",
+      "transfer"
+    ]
+  },
+  {
+    "slug": "player-oficina16-windowsize",
+    "pilar": "oficina16",
+    "tipo": "motor",
+    "sequencia": [
+      "windowSize"
+    ]
+  },
+  {
+    "slug": "player-oficina16-batch",
+    "pilar": "oficina16",
+    "tipo": "motor",
+    "sequencia": [
+      "batch"
+    ]
+  },
+  {
+    "slug": "player-oficina16-tempo",
+    "pilar": "oficina16",
+    "tipo": "supermotor",
+    "sequencia": [
+      "windowSize",
+      "batch",
+      "tempo"
+    ]
+  }
+]

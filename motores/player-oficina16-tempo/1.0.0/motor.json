@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Ritmo da doca",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Intervalo médio necessário para cumprir o pedido.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "interval",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "deadline": 0.5,
+          "quota": 0.5
+        }
+      },
+      "esperado": {
+        "interval": 6
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "deadline": 1,
+          "quota": 0.5
+        }
+      },
+      "esperado": {
+        "interval": 12
+      }
+    }
+  ]
+}

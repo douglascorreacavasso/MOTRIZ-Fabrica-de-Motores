@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Janela de expedição",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Prazo em pulsos.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "ticks",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "deadline": 0.5
+        }
+      },
+      "esperado": {
+        "ticks": 30
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "deadline": 1
+        }
+      },
+      "esperado": {
+        "ticks": 60
+      }
+    }
+  ]
+}

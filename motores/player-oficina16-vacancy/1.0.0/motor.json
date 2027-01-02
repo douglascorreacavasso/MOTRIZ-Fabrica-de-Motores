@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Vaga na esteira",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Verifica a posição seguinte.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "free",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "occupied": 0
+        }
+      },
+      "esperado": {
+        "free": true
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "occupied": 1
+        }
+      },
+      "esperado": {
+        "free": false
+      }
+    }
+  ]
+}
