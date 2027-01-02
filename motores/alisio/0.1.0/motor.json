@@ -1,0 +1,186 @@
+{
+  "nome": "ALÍSIO",
+  "versao": "0.1.0",
+  "categoria": "origami",
+  "origem": "fundido",
+  "descricao": "Voo de avião de papel com o peso das camadas dobradas, cada fatia da asa no próprio vento, chão, umidade, altitude e asa que cede.",
+  "entradas": [
+    {
+      "nome": "planta",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "meia asa em mm: [x do bico para trás, y do meio para a ponta]"
+    },
+    {
+      "nome": "quilha_mm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "altura do corpo"
+    },
+    {
+      "nome": "diedro_graus",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "asa levantada"
+    },
+    {
+      "nome": "borda_graus",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "borda de trás para cima"
+    },
+    {
+      "nome": "clipe_g",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "peso no bico"
+    },
+    {
+      "nome": "velocidade",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "m/s"
+    },
+    {
+      "nome": "angulo_graus",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "lançamento"
+    },
+    {
+      "nome": "altura_m",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "altura da mão"
+    },
+    {
+      "nome": "vento",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "[x, y, z] em m/s a 10 m"
+    },
+    {
+      "nome": "rajada_pct",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "0 a 100"
+    },
+    {
+      "nome": "semente",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "repete a mesma rajada"
+    },
+    {
+      "nome": "acertar",
+      "tipo": "texto",
+      "obrigatorio": false,
+      "descricao": "distancia ou tempo"
+    },
+    {
+      "nome": "papel",
+      "tipo": "texto",
+      "obrigatorio": false,
+      "descricao": "sulfite, origami, seda, kraft, couche, cartolina, colorplus, metalizado ou aluminio"
+    },
+    {
+      "nome": "gramatura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "g/m², padrão 75"
+    },
+    {
+      "nome": "umidade",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "%, padrão 50"
+    },
+    {
+      "nome": "temperatura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "°C, padrão 20"
+    },
+    {
+      "nome": "altitude",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "m"
+    },
+    {
+      "nome": "gravidade",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "m/s²"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "tudo o que o motor calculou"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [],
+  "pais": [
+    "folha"
+  ],
+  "pecas": [
+    "placa fina com estol",
+    "corpo rígido em 6 direções"
+  ],
+  "linguagem": "JavaScript",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 6000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "planta": [
+          [
+            0,
+            0
+          ],
+          [
+            270,
+            65
+          ],
+          [
+            270,
+            0
+          ]
+        ]
+      },
+      "esperado": {
+        "massa_g": 3.645,
+        "area_cm2": 175.5,
+        "alongamento": 0.963,
+        "estol_pct": 0
+      }
+    }
+  ],
+  "serve_pra": [
+    "ORIGAMI",
+    "MOTRIZ",
+    "ROBOFICINA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "A folha é dobrada de verdade para achar onde o papel empilha. A cada 2 ms cada fatia da asa calcula a força com a própria velocidade e ângulo.",
+  "limites_honestos": [
+    "A rigidez da dobra da asa é estimativa.",
+    "Lançamento torto e asa amassada não entram.",
+    "Continua planando com o peso muito atrás, onde a placa real começa a balançar."
+  ],
+  "como_ligar": "Desenhe 'trajeto' ([tempo, x, y, z]) e use 'acerto' para dizer ao usuário o clipe e o lançamento.",
+  "referencias": [
+    "Li, Goodwill, Wang e Ristroph, J. Fluid Mech. 2022 (placa planadora): planeio de 3 a 4 com o peso perto de 0,25; aqui 3,5.",
+    "Túnel de vento citado em Jurnal Mekanikal (Re 80.000): planeio máximo 4,80 a 4,9°; aqui 4,90 a 6,1°.",
+    "Ficha técnica de papel 80 g/m²: 106 µm e rigidez ISO 2493 de 110 e 55 mN."
+  ]
+}

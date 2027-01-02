@@ -1,0 +1,493 @@
+{
+  "source": "CAIN Studio R24 native installed",
+  "manifest_verified": 33,
+  "scope": "supplied capability composition, alternatives and conflict abstention, not autonomous code invention; no persistent memory overwrite",
+  "runs": [
+    {
+      "request": {
+        "version": 3,
+        "id": "motriz-proveniencia-0",
+        "goal": "plan",
+        "context": {
+          "domain": "catalogo_proveniencia",
+          "initial": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "target": [
+            [
+              6,
+              1,
+              1
+            ]
+          ],
+          "actions": [
+            {
+              "id": "hash_bundle",
+              "role": "identidade",
+              "requires": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "reconciliar",
+              "role": "auditoria",
+              "requires": [
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "verificar_dependencias",
+              "role": "validacao",
+              "requires": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  4,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "prova_factory",
+              "role": "teste",
+              "requires": [
+                [
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "emitir_candidato",
+              "role": "registro",
+              "requires": [
+                [
+                  5,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  6,
+                  1
+                ]
+              ]
+            }
+          ],
+          "horizon": 7
+        },
+        "constraints": {
+          "budget": 1200,
+          "alternatives": 4
+        }
+      },
+      "guard": [
+        {
+          "cpu": 69.1,
+          "ram_gib": 17.960533142089844
+        },
+        {
+          "cpu": 37.9,
+          "ram_gib": 17.306983947753906
+        }
+      ],
+      "result": {
+        "version": 3,
+        "id": "motriz-proveniencia-0",
+        "status": "proposed",
+        "used": 40,
+        "budget": 1200,
+        "alternatives": [
+          {
+            "id": "plan-1",
+            "path": [
+              "hash_bundle",
+              "reconciliar",
+              "verificar_dependencias",
+              "prova_factory",
+              "emitir_candidato"
+            ],
+            "state": [
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "roles": [
+              "identidade",
+              "auditoria",
+              "validacao",
+              "teste",
+              "registro"
+            ],
+            "cost": 5,
+            "source": []
+          }
+        ],
+        "scope": "bounded typed state search; no global optimality, neural weights, or creative novelty certificate",
+        "method_program": [
+          {
+            "node": "validate_typed_contract"
+          },
+          {
+            "node": "route_three_search_heuristics",
+            "expanded": 7
+          },
+          {
+            "node": "bound_macro_rebinding",
+            "attemptedMacros": 0,
+            "recombined": 0
+          },
+          {
+            "node": "replay_all_proposals",
+            "count": 1
+          },
+          {
+            "node": "account_replay",
+            "used": 5
+          }
+        ],
+        "diversity": {
+          "role_signatures": 1,
+          "unique_states": 7
+        },
+        "route": "base_no_evidence",
+        "eligible": 0
+      },
+      "baseline_bfs": {
+        "length": 5,
+        "transitions": 35
+      },
+      "replays": [
+        [
+          "hash_bundle",
+          "reconciliar",
+          "verificar_dependencias",
+          "prova_factory",
+          "emitir_candidato"
+        ]
+      ]
+    },
+    {
+      "request": {
+        "version": 3,
+        "id": "motriz-proveniencia-1",
+        "goal": "plan",
+        "context": {
+          "domain": "catalogo_proveniencia",
+          "initial": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "target": [
+            [
+              6,
+              1,
+              1
+            ]
+          ],
+          "actions": [
+            {
+              "id": "hash_bundle",
+              "role": "identidade",
+              "requires": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "reconciliar",
+              "role": "auditoria",
+              "requires": [
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "verificar_dependencias",
+              "role": "validacao",
+              "requires": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  4,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "prova_factory",
+              "role": "teste",
+              "requires": [
+                [
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "emitir_candidato",
+              "role": "registro",
+              "requires": [
+                [
+                  5,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  6,
+                  1
+                ]
+              ]
+            }
+          ],
+          "horizon": 7
+        },
+        "constraints": {
+          "budget": 1200,
+          "alternatives": 4
+        }
+      },
+      "guard": [
+        {
+          "cpu": 35.2,
+          "ram_gib": 17.05474090576172
+        }
+      ],
+      "result": {
+        "version": 3,
+        "id": "motriz-proveniencia-1",
+        "status": "abstain_no_verified_plan",
+        "used": 30,
+        "budget": 1200,
+        "alternatives": [],
+        "scope": "bounded typed state search; no global optimality, neural weights, or creative novelty certificate",
+        "method_program": [
+          {
+            "node": "validate_typed_contract"
+          },
+          {
+            "node": "route_three_search_heuristics",
+            "expanded": 6
+          },
+          {
+            "node": "bound_macro_rebinding",
+            "attemptedMacros": 0,
+            "recombined": 0
+          },
+          {
+            "node": "replay_all_proposals",
+            "count": 0
+          },
+          {
+            "node": "account_replay",
+            "used": 0
+          }
+        ],
+        "diversity": {
+          "role_signatures": 0,
+          "unique_states": 6
+        },
+        "route": "base_no_evidence",
+        "eligible": 0
+      },
+      "baseline_bfs": {
+        "length": null,
+        "transitions": 30
+      },
+      "replays": []
+    }
+  ],
+  "new_useful_group": "identity + reconciliation + dependency readiness + factory proof + candidate report",
+  "future_candidates": [
+    "diagnostico de dependencias por evidencia de importacao",
+    "planejamento de restauracao de pacotes com conflitos e rollback"
+  ]
+}

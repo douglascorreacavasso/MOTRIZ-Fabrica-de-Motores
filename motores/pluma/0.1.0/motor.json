@@ -1,0 +1,306 @@
+{
+  "nome": "PLUMA",
+  "versao": "0.1.0",
+  "categoria": "origami",
+  "origem": "proprio",
+  "descricao": "Gravidade do próprio papel: quanto o origami pesa, se fica em pé, que vento derruba, quanto aguenta em cima e como cai.",
+  "entradas": [
+    {
+      "nome": "vertices",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "[x, y, z] em cm, z para cima"
+    },
+    {
+      "nome": "faces",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "índices, uma por camada de papel"
+    },
+    {
+      "nome": "camadas",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "folhas por face"
+    },
+    {
+      "nome": "escala",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "metros por unidade, padrão 0,01"
+    },
+    {
+      "nome": "queda_m",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "solta dessa altura"
+    },
+    {
+      "nome": "inclina_graus",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "inclinação ao soltar"
+    },
+    {
+      "nome": "atrito",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "padrão 0,35"
+    },
+    {
+      "nome": "papel",
+      "tipo": "texto",
+      "obrigatorio": false,
+      "descricao": "sulfite, origami, seda, kraft, couche, cartolina, colorplus, metalizado ou aluminio"
+    },
+    {
+      "nome": "gramatura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "g/m², padrão 75"
+    },
+    {
+      "nome": "umidade",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "%, padrão 50"
+    },
+    {
+      "nome": "temperatura",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "°C, padrão 20"
+    },
+    {
+      "nome": "altitude",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "m"
+    },
+    {
+      "nome": "gravidade",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "m/s²"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "tudo o que o motor calculou"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [
+    "casco convexo",
+    "contato com atrito"
+  ],
+  "linguagem": "JavaScript",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 6000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "vertices": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            5,
+            5,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            5,
+            0,
+            5
+          ],
+          [
+            5,
+            5,
+            5
+          ],
+          [
+            0,
+            5,
+            5
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "gramatura": 80
+      },
+      "esperado": {
+        "massa_g": 1.2,
+        "fica_em_pe": true,
+        "tomba_a_graus": 45
+      }
+    },
+    {
+      "entrada": {
+        "vertices": [
+          [
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            2.0,
+            0.0,
+            0
+          ],
+          [
+            2.0,
+            2.0,
+            0
+          ],
+          [
+            0.0,
+            2.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            10
+          ],
+          [
+            2.0,
+            0.0,
+            10
+          ],
+          [
+            2.0,
+            2.0,
+            10
+          ],
+          [
+            0.0,
+            2.0,
+            10
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "gramatura": 80
+      },
+      "esperado": {
+        "massa_g": 0.704,
+        "tomba_a_graus": 11.31
+      }
+    }
+  ],
+  "serve_pra": [
+    "ORIGAMI",
+    "MOTRIZ",
+    "ROBOFICINA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Soma o peso de cada face, compara o centro com o polígono de apoio e, na queda, aplica o ar em cada face e o chão nos pontos do casco.",
+  "limites_honestos": [
+    "O papel não amassa na batida.",
+    "A carga que aguenta é estimativa de flambagem."
+  ],
+  "como_ligar": "Anime com 'quadros': tempo, posição e giro (quatérnio).",
+  "referencias": [
+    "Queda no vácuo: 0,451 s por metro, igual à conta exata. Folha caindo de frente: 1,057 m/s, igual à fórmula."
+  ]
+}

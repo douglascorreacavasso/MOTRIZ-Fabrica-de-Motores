@@ -1,0 +1,183 @@
+{
+  "nome": "MOLDE",
+  "versao": "0.1.0",
+  "categoria": "origami",
+  "origem": "proprio",
+  "descricao": "Abre qualquer objeto 3D em peças de papel com vinco, número e aba de cola, separadas por cor e arrumadas nas folhas.",
+  "entradas": [
+    {
+      "nome": "vertices",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "[x, y, z] em cm"
+    },
+    {
+      "nome": "faces",
+      "tipo": "lista",
+      "obrigatorio": true,
+      "descricao": "índices"
+    },
+    {
+      "nome": "cores",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "#rrggbb por face"
+    },
+    {
+      "nome": "folha",
+      "tipo": "texto",
+      "obrigatorio": false,
+      "descricao": "A4, A3 ou carta"
+    },
+    {
+      "nome": "aba_cm",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "padrão 0,7"
+    },
+    {
+      "nome": "escala",
+      "tipo": "numero",
+      "obrigatorio": false,
+      "descricao": "multiplica as medidas"
+    },
+    {
+      "nome": "svg",
+      "tipo": "booleano",
+      "obrigatorio": false,
+      "descricao": "falso para não desenhar"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "tudo o que o motor calculou"
+    }
+  ],
+  "parametros": [],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [
+    "desdobra por facetas"
+  ],
+  "linguagem": "JavaScript",
+  "dependencias": [],
+  "limites": {
+    "ms_por_chamada": 6000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "vertices": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            5,
+            5,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            5,
+            0,
+            5
+          ],
+          [
+            5,
+            5,
+            5
+          ],
+          [
+            0,
+            5,
+            5
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ]
+      },
+      "esperado": {
+        "pecas": 1,
+        "folhas": 1,
+        "colagens": 7,
+        "vincos": 5,
+        "sobrepostas": 0,
+        "todas_as_faces": true,
+        "corte_cm": 70
+      }
+    }
+  ],
+  "serve_pra": [
+    "ORIGAMI",
+    "MOTRIZ",
+    "ROBOFICINA"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Cada peça cresce pela maior aresta e pela dobra mais suave, sem deixar facetas se encostarem. A aba fica de um lado só de cada corte; vão estreito demais ganha uma tirinha solta com o mesmo número.",
+  "limites_honestos": [
+    "Superfície curva precisa vir em facetas.",
+    "Não aproveita a sobra da folha ao máximo."
+  ],
+  "como_ligar": "Grave cada item de 'svg' em arquivo: já sai em tamanho real para imprimir ou cortar.",
+  "referencias": [
+    "167 máscaras abertas: erro de medida abaixo de 0,000001 mm e nenhuma sobreposição."
+  ]
+}
