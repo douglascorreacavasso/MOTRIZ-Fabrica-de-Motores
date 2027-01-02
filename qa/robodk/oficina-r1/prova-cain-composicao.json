@@ -1,0 +1,406 @@
+{
+  "source": "CAIN Studio R24 installed bridge-r24.cjs",
+  "manifest_verified_files": 33,
+  "bridge_sha256": "7d50bec20d9b639cea024b84a865da4c1dee42ebb4189ec7907c19c2f2bf52de",
+  "scope": "selection of supplied abstract candidate actions and composition alternatives; not independent code invention, no hardware, no memory merge",
+  "runs": [
+    {
+      "request": {
+        "version": 3,
+        "id": "fabrica-evidencia-r1",
+        "goal": "plan",
+        "context": {
+          "domain": "fabrica_civil",
+          "initial": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "target": [
+            [
+              6,
+              1,
+              1
+            ]
+          ],
+          "actions": [
+            {
+              "id": "janela",
+              "role": "previsao",
+              "requires": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "alocacao",
+              "role": "planejamento",
+              "requires": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "troca",
+              "role": "ferramenta",
+              "requires": [
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "custodia",
+              "role": "auditoria",
+              "requires": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "holdout",
+              "role": "validacao",
+              "requires": [
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  4,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "inspecao",
+              "role": "qualidade",
+              "requires": [
+                [
+                  4,
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "relatorio",
+              "role": "registro",
+              "requires": [
+                [
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  1,
+                  1
+                ],
+                [
+                  6,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  6,
+                  1
+                ]
+              ]
+            }
+          ],
+          "horizon": 7
+        },
+        "constraints": {
+          "budget": 1200,
+          "alternatives": 3
+        }
+      },
+      "guard": {
+        "ram_gib": 17.841236114501953,
+        "cpu_pct": 93.0,
+        "passed": false
+      },
+      "baseline": [
+        7,
+        147
+      ],
+      "status": "guard_refused"
+    },
+    {
+      "request": {
+        "version": 3,
+        "id": "fabrica-sem-holdout-r1",
+        "goal": "plan",
+        "context": {
+          "domain": "fabrica_civil",
+          "initial": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "target": [
+            [
+              6,
+              1,
+              1
+            ]
+          ],
+          "actions": [
+            {
+              "id": "janela",
+              "role": "previsao",
+              "requires": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "alocacao",
+              "role": "planejamento",
+              "requires": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "troca",
+              "role": "ferramenta",
+              "requires": [
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "custodia",
+              "role": "auditoria",
+              "requires": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "inspecao",
+              "role": "qualidade",
+              "requires": [
+                [
+                  4,
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "relatorio",
+              "role": "registro",
+              "requires": [
+                [
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  1,
+                  1
+                ],
+                [
+                  6,
+                  0,
+                  0
+                ]
+              ],
+              "delta": [],
+              "assign": [
+                [
+                  6,
+                  1
+                ]
+              ]
+            }
+          ],
+          "horizon": 7
+        },
+        "constraints": {
+          "budget": 1200,
+          "alternatives": 3
+        }
+      },
+      "guard": {
+        "ram_gib": 17.96875,
+        "cpu_pct": 88.3,
+        "passed": false
+      },
+      "baseline": [
+        null,
+        42
+      ],
+      "status": "guard_refused"
+    }
+  ]
+}

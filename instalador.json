@@ -18,7 +18,14 @@
       "dados/motores_conhecidos.json;dados",
       "dados/icones_motores.json;dados",
       "versao.txt;.",
-      "motriz/cain_creative_assets;motriz/cain_creative_assets"
+      "motriz/cain_creative_assets;motriz/cain_creative_assets",
+      "experiencias/robodk-r1/seed.json;experiencias/robodk-r1",
+      "motores/fabrica-janela-esteira/0.1.0;experiencias/robodk-r1/bundle/motores/fabrica-janela-esteira/0.1.0",
+      "motores/fabrica-alocacao-celula-otima/0.1.0;experiencias/robodk-r1/bundle/motores/fabrica-alocacao-celula-otima/0.1.0",
+      "motores/fabrica-troca-ferramenta-dp/0.1.0;experiencias/robodk-r1/bundle/motores/fabrica-troca-ferramenta-dp/0.1.0",
+      "motores/fabrica-custodia-fluxo-virtual/0.1.0;experiencias/robodk-r1/bundle/motores/fabrica-custodia-fluxo-virtual/0.1.0",
+      "motores/fabrica-calibracao-residual-holdout/0.1.0;experiencias/robodk-r1/bundle/motores/fabrica-calibracao-residual-holdout/0.1.0",
+      "motores/fabrica-inspecao-intervalo-incerteza/0.1.0;experiencias/robodk-r1/bundle/motores/fabrica-inspecao-intervalo-incerteza/0.1.0"
     ],
     "coletar": [
       "webview"

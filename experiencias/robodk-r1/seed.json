@@ -1,0 +1,147 @@
+{
+  "schema": "motriz-experiencia-seed/1",
+  "id": "robodk-oficina-r1-20261230",
+  "source": "https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/pull/11",
+  "origin": "implementação independente para bancada virtual civil",
+  "activated": false,
+  "trained": false,
+  "motors": [
+    {
+      "slug": "fabrica-janela-esteira",
+      "version": "0.1.0",
+      "gate_count": 6,
+      "examples": 3,
+      "stress": 300,
+      "independent_cases": 40
+    },
+    {
+      "slug": "fabrica-alocacao-celula-otima",
+      "version": "0.1.0",
+      "gate_count": 6,
+      "examples": 3,
+      "stress": 300,
+      "independent_cases": 45
+    },
+    {
+      "slug": "fabrica-troca-ferramenta-dp",
+      "version": "0.1.0",
+      "gate_count": 6,
+      "examples": 3,
+      "stress": 300,
+      "independent_cases": 45
+    },
+    {
+      "slug": "fabrica-custodia-fluxo-virtual",
+      "version": "0.1.0",
+      "gate_count": 6,
+      "examples": 3,
+      "stress": 300,
+      "independent_cases": 40
+    },
+    {
+      "slug": "fabrica-calibracao-residual-holdout",
+      "version": "0.1.0",
+      "gate_count": 6,
+      "examples": 3,
+      "stress": 300,
+      "independent_cases": 31
+    },
+    {
+      "slug": "fabrica-inspecao-intervalo-incerteza",
+      "version": "0.1.0",
+      "gate_count": 6,
+      "examples": 3,
+      "stress": 300,
+      "independent_cases": 40
+    }
+  ],
+  "cain": {
+    "route": [
+      "janela",
+      "alocacao",
+      "troca",
+      "custodia",
+      "holdout",
+      "inspecao",
+      "relatorio"
+    ],
+    "actions": 7,
+    "transitions": 154,
+    "bfs_transitions": 147,
+    "abstained_missing_holdout": true
+  },
+  "packages": [
+    {
+      "path": "motores/fabrica-janela-esteira/0.1.0/motor.py",
+      "git_blob": "a8da2d1c38ec1a892e54839e0a94fa302789695a"
+    },
+    {
+      "path": "motores/fabrica-janela-esteira/0.1.0/motor.json",
+      "git_blob": "0405be58c781770a040542eff48330422219db41"
+    },
+    {
+      "path": "motores/fabrica-janela-esteira/0.1.0/prova_de_fabrica.json",
+      "git_blob": "fa85baed34f2c893cbbe1e5253b01fab5f96fcdb"
+    },
+    {
+      "path": "motores/fabrica-alocacao-celula-otima/0.1.0/motor.py",
+      "git_blob": "bb4406287f795f762ef81acb683d378a993b3abb"
+    },
+    {
+      "path": "motores/fabrica-alocacao-celula-otima/0.1.0/motor.json",
+      "git_blob": "1b3c787bf4e813c7782dc7161a595abe85c56fb2"
+    },
+    {
+      "path": "motores/fabrica-alocacao-celula-otima/0.1.0/prova_de_fabrica.json",
+      "git_blob": "376dcc2b85d2f6bcf575012261ba5cd744615a8f"
+    },
+    {
+      "path": "motores/fabrica-troca-ferramenta-dp/0.1.0/motor.py",
+      "git_blob": "71c35608571afdf54d954bf5a62462ca9518926a"
+    },
+    {
+      "path": "motores/fabrica-troca-ferramenta-dp/0.1.0/motor.json",
+      "git_blob": "7d4164a37e724fdcaaeaf9638318a8bcf6ff5cfa"
+    },
+    {
+      "path": "motores/fabrica-troca-ferramenta-dp/0.1.0/prova_de_fabrica.json",
+      "git_blob": "fe8cb6171fa215488a1c8ff83df2f0a6468dcff6"
+    },
+    {
+      "path": "motores/fabrica-custodia-fluxo-virtual/0.1.0/motor.py",
+      "git_blob": "19383d26bbe34ace6fc45fb66a5682fe087e9100"
+    },
+    {
+      "path": "motores/fabrica-custodia-fluxo-virtual/0.1.0/motor.json",
+      "git_blob": "394d8b9bd2f9fc3cb97a2c165ba15d2eae90a7c9"
+    },
+    {
+      "path": "motores/fabrica-custodia-fluxo-virtual/0.1.0/prova_de_fabrica.json",
+      "git_blob": "6a71f43b419bef119fc6b0bc8c4249b3709a4081"
+    },
+    {
+      "path": "motores/fabrica-calibracao-residual-holdout/0.1.0/motor.py",
+      "git_blob": "cb01afdb3fe1a2a3209513e75ddb18c59fabdee5"
+    },
+    {
+      "path": "motores/fabrica-calibracao-residual-holdout/0.1.0/motor.json",
+      "git_blob": "f7e54fe3b0c852156a6df9587368c05c38cd9a7f"
+    },
+    {
+      "path": "motores/fabrica-calibracao-residual-holdout/0.1.0/prova_de_fabrica.json",
+      "git_blob": "48012135aaa4782f95b993e6b9d246eefe4133b2"
+    },
+    {
+      "path": "motores/fabrica-inspecao-intervalo-incerteza/0.1.0/motor.py",
+      "git_blob": "4335af55fff2fa748b2c822fd8de64bc9f745de5"
+    },
+    {
+      "path": "motores/fabrica-inspecao-intervalo-incerteza/0.1.0/motor.json",
+      "git_blob": "8f24121e565b84dad936d9420c7470be73575dfe"
+    },
+    {
+      "path": "motores/fabrica-inspecao-intervalo-incerteza/0.1.0/prova_de_fabrica.json",
+      "git_blob": "473f0cfba76aaef9341073fddb122db9cb22b922"
+    }
+  ]
+}

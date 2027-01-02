@@ -1,0 +1,180 @@
+{
+  "nome": "Fábrica · auditor de custódia de peças",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "descricao": "Replay de eventos declarados de transferência virtual por recurso/posição, com invariantes de identidade, ordem e capacidade. Apenas detecta inconsistências e preserva estado simulado em eventos inválidos; não controla interlocks físicos.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "origem": "Implementação matemática independente, referência documentação pública RoboDK; sem SDK, binário ou modelo proprietário",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "licenca": "própria do autor",
+  "referencias": [
+    "https://www.robodk.com/doc/en/Robot-Programs.html"
+  ],
+  "escopo": "Planejamento e verificação sintéticos em ambiente virtual civil; não conecta hardware, não autoriza movimento, não certifica segurança física",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "capacidades": {
+            "A": 2,
+            "B": 1
+          },
+          "posse_inicial": {
+            "p": "A",
+            "q": "A"
+          },
+          "eventos": [
+            {
+              "tempo": 1,
+              "peca": "p",
+              "de": "A",
+              "para": "B"
+            },
+            {
+              "tempo": 2,
+              "peca": "q",
+              "de": "A",
+              "para": "B"
+            },
+            {
+              "tempo": 3,
+              "peca": "p",
+              "de": "B",
+              "para": "A"
+            },
+            {
+              "tempo": 4,
+              "peca": "q",
+              "de": "A",
+              "para": "B"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "aceitos": [
+            0,
+            2,
+            3
+          ],
+          "rejeitados": [
+            {
+              "indice": 1,
+              "peca": "q",
+              "motivo": "capacidade excedida"
+            }
+          ],
+          "posse_final": {
+            "p": "A",
+            "q": "B"
+          },
+          "ocupacao": {
+            "A": 1,
+            "B": 1
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "capacidades": {
+            "A": 2,
+            "B": 2
+          },
+          "posse_inicial": {
+            "p": "A"
+          },
+          "eventos": [
+            {
+              "tempo": 2,
+              "peca": "p",
+              "de": "A",
+              "para": "B"
+            },
+            {
+              "tempo": 1,
+              "peca": "p",
+              "de": "B",
+              "para": "A"
+            },
+            {
+              "tempo": 3,
+              "peca": "p",
+              "de": "A",
+              "para": "B"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "aceitos": [
+            0
+          ],
+          "rejeitados": [
+            {
+              "indice": 1,
+              "motivo": "cronologia"
+            },
+            {
+              "indice": 2,
+              "motivo": "posse divergente"
+            }
+          ],
+          "posse_final": {
+            "p": "B"
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "capacidades": {
+            "A": 1
+          },
+          "posse_inicial": {
+            "p": "A"
+          },
+          "eventos": []
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "aceitos": [],
+          "rejeitados": [],
+          "posse_final": {
+            "p": "A"
+          },
+          "ocupacao": {
+            "A": 1
+          }
+        }
+      }
+    }
+  ]
+}

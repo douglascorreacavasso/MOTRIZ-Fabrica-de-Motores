@@ -1,0 +1,154 @@
+{
+  "nome": "Fábrica · inspeção por intervalo de incerteza",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "descricao": "Compara medida e intervalo de incerteza declarado a tolerâncias dimensionais fornecidas: dentro, fora, ou inconclusivo no cruzamento; falta de medida abstém. Sem inspeção óptica automática ou liberação de fabricação real.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "origem": "Implementação matemática independente, referência documentação pública RoboDK; sem SDK, binário ou modelo proprietário",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "licenca": "própria do autor",
+  "referencias": [
+    "https://robodk.com/doc/en/Robot-Calibration-LaserTracker-Robot-calibration.html"
+  ],
+  "escopo": "Planejamento e verificação sintéticos em ambiente virtual civil; não conecta hardware, não autoriza movimento, não certifica segurança física",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "caracteristicas": [
+            {
+              "id": "A",
+              "minimo": 9,
+              "maximo": 11,
+              "medido": 10,
+              "incerteza": 0.2
+            },
+            {
+              "id": "B",
+              "minimo": 9,
+              "maximo": 11,
+              "medido": 10.9,
+              "incerteza": 0.2
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "inconclusivo",
+          "caracteristicas": [
+            {
+              "id": "A",
+              "estado": "dentro",
+              "intervalo": [
+                9.8,
+                10.2
+              ]
+            },
+            {
+              "id": "B",
+              "estado": "inconclusivo",
+              "intervalo": [
+                10.7,
+                11.1
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "caracteristicas": [
+            {
+              "id": "A",
+              "minimo": 9,
+              "maximo": 11,
+              "medido": 8,
+              "incerteza": 0.1
+            },
+            {
+              "id": "B",
+              "minimo": 9,
+              "maximo": 11,
+              "medido": null,
+              "incerteza": null
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "fora",
+          "caracteristicas": [
+            {
+              "id": "A",
+              "estado": "fora",
+              "intervalo": [
+                7.9,
+                8.1
+              ]
+            },
+            {
+              "id": "B",
+              "estado": "inconclusivo",
+              "intervalo": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "caracteristicas": [
+            {
+              "id": "A",
+              "minimo": 9,
+              "maximo": 11,
+              "medido": 10,
+              "incerteza": 1
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "dentro",
+          "caracteristicas": [
+            {
+              "estado": "dentro",
+              "intervalo": [
+                9,
+                11
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

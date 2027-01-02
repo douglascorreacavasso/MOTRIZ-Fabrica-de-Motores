@@ -1,0 +1,173 @@
+{
+  "nome": "Fábrica · alocação ótima de célula",
+  "versao": "0.1.0",
+  "categoria": "robotica",
+  "descricao": "Busca exata limitada de alocação de trabalhos em células virtuais compatíveis, considerando ordem fixa por fila, datas de liberação, disponibilidade e atraso; compara guloso e ótimo lexicográfico. Não é planejamento universal.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 200,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "origem": "Implementação matemática independente, referência documentação pública RoboDK; sem SDK, binário ou modelo proprietário",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "licenca": "própria do autor",
+  "referencias": [
+    "https://robodk.com/doc/en/PythonAPI/intro.html"
+  ],
+  "escopo": "Planejamento e verificação sintéticos em ambiente virtual civil; não conecta hardware, não autoriza movimento, não certifica segurança física",
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "celulas": {
+            "X": 0,
+            "Y": 0
+          },
+          "tarefas": [
+            {
+              "id": "A",
+              "liberacao": 0,
+              "prazo": 3,
+              "duracao": {
+                "X": 2,
+                "Y": 3
+              }
+            },
+            {
+              "id": "B",
+              "liberacao": 0,
+              "prazo": 2,
+              "duracao": {
+                "X": 2
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "plano": [
+            {
+              "id": "A",
+              "celula": "Y",
+              "inicio": 0,
+              "fim": 3,
+              "atraso": 0
+            },
+            {
+              "id": "B",
+              "celula": "X",
+              "inicio": 0,
+              "fim": 2,
+              "atraso": 0
+            }
+          ],
+          "atraso_total": 0,
+          "makespan": 3,
+          "atribuicoes_examinadas": 2,
+          "guloso": {
+            "atraso_total": 2,
+            "makespan": 4
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "celulas": {
+            "X": 3
+          },
+          "tarefas": [
+            {
+              "id": "A",
+              "liberacao": 5,
+              "prazo": 6,
+              "duracao": {
+                "X": 2
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "atraso_total": 1,
+          "makespan": 7,
+          "atribuicoes_examinadas": 1,
+          "plano": [
+            {
+              "celula": "X",
+              "inicio": 5,
+              "fim": 7,
+              "atraso": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "celulas": {
+            "A": 0,
+            "B": 0
+          },
+          "tarefas": [
+            {
+              "id": "X",
+              "liberacao": 0,
+              "prazo": 4,
+              "duracao": {
+                "A": 4,
+                "B": 4
+              }
+            },
+            {
+              "id": "Y",
+              "liberacao": 0,
+              "prazo": 4,
+              "duracao": {
+                "A": 4,
+                "B": 4
+              }
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "atraso_total": 0,
+          "makespan": 4,
+          "atribuicoes_examinadas": 4,
+          "plano": [
+            {
+              "celula": "A"
+            },
+            {
+              "celula": "B"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
