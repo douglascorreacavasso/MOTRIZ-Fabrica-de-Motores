@@ -18,10 +18,21 @@
       "dados/motores_conhecidos.json;dados",
       "dados/icones_motores.json;dados",
       "versao.txt;.",
-      "motriz/cain_creative_assets;motriz/cain_creative_assets"
+      "motriz/cain_creative_assets;motriz/cain_creative_assets",
+      "motores/detector-necessidade-inventario/0.1.0;experiencias/supermotor-r1/bundle/motores/detector-necessidade-inventario/0.1.0",
+      "motores/qualificacao-evidencia-candidato/0.1.0;experiencias/supermotor-r1/bundle/motores/qualificacao-evidencia-candidato/0.1.0",
+      "motores/supermotor-proveniencia-serial/0.1.0;experiencias/supermotor-r1/bundle/motores/supermotor-proveniencia-serial/0.1.0",
+      "motores/catalogo-reconciliacao-proveniencia/0.1.0;experiencias/supermotor-r1/bundle/motores/catalogo-reconciliacao-proveniencia/0.1.0",
+      "experiencias/supermotor-r1/proof-supermotor.json;experiencias/supermotor-r1",
+      "experiencias/supermotor-r1/proof-reconciliacao.json;experiencias/supermotor-r1",
+      "experiencias/supermotor-r1/proof-neural-negative.json;experiencias/supermotor-r1",
+      "motriz/cain_r24_assets;motriz/cain_r24_assets",
+      "motores/detector-deriva-esquema-tabular/0.1.0;experiencias/supermotor-r1/bundle/motores/detector-deriva-esquema-tabular/0.1.0",
+      "experiencias/supermotor-r1/proof-deriva.json;experiencias/supermotor-r1"
     ],
     "coletar": [
-      "webview"
+      "webview",
+      "numpy"
     ],
     "coletar_dados": [],
     "ocultos": [

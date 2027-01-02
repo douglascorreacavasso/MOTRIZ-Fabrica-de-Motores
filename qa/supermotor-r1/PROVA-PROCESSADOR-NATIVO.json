@@ -1,0 +1,89 @@
+{
+  "auditado_real": {
+    "state": "completed",
+    "mode": "auditado",
+    "batch_size": 2,
+    "completed": [
+      {
+        "id": "supermotor-r1",
+        "result": {
+          "state": "candidate",
+          "registered": [
+            "detector-necessidade-inventario",
+            "catalogo-reconciliacao-proveniencia",
+            "qualificacao-evidencia-candidato",
+            "supermotor-proveniencia-serial"
+          ],
+          "proofs": {
+            "detector-necessidade-inventario": 6,
+            "catalogo-reconciliacao-proveniencia": 6,
+            "qualificacao-evidencia-candidato": 6,
+            "supermotor-proveniencia-serial": 6
+          },
+          "package": "supermotor-proveniencia-serial-0.1.0.motor",
+          "evidence": "supermotor-proveniencia-r1-evidencias.json",
+          "activated": false
+        }
+      },
+      {
+        "id": "deriva-r1",
+        "result": {
+          "state": "candidate_registered",
+          "slug": "detector-deriva-esquema-tabular",
+          "factory_gates": 6,
+          "publication": "external_verification_required",
+          "activated": false
+        }
+      }
+    ],
+    "lease": null,
+    "current": null,
+    "source": "ui"
+  },
+  "queue_after_audit": {
+    "descoberto": 0,
+    "selecionado": 0,
+    "melhorado": 0,
+    "testado": 0,
+    "aprovado": 0,
+    "registrado": 5,
+    "publicado": 0,
+    "hold": 0
+  },
+  "pause_resource_fixture": "paused",
+  "resume_real": {
+    "state": "completed",
+    "mode": "triagem",
+    "batch_size": 1,
+    "completed": [
+      {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "result": {
+          "state": "hold",
+          "motor_created": false
+        }
+      }
+    ],
+    "lease": null,
+    "current": null,
+    "source": "ui",
+    "reason": "test resource hold"
+  },
+  "queue_after_triage": {
+    "descoberto": 1,
+    "selecionado": 0,
+    "melhorado": 0,
+    "testado": 0,
+    "aprovado": 0,
+    "registrado": 5,
+    "publicado": 0,
+    "hold": 1
+  },
+  "checkpoint_restore_exact": true,
+  "bim_without_optin_refused": true,
+  "bim_wrong_mode_refused": true,
+  "bim_manual_pause_refused": true,
+  "activated": false,
+  "catalog_registered": 5,
+  "scope": "native source profile isolated, frozen per-package receipts verified, no live DB"
+}

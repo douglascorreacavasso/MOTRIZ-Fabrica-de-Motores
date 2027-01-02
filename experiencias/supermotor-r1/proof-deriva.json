@@ -1,0 +1,11 @@
+{
+  "slug": "detector-deriva-esquema-tabular",
+  "factory_gates": 6,
+  "examples": 5,
+  "stress": 300,
+  "frozen_executor": true,
+  "independent_cases": 100,
+  "correct": 100,
+  "naive_wrong": 40,
+  "scope": "synthetic schema drift cases only; original E metadata consulted, no code copied; no activation"
+}

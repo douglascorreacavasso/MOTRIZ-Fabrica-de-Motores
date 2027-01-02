@@ -456,4 +456,37 @@ TELAS.cain_construcao=async()=>{
  };
 };
 
+
+
+/* Supermotor serial tipado + fila de experiências, R1. */
+NAV.push(["supermotor_serial","⛓","Supermotor / Mineração"]);
+AULA.supermotor_serial="Três estágios especializados, ordem tipada, detecção e abstenção; fila persistente por SHA; candidato sem ativação.";
+TELAS.supermotor_serial=async()=>{
+ const main=$("#main"),state=await (await fetch("/api/supermotor/status")).json();
+ const stages=state.stages.map(x=>x.slug);
+ const options=stages.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+ main.innerHTML=cabeca("Supermotor serial · proveniência","Selecione três motores especializados e valide as interfaces. Resultado não ativa nem escreve sobre os programas.")+
+ '<div class="card"><h3>Estágios R1</h3>'+state.stages.map((x,i)=>'<div><b>'+esc(i+1)+' · '+esc(x.slug)+'</b> <span class="tag">'+(x.proved?'prova anterior':'pendente')+'</span><div class="mu">'+esc(x.input)+' → '+esc(x.output)+'</div><select class="serial-stage">'+stages.map((s,j)=>'<option '+(i===j?'selected':'')+' value="'+esc(s)+'">'+esc(s)+'</option>').join('')+'</select></div>').join("")+
+ '<button id="serial-prepare" class="btn pri">Validar e salvar candidato</button> <button id="serial-inbox" class="btn">Importar fila local</button> <button id="serial-p0" class="btn">Selecionar P0</button> <button id="serial-graph" class="btn">Importar grafo consultivo</button><div id="serial-state" class="mu" role="status"></div></div>'+
+ '<div class="card"><h3>Processar fila autonomamente</h3><label>Modo <select id="processor-mode"><option value="auditado">Pacotes auditados</option><option value="triagem">Triagem metadata</option><option value="series-r24">CAIN R24 · séries (fontes fixadas)</option></select></label> <label>Lote <input type="number" value="1" min="1" max="3" id="processor-batch"></label><label>Semente R24 <input type="number" id="processor-seed" min="0" max="2147483647" placeholder="aleatória"></label><button id="processor-start" class="btn pri">Processar fila</button><button id="processor-pause" class="btn">Pausar</button><button id="processor-resume" class="btn">Retomar</button><div id="processor-status" class="mu" role="status"></div><label><input type="checkbox" id="processor-bim" '+(state.bim_authorized?'checked':'')+'> Autorizar supervisão BIM (auditado, lote 1, sem publicar)</label></div>'+
+ '<div class="card"><h3>Teste de contexto (JSON)</h3><textarea id="serial-input" rows="10" style="width:100%"></textarea><button class="btn pri" id="serial-run">Analisar sem efeitos</button><pre id="serial-result"></pre><div id="serial-download"></div></div>'+
+ '<div class="card"><h3>Fila de experiências</h3><div>'+Object.entries(state.queue.counts).map(([k,v])=>'<span class="tag">'+esc(k)+': '+esc(v)+'</span>').join(' ')+'</div><div class="mu">Recibos SHA: '+esc(state.queue.event_count)+' eventos; conteúdo consultivo não é código homologado.</div><table><tr><th>Rótulo</th><th>Estado</th><th>Prioridade</th><th>SHA</th></tr>'+state.queue.sample.map(x=>'<tr><td>'+esc(x.label)+'</td><td>'+esc(x.state)+'</td><td>'+esc(x.priority)+'</td><td>'+esc(x.id.slice(0,12))+'</td></tr>').join('')+'</table></div>';
+ $("#serial-input").value=JSON.stringify({contexto:{tipo:"inventario-motriz",origem:"proprio",autorizado:true,protegido:false},catalogo:[],pacotes:[],publicado:[],evidencias:{}},null,2);
+ const call=async(route,d)=>{const r=await fetch("/api/supermotor/"+route,{method:"POST",headers:{"Content-Type":"application/json","X-CAIN-CSRF":state.token},body:JSON.stringify(d)});let j=await r.json();if(!r.ok)throw Error(j.erro||"Falha");return j;};
+ const chosen=()=>Array.from(document.querySelectorAll(".serial-stage")).map(x=>x.value);
+ $("#serial-prepare").onclick=async()=>{const b=$("#serial-prepare");b.disabled=true;$("#serial-state").textContent="Provas nativas e registro candidato…";try{let j=await call("preparar",{confirmed:true,stages:chosen()});$("#serial-state").textContent="Candidato salvo, sem ativação: "+JSON.stringify(j.proofs);$("#serial-download").innerHTML='<a class="btn" href="/api/baixar?arquivo='+encodeURIComponent(j.package)+'">Pacote .motor</a> <a class="btn" href="/api/baixar?arquivo='+encodeURIComponent(j.evidence)+'">Receita + grafo + provas</a>';}catch(e){$("#serial-state").textContent=e.message;}finally{b.disabled=false;}};
+ $("#serial-run").onclick=async()=>{const b=$("#serial-run");b.disabled=true;try{let j=await call("analisar",{stages:chosen(),dados:JSON.parse($("#serial-input").value)});$("#serial-result").textContent=JSON.stringify(j,null,2);}catch(e){$("#serial-result").textContent=e.message;}finally{b.disabled=false;}};
+ $("#serial-inbox").onclick=async()=>{try{const j=await call("importar-fila",{confirmed:true});toast("Fila: "+j.added+" entradas novas, "+j.duplicates+" duplicadas");ir("supermotor_serial");}catch(e){$("#serial-state").textContent=e.message;}};
+ const paintProc=j=>{let x=j.processor;$("#processor-status").textContent=x.state+" · "+(x.current||"sem tarefa")+" · "+x.completed.length+" tarefas · "+(x.reason||"")};paintProc({processor:state.processor});
+ const processCall=async(route,d)=>{try{const j=await call("processor/"+route,d);if(j.processor)paintProc(j);}catch(e){$("#processor-status").textContent=e.message;}};
+ $("#processor-start").onclick=()=>{let mode=$("#processor-mode").value,d={confirmed:true,mode,batch_size:Number($("#processor-batch").value)};if(mode==="series-r24"&&$("#processor-seed").value!=="")d.seed=Number($("#processor-seed").value);processCall("start",d);};
+ $("#processor-pause").onclick=()=>processCall("pause",{confirmed:true});
+ $("#processor-resume").onclick=()=>processCall("resume",{confirmed:true});
+ $("#processor-bim").onchange=async e=>{try{await call("processor/bim-authorize",{confirmed:true,enabled:e.target.checked});}catch(x){$("#processor-status").textContent=x.message;}};
+ const pTimer=setInterval(async()=>{if(tela!=="supermotor_serial"||!$("#processor-status")){clearInterval(pTimer);return;}try{let j=await (await fetch("/api/supermotor/processor/status")).json();paintProc(j);}catch(e){clearInterval(pTimer);}},2500);
+ $("#serial-graph").onclick=async()=>{try{const j=await call("processor/importar-grafo",{confirmed:true});toast("Grafo consultivo: "+j.nodes_added+" nós, "+j.edges_added+" relações, zero peso aprendido");}catch(e){$("#serial-state").textContent=e.message;}};
+ $("#serial-p0").onclick=async()=>{try{let j=await call("selecionar-p0",{confirmed:true});toast("Seleção P0: "+j.selected+" metadados");ir("supermotor_serial");}catch(e){$("#serial-state").textContent=e.message;}};
+ $("#insp").innerHTML='<h3>Regras do Supermotor</h3><div class="mu">Três etapas, contrato tipado, hashes de proveniência, nenhuma alteração de programas ou ativação; decisão declara evidência e exige revisão humana. As etapas da fila registram recibos, não transformam um arquivo em motor por contagem.</div>';
+};
+
 nav(); render(); rodape(); setInterval(rodape, 2500);

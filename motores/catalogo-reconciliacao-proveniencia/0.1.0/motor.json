@@ -1,0 +1,147 @@
+{
+  "nome": "Catálogo · reconciliação por proveniência",
+  "versao": "0.1.0",
+  "categoria": "validacao",
+  "origem": "próprio",
+  "descricao": "Cruza inventários de catálogo, pacote físico e publicação por slug/versão e SHA-256 do pacote completo. Detecta ausências, colisões de hash e equivalências possíveis, sem alterar arquivo, banco, ativação ou promover alias.",
+  "autor": "Douglas Corrêa Cavasso",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 300,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "catalogo": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "publicado": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "contagens": {
+            "sincronizado": 1
+          },
+          "aliases_possiveis": [],
+          "autoativacao": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "catalogo": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ],
+          "publicado": []
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "contagens": {
+            "conflito": 1
+          },
+          "autoativacao": false
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "catalogo": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "pacotes": [
+            {
+              "slug": "a",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "slug": "b",
+              "versao": "0.1.0",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "publicado": []
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "contagens": {
+            "publicacao_ausente": 1,
+            "registro_ausente": 1
+          },
+          "aliases_possiveis": [
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "identidades": [
+                [
+                  "a",
+                  "0.1.0"
+                ],
+                [
+                  "b",
+                  "0.1.0"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

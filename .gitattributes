@@ -45,3 +45,11 @@ motores/coreldraw-vetor-editavel/0.1.1/** -text whitespace=cr-at-eol,-blank-at-e
 motores/coreldraw-render-raster/0.1.1/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
 qa/holdout-janus-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
 qa/holdout-folha-20261229.json -text whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve typed serial package and proof hashes on Windows checkout.
+motores/detector-necessidade-inventario/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/qualificacao-evidencia-candidato/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/supermotor-proveniencia-serial/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/catalogo-reconciliacao-proveniencia/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof
+experiencias/supermotor-r1/** -text whitespace=cr-at-eol,-blank-at-eof
+motores/detector-deriva-esquema-tabular/0.1.0/** -text whitespace=cr-at-eol,-blank-at-eof

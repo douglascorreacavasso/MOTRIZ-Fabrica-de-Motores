@@ -14,6 +14,10 @@ def criar(fab, federacao_qa=None):
     creative = Criativo(fab)
     from .geracao_r24 import Gerador
     gerador = Gerador(creative)
+    from .supermotor_serial import Workshop
+    serial = Workshop(fab)
+    from .processador_fila import Processor
+    processor = Processor(serial,gerador)
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def _env(self, obj, cod=200):
@@ -31,6 +35,8 @@ def criar(fab, federacao_qa=None):
                     view = CatalogoUnificado(fab.dir_dados, os.path.join(WEB, "fusao-public-catalog.json"))
                     try: return self._env(view.handle(p, u.query))
                     except ValueError: return self._env({"erro": "consulta de federacao invalida"}, 400)
+                if p == "/api/supermotor/processor/status": return self._env(processor.status() | {"token":creative.token})
+                if p == "/api/supermotor/status": return self._env(serial.status() | {"token":creative.token,"processor":processor.status()["processor"],"bim_authorized":processor.bim_authorized()})
                 if p == "/api/cain/status": return self._env(creative.status())
                 if p == "/api/cain/geracao-pacote":
                     from urllib.parse import parse_qs
@@ -89,6 +95,23 @@ def criar(fab, federacao_qa=None):
                     return self._env(eco_fixture(fab.raiz))
                 except Exception: return self._env({"erro":"prova pública ECO indisponível ou divergente"},409)
             if p.startswith("/api/fusao/"): return self._env({"erro":"federacao somente leitura"}, 405)
+            if p.startswith("/api/supermotor/"):
+                origem = "http://"+self.headers.get("Host", "")
+                if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token:return self._env({"erro":"origem/token inválidos"},403)
+                if not 0<n<=2000000:return self._env({"erro":"limite de entrada"},400)
+                try:
+                    d=json.loads(self.rfile.read(n))
+                    if p=="/api/supermotor/processor/start":return self._env(processor.start(d))
+                    if p=="/api/supermotor/processor/pause":return self._env(processor.pause(d))
+                    if p=="/api/supermotor/processor/resume":return self._env(processor.resume(d))
+                    if p=="/api/supermotor/processor/bim-authorize":return self._env(processor.authorize_bim(d))
+                    if p=="/api/supermotor/processor/importar-grafo":return self._env(processor.import_consultive_graph(d))
+                    if p=="/api/supermotor/preparar":return self._env(serial.prepare(d))
+                    if p=="/api/supermotor/analisar":return self._env(serial.analyze(d))
+                    if p=="/api/supermotor/importar-fila" and d=={"confirmed":True}:return self._env(serial.fila.ingest_local())
+                    if p=="/api/supermotor/selecionar-p0" and d=={"confirmed":True}:return self._env(serial.fila.select_priority(True))
+                    return self._env({"erro":"rota/confirmação inválida"},404)
+                except (ValueError,OSError,RuntimeError) as e:return self._env({"erro":str(e)},409)
             if p.startswith("/api/cain/"):
                 origem = "http://"+self.headers.get("Host", "")
                 if self.headers.get("Origin") != origem or self.headers.get("X-CAIN-CSRF") != creative.token: return self._env({"erro":"origem/token inválidos"},403)
@@ -142,6 +165,11 @@ def subir(raiz, porta=8765, raiz_programas=None):
     import threading
     fab = Fabrica(raiz, raiz_programas); srv = ThreadingHTTPServer(("127.0.0.1", porta), criar(fab)); srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    qdir=os.path.join(fab.dir_dados,"fila_experiencias");os.makedirs(qdir,exist_ok=True)
+    cap={"schema":"motriz-supermotor-processor/1","host":"127.0.0.1","port":srv.server_address[1],"pid":os.getpid(),"processor_available":True,"candidate":"r1"}
+    tmp=os.path.join(qdir,"runtime-capability.tmp")
+    with open(tmp,"w",encoding="utf8") as h:json.dump(cap,h,ensure_ascii=False)
+    os.replace(tmp,os.path.join(qdir,"runtime-capability.json"))
     return srv, f"http://127.0.0.1:{porta}/", fab
 def _ocupada(porta):
     import socket
