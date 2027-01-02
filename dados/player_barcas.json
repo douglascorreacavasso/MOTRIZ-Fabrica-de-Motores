@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-barcas-waiting",
+    "pilar": "barcas",
+    "tipo": "motor",
+    "sequencia": [
+      "waiting"
+    ]
+  },
+  {
+    "slug": "player-barcas-berths",
+    "pilar": "barcas",
+    "tipo": "motor",
+    "sequencia": [
+      "berths"
+    ]
+  },
+  {
+    "slug": "player-barcas-boarding",
+    "pilar": "barcas",
+    "tipo": "supermotor",
+    "sequencia": [
+      "waiting",
+      "berths",
+      "boarding"
+    ]
+  },
+  {
+    "slug": "player-barcas-tickets",
+    "pilar": "barcas",
+    "tipo": "motor",
+    "sequencia": [
+      "tickets"
+    ]
+  },
+  {
+    "slug": "player-barcas-sailing",
+    "pilar": "barcas",
+    "tipo": "motor",
+    "sequencia": [
+      "sailing"
+    ]
+  },
+  {
+    "slug": "player-barcas-margin",
+    "pilar": "barcas",
+    "tipo": "supermotor",
+    "sequencia": [
+      "tickets",
+      "sailing",
+      "margin"
+    ]
+  }
+]

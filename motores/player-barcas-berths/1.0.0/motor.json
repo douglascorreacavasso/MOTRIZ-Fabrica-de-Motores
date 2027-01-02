@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Lotação das barcas",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Capacidade disponível.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "n",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "seats": 0.25
+        }
+      },
+      "esperado": {
+        "n": 3
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "seats": 1
+        }
+      },
+      "esperado": {
+        "n": 12
+      }
+    }
+  ]
+}

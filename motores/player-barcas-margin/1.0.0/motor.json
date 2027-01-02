@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Resultado da linha",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula o saldo operacional incluindo viagens deficitárias.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "net",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "sales": 0.5,
+          "cost": 0.25
+        }
+      },
+      "esperado": {
+        "net": 14
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "sales": 0,
+          "cost": 0.25
+        }
+      },
+      "esperado": {
+        "net": -10
+      }
+    }
+  ]
+}

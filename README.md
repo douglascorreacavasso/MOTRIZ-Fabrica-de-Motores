@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 545 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 551 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -390,3 +390,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## Correio das Brumas · WEB-017
 
 [Catálogo](dados/player_bruma.json) e [funções](dados/bruma.js). Deriva costeira soma deslocamento lateral e vento. Subida em curva combina o comando vertical e a perda quadrática por inclinação. São regras de pilotagem assistida de um jogo. Execute `python gerar_bruma.py` para refazer as provas.
+
+## Barcas do Açor · WEB-048
+
+[Catálogo](dados/player_barcas.json) e [funções](dados/barcas.js). Embarque insular calcula passageiros atendidos e fila restante conforme a capacidade da linha. Resultado da linha desconta a operação da receita de bilhetes. Os valores são fictícios. Execute `python gerar_barcas.py` para refazer as provas.

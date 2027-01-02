@@ -1,0 +1,60 @@
+{
+  "nome": "PLAYER · Supermotor Embarque insular",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Embarca até o limite de lugares e conserva a fila.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "boarded",
+      "tipo": "qualquer"
+    },
+    {
+      "nome": "left",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "queue": 0.5,
+          "seats": 0.25
+        }
+      },
+      "esperado": {
+        "boarded": 3,
+        "left": 47
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "queue": 0,
+          "seats": 0.25
+        }
+      },
+      "esperado": {
+        "boarded": 0,
+        "left": 0
+      }
+    }
+  ]
+}

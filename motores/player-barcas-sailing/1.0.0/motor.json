@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Despesa de navegação",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Custo operacional por linha.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "value",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "cost": 0.25
+        }
+      },
+      "esperado": {
+        "value": 10
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "cost": 1
+        }
+      },
+      "esperado": {
+        "value": 40
+      }
+    }
+  ]
+}
