@@ -21,7 +21,8 @@
       "motriz/cain_creative_assets;motriz/cain_creative_assets"
     ],
     "coletar": [
-      "webview"
+      "webview",
+      "numpy"
     ],
     "coletar_dados": [],
     "ocultos": [
