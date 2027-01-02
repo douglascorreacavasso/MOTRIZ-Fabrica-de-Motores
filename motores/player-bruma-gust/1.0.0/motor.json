@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Vento da enseada",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Converte rajada em deriva.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "g",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "wind": 0.5
+        }
+      },
+      "esperado": {
+        "g": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "wind": 0
+        }
+      },
+      "esperado": {
+        "g": -6
+      }
+    }
+  ]
+}

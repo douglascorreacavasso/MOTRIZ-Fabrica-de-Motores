@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Deriva costeira",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina comando lateral e rajada.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "vx",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "bank": 0.5,
+          "wind": 0.5
+        }
+      },
+      "esperado": {
+        "vx": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "bank": 1,
+          "wind": 0
+        }
+      },
+      "esperado": {
+        "vx": 12
+      }
+    }
+  ]
+}

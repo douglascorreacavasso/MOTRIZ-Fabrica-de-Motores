@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Comando de arfagem",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Razão vertical assistida.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "v",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "pitch": 0.5
+        }
+      },
+      "esperado": {
+        "v": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pitch": 1
+        }
+      },
+      "esperado": {
+        "v": 12
+      }
+    }
+  ]
+}

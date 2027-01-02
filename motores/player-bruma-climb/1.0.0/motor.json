@@ -1,0 +1,54 @@
+{
+  "nome": "PLAYER · Supermotor Subida em curva",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Combina arfagem e perda em curva.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "vy",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "pitch": 0.5,
+          "tilt": 0
+        }
+      },
+      "esperado": {
+        "vy": 0
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "pitch": 1,
+          "tilt": 1
+        }
+      },
+      "esperado": {
+        "vy": 10
+      }
+    }
+  ]
+}

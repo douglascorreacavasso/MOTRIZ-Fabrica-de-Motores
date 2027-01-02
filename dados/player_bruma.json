@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "player-bruma-side",
+    "pilar": "bruma",
+    "tipo": "motor",
+    "sequencia": [
+      "side"
+    ]
+  },
+  {
+    "slug": "player-bruma-gust",
+    "pilar": "bruma",
+    "tipo": "motor",
+    "sequencia": [
+      "gust"
+    ]
+  },
+  {
+    "slug": "player-bruma-drift",
+    "pilar": "bruma",
+    "tipo": "supermotor",
+    "sequencia": [
+      "side",
+      "gust",
+      "drift"
+    ]
+  },
+  {
+    "slug": "player-bruma-elevator",
+    "pilar": "bruma",
+    "tipo": "motor",
+    "sequencia": [
+      "elevator"
+    ]
+  },
+  {
+    "slug": "player-bruma-bankloss",
+    "pilar": "bruma",
+    "tipo": "motor",
+    "sequencia": [
+      "bankLoss"
+    ]
+  },
+  {
+    "slug": "player-bruma-climb",
+    "pilar": "bruma",
+    "tipo": "supermotor",
+    "sequencia": [
+      "elevator",
+      "bankLoss",
+      "climb"
+    ]
+  }
+]
