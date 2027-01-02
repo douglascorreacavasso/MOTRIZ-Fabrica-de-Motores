@@ -1,0 +1,50 @@
+{
+  "provas": [
+    {
+      "prova": "Contrato v\u00e1lido",
+      "volume": "1 entradas \u00b7 1 sa\u00eddas",
+      "ok": true,
+      "detalhe": "motor.json completo"
+    },
+    {
+      "prova": "Exemplos do contrato",
+      "volume": "3 casos",
+      "ok": true,
+      "detalhe": "acerto m\u00e9dio 100.0% (m\u00ednimo 100%)",
+      "valor": 1.0
+    },
+    {
+      "prova": "Sa\u00edda reprodut\u00edvel (mesma entrada)",
+      "volume": "3 \u00d7 2",
+      "ok": true,
+      "detalhe": "id\u00eantica nas duas rodadas"
+    },
+    {
+      "prova": "Dados inv\u00e1lidos e vazios",
+      "volume": "3 casos",
+      "ok": true,
+      "detalhe": "respondeu com erro explicado"
+    },
+    {
+      "prova": "Desempenho (tempo e mem\u00f3ria)",
+      "volume": "limite 2000 ms \u00b7 64 MB",
+      "ok": true,
+      "alerta": false,
+      "detalhe": "0.17 ms por chamada \u00b7 pico 0.8 MB"
+    },
+    {
+      "prova": "Estresse (300 chamadas seguidas)",
+      "volume": "300",
+      "ok": true,
+      "detalhe": "sem falha"
+    }
+  ],
+  "aprovado": true,
+  "segundos": 0.3,
+  "portoes": {
+    "contrato": true,
+    "executavel": true,
+    "reprodutivel": true,
+    "sem_quebra": true
+  }
+}

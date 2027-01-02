@@ -1,0 +1,176 @@
+{
+  "nome": "Diagnostico Precedencia Evidencia",
+  "versao": "0.1.0",
+  "categoria": "raciocinio",
+  "origem": "proprio",
+  "autor": "Projeto MOTRIZ",
+  "licenca": "propria do autor (candidato)",
+  "descricao": "Diagnostica ordem parcial, cadeias de precedencia, ciclos com testemunhas e prontidao declarada de tarefas por recibos consistentes; nunca autentica recibos, agenda ou executa tarefas.",
+  "estado_registro": "candidata",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "python>=3.10"
+  ],
+  "limites": {
+    "ms_por_chamada": 2000,
+    "memoria_mb": 64,
+    "rede": false
+  },
+  "capacidades": [
+    "ordem_parcial",
+    "consulta_cadeia_com_evidencia",
+    "ciclo_testemunha",
+    "prontidao_declarada"
+  ],
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "tarefas": [
+            "a",
+            "b",
+            "c"
+          ],
+          "dependencias": [
+            {
+              "anterior": "a",
+              "posterior": "b",
+              "evidencia": "p1"
+            },
+            {
+              "anterior": "b",
+              "posterior": "c",
+              "evidencia": "p2"
+            }
+          ],
+          "comprovadas": [
+            {
+              "tarefa": "a",
+              "recibo": "r1"
+            }
+          ],
+          "consulta": [
+            "a",
+            "c"
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "consistente",
+          "camadas": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "prontas": [
+            "b"
+          ],
+          "recibos_autenticados": false,
+          "executou": false,
+          "consulta": {
+            "estado": "anterior",
+            "cadeia_ab": [
+              {
+                "de": "a",
+                "para": "b",
+                "evidencia": "p1"
+              },
+              {
+                "de": "b",
+                "para": "c",
+                "evidencia": "p2"
+              }
+            ],
+            "cadeia_ba": []
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "tarefas": [
+            "a",
+            "b"
+          ],
+          "dependencias": [
+            {
+              "anterior": "a",
+              "posterior": "b",
+              "evidencia": "p1"
+            },
+            {
+              "anterior": "b",
+              "posterior": "a",
+              "evidencia": "p2"
+            }
+          ],
+          "consulta": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "ciclo",
+          "prontas": [],
+          "ciclo_testemunha": [
+            "a",
+            "b",
+            "a"
+          ],
+          "consulta": {
+            "estado": "contradicao"
+          }
+        }
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "tarefas": [
+            "a",
+            "b"
+          ],
+          "consulta": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "esperado": {
+        "resultado": {
+          "estado": "consistente",
+          "prontas": [
+            "a",
+            "b"
+          ],
+          "consulta": {
+            "estado": "indeterminado"
+          }
+        }
+      }
+    }
+  ]
+}
