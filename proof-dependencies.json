@@ -1,0 +1,11 @@
+{
+  "frozen_executor": true,
+  "exe_sha": "8b268019e0e6e0ed2d50b5734aff05fe00b0cb679f4d52cb5bef505f05493202",
+  "factory_gates": 6,
+  "oracle": 100,
+  "oracle_correct": 100,
+  "naive_declared_only_correct": 40,
+  "stress_frozen": 300,
+  "no_activation": true,
+  "scope": "synthetic dependencies + observed runtime metadata; no package installation or arbitrary imports"
+}
