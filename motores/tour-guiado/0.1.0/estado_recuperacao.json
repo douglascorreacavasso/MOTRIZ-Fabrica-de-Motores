@@ -1,0 +1,60 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "tour-guiado",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": true,
+  "estado_dependencias": "sem dependencias externas",
+  "modulos_ausentes": [],
+  "dependencias_declaradas": [],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-22-tour-guiado/receipt-l2-22.json",
+      "gate_direct": true,
+      "gate_native": true,
+      "native_metrics_only": false,
+      "scope": "own static transition engine, no UI/system control, no promotion",
+      "proof_previous": true
+    }
+  ],
+  "prova_nova": {
+    "fabrica": true,
+    "executor_instalado": 10
+  },
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-22-tour-guiado/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-22-tour-guiado/README.md",
+        "sha": "90aa61b67e5c0314c325c1bde123d0a94cbb84b7",
+        "size": 289
+      },
+      {
+        "path": "experiencias/l2-22-tour-guiado/motor.json",
+        "sha": "f64fc70520f47cbc362912552bde86284786eeb0",
+        "size": 873
+      },
+      {
+        "path": "experiencias/l2-22-tour-guiado/motor.py",
+        "sha": "1f4be8c623c0931ccb5228bb6805df3c836264da",
+        "size": 813
+      },
+      {
+        "path": "experiencias/l2-22-tour-guiado/provar.py",
+        "sha": "7409a145ce99f1b794e1f7b1688ef72a60626a1b",
+        "size": 1758
+      },
+      {
+        "path": "experiencias/l2-22-tour-guiado/receipt-l2-22.json",
+        "sha": "23f75675a037da6bee94c66f18f1ab47019833ed",
+        "size": 1610
+      }
+    ]
+  },
+  "observacao": "Código e contrato reutilizados exatamente; nova prova nativa isolada e EXE instalado em dez fixtures. Sem ativação."
+}

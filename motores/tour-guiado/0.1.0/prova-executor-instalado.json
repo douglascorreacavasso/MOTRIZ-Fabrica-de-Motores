@@ -1,0 +1,228 @@
+{
+  "native_factory": {
+    "provas": [
+      {
+        "prova": "Contrato válido",
+        "volume": "3 entradas · 1 saídas",
+        "ok": true,
+        "detalhe": "motor.json completo"
+      },
+      {
+        "prova": "Exemplos do contrato",
+        "volume": "2 casos",
+        "ok": true,
+        "detalhe": "acerto médio 100.0% (mínimo 100%)",
+        "valor": 1
+      },
+      {
+        "prova": "Saída reprodutível (mesma entrada)",
+        "volume": "2 × 2",
+        "ok": true,
+        "detalhe": "idêntica nas duas rodadas"
+      },
+      {
+        "prova": "Dados inválidos e vazios",
+        "volume": "3 casos",
+        "ok": true,
+        "detalhe": "respondeu com erro explicado"
+      },
+      {
+        "prova": "Desempenho (tempo e memória)",
+        "volume": "limite 2000 ms · 128 MB",
+        "ok": true,
+        "alerta": false,
+        "detalhe": "0.01 ms por chamada · pico 0.2 MB"
+      },
+      {
+        "prova": "Estresse (300 chamadas seguidas)",
+        "volume": "300",
+        "ok": true,
+        "detalhe": "sem falha"
+      }
+    ],
+    "aprovado": true,
+    "segundos": 0.28,
+    "portoes": {
+      "contrato": true,
+      "executavel": true,
+      "reprodutivel": true,
+      "sem_quebra": true
+    }
+  },
+  "installed_executor": {
+    "version": "0.5.1",
+    "exe_sha256": "6d30fcf9519726929e9e5116cfcb3647b2549b22c15c182b65a5739928b13dff",
+    "cases": [
+      {
+        "case": 1,
+        "ok": true,
+        "expected": {
+          "pos": 1,
+          "step": "B",
+          "done": false,
+          "boundary": false
+        },
+        "output": {
+          "schema": "tour/1",
+          "pos": 1,
+          "step": "B",
+          "total": 3,
+          "done": false,
+          "boundary": false,
+          "executed_action": false
+        }
+      },
+      {
+        "case": 2,
+        "ok": true,
+        "expected": {
+          "pos": 2,
+          "step": "C",
+          "done": true,
+          "boundary": true
+        },
+        "output": {
+          "schema": "tour/1",
+          "pos": 2,
+          "step": "C",
+          "total": 3,
+          "done": true,
+          "boundary": true,
+          "executed_action": false
+        }
+      },
+      {
+        "case": 3,
+        "ok": true,
+        "expected": {
+          "pos": 0,
+          "step": "A",
+          "done": false,
+          "boundary": true
+        },
+        "output": {
+          "schema": "tour/1",
+          "pos": 0,
+          "step": "A",
+          "total": 3,
+          "done": false,
+          "boundary": true,
+          "executed_action": false
+        }
+      },
+      {
+        "case": 4,
+        "ok": true,
+        "expected": {
+          "pos": 0,
+          "step": "A",
+          "done": false,
+          "boundary": false
+        },
+        "output": {
+          "schema": "tour/1",
+          "pos": 0,
+          "step": "A",
+          "total": 3,
+          "done": false,
+          "boundary": false,
+          "executed_action": false
+        }
+      },
+      {
+        "case": 5,
+        "ok": true,
+        "expected": {
+          "pos": 0,
+          "step": "A",
+          "done": true,
+          "boundary": false
+        },
+        "output": {
+          "schema": "tour/1",
+          "pos": 0,
+          "step": "A",
+          "total": 1,
+          "done": true,
+          "boundary": false,
+          "executed_action": false
+        }
+      },
+      {
+        "case": 6,
+        "ok": true,
+        "expected": {
+          "pos": 1,
+          "step": "B",
+          "done": true,
+          "boundary": false
+        },
+        "output": {
+          "schema": "tour/1",
+          "pos": 1,
+          "step": "B",
+          "total": 2,
+          "done": true,
+          "boundary": false,
+          "executed_action": false
+        }
+      },
+      {
+        "case": 7,
+        "ok": true,
+        "expected": {
+          "erro": "posicao"
+        },
+        "output": {
+          "erro": "posicao"
+        }
+      },
+      {
+        "case": 8,
+        "ok": true,
+        "expected": {
+          "erro": "acao"
+        },
+        "output": {
+          "erro": "acao"
+        }
+      },
+      {
+        "case": 9,
+        "ok": true,
+        "expected": {
+          "erro": "passos"
+        },
+        "output": {
+          "erro": "passos"
+        }
+      },
+      {
+        "case": 10,
+        "ok": true,
+        "expected": {
+          "erro": "passos"
+        },
+        "output": {
+          "erro": "passos"
+        }
+      }
+    ],
+    "passed": 10
+  },
+  "origin_commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+  "source_blobs": [
+    {
+      "path": "experiencias/l2-22-tour-guiado/motor.json",
+      "sha": "f64fc70520f47cbc362912552bde86284786eeb0",
+      "size": 873
+    },
+    {
+      "path": "experiencias/l2-22-tour-guiado/motor.py",
+      "sha": "1f4be8c623c0931ccb5228bb6805df3c836264da",
+      "size": 813
+    }
+  ],
+  "candidate_active": false,
+  "scope": "synthetic static tour only, no external effects"
+}

@@ -1,0 +1,4 @@
+# L2-01 Mapa de calor e bordas — candidato parcial
+Consulta exata dos 610 IDs não encontrou colisão. OTA local módulos surface_observation/qualidade3d/visao3d, ÍRIS fonte OTA pin 0e9af... e OCROTA nitidez3d pin d89f0a78c65aad33ceed3054f2d62455075527cb. Componentes base não republicados; código próprio e hashes no recibo. Perfil MOTRIZ isolado, candidato ativo NULL. CPU OpenCV existente auditado, sem câmera, dados pessoais ou modelo neural.
+
+Prova direta 7/7: contorno IoU 1, pico calor próximo à borda, plano sem borda, nitidez 0,035714→0,0003205 após desfoque, orientação correta, 128 descontinuidades depth fornecido, entrada inválida rejeitada. Executor nativo C.rodar bloqueou inicialização OpenCV via `PermissionError: guard side effect os.putenv`; guard mantido, gate nativo FALSE, não ativar. Não equivale integração nativa completa.

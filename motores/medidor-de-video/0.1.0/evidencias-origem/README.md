@@ -1,0 +1,2 @@
+# L2-13 Medidor de vídeo — métrica nativa, associação parcial
+VID&A `criticos.py` somente quatro funções puras extraídas AST e OTA rastreio real em caixas geométricas; não importa medir.py/pecas nem acessa corpus/fotos/mídia. Frames próprios artificiais, sem câmera/pessoa. 5/5 diretos: corte 0,5s, suave sem corte, duração 1s, IDs segmentados/reiniciados após corte, origem não sintética rejeitada. 6/6 Fábrica +300 stress métricas-only (72,56ms/17,4MB); SciPy opcional da associação fica direto e não homologado no executor. Candidato ativo NULL; sem instalação.

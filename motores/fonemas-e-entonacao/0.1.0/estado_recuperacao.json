@@ -1,0 +1,67 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "fonemas-e-entonacao",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "sinal_fonemas",
+    "sinal_entonacao"
+  ],
+  "dependencias_declaradas": [
+    "numpy"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-10-hem-acustica/receipt-l2-10.json",
+      "gate_direct": true,
+      "gate_native": true,
+      "native_metrics_only": false,
+      "scope": "HEM selected pure acoustic functions only, non-speech synthetic tones, no person/model/graph or persuasion, no recognizer",
+      "proof_previous": true
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-10-hem-acustica/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-10-hem-acustica/README.md",
+        "sha": "7e1c62444e51cfdcfdef212ceafef51817c47524",
+        "size": 718
+      },
+      {
+        "path": "experiencias/l2-10-hem-acustica/motor.json",
+        "sha": "79e820fb487e631a71e59351048f7258e71f1bd7",
+        "size": 899
+      },
+      {
+        "path": "experiencias/l2-10-hem-acustica/motor.py",
+        "sha": "60c6d4a7de852602fbcdf017ab488096efdca95d",
+        "size": 1195
+      },
+      {
+        "path": "experiencias/l2-10-hem-acustica/provar.py",
+        "sha": "da03c61e763987c9295d2f884bf8cc0ce0ba30f5",
+        "size": 2581
+      },
+      {
+        "path": "experiencias/l2-10-hem-acustica/receipt-l2-10.json",
+        "sha": "4711dc33fd7e884726a9581e8d6709b79b84d862",
+        "size": 2398
+      },
+      {
+        "path": "experiencias/l2-10-hem-acustica/source-manifest.json",
+        "sha": "898e0032eabc1f6991db3536dd89485d14ca39f2",
+        "size": 477
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

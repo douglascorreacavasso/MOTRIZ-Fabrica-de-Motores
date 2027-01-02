@@ -1,0 +1,62 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "rastreio-de-objeto",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "rastreio3d"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "scipy"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-03-ota-rastreio/receipt-l2-03.json",
+      "gate_direct": true,
+      "gate_native": false,
+      "native_metrics_only": false,
+      "scope": "OTA real spatial association direct; synthetic supplied boxes, no camera/person image or semantic identity",
+      "proof_previous": null
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-03-ota-rastreio/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-03-ota-rastreio/README.md",
+        "sha": "e7986b3c7776f8472d85f1c370e13e3db23855fa",
+        "size": 754
+      },
+      {
+        "path": "experiencias/l2-03-ota-rastreio/motor.json",
+        "sha": "ed21dec6acb7e0fb23d15cfab1307e99c317e3d1",
+        "size": 799
+      },
+      {
+        "path": "experiencias/l2-03-ota-rastreio/motor.py",
+        "sha": "60c80585b2ab2dffd338e43d7f1d1adb09a2e6a6",
+        "size": 1140
+      },
+      {
+        "path": "experiencias/l2-03-ota-rastreio/provar.py",
+        "sha": "5657e9fa2d7ebbbc4d275b801b6036048edb2c1a",
+        "size": 2836
+      },
+      {
+        "path": "experiencias/l2-03-ota-rastreio/receipt-l2-03.json",
+        "sha": "8c85b8589f16909f2c0dd05fe5933b32488566d7",
+        "size": 794
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

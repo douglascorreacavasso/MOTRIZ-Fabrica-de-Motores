@@ -1,0 +1,68 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "medidor-de-video",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "criticos_puros",
+    "rastreio3d opcional"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "scipy opcional"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-13-medidor-video/receipt-l2-13.json",
+      "gate_direct": true,
+      "gate_native": true,
+      "native_metrics_only": true,
+      "scope": "VID&A exact pure _eventos excerpt and OTA geometric boxes direct, no camera/real media; native proof metrics only, optional SciPy not available in guard",
+      "proof_previous": true
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-13-medidor-video/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-13-medidor-video/README.md",
+        "sha": "920aa4d3ffc550208eaacace8b99f99d650e11ef",
+        "size": 591
+      },
+      {
+        "path": "experiencias/l2-13-medidor-video/motor.json",
+        "sha": "02eeb9b8f027dfd758c21089a4756368d73f1725",
+        "size": 1201
+      },
+      {
+        "path": "experiencias/l2-13-medidor-video/motor.py",
+        "sha": "69d03bbfc839c4ddd463a07e163d0847ef096c41",
+        "size": 1743
+      },
+      {
+        "path": "experiencias/l2-13-medidor-video/provar.py",
+        "sha": "6168bdca9525a441a2d459121601001067c1f2da",
+        "size": 2461
+      },
+      {
+        "path": "experiencias/l2-13-medidor-video/receipt-l2-13.json",
+        "sha": "c824090db1fadfe42005837e65dd839557e0f1ce",
+        "size": 1900
+      },
+      {
+        "path": "experiencias/l2-13-medidor-video/source-manifest.json",
+        "sha": "db318bf7db31ba205fd3a94b8dd5844de0294e06",
+        "size": 168
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "OTA real box association and \u00c2NIMA Rig L1-12 limited single-axis virtual linkage, no human pose/capture",
+  "checks": {
+    "occluded_abstention": true,
+    "duplicate_timestamp_rejected": true
+  },
+  "native_single_ok": false,
+  "active": null,
+  "source_hashes": {
+    "motor.py": "0470fe2d03bb62ca5da3ae38ac84914244cfe0949741330b46e51e9a8b5be924",
+    "rastreio3d.py": "c312db6083fe4f298ba5a0a1dc057d5aa9de784bd674abab44861e3ce718639a"
+  }
+}

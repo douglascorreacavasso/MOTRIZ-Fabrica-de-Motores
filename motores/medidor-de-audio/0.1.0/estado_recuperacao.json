@@ -1,0 +1,61 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "medidor-de-audio",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "orfeu_sinal"
+  ],
+  "dependencias_declaradas": [
+    "numpy"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-12-medidor-audio/receipt-l2-12.json",
+      "gate_direct": true,
+      "gate_native": true,
+      "native_metrics_only": false,
+      "scope": "ORFEU describe actual pure excerpt, synthetic sine only, no voice identity or files",
+      "proof_previous": true
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-12-medidor-audio/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-12-medidor-audio/README.md",
+        "sha": "97195bd51627366971f6c02def865ec76be7b1e3",
+        "size": 514
+      },
+      {
+        "path": "experiencias/l2-12-medidor-audio/motor.json",
+        "sha": "7009bb0f634a3906c9b8c286607819ffdfc8fb25",
+        "size": 682
+      },
+      {
+        "path": "experiencias/l2-12-medidor-audio/motor.py",
+        "sha": "442f833881728c15e43cb87ee33fca45db111848",
+        "size": 801
+      },
+      {
+        "path": "experiencias/l2-12-medidor-audio/provar.py",
+        "sha": "925ec230eab41b8ce879d30c8d966e9ec7d3483d",
+        "size": 2394
+      },
+      {
+        "path": "experiencias/l2-12-medidor-audio/receipt-l2-12.json",
+        "sha": "57a369ad372b8d529358b22b79815571029446ce",
+        "size": 1820
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

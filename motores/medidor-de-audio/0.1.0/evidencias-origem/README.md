@@ -1,0 +1,2 @@
+# L2-12 Medidor de áudio — candidato nativo sintético
+Reuso extrato puro ORFEU describe previamente pinado L2-11; não lê mídia, nenhuma voz, identidade, pesos ou dispositivo. Senoide fictícia 440Hz 1s amplitude 0,5. 8/8 diretos: duração 1s, pico 0,5, RMS 0,35355338 (analítico 0,35355339), escala amplitude, chroma A=9, silêncio/curto abstêm, NaN rejeitado. Fábrica 6/6 + 300 stress exemplo curto 0,08ms, 11,2MB; candidato ativo NULL. Não representa análise perceptiva de áudio real ou interface.

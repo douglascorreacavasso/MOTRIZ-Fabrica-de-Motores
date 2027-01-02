@@ -1,0 +1,66 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "contorno-de-objeto",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "iris.core",
+    "contorno",
+    "regioes3d"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "opencv-python",
+    "scipy",
+    "Pillow"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-04-contorno/receipt-l2-04.json",
+      "gate_direct": true,
+      "gate_native": false,
+      "native_metrics_only": false,
+      "scope": "actual ÍRIS CPU auto segmentation, SCAN3D contour pure function, OCROTA regions synthetic provided depth; no material semantics or camera; L1-20 CPU dependency limited",
+      "proof_previous": null
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-04-contorno/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-04-contorno/README.md",
+        "sha": "3b1fb3cadc47ae9f34975558b6cf76769a408988",
+        "size": 666
+      },
+      {
+        "path": "experiencias/l2-04-contorno/motor.json",
+        "sha": "5aabc829304e4b1fd12a5e69b4704590c07ef446",
+        "size": 3605
+      },
+      {
+        "path": "experiencias/l2-04-contorno/motor.py",
+        "sha": "c14e7797c5b6861bd30f33069f706bfc19b5d6fb",
+        "size": 1249
+      },
+      {
+        "path": "experiencias/l2-04-contorno/provar.py",
+        "sha": "ed9d726efdc4017c7ea60f1f77fe5a321a7edc2b",
+        "size": 2642
+      },
+      {
+        "path": "experiencias/l2-04-contorno/receipt-l2-04.json",
+        "sha": "bee268f1d0bf690522d8633c967760e205309009",
+        "size": 1088
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}

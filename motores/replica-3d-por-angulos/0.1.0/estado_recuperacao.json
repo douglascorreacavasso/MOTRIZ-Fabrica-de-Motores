@@ -1,0 +1,64 @@
+{
+  "schema": "motriz-recuperacao/1",
+  "slug": "replica-3d-por-angulos",
+  "versao": "0.1.0",
+  "estado": "candidata",
+  "ativa": false,
+  "executavel_independente_verificado": false,
+  "estado_dependencias": "pendente: imports autorais de outros programas não incluídos neste diretório; dependências de ambiente também não homologadas",
+  "modulos_ausentes": [
+    "contour_observation",
+    "scan3d.reconstrucao"
+  ],
+  "dependencias_declaradas": [
+    "numpy",
+    "opencv-python",
+    "scipy"
+  ],
+  "provas_origem": [
+    {
+      "path": "experiencias/l2-06-replica-angulos/receipt-l2-06.json",
+      "gate_direct": true,
+      "gate_native": false,
+      "native_metrics_only": false,
+      "scope": "actual SCAN3D _carvar+Vista, OCROTA observe_shape manual synthetic polygons; voxel occupancy cuboid only; skimage meshing unavailable, no full 3D reconstruction",
+      "proof_previous": null
+    }
+  ],
+  "prova_nova": null,
+  "proveniencia": {
+    "repo": "douglascorreacavasso/MOTRIZ-Fabrica-de-Motores",
+    "ref": "candidato/l2-01-visual",
+    "commit": "b9bdef5eb8a10a147aa27f159ee3961c868ce7de",
+    "pasta": "experiencias/l2-06-replica-angulos/",
+    "licenca": "própria do autor",
+    "blobs_originais": [
+      {
+        "path": "experiencias/l2-06-replica-angulos/README.md",
+        "sha": "614aa79017c33a304e98360f49abe0bdebd2642a",
+        "size": 672
+      },
+      {
+        "path": "experiencias/l2-06-replica-angulos/motor.json",
+        "sha": "04a2ea091948554172d14c2bcfb3996af9da6919",
+        "size": 780
+      },
+      {
+        "path": "experiencias/l2-06-replica-angulos/motor.py",
+        "sha": "e27d276fbbede287a32c7e81520a41820a398fe0",
+        "size": 1742
+      },
+      {
+        "path": "experiencias/l2-06-replica-angulos/provar.py",
+        "sha": "74b9089221f1c2c6cb27a2f043f6975fbc491b70",
+        "size": 2990
+      },
+      {
+        "path": "experiencias/l2-06-replica-angulos/receipt-l2-06.json",
+        "sha": "75220fa70dc4bd94a38aedaeb7a3a534029f3e5c",
+        "size": 1011
+      }
+    ]
+  },
+  "observacao": "Contrato/código preservados, provas históricas preservadas como evidências, não como aprovação de runtime atual. Não copiar módulos de terceiros, não executar sem restaurar dependências e refazer prova de fábrica; sem importação automática."
+}
