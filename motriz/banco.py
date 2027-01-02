@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS programas(nome TEXT PRIMARY KEY, caminho TEXT, resumo
 CREATE TABLE IF NOT EXISTS consumo(programa TEXT, slug TEXT, versao TEXT, PRIMARY KEY(programa,slug));
 CREATE TABLE IF NOT EXISTS retorno(id INTEGER PRIMARY KEY AUTOINCREMENT, quando REAL, descricao TEXT, estado TEXT);
 CREATE TABLE IF NOT EXISTS diario(id INTEGER PRIMARY KEY AUTOINCREMENT, quando REAL, slug TEXT, texto TEXT);
+-- Metadados consultivos. Não fazem parte de treinos, provas ou do grafo.
+CREATE TABLE IF NOT EXISTS review_evidence(identity TEXT PRIMARY KEY, digest TEXT NOT NULL UNIQUE, program TEXT NOT NULL CHECK(program IN ('PLAYER','ROBOFICINA','BIM')), body TEXT NOT NULL, receipt TEXT NOT NULL, created REAL NOT NULL);
 """
 _trava = threading.RLock()
 class Banco:
