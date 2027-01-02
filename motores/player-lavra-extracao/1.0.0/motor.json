@@ -1,0 +1,65 @@
+{
+  "nome": "PLAYER · Supermotor Lavra assistida",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Limita a extração pela capacidade de armazenamento.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "amount",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "tool": 1,
+          "stock": 0
+        }
+      },
+      "esperado": {
+        "amount": 6
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "tool": 1,
+          "stock": 0.875
+        }
+      },
+      "esperado": {
+        "amount": 2
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "tool": 0,
+          "stock": 1
+        }
+      },
+      "esperado": {
+        "amount": 0
+      }
+    }
+  ]
+}

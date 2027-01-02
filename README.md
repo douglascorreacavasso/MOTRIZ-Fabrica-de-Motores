@@ -2,7 +2,7 @@
 
 ## PLAYER · Nove Casas
 
-O catálogo contém 557 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
+O catálogo contém 560 motores. O [registro de Estandarte](dados/player_estandarte.json) descreve quatro motores e dois supermotores ativos.
 
 **Pátina** combina Declive e Grão. O primeiro normaliza as diferenças de altura em cada direção. O segundo estima a rugosidade por luminância local e pelo material informado. As propriedades são aproximações visuais, sem calibração física.
 
@@ -398,3 +398,7 @@ O instalador local preserva as sementes existentes quando encontra o banco local
 ## Refúgio da Neblina · WEB-018
 
 [Catálogo](dados/player_neblina.json) e [funções](dados/neblina.js). Exposição na trilha combina chuva e proteção. Reserva de insumo verifica quantidades normalizadas e calcula o saldo de cada material. A aplicação só confirma a receita completa. Os valores térmicos são fictícios. Execute `python gerar_neblina.py` para refazer as provas.
+
+## Lavra assistida · WEB-018
+
+[Catálogo](dados/player_lavra.json) e [funções](dados/lavra.js). Os motores Rendimento da pedreira e Espaço de mineração calculam produção e capacidade. Lavra assistida escolhe o menor valor. Refaça as provas com `python gerar_lavra.py`.

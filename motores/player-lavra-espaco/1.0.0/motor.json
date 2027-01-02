@@ -1,0 +1,52 @@
+{
+  "nome": "PLAYER · Espaço de mineração",
+  "versao": "1.0.0",
+  "categoria": "simulacao",
+  "origem": "proprio",
+  "programa": "PLAYER -  criar jogos",
+  "descricao": "Calcula as vagas disponíveis na mochila.",
+  "entradas": [
+    {
+      "nome": "dados",
+      "tipo": "objeto",
+      "obrigatorio": true
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "free",
+      "tipo": "qualquer"
+    }
+  ],
+  "parametros": [],
+  "dependencias": [
+    "node>=22.15"
+  ],
+  "limites": {
+    "ms_por_chamada": 100,
+    "memoria_mb": 256,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "dados": {
+          "stock": 0
+        }
+      },
+      "esperado": {
+        "free": 16
+      }
+    },
+    {
+      "entrada": {
+        "dados": {
+          "stock": 1
+        }
+      },
+      "esperado": {
+        "free": 0
+      }
+    }
+  ]
+}

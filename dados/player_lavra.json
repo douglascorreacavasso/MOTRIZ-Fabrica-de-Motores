@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "player-lavra-rendimento",
+    "pilar": "lavra",
+    "tipo": "motor",
+    "sequencia": [
+      "rendimento"
+    ]
+  },
+  {
+    "slug": "player-lavra-espaco",
+    "pilar": "lavra",
+    "tipo": "motor",
+    "sequencia": [
+      "espaco"
+    ]
+  },
+  {
+    "slug": "player-lavra-extracao",
+    "pilar": "lavra",
+    "tipo": "supermotor",
+    "sequencia": [
+      "rendimento",
+      "espaco",
+      "extracao"
+    ]
+  }
+]
