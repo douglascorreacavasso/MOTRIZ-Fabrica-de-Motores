@@ -1,0 +1,11 @@
+{
+  "frozen_executor": true,
+  "exe_sha": "2f5a541ec211b7177262c9c20b7c720416272f95f6a5cd3732d06e9507579f3a",
+  "factory_gates": 6,
+  "oracle": 100,
+  "oracle_correct": 100,
+  "naive_compatibility_correct": 25,
+  "stress_frozen": 300,
+  "no_activation": true,
+  "scope": "synthetic dimensional validation; no physical design certification"
+}
