@@ -1,0 +1,1805 @@
+{
+  "registrados": 64,
+  "ativos": 0,
+  "provas_aprovadas": 0,
+  "estados": [
+    {
+      "estado": "candidata",
+      "n": 64
+    }
+  ],
+  "contratos": [
+    {
+      "slug": "slicer-malha-triangulada",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-reparo-malha",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-normais-malha",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-booleanas-malha",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-componentes-malha",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-secao-malha",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-poligonos-clipping",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-fecho-convexo",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-eixo-medial",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-voronoi-offset",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-indice-espacial",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-corte-geometrico",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-importacao-stl",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-importacao-3mf",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-importacao-obj",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-importacao-step",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-suportes-convencionais",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-suportes-organicos",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-perimetros-variaveis",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-perimetros-classicos",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-reticular",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-colmeia",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-giroidal",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-adaptativo",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-lightning",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-tpms",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-camadas-adaptativas",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-detectar-pontes",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-analise-fluxo",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-arranjo-mesa",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-rota-sem-cruzamento",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-costura",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-arcos",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-resfriamento",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-estabilizar-fluxo",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-troca-materiais",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-leitura-trajetoria",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-estimativa-impressao",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-miniaturas",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-perfis-fatiador",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-alto-relevo",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-resina-oco",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-resina-suportes",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-resina-raster",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-triangulacao-planar",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-simplificacao-malha",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-amostragem-malha",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-caixa-minima",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-fecho-concavo",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-segmentacao-materiais",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-textura-relevo",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-textura-cor",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-pintura-superficie",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-decomposicao-cor",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-concentrico",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-cruzado",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-preenchimento-espiral",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-detector-conflitos",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-extensoes-trajetoria",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-expansao-regioes",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-orientacao-resina",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-base-resina",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-importacao-amf",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    },
+    {
+      "slug": "slicer-importacao-svg",
+      "contrato_valido": true,
+      "prova": {
+        "provas": [
+          {
+            "prova": "Contrato válido",
+            "volume": "0 entradas · 0 saídas",
+            "ok": true,
+            "detalhe": "motor.json completo"
+          },
+          {
+            "prova": "Executável",
+            "volume": "—",
+            "ok": null,
+            "detalhe": "sem motor.py nem motor.mjs: motor só registrado (fonte extraída). Gere o adaptador na Bancada."
+          }
+        ],
+        "aprovado": false,
+        "segundos": 0.0,
+        "portoes": {
+          "contrato": true,
+          "executavel": false,
+          "reprodutivel": false,
+          "sem_quebra": false
+        }
+      }
+    }
+  ]
+}

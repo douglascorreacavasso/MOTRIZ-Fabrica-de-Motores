@@ -1,0 +1,4223 @@
+{
+  "schema": "motriz.slicer.provenance.v1",
+  "comparacao_prusa": [
+    {
+      "slug": "slicer-malha-triangulada",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-normais-malha",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-booleanas-malha",
+      "iguais": 3,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-componentes-malha",
+      "iguais": 1,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-secao-malha",
+      "iguais": 3,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-poligonos-clipping",
+      "iguais": 2,
+      "alterados": 2,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-fecho-convexo",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-eixo-medial",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-voronoi-offset",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-indice-espacial",
+      "iguais": 3,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-corte-geometrico",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-importacao-stl",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-importacao-3mf",
+      "iguais": 0,
+      "alterados": 2,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-importacao-obj",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-importacao-step",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-suportes-convencionais",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-suportes-organicos",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-perimetros-variaveis",
+      "iguais": 9,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-perimetros-classicos",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-preenchimento-reticular",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-preenchimento-colmeia",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-preenchimento-giroidal",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-preenchimento-adaptativo",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-preenchimento-lightning",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-camadas-adaptativas",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-detectar-pontes",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-analise-fluxo",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-arranjo-mesa",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-rota-sem-cruzamento",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-costura",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-arcos",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-resfriamento",
+      "iguais": 1,
+      "alterados": 1,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-estabilizar-fluxo",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-troca-materiais",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-leitura-trajetoria",
+      "iguais": 2,
+      "alterados": 2,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-estimativa-impressao",
+      "iguais": 0,
+      "alterados": 2,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-miniaturas",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-perfis-fatiador",
+      "iguais": 2,
+      "alterados": 4,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-alto-relevo",
+      "iguais": 3,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-resina-oco",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-resina-suportes",
+      "iguais": 3,
+      "alterados": 1,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-resina-raster",
+      "iguais": 5,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-triangulacao-planar",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-simplificacao-malha",
+      "iguais": 4,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-amostragem-malha",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-caixa-minima",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-fecho-concavo",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-segmentacao-materiais",
+      "iguais": 1,
+      "alterados": 1,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-pintura-superficie",
+      "iguais": 0,
+      "alterados": 2,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-preenchimento-concentrico",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-detector-conflitos",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-extensoes-trajetoria",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-expansao-regioes",
+      "iguais": 1,
+      "alterados": 1,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-orientacao-resina",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-base-resina",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-importacao-amf",
+      "iguais": 2,
+      "alterados": 0,
+      "adicionados": 0,
+      "removidos": 0
+    },
+    {
+      "slug": "slicer-importacao-svg",
+      "iguais": 1,
+      "alterados": 1,
+      "adicionados": 0,
+      "removidos": 0
+    }
+  ],
+  "origins": {
+    "orca": {
+      "repo": "https://github.com/OrcaSlicer/OrcaSlicer",
+      "tag": "v2.5.5",
+      "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+      "license_path": "LICENSE.txt",
+      "licenca_raiz": "AGPL-3.0",
+      "licenca_sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "arquivos_indexados": 611
+    },
+    "prusa": {
+      "repo": "https://github.com/prusa3d/PrusaSlicer",
+      "tag": "version_2.9.8",
+      "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+      "license_path": "LICENSE",
+      "licenca_raiz": "AGPL-3.0",
+      "licenca_sha256": "282751b8c98ee9e445346eb57a992c9ecbe25ed8dd554df046777313e19b10f9",
+      "arquivos_indexados": 543
+    },
+    "prusa_embedded": {
+      "repo": "https://github.com/prusa3d/PrusaSlicer",
+      "tag": "version_2.9.5",
+      "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+      "license_path": "LICENSE",
+      "licenca_raiz": "AGPL-3.0",
+      "licenca_sha256": "282751b8c98ee9e445346eb57a992c9ecbe25ed8dd554df046777313e19b10f9",
+      "arquivos_indexados": 541
+    }
+  },
+  "familias": [
+    {
+      "slug": "slicer-malha-triangulada",
+      "nome": "Malha triangulada",
+      "categoria": "geometria",
+      "descricao": "Triângulos; topologia e operações da malha",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TriangleMesh.cpp",
+              "git_blob": "6495154279f40eb2774ce7c91808692fb992f7c7"
+            },
+            {
+              "path": "src/libslic3r/TriangleMesh.hpp",
+              "git_blob": "32f41c5403034dead7885daab8de61164563779a"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TriangleMesh.cpp",
+              "git_blob": "f7e86fced48b50c9f74d5ae3815ab4714c0547dc"
+            },
+            {
+              "path": "src/libslic3r/TriangleMesh.hpp",
+              "git_blob": "d60fc5a470c8c3b41e0948c078c8cdf766cbaac7"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TriangleMesh.cpp",
+              "git_blob": "f7e86fced48b50c9f74d5ae3815ab4714c0547dc"
+            },
+            {
+              "path": "src/libslic3r/TriangleMesh.hpp",
+              "git_blob": "d60fc5a470c8c3b41e0948c078c8cdf766cbaac7"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-reparo-malha",
+      "nome": "Reparo de malha",
+      "categoria": "geometria",
+      "descricao": "Malha defeituosa para diagnóstico e reparo",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MeshRepair.cpp",
+              "git_blob": "df768361099024f2a46aea3104eb80bac20ec992"
+            },
+            {
+              "path": "src/libslic3r/MeshRepair.hpp",
+              "git_blob": "0bbb6e94a5d7c4f193ef7a187c6a31dbac8a89b7"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-normais-malha",
+      "nome": "Normais de malha",
+      "categoria": "geometria",
+      "descricao": "Normais por vértice/face",
+      "origens": [
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MeshNormals.cpp",
+              "git_blob": "39a8d7780aca01ac762e03625bab4709c6b3c656"
+            },
+            {
+              "path": "src/libslic3r/MeshNormals.hpp",
+              "git_blob": "9be789601010fd877c7c869b6c6999e85eea18a5"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MeshNormals.cpp",
+              "git_blob": "39a8d7780aca01ac762e03625bab4709c6b3c656"
+            },
+            {
+              "path": "src/libslic3r/MeshNormals.hpp",
+              "git_blob": "9be789601010fd877c7c869b6c6999e85eea18a5"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-booleanas-malha",
+      "nome": "Booleanas de malha",
+      "categoria": "geometria",
+      "descricao": "União, diferença, interseção",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CSGMesh/PerformCSGMeshBooleans.hpp",
+              "git_blob": "091621ab84584353937951f8d01877339ce5c66c"
+            },
+            {
+              "path": "src/libslic3r/MeshBoolean.cpp",
+              "git_blob": "0752d65e95efb5fc2c6e38744040ee7cac720be6"
+            },
+            {
+              "path": "src/libslic3r/MeshBoolean.hpp",
+              "git_blob": "b229a4e724d02b4527042e22d038e8625365c80c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CSGMesh/PerformCSGMeshBooleans.hpp",
+              "git_blob": "2a9b69005fbab5e3271debde14886ce6f091b867"
+            },
+            {
+              "path": "src/libslic3r/MeshBoolean.cpp",
+              "git_blob": "c192662d9e995abedd46e389cb2a2d781c3af351"
+            },
+            {
+              "path": "src/libslic3r/MeshBoolean.hpp",
+              "git_blob": "d4f67a72d372349cb5f6b8b50c33799134c47f63"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CSGMesh/PerformCSGMeshBooleans.hpp",
+              "git_blob": "2a9b69005fbab5e3271debde14886ce6f091b867"
+            },
+            {
+              "path": "src/libslic3r/MeshBoolean.cpp",
+              "git_blob": "c192662d9e995abedd46e389cb2a2d781c3af351"
+            },
+            {
+              "path": "src/libslic3r/MeshBoolean.hpp",
+              "git_blob": "d4f67a72d372349cb5f6b8b50c33799134c47f63"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-componentes-malha",
+      "nome": "Componentes conexos",
+      "categoria": "geometria",
+      "descricao": "Partes conectadas de uma malha",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MeshSplitImpl.hpp",
+              "git_blob": "1805dc36ba06d523c8f83b09e44c7fc4cd1b57fd"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MeshSplitImpl.hpp",
+              "git_blob": "aa8d1f7dc527f1252c28d97be579c01bab86be48"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MeshSplitImpl.hpp",
+              "git_blob": "aa8d1f7dc527f1252c28d97be579c01bab86be48"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-secao-malha",
+      "nome": "Interseção de plano e malha",
+      "categoria": "geometria",
+      "descricao": "Contornos de uma secção",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CSGMesh/SliceCSGMesh.hpp",
+              "git_blob": "165e9af2b6dbf5333ff982d6bb045f31cdec57c3"
+            },
+            {
+              "path": "src/libslic3r/TriangleMeshSlicer.cpp",
+              "git_blob": "23674b738b9ff9793b5693396df2b06315394e43"
+            },
+            {
+              "path": "src/libslic3r/TriangleMeshSlicer.hpp",
+              "git_blob": "aa1b0207162a55c384291159d90ad7cf1a55e523"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CSGMesh/SliceCSGMesh.hpp",
+              "git_blob": "f81e60cdec4b9f96c481b8980b199ca524833ff6"
+            },
+            {
+              "path": "src/libslic3r/TriangleMeshSlicer.cpp",
+              "git_blob": "ecb9c821fd003d1431ef57a18ddfc9526ade8924"
+            },
+            {
+              "path": "src/libslic3r/TriangleMeshSlicer.hpp",
+              "git_blob": "b703d328e3d7e558abf6c9acf41b7147f0660a65"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CSGMesh/SliceCSGMesh.hpp",
+              "git_blob": "f81e60cdec4b9f96c481b8980b199ca524833ff6"
+            },
+            {
+              "path": "src/libslic3r/TriangleMeshSlicer.cpp",
+              "git_blob": "ecb9c821fd003d1431ef57a18ddfc9526ade8924"
+            },
+            {
+              "path": "src/libslic3r/TriangleMeshSlicer.hpp",
+              "git_blob": "b703d328e3d7e558abf6c9acf41b7147f0660a65"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-poligonos-clipping",
+      "nome": "Polígonos e clipping",
+      "categoria": "geometria",
+      "descricao": "Operações de polígonos 2D",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/ClipperUtils.cpp",
+              "git_blob": "bdfd97b01d8f9be4e2ee1d1c688138383fbb90b9"
+            },
+            {
+              "path": "src/libslic3r/ClipperUtils.hpp",
+              "git_blob": "438f753fe42421e3c0879ae5184f30478ef4ef9c"
+            },
+            {
+              "path": "src/libslic3r/ExPolygon.cpp",
+              "git_blob": "133bb8d27944afbed9f4ca7015149805c822bbb1"
+            },
+            {
+              "path": "src/libslic3r/ExPolygon.hpp",
+              "git_blob": "5df348281a0ef694cc06f2dcb8a57b9baf7cdd58"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/ClipperUtils.cpp",
+              "git_blob": "1ca51bccdb423cb7b3f284ac852ceba77e9ea325"
+            },
+            {
+              "path": "src/libslic3r/ClipperUtils.hpp",
+              "git_blob": "35cb8018f3dacd69c9ac4ebc5c40bc569db4bfd0"
+            },
+            {
+              "path": "src/libslic3r/ExPolygon.cpp",
+              "git_blob": "4b52f7e5b993084ecb046f6f88155f0f17654af1"
+            },
+            {
+              "path": "src/libslic3r/ExPolygon.hpp",
+              "git_blob": "a389683e700006093c6764591aea6e56e0164854"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/ClipperUtils.cpp",
+              "git_blob": "cc2b49be2fb4ee899147f162319a8277c9b444ca"
+            },
+            {
+              "path": "src/libslic3r/ClipperUtils.hpp",
+              "git_blob": "2b6fad550b412ae3b0cd5b09a25383e9f19b16c2"
+            },
+            {
+              "path": "src/libslic3r/ExPolygon.cpp",
+              "git_blob": "4b52f7e5b993084ecb046f6f88155f0f17654af1"
+            },
+            {
+              "path": "src/libslic3r/ExPolygon.hpp",
+              "git_blob": "a389683e700006093c6764591aea6e56e0164854"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-fecho-convexo",
+      "nome": "Fecho convexo",
+      "categoria": "geometria",
+      "descricao": "Casco convexo de pontos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/ConvexHull.cpp",
+              "git_blob": "133b144a1b6f980e891a6ac162eae81d18596704"
+            },
+            {
+              "path": "src/libslic3r/Geometry/ConvexHull.hpp",
+              "git_blob": "f8bac380e8647ab51ba914a8ed20a9a16bc298a4"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/ConvexHull.cpp",
+              "git_blob": "aa9bd50b6fcc037a8865f546e7f00da11b4f289f"
+            },
+            {
+              "path": "src/libslic3r/Geometry/ConvexHull.hpp",
+              "git_blob": "133e18e38fe6784bae530d1642cdf6a8660fb4e2"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/ConvexHull.cpp",
+              "git_blob": "aa9bd50b6fcc037a8865f546e7f00da11b4f289f"
+            },
+            {
+              "path": "src/libslic3r/Geometry/ConvexHull.hpp",
+              "git_blob": "133e18e38fe6784bae530d1642cdf6a8660fb4e2"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-eixo-medial",
+      "nome": "Eixo medial",
+      "categoria": "geometria",
+      "descricao": "Esqueleto de regiões",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/MedialAxis.cpp",
+              "git_blob": "6fa22eb3364246997c90a3b94774ef151dc72f7f"
+            },
+            {
+              "path": "src/libslic3r/Geometry/MedialAxis.hpp",
+              "git_blob": "cd1404f915b5857130e4ce77aa35ea02d3526935"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/MedialAxis.cpp",
+              "git_blob": "9410b293520fdcf3b8701d2fee8063f52a0ed433"
+            },
+            {
+              "path": "src/libslic3r/Geometry/MedialAxis.hpp",
+              "git_blob": "86e5ad91a2021a0a8f2e2e2fb7dd00b213adf4ef"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/MedialAxis.cpp",
+              "git_blob": "9410b293520fdcf3b8701d2fee8063f52a0ed433"
+            },
+            {
+              "path": "src/libslic3r/Geometry/MedialAxis.hpp",
+              "git_blob": "86e5ad91a2021a0a8f2e2e2fb7dd00b213adf4ef"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-voronoi-offset",
+      "nome": "Voronoi e offset",
+      "categoria": "geometria",
+      "descricao": "Diagrama e afastamentos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/Voronoi.cpp",
+              "git_blob": "31f9f974a71c8360879cc5339df435c37297a8c1"
+            },
+            {
+              "path": "src/libslic3r/Geometry/Voronoi.hpp",
+              "git_blob": "c2cd579218f12174295d247091827f9612680adc"
+            },
+            {
+              "path": "src/libslic3r/Geometry/VoronoiOffset.cpp",
+              "git_blob": "aeaf883c72ee9c96a0699072caaf54461f859456"
+            },
+            {
+              "path": "src/libslic3r/Geometry/VoronoiOffset.hpp",
+              "git_blob": "564ee6713d50565bbfeaa05372e617939d7cf5bc"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/Voronoi.cpp",
+              "git_blob": "4f7173e5c282b8bff362449303ea55003460a045"
+            },
+            {
+              "path": "src/libslic3r/Geometry/Voronoi.hpp",
+              "git_blob": "3c5e8e5dae1a17f7cc7fdb86dac6897377fe6b15"
+            },
+            {
+              "path": "src/libslic3r/Geometry/VoronoiOffset.cpp",
+              "git_blob": "dc25a1ade9651fbd70409defaaeb374620845ecc"
+            },
+            {
+              "path": "src/libslic3r/Geometry/VoronoiOffset.hpp",
+              "git_blob": "89f3231ca1d21c1270b37486908ab8dbf6cb713d"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/Voronoi.cpp",
+              "git_blob": "4f7173e5c282b8bff362449303ea55003460a045"
+            },
+            {
+              "path": "src/libslic3r/Geometry/Voronoi.hpp",
+              "git_blob": "3c5e8e5dae1a17f7cc7fdb86dac6897377fe6b15"
+            },
+            {
+              "path": "src/libslic3r/Geometry/VoronoiOffset.cpp",
+              "git_blob": "dc25a1ade9651fbd70409defaaeb374620845ecc"
+            },
+            {
+              "path": "src/libslic3r/Geometry/VoronoiOffset.hpp",
+              "git_blob": "89f3231ca1d21c1270b37486908ab8dbf6cb713d"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-indice-espacial",
+      "nome": "Índice espacial",
+      "categoria": "geometria",
+      "descricao": "Consultas espaciais e vizinhança",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/AABBTreeIndirect.hpp",
+              "git_blob": "5fd83e0be923d0b6d82d3be412e046cb5602b4fc"
+            },
+            {
+              "path": "src/libslic3r/AABBTreeLines.hpp",
+              "git_blob": "957627ab9bab8396c3651c34907e92300c66b64e"
+            },
+            {
+              "path": "src/libslic3r/KDTreeIndirect.hpp",
+              "git_blob": "3bf3d938e6534a545c6b81bbcd1db2b1f8ccdae5"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/AABBTreeIndirect.hpp",
+              "git_blob": "ea89c6174a3f982a743c5e5c3c980322595cec55"
+            },
+            {
+              "path": "src/libslic3r/AABBTreeLines.hpp",
+              "git_blob": "f05e522c23b9a43fbefae0f841d6c90b8c6faca5"
+            },
+            {
+              "path": "src/libslic3r/KDTreeIndirect.hpp",
+              "git_blob": "8a2daec526aa6240156d6968a0512220e7b92594"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/AABBTreeIndirect.hpp",
+              "git_blob": "ea89c6174a3f982a743c5e5c3c980322595cec55"
+            },
+            {
+              "path": "src/libslic3r/AABBTreeLines.hpp",
+              "git_blob": "f05e522c23b9a43fbefae0f841d6c90b8c6faca5"
+            },
+            {
+              "path": "src/libslic3r/KDTreeIndirect.hpp",
+              "git_blob": "8a2daec526aa6240156d6968a0512220e7b92594"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-corte-geometrico",
+      "nome": "Corte geométrico",
+      "categoria": "geometria",
+      "descricao": "Operações de corte em malha",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CutSurface.cpp",
+              "git_blob": "abda122a71829003bad5a260ee836e0c30caf6c4"
+            },
+            {
+              "path": "src/libslic3r/CutSurface.hpp",
+              "git_blob": "1a5dc2d678a1df3ec491ef88a54e5d07693c5d78"
+            },
+            {
+              "path": "src/libslic3r/CutUtils.cpp",
+              "git_blob": "0c6499f0fb99bdb47260bec309fe1e0723509649"
+            },
+            {
+              "path": "src/libslic3r/CutUtils.hpp",
+              "git_blob": "104e2fb95627b181f3403b7ac53d548add78201c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CutSurface.cpp",
+              "git_blob": "57dfb85608f4cb7d6213aec1c828952a8c2912b4"
+            },
+            {
+              "path": "src/libslic3r/CutSurface.hpp",
+              "git_blob": "4d3313cf9351e96f655229b5bc81f2582bb03bcb"
+            },
+            {
+              "path": "src/libslic3r/CutUtils.cpp",
+              "git_blob": "148bc3d5de5a29ce580630549d1cf47a773db04c"
+            },
+            {
+              "path": "src/libslic3r/CutUtils.hpp",
+              "git_blob": "5067aaaff1b271ce4c4cd61c02db47742048a5a0"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/CutSurface.cpp",
+              "git_blob": "57dfb85608f4cb7d6213aec1c828952a8c2912b4"
+            },
+            {
+              "path": "src/libslic3r/CutSurface.hpp",
+              "git_blob": "4d3313cf9351e96f655229b5bc81f2582bb03bcb"
+            },
+            {
+              "path": "src/libslic3r/CutUtils.cpp",
+              "git_blob": "148bc3d5de5a29ce580630549d1cf47a773db04c"
+            },
+            {
+              "path": "src/libslic3r/CutUtils.hpp",
+              "git_blob": "5067aaaff1b271ce4c4cd61c02db47742048a5a0"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-importacao-stl",
+      "nome": "Importação STL",
+      "categoria": "interoperabilidade",
+      "descricao": "Leitura e escrita STL",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/STL.cpp",
+              "git_blob": "83510043a234805183c521af01cf9396c7310b1e"
+            },
+            {
+              "path": "src/libslic3r/Format/STL.hpp",
+              "git_blob": "e545e1c6d013afaa7f2ca25db40356dd4a7537ee"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/STL.cpp",
+              "git_blob": "250fa1dcc1da493a2bedbd33606e9e01373fb462"
+            },
+            {
+              "path": "src/libslic3r/Format/STL.hpp",
+              "git_blob": "93550bcaf676f9637a9482736193b7a489a1bdc7"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/STL.cpp",
+              "git_blob": "250fa1dcc1da493a2bedbd33606e9e01373fb462"
+            },
+            {
+              "path": "src/libslic3r/Format/STL.hpp",
+              "git_blob": "93550bcaf676f9637a9482736193b7a489a1bdc7"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-importacao-3mf",
+      "nome": "Importação 3MF",
+      "categoria": "interoperabilidade",
+      "descricao": "Projeto e malha 3MF",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/3mf.cpp",
+              "git_blob": "0a277a4d159966b1c74369c483b9a0b68a2c514a"
+            },
+            {
+              "path": "src/libslic3r/Format/3mf.hpp",
+              "git_blob": "ec59aff3074316b168faa1cd440a1675e7248e5f"
+            },
+            {
+              "path": "src/libslic3r/Format/bbs_3mf.cpp",
+              "git_blob": "b9e0841c40cede52b15372b17ec9e45549d6fc49"
+            },
+            {
+              "path": "src/libslic3r/Format/bbs_3mf.hpp",
+              "git_blob": "ca1819324a1378bc6ce4e34a613eb69f72e05e4a"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/3mf.cpp",
+              "git_blob": "8381ede0db85cd2ba6c567b73c90c1016b86b455"
+            },
+            {
+              "path": "src/libslic3r/Format/3mf.hpp",
+              "git_blob": "dcbc7afc40a3f1e8228fd4cddcf20d5dd0dd8be8"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/3mf.cpp",
+              "git_blob": "6d5640b46f0a0a555442fa2c40c05b1025bb22f6"
+            },
+            {
+              "path": "src/libslic3r/Format/3mf.hpp",
+              "git_blob": "18ec814acac5c7088c747d2801ac005d3a863dcb"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-importacao-obj",
+      "nome": "Importação OBJ",
+      "categoria": "interoperabilidade",
+      "descricao": "Geometria Wavefront",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/OBJ.cpp",
+              "git_blob": "094dbe28d747adde7ac544343c23c3380e288a7e"
+            },
+            {
+              "path": "src/libslic3r/Format/OBJ.hpp",
+              "git_blob": "467c9698ebfeaf3971581b96385ac9b4f14edce4"
+            },
+            {
+              "path": "src/libslic3r/Format/objparser.cpp",
+              "git_blob": "caac6b23ac769ff7a7a0738ea2e61cfa4dd4e597"
+            },
+            {
+              "path": "src/libslic3r/Format/objparser.hpp",
+              "git_blob": "b34c0f3bf20d1d2bc0f13c7b8eb065937ca5368c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/OBJ.cpp",
+              "git_blob": "ac78bbe3b6fd56fdffd22014549ec6123bd747fc"
+            },
+            {
+              "path": "src/libslic3r/Format/OBJ.hpp",
+              "git_blob": "f4e790d4552629af4d138df04d5cdf3e6829c9e9"
+            },
+            {
+              "path": "src/libslic3r/Format/objparser.cpp",
+              "git_blob": "ee73d7e6c6e77aa84fdbc68fa2511588ddfcf10a"
+            },
+            {
+              "path": "src/libslic3r/Format/objparser.hpp",
+              "git_blob": "761660ebf482569b81cf03d8d1e074dfb26c6802"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/OBJ.cpp",
+              "git_blob": "ac78bbe3b6fd56fdffd22014549ec6123bd747fc"
+            },
+            {
+              "path": "src/libslic3r/Format/OBJ.hpp",
+              "git_blob": "f4e790d4552629af4d138df04d5cdf3e6829c9e9"
+            },
+            {
+              "path": "src/libslic3r/Format/objparser.cpp",
+              "git_blob": "ee73d7e6c6e77aa84fdbc68fa2511588ddfcf10a"
+            },
+            {
+              "path": "src/libslic3r/Format/objparser.hpp",
+              "git_blob": "761660ebf482569b81cf03d8d1e074dfb26c6802"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-importacao-step",
+      "nome": "Importação STEP",
+      "categoria": "interoperabilidade",
+      "descricao": "Conversão de CAD; dependências OCCT a confirmar",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/STEP.cpp",
+              "git_blob": "28dbe6aaa522445a8aa4e664a34659de543cdc5e"
+            },
+            {
+              "path": "src/libslic3r/Format/STEP.hpp",
+              "git_blob": "5d18f9e88f64df698f2bddd2132bdade96fc2dd5"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/STEP.cpp",
+              "git_blob": "c55f0dd86113e1e1552e6a663f196aec7e225d74"
+            },
+            {
+              "path": "src/libslic3r/Format/STEP.hpp",
+              "git_blob": "662908130f9b3adb4ba3ea9ab6f136dd9df16a5a"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/STEP.cpp",
+              "git_blob": "c55f0dd86113e1e1552e6a663f196aec7e225d74"
+            },
+            {
+              "path": "src/libslic3r/Format/STEP.hpp",
+              "git_blob": "662908130f9b3adb4ba3ea9ab6f136dd9df16a5a"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-suportes-convencionais",
+      "nome": "Suportes convencionais",
+      "categoria": "fatiamento",
+      "descricao": "Geometria e parâmetros de suportes",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Support/SupportMaterial.cpp",
+              "git_blob": "2c62d681fd5a7f7bb1f8d926b0efa7cead3d4671"
+            },
+            {
+              "path": "src/libslic3r/Support/SupportMaterial.hpp",
+              "git_blob": "cba88d9bf3b09290928a65f817bf4b6423a3ffa6"
+            },
+            {
+              "path": "src/libslic3r/Support/SupportParameters.hpp",
+              "git_blob": "ebf2cc2f4eddd9eb8038ecbb78a5e71bb0d15f1c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Support/SupportMaterial.cpp",
+              "git_blob": "5e61c54c3af28d70109639e81da61979535cd7d5"
+            },
+            {
+              "path": "src/libslic3r/Support/SupportMaterial.hpp",
+              "git_blob": "f9e60481ab4c32413f3396b71b6a72a6330373d3"
+            },
+            {
+              "path": "src/libslic3r/Support/SupportParameters.cpp",
+              "git_blob": "3086aa91594ecb2b02ec12f26115e0f01f1fffbb"
+            },
+            {
+              "path": "src/libslic3r/Support/SupportParameters.hpp",
+              "git_blob": "1ce6b83ce82899f7b1e44e330c5ed7bab36f7cec"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Support/SupportMaterial.cpp",
+              "git_blob": "5e61c54c3af28d70109639e81da61979535cd7d5"
+            },
+            {
+              "path": "src/libslic3r/Support/SupportMaterial.hpp",
+              "git_blob": "f9e60481ab4c32413f3396b71b6a72a6330373d3"
+            },
+            {
+              "path": "src/libslic3r/Support/SupportParameters.cpp",
+              "git_blob": "3086aa91594ecb2b02ec12f26115e0f01f1fffbb"
+            },
+            {
+              "path": "src/libslic3r/Support/SupportParameters.hpp",
+              "git_blob": "1ce6b83ce82899f7b1e44e330c5ed7bab36f7cec"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-suportes-organicos",
+      "nome": "Suportes orgânicos",
+      "categoria": "fatiamento",
+      "descricao": "Estruturas ramificadas, variantes em ambos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Support/TreeSupport.cpp",
+              "git_blob": "77f85fca8b7b4a61901616689ef6d791cd023f34"
+            },
+            {
+              "path": "src/libslic3r/Support/TreeSupport.hpp",
+              "git_blob": "e6f651077f204b1676f899d91256e79f075fe8c6"
+            },
+            {
+              "path": "src/libslic3r/Support/TreeSupport3D.cpp",
+              "git_blob": "33ad0b088b929b37578ecb188dd420157bc78e6e"
+            },
+            {
+              "path": "src/libslic3r/Support/TreeSupport3D.hpp",
+              "git_blob": "36fa251a951142d0cd62bb9e3479d53a1e5360f0"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Support/OrganicSupport.cpp",
+              "git_blob": "f7065eee0a40e37edefd4c0854dafac4b84599c1"
+            },
+            {
+              "path": "src/libslic3r/Support/OrganicSupport.hpp",
+              "git_blob": "1afc45199097c7b75413951c97f14e155d3b4a69"
+            },
+            {
+              "path": "src/libslic3r/Support/TreeSupport.cpp",
+              "git_blob": "75fc31a5582d2bde1cea1065f30a371ba6a74436"
+            },
+            {
+              "path": "src/libslic3r/Support/TreeSupport.hpp",
+              "git_blob": "aa9368585939f1a89cd1b81ee606ede1c6077b18"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Support/OrganicSupport.cpp",
+              "git_blob": "f7065eee0a40e37edefd4c0854dafac4b84599c1"
+            },
+            {
+              "path": "src/libslic3r/Support/OrganicSupport.hpp",
+              "git_blob": "1afc45199097c7b75413951c97f14e155d3b4a69"
+            },
+            {
+              "path": "src/libslic3r/Support/TreeSupport.cpp",
+              "git_blob": "75fc31a5582d2bde1cea1065f30a371ba6a74436"
+            },
+            {
+              "path": "src/libslic3r/Support/TreeSupport.hpp",
+              "git_blob": "aa9368585939f1a89cd1b81ee606ede1c6077b18"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-perimetros-variaveis",
+      "nome": "Perímetros Arachne",
+      "categoria": "fatiamento",
+      "descricao": "Largura de linha variável",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/BeadingStrategy.hpp",
+              "git_blob": "0a08f5d2d017fc8930f7ded43e5e4b49aeda30af"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/BeadingStrategyFactory.hpp",
+              "git_blob": "e24a85e5c55e0caa5e3ef01e6ee70cc14856c44d"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/DistributedBeadingStrategy.hpp",
+              "git_blob": "991d5028b707c4fd3d6b8fa0b8c20d66950e1597"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/LimitedBeadingStrategy.hpp",
+              "git_blob": "166057f03ed1f5ce9915a5bddf465c8e31b9f066"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/OuterWallInsetBeadingStrategy.hpp",
+              "git_blob": "f0b4622df3d9ee3bbf552bccece4ad9d4cf59c93"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/RedistributeBeadingStrategy.hpp",
+              "git_blob": "701aa63041310fe3d7e9e8eab5692dbf457a1b9f"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/WideningBeadingStrategy.hpp",
+              "git_blob": "225aeed88b08a0c29d8d27ddc9118d615c5e7b26"
+            },
+            {
+              "path": "src/libslic3r/Arachne/WallToolPaths.cpp",
+              "git_blob": "c239aa05097a56f3c95a84e2c9ae899202b3549d"
+            },
+            {
+              "path": "src/libslic3r/Arachne/WallToolPaths.hpp",
+              "git_blob": "cb88b4875404677fbf3290ef5695468778861cae"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/BeadingStrategy.hpp",
+              "git_blob": "0a08f5d2d017fc8930f7ded43e5e4b49aeda30af"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/BeadingStrategyFactory.hpp",
+              "git_blob": "e24a85e5c55e0caa5e3ef01e6ee70cc14856c44d"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/DistributedBeadingStrategy.hpp",
+              "git_blob": "99a51b0ba7330f1dccdb9ebf43b279b16baaf065"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/LimitedBeadingStrategy.hpp",
+              "git_blob": "166057f03ed1f5ce9915a5bddf465c8e31b9f066"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/OuterWallInsetBeadingStrategy.hpp",
+              "git_blob": "f0b4622df3d9ee3bbf552bccece4ad9d4cf59c93"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/RedistributeBeadingStrategy.hpp",
+              "git_blob": "701aa63041310fe3d7e9e8eab5692dbf457a1b9f"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/WideningBeadingStrategy.hpp",
+              "git_blob": "225aeed88b08a0c29d8d27ddc9118d615c5e7b26"
+            },
+            {
+              "path": "src/libslic3r/Arachne/WallToolPaths.cpp",
+              "git_blob": "cf95b9edec4336ca3df00de3cd48116b3fcd8fb7"
+            },
+            {
+              "path": "src/libslic3r/Arachne/WallToolPaths.hpp",
+              "git_blob": "b56d1e0a8920d80a89b6c8975be40e3236e858ca"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/BeadingStrategy.hpp",
+              "git_blob": "0a08f5d2d017fc8930f7ded43e5e4b49aeda30af"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/BeadingStrategyFactory.hpp",
+              "git_blob": "e24a85e5c55e0caa5e3ef01e6ee70cc14856c44d"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/DistributedBeadingStrategy.hpp",
+              "git_blob": "99a51b0ba7330f1dccdb9ebf43b279b16baaf065"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/LimitedBeadingStrategy.hpp",
+              "git_blob": "166057f03ed1f5ce9915a5bddf465c8e31b9f066"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/OuterWallInsetBeadingStrategy.hpp",
+              "git_blob": "f0b4622df3d9ee3bbf552bccece4ad9d4cf59c93"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/RedistributeBeadingStrategy.hpp",
+              "git_blob": "701aa63041310fe3d7e9e8eab5692dbf457a1b9f"
+            },
+            {
+              "path": "src/libslic3r/Arachne/BeadingStrategy/WideningBeadingStrategy.hpp",
+              "git_blob": "225aeed88b08a0c29d8d27ddc9118d615c5e7b26"
+            },
+            {
+              "path": "src/libslic3r/Arachne/WallToolPaths.cpp",
+              "git_blob": "cf95b9edec4336ca3df00de3cd48116b3fcd8fb7"
+            },
+            {
+              "path": "src/libslic3r/Arachne/WallToolPaths.hpp",
+              "git_blob": "b56d1e0a8920d80a89b6c8975be40e3236e858ca"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-perimetros-classicos",
+      "nome": "Perímetros clássicos",
+      "categoria": "fatiamento",
+      "descricao": "Contornos de deposição",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/PerimeterGenerator.cpp",
+              "git_blob": "fae9019ca3a0d244114b286653f9c54e10b2b9e1"
+            },
+            {
+              "path": "src/libslic3r/PerimeterGenerator.hpp",
+              "git_blob": "0dcc510e429051cdeaa137e8c4b48b942a113dd6"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/PerimeterGenerator.cpp",
+              "git_blob": "0adc99edfee335c9ccdac6959d76d82f2a584e95"
+            },
+            {
+              "path": "src/libslic3r/PerimeterGenerator.hpp",
+              "git_blob": "280f3f148f34574f5966ea636ecfa2790e4d3948"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/PerimeterGenerator.cpp",
+              "git_blob": "0adc99edfee335c9ccdac6959d76d82f2a584e95"
+            },
+            {
+              "path": "src/libslic3r/PerimeterGenerator.hpp",
+              "git_blob": "280f3f148f34574f5966ea636ecfa2790e4d3948"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-reticular",
+      "nome": "Preenchimento reticular",
+      "categoria": "fatiamento",
+      "descricao": "Padrões de preenchimento em linhas",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillLine.cpp",
+              "git_blob": "1631b78e53f2dc7ed26238936c5c379093b2ad22"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillLine.hpp",
+              "git_blob": "73633716dcb37e290a1ff9da1755b3948d0be98b"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillRectilinear.cpp",
+              "git_blob": "36236dbf68db7f4bb0071f8ebba8398fafd122c7"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillRectilinear.hpp",
+              "git_blob": "56f4505bd21777673091d9d38174cd16d763e7e9"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillLine.cpp",
+              "git_blob": "f09c6a71169b0dff4ce08207f8ed0e5c833cc01a"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillLine.hpp",
+              "git_blob": "7ded77162c90b01346c0996e7a95e7ef5be17d24"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillRectilinear.cpp",
+              "git_blob": "eb067005663cb5da33359ee809931afac7159b03"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillRectilinear.hpp",
+              "git_blob": "b756fe94e8e72a4d50429a4d6fcacb176b4b1fa2"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillLine.cpp",
+              "git_blob": "f09c6a71169b0dff4ce08207f8ed0e5c833cc01a"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillLine.hpp",
+              "git_blob": "7ded77162c90b01346c0996e7a95e7ef5be17d24"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillRectilinear.cpp",
+              "git_blob": "eb067005663cb5da33359ee809931afac7159b03"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillRectilinear.hpp",
+              "git_blob": "b756fe94e8e72a4d50429a4d6fcacb176b4b1fa2"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-colmeia",
+      "nome": "Preenchimento colmeia",
+      "categoria": "fatiamento",
+      "descricao": "Células hexagonais e 3D",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/Fill3DHoneycomb.cpp",
+              "git_blob": "d810bb671e40844effb97eddf565088f76d47933"
+            },
+            {
+              "path": "src/libslic3r/Fill/Fill3DHoneycomb.hpp",
+              "git_blob": "66e16510dac1173290bd7c272c1bbd43c4f61365"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillHoneycomb.cpp",
+              "git_blob": "f33edd21cfc22b51ab4183d6b36ba17723ffe6ca"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillHoneycomb.hpp",
+              "git_blob": "d682e69b2cd6212e8d3a4fbb66bad363259f50f7"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/Fill3DHoneycomb.cpp",
+              "git_blob": "2f40be14607d184382a7fc9e17ad906a23c56609"
+            },
+            {
+              "path": "src/libslic3r/Fill/Fill3DHoneycomb.hpp",
+              "git_blob": "063e977e0b2189cab02dd1526f38b1da9b6534f0"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillHoneycomb.cpp",
+              "git_blob": "6d4c9f0b3f05b6a3ed34320ac9ce63db60fb62d6"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillHoneycomb.hpp",
+              "git_blob": "8286bda18389b8290b936d142815e00437261350"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/Fill3DHoneycomb.cpp",
+              "git_blob": "2f40be14607d184382a7fc9e17ad906a23c56609"
+            },
+            {
+              "path": "src/libslic3r/Fill/Fill3DHoneycomb.hpp",
+              "git_blob": "063e977e0b2189cab02dd1526f38b1da9b6534f0"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillHoneycomb.cpp",
+              "git_blob": "6d4c9f0b3f05b6a3ed34320ac9ce63db60fb62d6"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillHoneycomb.hpp",
+              "git_blob": "8286bda18389b8290b936d142815e00437261350"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-giroidal",
+      "nome": "Preenchimento giroidal",
+      "categoria": "fatiamento",
+      "descricao": "Padrão gyroid",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillGyroid.cpp",
+              "git_blob": "bacbb1c13f399422c20e94aea5e95304561c9a6a"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillGyroid.hpp",
+              "git_blob": "a60216824b27aa792661dfcf95fd85122aba6bab"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillGyroid.cpp",
+              "git_blob": "583ca22aefba803c7bdb019ad6bb8ca2f09dece8"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillGyroid.hpp",
+              "git_blob": "28dc6b7c7b6782624acc047392eb500912aa47e8"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillGyroid.cpp",
+              "git_blob": "583ca22aefba803c7bdb019ad6bb8ca2f09dece8"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillGyroid.hpp",
+              "git_blob": "28dc6b7c7b6782624acc047392eb500912aa47e8"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-adaptativo",
+      "nome": "Preenchimento adaptativo",
+      "categoria": "fatiamento",
+      "descricao": "Densidade espacial variável",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/AdaptiveInfillField.cpp",
+              "git_blob": "1f5ea234d336103d59a7445edb06f8e4d6c72f4f"
+            },
+            {
+              "path": "src/libslic3r/Fill/AdaptiveInfillField.hpp",
+              "git_blob": "bfeaf07692b0f368a6ec2b953ddd45593b8f6bbc"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillAdaptive.cpp",
+              "git_blob": "ddfe54665cabb69873a01078c51f414f7f4a88fc"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillAdaptive.hpp",
+              "git_blob": "47b6f62e28dae781e1e972fcdd4a1113e1b456ad"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillAdaptive.cpp",
+              "git_blob": "23c4115f67afb180cbe654865bc79db041c3cb98"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillAdaptive.hpp",
+              "git_blob": "4889c84c49c6eb2697e35865b77f11d00b246806"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillAdaptive.cpp",
+              "git_blob": "23c4115f67afb180cbe654865bc79db041c3cb98"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillAdaptive.hpp",
+              "git_blob": "4889c84c49c6eb2697e35865b77f11d00b246806"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-lightning",
+      "nome": "Preenchimento Lightning",
+      "categoria": "fatiamento",
+      "descricao": "Estruturas internas ramificadas",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillLightning.cpp",
+              "git_blob": "5e211dfbc96eab5ad5a3e54516a789f214c931d0"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillLightning.hpp",
+              "git_blob": "e40f5916166b6e9cb8b0766d93ac97d25470a7a5"
+            },
+            {
+              "path": "src/libslic3r/Fill/Lightning/Generator.cpp",
+              "git_blob": "18ed32a91db021185f0f3c3f6754922401f9480a"
+            },
+            {
+              "path": "src/libslic3r/Fill/Lightning/Generator.hpp",
+              "git_blob": "18be848b9eaee68b1c515236296f71154d028336"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillLightning.cpp",
+              "git_blob": "b46f3314a28572b5a571581682f82dbaef0037cd"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillLightning.hpp",
+              "git_blob": "fa359ab4dec7ad8aa50a2e5e6d8d36f181d7ae64"
+            },
+            {
+              "path": "src/libslic3r/Fill/Lightning/Generator.cpp",
+              "git_blob": "77531170633ca061accc7fb868ada39e06fdef8d"
+            },
+            {
+              "path": "src/libslic3r/Fill/Lightning/Generator.hpp",
+              "git_blob": "51733768041a634867f25ad33a5a1e867e1df1a4"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillLightning.cpp",
+              "git_blob": "b46f3314a28572b5a571581682f82dbaef0037cd"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillLightning.hpp",
+              "git_blob": "fa359ab4dec7ad8aa50a2e5e6d8d36f181d7ae64"
+            },
+            {
+              "path": "src/libslic3r/Fill/Lightning/Generator.cpp",
+              "git_blob": "77531170633ca061accc7fb868ada39e06fdef8d"
+            },
+            {
+              "path": "src/libslic3r/Fill/Lightning/Generator.hpp",
+              "git_blob": "51733768041a634867f25ad33a5a1e867e1df1a4"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-tpms",
+      "nome": "Preenchimento TPMS adicional",
+      "categoria": "fatiamento",
+      "descricao": "Variantes TPMS especiais; distinta da gyroid",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillTpmsD.cpp",
+              "git_blob": "2357686a73a6544f6eb6e436ec5de92a698111c8"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillTpmsD.hpp",
+              "git_blob": "ce041c98fe24ca7de4ea21a47e612758a4038808"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillTpmsFK.cpp",
+              "git_blob": "9088614d5f995d7be1ed9994dd1c5f10344de2d2"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillTpmsFK.hpp",
+              "git_blob": "e9b6b899136d69e86d3a35221740cd29f0a83952"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-camadas-adaptativas",
+      "nome": "Camadas adaptativas",
+      "categoria": "fatiamento",
+      "descricao": "Determinação de alturas variáveis",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SlicingAdaptive.cpp",
+              "git_blob": "65600b40056f5d8a5092dfee98ea6c1bb053a897"
+            },
+            {
+              "path": "src/libslic3r/SlicingAdaptive.hpp",
+              "git_blob": "6d828f9a4100e67eb75f9be5fbbb4ad147adebd4"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SlicingAdaptive.cpp",
+              "git_blob": "4a0606926c9f033fadd2e3afd0f56391c5a62c0b"
+            },
+            {
+              "path": "src/libslic3r/SlicingAdaptive.hpp",
+              "git_blob": "e306d47cde7e34432766bed4370c7ff672a1fb5e"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SlicingAdaptive.cpp",
+              "git_blob": "4a0606926c9f033fadd2e3afd0f56391c5a62c0b"
+            },
+            {
+              "path": "src/libslic3r/SlicingAdaptive.hpp",
+              "git_blob": "e306d47cde7e34432766bed4370c7ff672a1fb5e"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-detectar-pontes",
+      "nome": "Detecção de pontes",
+      "categoria": "fatiamento",
+      "descricao": "Análise regional de vãos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/BridgeDetector.cpp",
+              "git_blob": "ad1b8bb6fb43b6a0e290a9f2ac2b02938e9f039b"
+            },
+            {
+              "path": "src/libslic3r/BridgeDetector.hpp",
+              "git_blob": "85982ed91c069cfb7c4013f366c1324ce48e239c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/BridgeDetector.cpp",
+              "git_blob": "de1473c24ada564330555cf637061a2953ee530d"
+            },
+            {
+              "path": "src/libslic3r/BridgeDetector.hpp",
+              "git_blob": "def3b7b532256da74af0daf643a54ece44ba4649"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/BridgeDetector.cpp",
+              "git_blob": "de1473c24ada564330555cf637061a2953ee530d"
+            },
+            {
+              "path": "src/libslic3r/BridgeDetector.hpp",
+              "git_blob": "def3b7b532256da74af0daf643a54ece44ba4649"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-analise-fluxo",
+      "nome": "Análise de fluxo",
+      "categoria": "fatiamento",
+      "descricao": "Relações entre largura, altura e fluxo",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Flow.cpp",
+              "git_blob": "36b06148347b23b88989aff79e94be97e6427c24"
+            },
+            {
+              "path": "src/libslic3r/Flow.hpp",
+              "git_blob": "14d20a41c7b2b0fad4777873023e6d8e7510b837"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Flow.cpp",
+              "git_blob": "ad80156e01ea76f8d8522a2f72045d8fc75e87bb"
+            },
+            {
+              "path": "src/libslic3r/Flow.hpp",
+              "git_blob": "128c2fc2c09b370ad0cf2e8f3ea2df4f2de842f0"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Flow.cpp",
+              "git_blob": "ad80156e01ea76f8d8522a2f72045d8fc75e87bb"
+            },
+            {
+              "path": "src/libslic3r/Flow.hpp",
+              "git_blob": "128c2fc2c09b370ad0cf2e8f3ea2df4f2de842f0"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-arranjo-mesa",
+      "nome": "Arranjo de mesa",
+      "categoria": "geometria",
+      "descricao": "Posicionamento de peças e colisões",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Arrange.cpp",
+              "git_blob": "cdd418f7ff9c5a1bfd637ebde30faec5a779ae32"
+            },
+            {
+              "path": "src/libslic3r/Arrange.hpp",
+              "git_blob": "bdf0ec6c14711494e855c7254c3b38818f52cd08"
+            },
+            {
+              "path": "src/libslic3r/ModelArrange.cpp",
+              "git_blob": "3db5d38258a51e2acd6d9f7cdf34e2da6533103b"
+            },
+            {
+              "path": "src/libslic3r/ModelArrange.hpp",
+              "git_blob": "b7a31dea8d650b6aca8740e46693861d2c5e7ed2"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/ArrangeHelper.cpp",
+              "git_blob": "ac22083dd616c5671609f5814725dd6ad6b8da57"
+            },
+            {
+              "path": "src/libslic3r/ArrangeHelper.hpp",
+              "git_blob": "912b841103d58c12ea5932a80ff0002eab4ba75c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/ArrangeHelper.cpp",
+              "git_blob": "ac22083dd616c5671609f5814725dd6ad6b8da57"
+            },
+            {
+              "path": "src/libslic3r/ArrangeHelper.hpp",
+              "git_blob": "912b841103d58c12ea5932a80ff0002eab4ba75c"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-rota-sem-cruzamento",
+      "nome": "Rotas sem cruzamento",
+      "categoria": "planejamento",
+      "descricao": "Trajetórias sem cruzar perímetros",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/AvoidCrossingPerimeters.cpp",
+              "git_blob": "35adda3bf754211bb2b468ba7d65ca4dc5e31af2"
+            },
+            {
+              "path": "src/libslic3r/GCode/AvoidCrossingPerimeters.hpp",
+              "git_blob": "1d35624daf0f4880bdfb795f12ba51c67d7fc64d"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/AvoidCrossingPerimeters.cpp",
+              "git_blob": "fe7f97bd779c084c2814c3adbaef47b2010fc5c4"
+            },
+            {
+              "path": "src/libslic3r/GCode/AvoidCrossingPerimeters.hpp",
+              "git_blob": "6db5e3ed4c047b0faddfee5e908270b83aa66094"
+            },
+            {
+              "path": "src/libslic3r/GCode/Travels.cpp",
+              "git_blob": "b4a979c5cc16f59bba738a87cbe7abb24974e15b"
+            },
+            {
+              "path": "src/libslic3r/GCode/Travels.hpp",
+              "git_blob": "ce59c8fadc8bde88a5dd8fe86d133e7ed69624a9"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/AvoidCrossingPerimeters.cpp",
+              "git_blob": "fe7f97bd779c084c2814c3adbaef47b2010fc5c4"
+            },
+            {
+              "path": "src/libslic3r/GCode/AvoidCrossingPerimeters.hpp",
+              "git_blob": "6db5e3ed4c047b0faddfee5e908270b83aa66094"
+            },
+            {
+              "path": "src/libslic3r/GCode/Travels.cpp",
+              "git_blob": "b4a979c5cc16f59bba738a87cbe7abb24974e15b"
+            },
+            {
+              "path": "src/libslic3r/GCode/Travels.hpp",
+              "git_blob": "ce59c8fadc8bde88a5dd8fe86d133e7ed69624a9"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-costura",
+      "nome": "Costura de perímetros",
+      "categoria": "planejamento",
+      "descricao": "Seleção e suavização de costura",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/PreciseSeam.cpp",
+              "git_blob": "de62fe1cfd497aa8995dd3d84dfc15644be559b7"
+            },
+            {
+              "path": "src/libslic3r/GCode/PreciseSeam.hpp",
+              "git_blob": "486af1cb2e7d465df636c49ce569aafb6ed0d293"
+            },
+            {
+              "path": "src/libslic3r/GCode/SeamPlacer.cpp",
+              "git_blob": "e0110547788519b230e7c3e3db5e7ccdf32d4379"
+            },
+            {
+              "path": "src/libslic3r/GCode/SeamPlacer.hpp",
+              "git_blob": "779e333374c64e3e272aacc720d2502acd558d1f"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/SeamPlacer.cpp",
+              "git_blob": "b3a16c8500cc05d8af78d47c865a11aff05564e9"
+            },
+            {
+              "path": "src/libslic3r/GCode/SeamPlacer.hpp",
+              "git_blob": "a0fe47297f5a8b943ab219896223843857e68c77"
+            },
+            {
+              "path": "src/libslic3r/GCode/SeamScarf.cpp",
+              "git_blob": "c3bab18bfdf05663eb64d304c7a74a22165f0a44"
+            },
+            {
+              "path": "src/libslic3r/GCode/SeamScarf.hpp",
+              "git_blob": "c014e929fb84fe3f44bb89e6333713c0824fd416"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/SeamPlacer.cpp",
+              "git_blob": "b3a16c8500cc05d8af78d47c865a11aff05564e9"
+            },
+            {
+              "path": "src/libslic3r/GCode/SeamPlacer.hpp",
+              "git_blob": "a0fe47297f5a8b943ab219896223843857e68c77"
+            },
+            {
+              "path": "src/libslic3r/GCode/SeamScarf.cpp",
+              "git_blob": "c3bab18bfdf05663eb64d304c7a74a22165f0a44"
+            },
+            {
+              "path": "src/libslic3r/GCode/SeamScarf.hpp",
+              "git_blob": "c014e929fb84fe3f44bb89e6333713c0824fd416"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-arcos",
+      "nome": "Arcos geométricos",
+      "categoria": "geometria",
+      "descricao": "Ajuste geométrico de arcos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/ArcFitter.cpp",
+              "git_blob": "8bd1bc4fe686e8f8152f887fdb4db1d3ea555dfe"
+            },
+            {
+              "path": "src/libslic3r/ArcFitter.hpp",
+              "git_blob": "03d38abc851dba8af0e0559d3b9c778942d4379b"
+            },
+            {
+              "path": "src/libslic3r/Geometry/ArcWelder.cpp",
+              "git_blob": "e9218c2625b11edb9963ddcf45f5e950f70ae135"
+            },
+            {
+              "path": "src/libslic3r/Geometry/ArcWelder.hpp",
+              "git_blob": "aee893fae6edb6299dde89bf8c00137e2f8456e6"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/ArcWelder.cpp",
+              "git_blob": "4f047c9c5c09adeffe394d6ef4ff890430ffe7c7"
+            },
+            {
+              "path": "src/libslic3r/Geometry/ArcWelder.hpp",
+              "git_blob": "96d342ebfdc6d4316ac20b2cc93a86ff35cf3fc0"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Geometry/ArcWelder.cpp",
+              "git_blob": "4f047c9c5c09adeffe394d6ef4ff890430ffe7c7"
+            },
+            {
+              "path": "src/libslic3r/Geometry/ArcWelder.hpp",
+              "git_blob": "96d342ebfdc6d4316ac20b2cc93a86ff35cf3fc0"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-resfriamento",
+      "nome": "Modelo de resfriamento",
+      "categoria": "fatiamento",
+      "descricao": "Análise e planejamento de resfriamento",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/CoolingBuffer.cpp",
+              "git_blob": "03ef4b3441a1b51eddfc00b9920d4f292d8d2e19"
+            },
+            {
+              "path": "src/libslic3r/GCode/CoolingBuffer.hpp",
+              "git_blob": "7c54d2f5ec4bf0c2f84cc5721474a965d7b4642e"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/CoolingBuffer.cpp",
+              "git_blob": "f98d4eac1a3c809341088240a43a73c2594f12b8"
+            },
+            {
+              "path": "src/libslic3r/GCode/CoolingBuffer.hpp",
+              "git_blob": "13dad886aed77ed7ee4183cacf94cced940cc57d"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/CoolingBuffer.cpp",
+              "git_blob": "47022353f26616fe3a1e433dad66ae1be125c24d"
+            },
+            {
+              "path": "src/libslic3r/GCode/CoolingBuffer.hpp",
+              "git_blob": "13dad886aed77ed7ee4183cacf94cced940cc57d"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-estabilizar-fluxo",
+      "nome": "Estabilização de fluxo",
+      "categoria": "fatiamento",
+      "descricao": "Pressão e transição de fluxo",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/AdaptivePAProcessor.cpp",
+              "git_blob": "73c15c42721547b0b798ba3758915ccc755cc954"
+            },
+            {
+              "path": "src/libslic3r/GCode/AdaptivePAProcessor.hpp",
+              "git_blob": "80ae9b76d624c155fddfd56727586f95b3342e3c"
+            },
+            {
+              "path": "src/libslic3r/GCode/PressureEqualizer.cpp",
+              "git_blob": "3c2bf67663cc4a66efea7e936956838a96a5d69a"
+            },
+            {
+              "path": "src/libslic3r/GCode/PressureEqualizer.hpp",
+              "git_blob": "2384a1b0321f4fc97d8b3ece1328906122be6ee6"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/PressureEqualizer.cpp",
+              "git_blob": "7a601b903823a38a0c65a79583e36e63100b029a"
+            },
+            {
+              "path": "src/libslic3r/GCode/PressureEqualizer.hpp",
+              "git_blob": "73370d04f15b07793fa8d61b940af21337eb84ca"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/PressureEqualizer.cpp",
+              "git_blob": "7a601b903823a38a0c65a79583e36e63100b029a"
+            },
+            {
+              "path": "src/libslic3r/GCode/PressureEqualizer.hpp",
+              "git_blob": "73370d04f15b07793fa8d61b940af21337eb84ca"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-troca-materiais",
+      "nome": "Planejamento de troca de materiais",
+      "categoria": "planejamento",
+      "descricao": "Ordem de ferramentas e torre auxiliar",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ToolOrdering.cpp",
+              "git_blob": "5e12226f962605b0fb10bec742afa11d080c471e"
+            },
+            {
+              "path": "src/libslic3r/GCode/ToolOrdering.hpp",
+              "git_blob": "e38cae4fb96911fb9d27600cb860b188241d8a19"
+            },
+            {
+              "path": "src/libslic3r/GCode/WipeTower.cpp",
+              "git_blob": "23bbbae546cee1c1926c8f24b4a9c5a8746f970a"
+            },
+            {
+              "path": "src/libslic3r/GCode/WipeTower.hpp",
+              "git_blob": "8b688f72bdc1aef19bada139e4eb8e74f2501b80"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ToolOrdering.cpp",
+              "git_blob": "9a08cca780ad1b583964927b6b8f14f6715c74ea"
+            },
+            {
+              "path": "src/libslic3r/GCode/ToolOrdering.hpp",
+              "git_blob": "4b494637efac316d7a67de6fbe9ef8b7f303b9dd"
+            },
+            {
+              "path": "src/libslic3r/GCode/WipeTower.cpp",
+              "git_blob": "4dc3e888d0d48b755e74f3930c0d8a74d3668b8f"
+            },
+            {
+              "path": "src/libslic3r/GCode/WipeTower.hpp",
+              "git_blob": "e0d83de69fe89e285ed4114c04cd0d7012c8332c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ToolOrdering.cpp",
+              "git_blob": "9a08cca780ad1b583964927b6b8f14f6715c74ea"
+            },
+            {
+              "path": "src/libslic3r/GCode/ToolOrdering.hpp",
+              "git_blob": "4b494637efac316d7a67de6fbe9ef8b7f303b9dd"
+            },
+            {
+              "path": "src/libslic3r/GCode/WipeTower.cpp",
+              "git_blob": "4dc3e888d0d48b755e74f3930c0d8a74d3668b8f"
+            },
+            {
+              "path": "src/libslic3r/GCode/WipeTower.hpp",
+              "git_blob": "e0d83de69fe89e285ed4114c04cd0d7012c8332c"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-leitura-trajetoria",
+      "nome": "Leitura de trajetória",
+      "categoria": "interoperabilidade",
+      "descricao": "Parser e representação de trajetória",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.cpp",
+              "git_blob": "17866dfcb90553a25761c58b133c1f87bd3ed506"
+            },
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.hpp",
+              "git_blob": "0a97a01fd599b0fc2f0db0066fe9ea3bca396062"
+            },
+            {
+              "path": "src/libslic3r/GCodeReader.cpp",
+              "git_blob": "1b545f86b5fe88a01b3c1f59180292d1629cb19d"
+            },
+            {
+              "path": "src/libslic3r/GCodeReader.hpp",
+              "git_blob": "97699a99e15b0c9d9a7d08f9e017bb77e8d4f232"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.cpp",
+              "git_blob": "10c667627cc7f6fe7ce33aaf99338c80422fb70d"
+            },
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.hpp",
+              "git_blob": "2de33ef31997e5daf416e17bf822b129389fc277"
+            },
+            {
+              "path": "src/libslic3r/GCodeReader.cpp",
+              "git_blob": "cf050955a91277a09422b4afb1382b9cd51e2545"
+            },
+            {
+              "path": "src/libslic3r/GCodeReader.hpp",
+              "git_blob": "66ac1628381e76a6013bc3889716c542ba428109"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.cpp",
+              "git_blob": "009f863efead259c11867a060588cd83a3020fda"
+            },
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.hpp",
+              "git_blob": "5fb014fd6d7e7f6f20ee36647700461927d4c447"
+            },
+            {
+              "path": "src/libslic3r/GCodeReader.cpp",
+              "git_blob": "cf050955a91277a09422b4afb1382b9cd51e2545"
+            },
+            {
+              "path": "src/libslic3r/GCodeReader.hpp",
+              "git_blob": "66ac1628381e76a6013bc3889716c542ba428109"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-estimativa-impressao",
+      "nome": "Estimativa de impressão",
+      "categoria": "analise",
+      "descricao": "Tempo, material e estatísticas; não garante duração real",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.cpp",
+              "git_blob": "17866dfcb90553a25761c58b133c1f87bd3ed506"
+            },
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.hpp",
+              "git_blob": "0a97a01fd599b0fc2f0db0066fe9ea3bca396062"
+            },
+            {
+              "path": "src/libslic3r/GCode/GCodeStatistics.cpp",
+              "git_blob": "2320b8b7e5b0435355fe9de797164783900ff2c5"
+            },
+            {
+              "path": "src/libslic3r/GCode/GCodeStatistics.hpp",
+              "git_blob": "f96951198469550e4b767f9adb861bfd9d0b80e4"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.cpp",
+              "git_blob": "10c667627cc7f6fe7ce33aaf99338c80422fb70d"
+            },
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.hpp",
+              "git_blob": "2de33ef31997e5daf416e17bf822b129389fc277"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.cpp",
+              "git_blob": "009f863efead259c11867a060588cd83a3020fda"
+            },
+            {
+              "path": "src/libslic3r/GCode/GCodeProcessor.hpp",
+              "git_blob": "5fb014fd6d7e7f6f20ee36647700461927d4c447"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-miniaturas",
+      "nome": "Miniaturas de projeto",
+      "categoria": "visual",
+      "descricao": "Representações e miniaturas para visualização",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ThumbnailData.cpp",
+              "git_blob": "5b7cfc6f305071c3dc590db797c7451f3c31acff"
+            },
+            {
+              "path": "src/libslic3r/GCode/ThumbnailData.hpp",
+              "git_blob": "9e79fce832507494915ea442a350e233f7fcb74a"
+            },
+            {
+              "path": "src/libslic3r/GCode/Thumbnails.cpp",
+              "git_blob": "f29f1b704c4013db6399117fab1f984e95dbb0fe"
+            },
+            {
+              "path": "src/libslic3r/GCode/Thumbnails.hpp",
+              "git_blob": "bbe8039d80d0ab06105e8d03efe90136f9f5a03f"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ThumbnailData.cpp",
+              "git_blob": "42fe86c69d55d0ee17a136df3be50caee62b5de6"
+            },
+            {
+              "path": "src/libslic3r/GCode/ThumbnailData.hpp",
+              "git_blob": "99f63af598fc8973a0b704040501c5d0a526d1df"
+            },
+            {
+              "path": "src/libslic3r/GCode/Thumbnails.cpp",
+              "git_blob": "50d5aa3818557208d1cc36d67edf0c2ca30b6258"
+            },
+            {
+              "path": "src/libslic3r/GCode/Thumbnails.hpp",
+              "git_blob": "827360df6179b38f26682c4bca3b3c4663690127"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ThumbnailData.cpp",
+              "git_blob": "42fe86c69d55d0ee17a136df3be50caee62b5de6"
+            },
+            {
+              "path": "src/libslic3r/GCode/ThumbnailData.hpp",
+              "git_blob": "99f63af598fc8973a0b704040501c5d0a526d1df"
+            },
+            {
+              "path": "src/libslic3r/GCode/Thumbnails.cpp",
+              "git_blob": "50d5aa3818557208d1cc36d67edf0c2ca30b6258"
+            },
+            {
+              "path": "src/libslic3r/GCode/Thumbnails.hpp",
+              "git_blob": "827360df6179b38f26682c4bca3b3c4663690127"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-perfis-fatiador",
+      "nome": "Perfis e validação",
+      "categoria": "interoperabilidade",
+      "descricao": "Esquema e herança de configurações",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Preset.cpp",
+              "git_blob": "53d81ee7b7ed44af2d8c33feaa2529bb54f95cad"
+            },
+            {
+              "path": "src/libslic3r/Preset.hpp",
+              "git_blob": "030a552ea153ddde02204a6691da48cfdde9b712"
+            },
+            {
+              "path": "src/libslic3r/PresetBundle.cpp",
+              "git_blob": "792b099f196d4125c360fd361eb2d1fbe278d6a6"
+            },
+            {
+              "path": "src/libslic3r/PresetBundle.hpp",
+              "git_blob": "ed79ecec3cb48789dffe48bfc4631e6788b0e567"
+            },
+            {
+              "path": "src/libslic3r/PrintConfig.cpp",
+              "git_blob": "a114bf9ffd7d367eb8921cfe12c53ab876101dd3"
+            },
+            {
+              "path": "src/libslic3r/PrintConfig.hpp",
+              "git_blob": "003c05345445a99c0a293f8e05a5417bc5dca527"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Preset.cpp",
+              "git_blob": "f499d0a33f5b2652702824a060b2bc9cffb19376"
+            },
+            {
+              "path": "src/libslic3r/Preset.hpp",
+              "git_blob": "c2f3c35ee28612c44c37ababd328f3b461104c74"
+            },
+            {
+              "path": "src/libslic3r/PresetBundle.cpp",
+              "git_blob": "955b1d8e80912616eedbde09b39c2fd1e69ab69d"
+            },
+            {
+              "path": "src/libslic3r/PresetBundle.hpp",
+              "git_blob": "1f4de7860bffad3412e1579c43a9f6992d2ec8e8"
+            },
+            {
+              "path": "src/libslic3r/PrintConfig.cpp",
+              "git_blob": "3bd4ae0a67d2f4d993b2af3a1bf4574fc294db4f"
+            },
+            {
+              "path": "src/libslic3r/PrintConfig.hpp",
+              "git_blob": "a96a6ef328c0fd88a1e84f497a9d0a375fc48172"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Preset.cpp",
+              "git_blob": "f9d9044d0d111986633547181967c14a76a0b53d"
+            },
+            {
+              "path": "src/libslic3r/Preset.hpp",
+              "git_blob": "c2f3c35ee28612c44c37ababd328f3b461104c74"
+            },
+            {
+              "path": "src/libslic3r/PresetBundle.cpp",
+              "git_blob": "0b5bcd8c175b5aaf26983c4e772a2a04c8fe665a"
+            },
+            {
+              "path": "src/libslic3r/PresetBundle.hpp",
+              "git_blob": "1f4de7860bffad3412e1579c43a9f6992d2ec8e8"
+            },
+            {
+              "path": "src/libslic3r/PrintConfig.cpp",
+              "git_blob": "0d4833b2f6e250c6ee6b18af798632524d74c5a9"
+            },
+            {
+              "path": "src/libslic3r/PrintConfig.hpp",
+              "git_blob": "7244c44e68206ce97a260e81da613fdf28dd3424"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-alto-relevo",
+      "nome": "Alto-relevo geométrico",
+      "categoria": "geometria",
+      "descricao": "Texto e relevo em superfície",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Emboss.cpp",
+              "git_blob": "3a44ef4407bb1d85d016f4c1a333a0744749d34a"
+            },
+            {
+              "path": "src/libslic3r/Emboss.hpp",
+              "git_blob": "9b7beafec77712236ca904be4ee66e5367af234d"
+            },
+            {
+              "path": "src/libslic3r/EmbossShape.hpp",
+              "git_blob": "490844bdefb6d08bd1fb59e2cbc72e364e82a607"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Emboss.cpp",
+              "git_blob": "28b764c4c135f69db0c36a73090d3934a5293cae"
+            },
+            {
+              "path": "src/libslic3r/Emboss.hpp",
+              "git_blob": "68f3082fc89e3acc8e0c1abe6806b407077d9582"
+            },
+            {
+              "path": "src/libslic3r/EmbossShape.hpp",
+              "git_blob": "3e4a9500373795adfe8763efb04ef6b1e0db7a55"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Emboss.cpp",
+              "git_blob": "28b764c4c135f69db0c36a73090d3934a5293cae"
+            },
+            {
+              "path": "src/libslic3r/Emboss.hpp",
+              "git_blob": "68f3082fc89e3acc8e0c1abe6806b407077d9582"
+            },
+            {
+              "path": "src/libslic3r/EmbossShape.hpp",
+              "git_blob": "3e4a9500373795adfe8763efb04ef6b1e0db7a55"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-resina-oco",
+      "nome": "Cavidades em resina",
+      "categoria": "geometria",
+      "descricao": "Malha oca e cavidades (SLA)",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Hollowing.cpp",
+              "git_blob": "db8402e63683e300e4d8c73c305ecda45ac74448"
+            },
+            {
+              "path": "src/libslic3r/SLA/Hollowing.hpp",
+              "git_blob": "fd06f93a34e67d1e09e32144234f939843c30055"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Hollowing.cpp",
+              "git_blob": "7b0c223d2a337923db49a504e920a193760fd9f3"
+            },
+            {
+              "path": "src/libslic3r/SLA/Hollowing.hpp",
+              "git_blob": "585109f59607738c7a67203f2476d5ab8021fa3d"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Hollowing.cpp",
+              "git_blob": "7b0c223d2a337923db49a504e920a193760fd9f3"
+            },
+            {
+              "path": "src/libslic3r/SLA/Hollowing.hpp",
+              "git_blob": "585109f59607738c7a67203f2476d5ab8021fa3d"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-resina-suportes",
+      "nome": "Suportes em resina",
+      "categoria": "fatiamento",
+      "descricao": "Pontos e árvores SLA",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/SupportPointGenerator.cpp",
+              "git_blob": "037c778f7f231161d0908892fa1ec4cd2c7107e2"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportPointGenerator.hpp",
+              "git_blob": "0bd445ed419920ffeb0f9728a686bd0b01aaad1b"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportTree.cpp",
+              "git_blob": "06ade65743b00b02f2d57ea6debd93a185ed8203"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportTree.hpp",
+              "git_blob": "7511b0aaa505f2c01267b1ecf40c32cbcffec965"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/SupportPointGenerator.cpp",
+              "git_blob": "88133a60a028eb104091537280750c906a6b4e29"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportPointGenerator.hpp",
+              "git_blob": "9db992be505eb9e6d68dbf7c7d4037cb778a7ad7"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportTree.cpp",
+              "git_blob": "126fc35269a49e530ce8a2a20f2ab85e425cd5ab"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportTree.hpp",
+              "git_blob": "c6cdc8787f730e11e10b253ce5a94bc313c05060"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/SupportPointGenerator.cpp",
+              "git_blob": "019eef8fce22afe43eba6176d6e253c823b694a6"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportPointGenerator.hpp",
+              "git_blob": "9db992be505eb9e6d68dbf7c7d4037cb778a7ad7"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportTree.cpp",
+              "git_blob": "126fc35269a49e530ce8a2a20f2ab85e425cd5ab"
+            },
+            {
+              "path": "src/libslic3r/SLA/SupportTree.hpp",
+              "git_blob": "c6cdc8787f730e11e10b253ce5a94bc313c05060"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-resina-raster",
+      "nome": "Rasterização em resina",
+      "categoria": "visual",
+      "descricao": "Camadas raster e conversões",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/AGGRaster.hpp",
+              "git_blob": "4651454dde0d0d3f5ce4f9d52deeac399a5f4a1c"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterBase.cpp",
+              "git_blob": "dadfa23e963b37333ff50cc071abee8a0ef31018"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterBase.hpp",
+              "git_blob": "44b7c0dccd8060cadb5944f59a8ced7d1f8a35e4"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterToPolygons.cpp",
+              "git_blob": "b779665db69848ac6f302f71e8cf8b706d7c4ec7"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterToPolygons.hpp",
+              "git_blob": "1f7886560383d9a925c54ed5796b4b3346abc988"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/AGGRaster.hpp",
+              "git_blob": "8d86962fccbb90ac418f1df01e6ab7fe12dd1ec4"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterBase.cpp",
+              "git_blob": "a8d637f27a534ed8fd302d5cb39bab3e8d0951c9"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterBase.hpp",
+              "git_blob": "f7b42c063194fbcfa61f5e814aad36f6b2b8cdea"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterToPolygons.cpp",
+              "git_blob": "c4c12d82b41337be53c931a3ec80a0da40c2f7c6"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterToPolygons.hpp",
+              "git_blob": "327215c70580f4da3c8c58919fda9d361983e445"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/AGGRaster.hpp",
+              "git_blob": "8d86962fccbb90ac418f1df01e6ab7fe12dd1ec4"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterBase.cpp",
+              "git_blob": "a8d637f27a534ed8fd302d5cb39bab3e8d0951c9"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterBase.hpp",
+              "git_blob": "f7b42c063194fbcfa61f5e814aad36f6b2b8cdea"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterToPolygons.cpp",
+              "git_blob": "c4c12d82b41337be53c931a3ec80a0da40c2f7c6"
+            },
+            {
+              "path": "src/libslic3r/SLA/RasterToPolygons.hpp",
+              "git_blob": "327215c70580f4da3c8c58919fda9d361983e445"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-triangulacao-planar",
+      "nome": "Triangulação planar",
+      "categoria": "geometria",
+      "descricao": "Decomposição em triângulos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Triangulation.cpp",
+              "git_blob": "63a5b30fe5ed7d2c53075ea0a605a8752a3aeed9"
+            },
+            {
+              "path": "src/libslic3r/Triangulation.hpp",
+              "git_blob": "261f76bba53aa17972ad5a7dc53f8c38ce78d352"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Triangulation.cpp",
+              "git_blob": "2c68639a680b2041d0d37ed19dc9e1f547cb4ebe"
+            },
+            {
+              "path": "src/libslic3r/Triangulation.hpp",
+              "git_blob": "e73613215bb1439f810fc0d7cb0aacb751d6a52a"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Triangulation.cpp",
+              "git_blob": "2c68639a680b2041d0d37ed19dc9e1f547cb4ebe"
+            },
+            {
+              "path": "src/libslic3r/Triangulation.hpp",
+              "git_blob": "e73613215bb1439f810fc0d7cb0aacb751d6a52a"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-simplificacao-malha",
+      "nome": "Simplificação de malha",
+      "categoria": "geometria",
+      "descricao": "Redução de polígonos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/QuadricEdgeCollapse.cpp",
+              "git_blob": "27f820e4530041fda6b6952827a24a0a5201a77b"
+            },
+            {
+              "path": "src/libslic3r/QuadricEdgeCollapse.hpp",
+              "git_blob": "3da59c20e9a353ce805f7898280a781c12f6e855"
+            },
+            {
+              "path": "src/libslic3r/ShortEdgeCollapse.cpp",
+              "git_blob": "59637b4dae53350a678b4c7c48a116d6e2312f7f"
+            },
+            {
+              "path": "src/libslic3r/ShortEdgeCollapse.hpp",
+              "git_blob": "f62a082828d2e90b5bf81dca7cdcf5792cfd2ea9"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/QuadricEdgeCollapse.cpp",
+              "git_blob": "56bdeb8d3ec3fcbfe5824661e80d9c17505c924e"
+            },
+            {
+              "path": "src/libslic3r/QuadricEdgeCollapse.hpp",
+              "git_blob": "b6c3fbef21ae3b1160c95bd1cd02fcac00a2b4f9"
+            },
+            {
+              "path": "src/libslic3r/ShortEdgeCollapse.cpp",
+              "git_blob": "00aaae4d0e95296d67847f87523a0e34deca2e9c"
+            },
+            {
+              "path": "src/libslic3r/ShortEdgeCollapse.hpp",
+              "git_blob": "b6cdd16fc7cf77a7a48aeeb7f5cafd3912160ed3"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/QuadricEdgeCollapse.cpp",
+              "git_blob": "56bdeb8d3ec3fcbfe5824661e80d9c17505c924e"
+            },
+            {
+              "path": "src/libslic3r/QuadricEdgeCollapse.hpp",
+              "git_blob": "b6c3fbef21ae3b1160c95bd1cd02fcac00a2b4f9"
+            },
+            {
+              "path": "src/libslic3r/ShortEdgeCollapse.cpp",
+              "git_blob": "00aaae4d0e95296d67847f87523a0e34deca2e9c"
+            },
+            {
+              "path": "src/libslic3r/ShortEdgeCollapse.hpp",
+              "git_blob": "b6cdd16fc7cf77a7a48aeeb7f5cafd3912160ed3"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-amostragem-malha",
+      "nome": "Amostragem de malha",
+      "categoria": "geometria",
+      "descricao": "Amostras na superfície",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TriangleSetSampling.cpp",
+              "git_blob": "6ab4290ee65fdfaa8de63647ea3d6edf6ea81b9e"
+            },
+            {
+              "path": "src/libslic3r/TriangleSetSampling.hpp",
+              "git_blob": "ba20a932ebd5adadbdd22c30635be3b2cce9eb75"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TriangleSetSampling.cpp",
+              "git_blob": "ea7191f88d6713b47259a47fd949458388c03d74"
+            },
+            {
+              "path": "src/libslic3r/TriangleSetSampling.hpp",
+              "git_blob": "bf74b66827b689c644ed218eed53d852557b8df0"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TriangleSetSampling.cpp",
+              "git_blob": "ea7191f88d6713b47259a47fd949458388c03d74"
+            },
+            {
+              "path": "src/libslic3r/TriangleSetSampling.hpp",
+              "git_blob": "bf74b66827b689c644ed218eed53d852557b8df0"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-caixa-minima",
+      "nome": "Caixa orientada mínima",
+      "categoria": "geometria",
+      "descricao": "Limites orientados de geometria",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MinAreaBoundingBox.cpp",
+              "git_blob": "b172908382b87a6ef13a848d0e17b729f371e5d1"
+            },
+            {
+              "path": "src/libslic3r/MinAreaBoundingBox.hpp",
+              "git_blob": "242fc96111f47a7d2688d6b9e0995e54bc27f9c7"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MinAreaBoundingBox.cpp",
+              "git_blob": "fa8cb0bbcdcff6482f24a0789fb2317418a057cb"
+            },
+            {
+              "path": "src/libslic3r/MinAreaBoundingBox.hpp",
+              "git_blob": "dc286c8d1313e3a849cdaba2706db8758ae67425"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MinAreaBoundingBox.cpp",
+              "git_blob": "fa8cb0bbcdcff6482f24a0789fb2317418a057cb"
+            },
+            {
+              "path": "src/libslic3r/MinAreaBoundingBox.hpp",
+              "git_blob": "dc286c8d1313e3a849cdaba2706db8758ae67425"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-fecho-concavo",
+      "nome": "Fecho côncavo",
+      "categoria": "geometria",
+      "descricao": "Envoltória côncava de pontos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/ConcaveHull.cpp",
+              "git_blob": "9fa47c17f22ebf56cc0205ed9fc137370b63c272"
+            },
+            {
+              "path": "src/libslic3r/SLA/ConcaveHull.hpp",
+              "git_blob": "5c697c25951921dd10b3f65519710d877a4ffda8"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/ConcaveHull.cpp",
+              "git_blob": "e66f082d27420ac2016dca89bdf4e28380cbe03b"
+            },
+            {
+              "path": "src/libslic3r/SLA/ConcaveHull.hpp",
+              "git_blob": "0efdc6811e176f6c71c8c6dadea72be669ec87d2"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/ConcaveHull.cpp",
+              "git_blob": "e66f082d27420ac2016dca89bdf4e28380cbe03b"
+            },
+            {
+              "path": "src/libslic3r/SLA/ConcaveHull.hpp",
+              "git_blob": "0efdc6811e176f6c71c8c6dadea72be669ec87d2"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-segmentacao-materiais",
+      "nome": "Segmentação de materiais",
+      "categoria": "visual",
+      "descricao": "Regiões por material",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MultiMaterialSegmentation.cpp",
+              "git_blob": "79ae7e2d8a6a623ad7128b76742b244ca4ea80f9"
+            },
+            {
+              "path": "src/libslic3r/MultiMaterialSegmentation.hpp",
+              "git_blob": "6b230e8cad9ff5e142eb41def81234ba0de94dc6"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MultiMaterialSegmentation.cpp",
+              "git_blob": "14be7dd8ac3803925e640f389644034d15d782e0"
+            },
+            {
+              "path": "src/libslic3r/MultiMaterialSegmentation.hpp",
+              "git_blob": "6e846e77335d5ec902cfddb34961ecc64641a8d8"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/MultiMaterialSegmentation.cpp",
+              "git_blob": "2de05916bfe129202f31a389a883030be508743b"
+            },
+            {
+              "path": "src/libslic3r/MultiMaterialSegmentation.hpp",
+              "git_blob": "6e846e77335d5ec902cfddb34961ecc64641a8d8"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-textura-relevo",
+      "nome": "Textura em relevo",
+      "categoria": "visual",
+      "descricao": "Deslocamento geométrico de textura",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TextureBake/TextureBakePipeline.cpp",
+              "git_blob": "d7f9d9a7b9ac3098ea5fd5fa56b12d4da7895daf"
+            },
+            {
+              "path": "src/libslic3r/TextureBake/TextureBakePipeline.hpp",
+              "git_blob": "1fc4e4aae9c8d7731e5366fe119ced5b166f1b15"
+            },
+            {
+              "path": "src/libslic3r/TextureDisplacement.cpp",
+              "git_blob": "074eb69db6f65b3e0c7adab7da2acf73455e519f"
+            },
+            {
+              "path": "src/libslic3r/TextureDisplacement.hpp",
+              "git_blob": "89450270eb9669785088d38a4728e188813d1e7f"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-textura-cor",
+      "nome": "Textura para cores",
+      "categoria": "visual",
+      "descricao": "Conversão de textura em regiões de cor",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TextureToColor/ColorUtils.cpp",
+              "git_blob": "59936b063c67d9dfdd6b62b1147e83afc570cf96"
+            },
+            {
+              "path": "src/libslic3r/TextureToColor/ColorUtils.hpp",
+              "git_blob": "efea0ecb365c9cf9cfb3a33787a01964c7f3920e"
+            },
+            {
+              "path": "src/libslic3r/TextureToColor/TextureToColor.cpp",
+              "git_blob": "e016a549a2f38514b57fff46b4039deb9104ba0b"
+            },
+            {
+              "path": "src/libslic3r/TextureToColor/TextureToColor.hpp",
+              "git_blob": "49b8f4fc682e99b843aa7ec66a55b5246a7e79a9"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-pintura-superficie",
+      "nome": "Pintura de superfície",
+      "categoria": "visual",
+      "descricao": "Seleção de faces e aplicação de regiões",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TexturePainting.cpp",
+              "git_blob": "2f217b1aa2be8acfb67957a30b94b010b3ceee35"
+            },
+            {
+              "path": "src/libslic3r/TexturePainting.hpp",
+              "git_blob": "fc4688620ba8795f39ef744591370310551cf434"
+            },
+            {
+              "path": "src/libslic3r/TriangleSelector.cpp",
+              "git_blob": "3944a3cba1acec6acda68ddf5b3c0d3dc7a8fb1e"
+            },
+            {
+              "path": "src/libslic3r/TriangleSelector.hpp",
+              "git_blob": "46ebfb99df7986f53e85b7220278c8645aaecc6d"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TriangleSelector.cpp",
+              "git_blob": "fc516f2d28d86728e3b00f4d077e072cbf7004ee"
+            },
+            {
+              "path": "src/libslic3r/TriangleSelector.hpp",
+              "git_blob": "af765b97bc558cc9ba3eea2985d128928f4070b0"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/TriangleSelector.cpp",
+              "git_blob": "45b53a2b15da3accd62839aa3bb4673f2d2e249b"
+            },
+            {
+              "path": "src/libslic3r/TriangleSelector.hpp",
+              "git_blob": "3ca1fc85a7065db69cbefeeabc23f92ac6f07e17"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-decomposicao-cor",
+      "nome": "Decomposição de cor",
+      "categoria": "visual",
+      "descricao": "Combinação de cores em receita; comparar com motor cromático existente",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/ColorDecomposeRecipe.cpp",
+              "git_blob": "6aa09f01d2fac2032aaa1449dfee26508b1a2cd5"
+            },
+            {
+              "path": "src/libslic3r/ColorDecomposeRecipe.hpp",
+              "git_blob": "146bf322a2d679715ce77ad54b265e8971279737"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-concentrico",
+      "nome": "Preenchimento concêntrico",
+      "categoria": "fatiamento",
+      "descricao": "Padrões de anéis concêntricos",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillConcentric.cpp",
+              "git_blob": "dff2e654e5db005e834f516d7d7a049e19d26215"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillConcentric.hpp",
+              "git_blob": "3d79c4f77d5cc34390ecaec6e45bf4deca409e6b"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillConcentricInternal.cpp",
+              "git_blob": "e0313486a2df5316715ae84a3a3c3a0a35d49536"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillConcentricInternal.hpp",
+              "git_blob": "0b9b05515b181e8d03e2b128bc40e10b33dfb41f"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillConcentric.cpp",
+              "git_blob": "0555b9eb72b638adf3f3dc168fee72b11c490763"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillConcentric.hpp",
+              "git_blob": "da5944e1477f80fb2be21e6a7bbfa8c99e584f4e"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillConcentric.cpp",
+              "git_blob": "0555b9eb72b638adf3f3dc168fee72b11c490763"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillConcentric.hpp",
+              "git_blob": "da5944e1477f80fb2be21e6a7bbfa8c99e584f4e"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-cruzado",
+      "nome": "Preenchimento cruzado",
+      "categoria": "fatiamento",
+      "descricao": "Estratégia cruzada distinta",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillCrossHatch.cpp",
+              "git_blob": "05556b1fb6c17a5eb5f999d9d1765c761ea45407"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillCrossHatch.hpp",
+              "git_blob": "14eb7fcbf4568c7407afd7a1c7710b13a31e5a38"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-preenchimento-espiral",
+      "nome": "Preenchimento espiral",
+      "categoria": "fatiamento",
+      "descricao": "Padrão espiral interno",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Fill/FillSpiralInset.cpp",
+              "git_blob": "ff811aa920a142c6c7cbf672a82a1c3aa2df6221"
+            },
+            {
+              "path": "src/libslic3r/Fill/FillSpiralInset.hpp",
+              "git_blob": "269002ce3e529e2517dc2e317929e8afb85e2112"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-detector-conflitos",
+      "nome": "Detecção de conflitos de percurso",
+      "categoria": "analise",
+      "descricao": "Diagnóstico de conflitos entre trajetórias",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ConflictChecker.cpp",
+              "git_blob": "a5646d8800d6919a760a28ff1d2d20e16d265bc9"
+            },
+            {
+              "path": "src/libslic3r/GCode/ConflictChecker.hpp",
+              "git_blob": "85fabec585388358d69ffeafc3eb6ccfa4cf72eb"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ConflictChecker.cpp",
+              "git_blob": "b35ef3f8ae949334475f697231659b279a1513e8"
+            },
+            {
+              "path": "src/libslic3r/GCode/ConflictChecker.hpp",
+              "git_blob": "26d01ff76875f5d570ede2834cb77170879c3860"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/ConflictChecker.cpp",
+              "git_blob": "b35ef3f8ae949334475f697231659b279a1513e8"
+            },
+            {
+              "path": "src/libslic3r/GCode/ConflictChecker.hpp",
+              "git_blob": "26d01ff76875f5d570ede2834cb77170879c3860"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-extensoes-trajetoria",
+      "nome": "Extensões de trajetória",
+      "categoria": "analise",
+      "descricao": "Limites espaciais de trajetórias",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/PrintExtents.cpp",
+              "git_blob": "b9312e0d76683cff4e07390e01aae2ca148de3aa"
+            },
+            {
+              "path": "src/libslic3r/GCode/PrintExtents.hpp",
+              "git_blob": "db507689df52b35fe043a41c5954cc96021bec4c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/PrintExtents.cpp",
+              "git_blob": "0842279d197c41cf62a47fed5de1fdf280e65e07"
+            },
+            {
+              "path": "src/libslic3r/GCode/PrintExtents.hpp",
+              "git_blob": "c58576d835ec5977ee9cc99dab68f407c0d43f50"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/GCode/PrintExtents.cpp",
+              "git_blob": "0842279d197c41cf62a47fed5de1fdf280e65e07"
+            },
+            {
+              "path": "src/libslic3r/GCode/PrintExtents.hpp",
+              "git_blob": "c58576d835ec5977ee9cc99dab68f407c0d43f50"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-expansao-regioes",
+      "nome": "Expansão de regiões",
+      "categoria": "geometria",
+      "descricao": "Crescimento de regiões poligonais",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Algorithm/RegionExpansion.cpp",
+              "git_blob": "9eabfd2cf428c446f658d0521306e498530253be"
+            },
+            {
+              "path": "src/libslic3r/Algorithm/RegionExpansion.hpp",
+              "git_blob": "b493b72d5c020463bfbe676dfa2689cfb4f25e0a"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Algorithm/RegionExpansion.cpp",
+              "git_blob": "36cc5e17f587bc46fdb647909db0b0ee69c49676"
+            },
+            {
+              "path": "src/libslic3r/Algorithm/RegionExpansion.hpp",
+              "git_blob": "531bf3cdba95660e3c6dc76398539e63a1460a23"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Algorithm/RegionExpansion.cpp",
+              "git_blob": "e719a8c2499f15648c3b01921b8d72842898aa83"
+            },
+            {
+              "path": "src/libslic3r/Algorithm/RegionExpansion.hpp",
+              "git_blob": "531bf3cdba95660e3c6dc76398539e63a1460a23"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-orientacao-resina",
+      "nome": "Orientação geométrica SLA",
+      "categoria": "geometria",
+      "descricao": "Análise de orientações de malha",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Rotfinder.cpp",
+              "git_blob": "39b816465b751f86aafc83fff34052f718c22314"
+            },
+            {
+              "path": "src/libslic3r/SLA/Rotfinder.hpp",
+              "git_blob": "ba0f23b310429f12323d7b3740f39c0bc5dcd5aa"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Rotfinder.cpp",
+              "git_blob": "27ff154a820ab4384baa21308726fdb40b5cd0f9"
+            },
+            {
+              "path": "src/libslic3r/SLA/Rotfinder.hpp",
+              "git_blob": "6f277b68ec6d65e1f6be15061a4587af3419506c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Rotfinder.cpp",
+              "git_blob": "27ff154a820ab4384baa21308726fdb40b5cd0f9"
+            },
+            {
+              "path": "src/libslic3r/SLA/Rotfinder.hpp",
+              "git_blob": "6f277b68ec6d65e1f6be15061a4587af3419506c"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-base-resina",
+      "nome": "Base geométrica SLA",
+      "categoria": "geometria",
+      "descricao": "Geração da base auxiliar",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Pad.cpp",
+              "git_blob": "f4f5d48e0326fc544cc25fece7abdbe249c84598"
+            },
+            {
+              "path": "src/libslic3r/SLA/Pad.hpp",
+              "git_blob": "da09343c49684c17bb564dfeb19c87c4efb54948"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Pad.cpp",
+              "git_blob": "c911389515a05306a9a8303d2d76dea27f6a88c8"
+            },
+            {
+              "path": "src/libslic3r/SLA/Pad.hpp",
+              "git_blob": "81f929e596b73306bfc78a5cbff673ecb17a3459"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/SLA/Pad.cpp",
+              "git_blob": "c911389515a05306a9a8303d2d76dea27f6a88c8"
+            },
+            {
+              "path": "src/libslic3r/SLA/Pad.hpp",
+              "git_blob": "81f929e596b73306bfc78a5cbff673ecb17a3459"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-importacao-amf",
+      "nome": "Importação AMF",
+      "categoria": "interoperabilidade",
+      "descricao": "Importação de formato AMF",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/AMF.cpp",
+              "git_blob": "42583419b40204b83b8319d0456db803e0c51533"
+            },
+            {
+              "path": "src/libslic3r/Format/AMF.hpp",
+              "git_blob": "335d47d6fbcbef39db6bf891548c80bf5c73ed0f"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/AMF.cpp",
+              "git_blob": "f595e2273643057feb7a02115a6e1056f9349618"
+            },
+            {
+              "path": "src/libslic3r/Format/AMF.hpp",
+              "git_blob": "8cfe816679c049a463307203803fc0f8485d7b1c"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/AMF.cpp",
+              "git_blob": "f595e2273643057feb7a02115a6e1056f9349618"
+            },
+            {
+              "path": "src/libslic3r/Format/AMF.hpp",
+              "git_blob": "8cfe816679c049a463307203803fc0f8485d7b1c"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    },
+    {
+      "slug": "slicer-importacao-svg",
+      "nome": "Importação SVG geométrico",
+      "categoria": "interoperabilidade",
+      "descricao": "Conversão de curvas SVG",
+      "origens": [
+        {
+          "upstream": "orca",
+          "commit": "3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/svg.cpp",
+              "git_blob": "093fe1cc6662d93f4bbf4c8af2f372f2615f2bcd"
+            },
+            {
+              "path": "src/libslic3r/Format/svg.hpp",
+              "git_blob": "cf6c35137fdd9dea2d931b38f2360ec5bec4d038"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa",
+          "commit": "9d6d12461f0ac466fa3f923a266a6ba818ef464a",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/SVG.cpp",
+              "git_blob": "c8a382637847fc493db276ffcfbade1e53cafe11"
+            },
+            {
+              "path": "src/libslic3r/Format/SVG.hpp",
+              "git_blob": "13a362648b3682b3ef5fc5cd427cdba74c41fa3e"
+            }
+          ]
+        },
+        {
+          "upstream": "prusa_embedded",
+          "commit": "9a583bd438b195856f3bcf7ea99b69ba4003a961",
+          "arquivos": [
+            {
+              "path": "src/libslic3r/Format/SVG.cpp",
+              "git_blob": "a0f0898edb0ba5de46c9fe45d98309bb7e904cb9"
+            },
+            {
+              "path": "src/libslic3r/Format/SVG.hpp",
+              "git_blob": "13a362648b3682b3ef5fc5cd427cdba74c41fa3e"
+            }
+          ]
+        }
+      ],
+      "estado": "fonte_identificada",
+      "executavel": false
+    }
+  ],
+  "limites": [
+    "A presença da fonte não prova extração executável.",
+    "Separar CLI do executor MOTRIZ; não relaxar guarda.",
+    "Licença raiz AGPL; confirmar avisos por arquivo e dependências antes de redistribuir.",
+    "Nenhum comando físico, envio, perfil real ou código proprietário."
+  ]
+}
