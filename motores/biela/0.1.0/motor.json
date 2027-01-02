@@ -1,0 +1,139 @@
+{
+  "nome": "BIELA",
+  "versao": "0.1.0",
+  "categoria": "mecanica",
+  "origem": "proprio",
+  "descricao": "Inventa o mecanismo de quatro barras que faz a pata, a boca ou o braço passar pelo caminho ou pelas posições que você pede.",
+  "entradas": [
+    {
+      "nome": "caminho",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "pontos [x, y] que a ponta deve percorrer"
+    },
+    {
+      "nome": "fechado",
+      "tipo": "booleano",
+      "obrigatorio": false,
+      "descricao": "o caminho dá a volta, padrão sim"
+    },
+    {
+      "nome": "posicoes",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "três posições [x, y, graus] da peça"
+    },
+    {
+      "nome": "pinos",
+      "tipo": "lista",
+      "obrigatorio": false,
+      "descricao": "dois pinos [x, y] na peça, junto com 'posicoes'"
+    }
+  ],
+  "saidas": [
+    {
+      "nome": "resultado",
+      "tipo": "objeto",
+      "descricao": "a resposta completa do motor"
+    }
+  ],
+  "parametros": [
+    {
+      "nome": "populacao",
+      "padrao": 240,
+      "faixa": [
+        40,
+        1500
+      ],
+      "efeito": "mais acha melhor e demora"
+    },
+    {
+      "nome": "geracoes",
+      "padrao": 150,
+      "faixa": [
+        20,
+        2000
+      ],
+      "efeito": "rodadas da busca"
+    },
+    {
+      "nome": "semente",
+      "padrao": 1,
+      "faixa": [
+        0,
+        2147483647
+      ],
+      "efeito": "repete a mesma busca"
+    }
+  ],
+  "capacidades": [],
+  "pais": [],
+  "pecas": [
+    "três posições exatas",
+    "busca evolutiva de caminho",
+    "regra de Grashof"
+  ],
+  "linguagem": "Python",
+  "dependencias": [
+    "numpy"
+  ],
+  "limites": {
+    "ms_por_chamada": 12000,
+    "memoria_mb": 512,
+    "rede": false
+  },
+  "exemplos": [
+    {
+      "entrada": {
+        "posicoes": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            2,
+            17
+          ],
+          [
+            28,
+            29,
+            73
+          ]
+        ],
+        "pinos": [
+          [
+            0,
+            0
+          ],
+          [
+            28,
+            15
+          ]
+        ]
+      },
+      "esperado": {
+        "erro_mm": 0.0,
+        "aprovado": true
+      }
+    }
+  ],
+  "serve_pra": [
+    "ROBOFICINA",
+    "S3D",
+    "SCAN3D"
+  ],
+  "licenca": "própria do autor",
+  "nota_versao": "Primeira versão",
+  "embarcado": true,
+  "como_funciona": "Com três posições, o pino fixo é o centro do círculo que passa pelos três lugares do pino móvel. Com caminho livre, cria centenas de mecanismos e melhora os bons.",
+  "limites_honestos": [
+    "Quatro barras não fazem qualquer desenho: olhe 'erro_mm'.",
+    "Não confere se uma barra bate na outra fora do plano."
+  ],
+  "como_ligar": "Mostre 'svg', anime com 'percurso' e fure as barras nas medidas dadas.",
+  "referencias": [
+    "Caminho tirado de um mecanismo conhecido de 60 mm: refeito com erro médio de 0,1835 mm."
+  ]
+}
